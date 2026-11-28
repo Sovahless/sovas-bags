@@ -2,10 +2,10 @@
   "_id": "sovaitmCrocRanc1",
   "name": "Croc-de-Rancœur (Fanged Blade)",
   "type": "weapon",
-  "img": "icons/weapons/swords/scimitar-bone.webp",
+  "img": "modules/sovas-bags/assets/CrocDeRancoeur.png",
   "system": {
     "description": {
-      "value": "<p>Lame courbe taillée dans une dent de <strong>Léviathan</strong>, vibrante d'une haine primordiale et assoiffée de sang.</p><hr><h3>Pouvoirs</h3><ul><li><strong>Tranchant Primordial :</strong> +2 attaque/dégâts, ignore les résistances non-magiques, dégâts doublés aux structures et armures naturelles.</li><li><strong>Morsure du Léviathan (1/tour) :</strong> +2d6 dégâts nécrotiques et empêche la cible de récupérer des PV jusqu'au début de votre prochain tour.</li><li><strong>Venin de Rancœur <em>(Cunning Strike, niv. 5+)</em> :</strong> Sacrifiez des <code>d6</code> de <em>Sneak Attack</em> supplémentaires pour infliger <code>-1d6</code> au jet de sauvegarde de la cible par dé sacrifié.</li><li><strong>Déferlement Primordial (1/Repos long, Action Bonus) :</strong> Pendant 1 min, Avantage aux attaques avec l'arme et Critique sur 19–20.</li></ul><hr><h3>Malédiction</h3><ul><li><strong>Liée :</strong> Dés-harmonisation impossible. Désavantage avec toute autre arme ; réapparaît au crépuscule si abandonnée.</li><li><strong>Contrecoup :</strong> <em>Morsure du Léviathan</em> inflige <strong>1d6</strong> nécrotiques irréductibles au porteur ; <em>Venin de Rancœur</em> inflige <strong>1d4</strong> nécrotiques par <code>d6</code> de malus ; un <strong>1 naturel</strong> inflige <strong>2d6</strong> nécrotiques et retire la Réaction.</li><li><strong>Frénésie :</strong> Sous <em>Déferlement</em> ou sous 50 % PV, sans ennemi à portée : JS Sagesse DD 14 ou attaque la créature la plus proche (allié compris).</li><li><strong>Soif :</strong> Sans sang versé pendant 48 h, demi-récupération au repos long et +1 Épuisement.</li></ul>",
+      "value": "<p>Lame courbe taillée dans une dent de <strong>Léviathan</strong>, vibrante d'une haine primordiale et assoiffée de sang.</p><hr><h3>Pouvoirs</h3><ul><li><strong>Tranchant Primordial :</strong> +3 attaque/dégâts, ignore les résistances non-magiques, dégâts doublés aux structures et armures naturelles.</li><li><strong>Morsure du Léviathan (1/tour) :</strong> +2d6 dégâts nécrotiques (ignore résistance) et empêche la cible de récupérer des PV jusqu'au début de votre prochain tour.</li><li><strong>Venin de Rancœur <em>(Cunning Strike, niv. 5+)</em> :</strong> Sacrifiez des <code>d6</code> de <em>Sneak Attack</em> supplémentaires pour infliger <code>-1d6</code> au jet de sauvegarde de la cible par dé sacrifié.</li><li><strong>Critique Primordial :</strong> Critique sur 19–20.</li></ul><hr><h3>Malédiction</h3><ul><li><strong>Liée :</strong> Dés-harmonisation impossible. Désavantage avec toute autre arme ; réapparaît au crépuscule si abandonnée.</li><li><strong>Contrecoup :</strong> <em>Morsure du Léviathan</em> inflige <strong>1d6</strong> nécrotiques irréductibles au porteur ; <em>Venin de Rancœur</em> inflige <strong>1d4</strong> nécrotiques par <code>d6</code> de malus ; un <strong>1 naturel</strong> inflige <strong>2d6</strong> nécrotiques et retire la Réaction.</li><li><strong>Frénésie :</strong> Sous 50 % PV, sans ennemi à portée : JS Sagesse DD 14 ou attaque la créature la plus proche (allié compris).</li><li><strong>Soif :</strong> Sans sang versé pendant 48 h, demi-récupération au repos long et +1 Épuisement.</li></ul>",
       "chat": "La dent du Léviathan vibre d'une haine primordiale."
     },
     "source": {
@@ -41,7 +41,7 @@
       "lgt",
       "mgc"
     ],
-    "magicalBonus": 2,
+    "magicalBonus": 3,
     "mastery": "vex",
     "damage": {
       "base": {
@@ -85,14 +85,9 @@
       "units": "ft"
     },
     "uses": {
-      "max": "1",
+      "max": "",
       "spent": 0,
-      "recovery": [
-        {
-          "period": "lr",
-          "type": "recoverAll"
-        }
-      ]
+      "recovery": []
     },
     "identifier": "croc-de-rancoeur",
     "activities": {
@@ -115,7 +110,7 @@
           "targets": []
         },
         "description": {
-          "chatFlavor": "Sur un 1 naturel : la lame mord son porteur (2d6 dégâts nécrotiques + perte de Réaction)."
+          "chatFlavor": "Critique sur 19–20. Sur un 1 naturel : la lame mord son porteur (2d6 dégâts nécrotiques + perte de Réaction)."
         },
         "duration": {
           "units": "inst",
@@ -153,7 +148,7 @@
           "ability": "",
           "bonus": "",
           "critical": {
-            "threshold": null
+            "threshold": 19
           },
           "flat": false,
           "type": {
@@ -188,7 +183,7 @@
           "targets": []
         },
         "description": {
-          "chatFlavor": "La cible ne peut plus récupérer de PV jusqu'au début de votre prochain tour. Contrecoup : vous subissez 1d6 dégâts nécrotiques irréductibles."
+          "chatFlavor": "Ignore la résistance nécrotique. La cible ne peut plus récupérer de PV jusqu'au début de votre prochain tour. Contrecoup : vous subissez 1d6 dégâts nécrotiques irréductibles."
         },
         "duration": {
           "units": "inst",
@@ -326,111 +321,10 @@
             }
           ]
         }
-      },
-      "sovaitmActDef01": {
-        "_id": "sovaitmActDef01",
-        "type": "utility",
-        "name": "Déferlement Primordial",
-        "sort": 300000,
-        "activation": {
-          "type": "bonus",
-          "value": null,
-          "override": false,
-          "condition": ""
-        },
-        "consumption": {
-          "scaling": {
-            "allowed": false
-          },
-          "spellSlot": false,
-          "targets": [
-            {
-              "type": "itemUses",
-              "value": "1",
-              "target": ""
-            }
-          ]
-        },
-        "description": {
-          "chatFlavor": "Pendant 1 minute : Avantage aux attaques avec l'arme, Critique sur 19-20. Attention : JS Sagesse DD 14 si aucun ennemi n'est à portée (Frénésie)."
-        },
-        "duration": {
-          "units": "minute",
-          "concentration": false,
-          "override": false,
-          "value": "1"
-        },
-        "effects": [
-          {
-            "_id": "sovaitmEffDef01"
-          }
-        ],
-        "range": {
-          "override": false,
-          "units": "self",
-          "special": ""
-        },
-        "target": {
-          "template": {
-            "contiguous": false,
-            "units": "ft",
-            "type": ""
-          },
-          "affects": {
-            "choice": false,
-            "count": "",
-            "type": "self",
-            "special": ""
-          },
-          "override": false,
-          "prompt": false
-        },
-        "uses": {
-          "spent": 0,
-          "recovery": [],
-          "max": ""
-        },
-        "roll": {
-          "prompt": false,
-          "visible": false,
-          "name": "",
-          "formula": ""
-        }
       }
     }
   },
-  "effects": [
-    {
-      "_id": "sovaitmEffDef01",
-      "name": "Déferlement Primordial (Léviathan)",
-      "img": "icons/weapons/swords/scimitar-bone.webp",
-      "type": "base",
-      "system": {},
-      "changes": [
-        {
-          "key": "flags.dnd5e.meleeCriticalThreshold",
-          "mode": 5,
-          "value": "19",
-          "priority": null
-        }
-      ],
-      "disabled": false,
-      "duration": {
-        "startTime": null,
-        "seconds": 60,
-        "combat": null,
-        "rounds": 10,
-        "turns": null,
-        "startRound": null,
-        "startTurn": null
-      },
-      "description": "<p>La haine du Léviathan submerge la lame : vous avez l'Avantage aux attaques avec Croc-de-Rancœur et infligez un Critique sur 19-20. Si aucun ennemi n'est à portée au début de votre tour, réussissez un JS Sagesse DD 14 ou attaquez la créature la plus proche (allié compris).</p>",
-      "origin": null,
-      "tint": "#991b1b",
-      "transfer": false,
-      "statuses": []
-    }
-  ],
+  "effects": [],
   "folder": null,
   "sort": 100000,
   "ownership": {
