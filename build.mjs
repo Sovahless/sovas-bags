@@ -135,7 +135,7 @@ async function compilePack(sourceDir, destDir, docType) {
       data._stats = {
         coreVersion: '14.370',
         systemId: 'dnd5e',
-        systemVersion: '6.1.0',
+        systemVersion: '6.1.1',
         createdTime: 1726320000000,
         modifiedTime: 1726320000000,
         lastModifiedBy: 'sovasbagsbuilder'

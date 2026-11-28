@@ -2,7 +2,7 @@
   "id": "sovas-bags",
   "title": "Sova's Bags",
   "description": "The ultimate collection of custom classes, subclasses, species, items, wild magic tables, and companions for D&D 5e (2024 Rules).",
-  "version": "1.4.2",
+  "version": "1.4.3",
   "compatibility": {
     "minimum": "12",
     "verified": "14.370"
@@ -168,7 +168,7 @@
         "type": "system",
         "compatibility": {
           "minimum": "6.0.0",
-          "verified": "6.1.0"
+          "verified": "6.1.1"
         }
       }
     ],

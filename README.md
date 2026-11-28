@@ -1,6 +1,6 @@
 # Sova's Bags
 
-Module Foundry VTT (**v12–v14.370**) pour **D&D 5e (`6.1.0`, règles 2024)** regroupant sous-classes, espèces, aptitudes et compagnons personnalisés.
+Module Foundry VTT (**v12–v14.370**) pour **D&D 5e (`6.1.1`, règles 2024)** regroupant sous-classes, espèces, aptitudes, objets et compagnons personnalisés.
 
 ## Contenu
 
