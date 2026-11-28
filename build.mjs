@@ -133,9 +133,9 @@ async function compilePack(sourceDir, destDir, docType) {
     const key = `!${docType}!${data._id}`;
     if (!data._stats) {
       data._stats = {
-        coreVersion: '14.370',
+        coreVersion: '14.371',
         systemId: 'dnd5e',
-        systemVersion: '6.1.1',
+        systemVersion: '6.1.2',
         createdTime: 1726320000000,
         modifiedTime: 1726320000000,
         lastModifiedBy: 'sovasbagsbuilder'

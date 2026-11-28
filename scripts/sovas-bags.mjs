@@ -1,5 +1,5 @@
 /**
- * Sova's Bags - Foundry VTT Module (v14.370 / dnd5e 6.1.1+)
+ * Sova's Bags - Foundry VTT Module (v14.371 / dnd5e 6.1.2+)
  * Includes Hocus Pocus v2.0 Wild Magic automation, Sequencer/JB2A/PSFX/TokenMagic FX, and custom chat cards.
  */
 
