@@ -1,0 +1,440 @@
+{
+  "_id": "sovaitmCrocRanc1",
+  "name": "Croc-de-Rancœur (Fanged Blade)",
+  "type": "weapon",
+  "img": "icons/weapons/swords/scimitar-bone.webp",
+  "system": {
+    "description": {
+      "value": "<p>Taillée dans l'ivoire vitrifié d'une dent arrachée à un <strong>Léviathan</strong> primordial, cette lame courbe et dentelée vibre d'une haine viscérale et millénaire. L'arme est indestructible et imprégnée d'une énergie brutale : elle attend que sa porteuse cède à sa soif de sang.</p><hr><h3>✨ Pouvoirs Légendaires</h3><ul><li><strong>Tranchant Primordial :</strong> Vous bénéficiez d'un bonus de <strong>+2</strong> aux jets d'attaque et de dégâts avec cette arme. Elle ignore les résistances aux dégâts tranchants et perforants non-magiques et inflige des dégâts doublés aux structures et armures naturelles.</li><li><strong>Morsure du Léviathan :</strong> Une fois par tour, lorsque vous touchez une créature, vous pouvez déchaîner la haine de la dent pour infliger <strong>+2d6 dégâts nécrotiques</strong> supplémentaires. La cible ne peut pas récupérer de points de vie jusqu'au début de votre prochain tour.</li><li><strong>Venin de Rancœur <em>(Éveil au Niveau 5 — Cunning Strike)</em> :</strong> Lorsque vous utilisez un effet de <em>Cunning Strike</em>, vous pouvez sacrifier des <code>d6</code> supplémentaires de votre <em>Sneak Attack</em> pour briser la résistance de votre proie : <strong>chaque <code>d6</code> supplémentaire sacrifié inflige un malus de <code>-1d6</code> au jet de sauvegarde de la cible</strong> contre cet effet.<br><em>Exemple : Pour Poison (coût de base 1d6), sacrifier 3d6 au total impose <strong>-2d6</strong> au jet de sauvegarde de Constitution de la cible.</em></li><li><strong>Déferlement Primordial (1/Repos long) :</strong> Par une Action Bonus, vous libérez pendant 1 minute le rugissement du Léviathan. Une aura d'ivoire et de sang allonge la lame : vous avez l'<strong>Avantage</strong> à vos jets d'attaque avec cette arme et vos attaques infligent un Coup Critique sur <strong>19 ou 20</strong>.</li></ul><hr><h3>💀 Malédiction du Léviathan (Contrecoups)</h3><ul><li><strong>Liée par la Haine :</strong> Vous ne pouvez pas vous dés-harmoniser de cette arme. Vous avez le <strong>Désavantage</strong> aux jets d'attaque avec toute autre arme. Si vous tentez de la jeter ou de l'abandonner, elle réapparaît à votre côté au crépuscule suivant dans un craquement d'os.</li><li><strong>Morsure en Retour :</strong><ul><li>Chaque utilisation de <em>Morsure du Léviathan</em> vous inflige <strong>1d6 dégâts nécrotiques irréductibles</strong> (la poignée en ivoire entaille votre paume).</li><li>Chaque <code>d6</code> de malus imposé via <em>Venin de Rancœur</em> vous inflige <strong>1d4 dégâts nécrotiques irréductibles</strong>.</li><li>Sur un <strong>1 naturel</strong> à l'attaque, la dent se retourne contre vous : vous subissez <strong>2d6 dégâts nécrotiques</strong> et perdez votre Réaction jusqu'au début de votre prochain tour.</li></ul></li><li><strong>L'Appel du Sang (Frénésie) :</strong> Sous l'effet de <em>Déferlement Primordial</em> ou lorsque vous êtes sous <strong>50 % de vos PV maximum</strong>, si aucun ennemi n'est à portée au début de votre tour, vous devez réussir un <strong>JS Sagesse (DD 14)</strong> ou utiliser votre déplacement et votre action pour attaquer <strong>la créature la plus proche (allié compris)</strong>.</li><li><strong>Soif de Carnage :</strong> Si la lame ne goûte pas au sang d'une créature vivante pendant <strong>48 heures</strong>, les cauchemars du Léviathan vous rongent : vous ne récupérez que la moitié de vos PV et Dés de Vie lors d'un repos long et subissez <strong>1 niveau d'Épuisement</strong> tant que vous n'avez pas abattu une proie.</li></ul>",
+      "chat": "La dent du Léviathan vibre d'une haine primordiale."
+    },
+    "source": {
+      "custom": "Ember / Sova's Bags",
+      "rules": "2024",
+      "book": "",
+      "page": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 3,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "attunement": "required",
+    "attuned": false,
+    "equipped": false,
+    "identified": true,
+    "unidentified": {
+      "description": "<p>Une lame courbe taillée dans une dent colossale d'ivoire ancien, chaude au toucher et parcourue de veines sombres.</p>"
+    },
+    "rarity": "legendary",
+    "type": {
+      "value": "martialM",
+      "baseItem": "shortsword"
+    },
+    "properties": [
+      "fin",
+      "lgt",
+      "mgc"
+    ],
+    "magicalBonus": 2,
+    "mastery": "vex",
+    "damage": {
+      "base": {
+        "number": 1,
+        "denomination": 6,
+        "bonus": "",
+        "types": [
+          "slashing",
+          "piercing"
+        ],
+        "custom": {
+          "enabled": false,
+          "formula": ""
+        },
+        "scaling": {
+          "mode": "",
+          "number": null,
+          "formula": ""
+        }
+      },
+      "versatile": {
+        "number": null,
+        "denomination": null,
+        "bonus": "",
+        "types": [],
+        "custom": {
+          "enabled": false,
+          "formula": ""
+        },
+        "scaling": {
+          "mode": "",
+          "number": null,
+          "formula": ""
+        }
+      }
+    },
+    "range": {
+      "value": null,
+      "long": null,
+      "reach": 5,
+      "units": "ft"
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": [
+        {
+          "period": "lr",
+          "type": "recoverAll"
+        }
+      ]
+    },
+    "identifier": "croc-de-rancoeur",
+    "activities": {
+      "sovaitmActAtt001": {
+        "_id": "sovaitmActAtt001",
+        "type": "attack",
+        "name": "Attaque (Croc-de-Rancœur)",
+        "sort": 0,
+        "activation": {
+          "type": "action",
+          "value": null,
+          "override": false,
+          "condition": ""
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false
+          },
+          "spellSlot": false,
+          "targets": []
+        },
+        "description": {
+          "chatFlavor": "Sur un 1 naturel : la lame mord la porteuse (2d6 dégâts nécrotiques + perte de Réaction)."
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "range": {
+          "override": false,
+          "units": "ft",
+          "special": "",
+          "value": "5"
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": ""
+          },
+          "affects": {
+            "choice": false,
+            "count": "1",
+            "type": "creature",
+            "special": ""
+          },
+          "override": false,
+          "prompt": true
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "attack": {
+          "ability": "",
+          "bonus": "",
+          "critical": {
+            "threshold": null
+          },
+          "flat": false,
+          "type": {
+            "value": "melee",
+            "classification": "weapon"
+          }
+        },
+        "damage": {
+          "critical": {
+            "bonus": ""
+          },
+          "includeBase": true,
+          "parts": []
+        }
+      },
+      "sovaitmActMors1": {
+        "_id": "sovaitmActMors1",
+        "type": "damage",
+        "name": "Morsure du Léviathan (+2d6)",
+        "sort": 100000,
+        "activation": {
+          "type": "special",
+          "value": null,
+          "override": false,
+          "condition": "1/tour lorsque vous touchez une créature"
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false
+          },
+          "spellSlot": false,
+          "targets": []
+        },
+        "description": {
+          "chatFlavor": "La cible ne peut plus récupérer de PV jusqu'au début de votre prochain tour. Contrecoup : vous subissez 1d6 dégâts nécrotiques irréductibles."
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "range": {
+          "override": false,
+          "units": "ft",
+          "special": "",
+          "value": "5"
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": ""
+          },
+          "affects": {
+            "choice": false,
+            "count": "1",
+            "type": "creature",
+            "special": ""
+          },
+          "override": false,
+          "prompt": true
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "damage": {
+          "critical": {
+            "allow": true,
+            "bonus": ""
+          },
+          "parts": [
+            {
+              "number": 2,
+              "denomination": 6,
+              "bonus": "",
+              "types": [
+                "necrotic"
+              ],
+              "custom": {
+                "enabled": false,
+                "formula": ""
+              },
+              "scaling": {
+                "mode": "",
+                "number": null,
+                "formula": ""
+              }
+            }
+          ]
+        }
+      },
+      "sovaitmActCun01": {
+        "_id": "sovaitmActCun01",
+        "type": "damage",
+        "name": "Venin de Rancœur (Contrecoup Cunning Strike)",
+        "sort": 200000,
+        "activation": {
+          "type": "special",
+          "value": null,
+          "override": false,
+          "condition": "Lors d'un Cunning Strike : 1d4 sur vous par d6 de malus au JS ennemi"
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": true,
+            "max": "10"
+          },
+          "spellSlot": false,
+          "targets": []
+        },
+        "description": {
+          "chatFlavor": "Chaque d6 de Sneak Attack supplémentaire sacrifié impose -1d6 au jet de sauvegarde de la cible. Vous subissez 1d4 dégâts nécrotiques irréductibles par d6 de malus."
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "range": {
+          "override": false,
+          "units": "self",
+          "special": ""
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": ""
+          },
+          "affects": {
+            "choice": false,
+            "count": "",
+            "type": "self",
+            "special": ""
+          },
+          "override": false,
+          "prompt": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "damage": {
+          "critical": {
+            "allow": false,
+            "bonus": ""
+          },
+          "parts": [
+            {
+              "number": 1,
+              "denomination": 4,
+              "bonus": "",
+              "types": [
+                "necrotic"
+              ],
+              "custom": {
+                "enabled": false,
+                "formula": ""
+              },
+              "scaling": {
+                "mode": "whole",
+                "number": 1,
+                "formula": ""
+              }
+            }
+          ]
+        }
+      },
+      "sovaitmActDef01": {
+        "_id": "sovaitmActDef01",
+        "type": "utility",
+        "name": "Déferlement Primordial",
+        "sort": 300000,
+        "activation": {
+          "type": "bonus",
+          "value": null,
+          "override": false,
+          "condition": ""
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false
+          },
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": ""
+            }
+          ]
+        },
+        "description": {
+          "chatFlavor": "Pendant 1 minute : Avantage aux attaques avec l'arme, Critique sur 19-20. Attention : JS Sagesse DD 14 si aucun ennemi n'est à portée (Frénésie)."
+        },
+        "duration": {
+          "units": "minute",
+          "concentration": false,
+          "override": false,
+          "value": "1"
+        },
+        "effects": [
+          {
+            "_id": "sovaitmEffDef01"
+          }
+        ],
+        "range": {
+          "override": false,
+          "units": "self",
+          "special": ""
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": ""
+          },
+          "affects": {
+            "choice": false,
+            "count": "",
+            "type": "self",
+            "special": ""
+          },
+          "override": false,
+          "prompt": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false,
+          "name": "",
+          "formula": ""
+        }
+      }
+    }
+  },
+  "effects": [
+    {
+      "_id": "sovaitmEffDef01",
+      "name": "Déferlement Primordial (Léviathan)",
+      "img": "icons/weapons/swords/scimitar-bone.webp",
+      "type": "base",
+      "system": {},
+      "changes": [
+        {
+          "key": "flags.dnd5e.meleeCriticalThreshold",
+          "mode": 5,
+          "value": "19",
+          "priority": null
+        }
+      ],
+      "disabled": false,
+      "duration": {
+        "startTime": null,
+        "seconds": 60,
+        "combat": null,
+        "rounds": 10,
+        "turns": null,
+        "startRound": null,
+        "startTurn": null
+      },
+      "description": "<p>La haine du Léviathan submerge la lame : vous avez l'Avantage aux attaques avec Croc-de-Rancœur et infligez un Critique sur 19-20. Si aucun ennemi n'est à portée au début de votre tour, réussissez un JS Sagesse DD 14 ou attaquez la créature la plus proche (allié compris).</p>",
+      "origin": null,
+      "tint": "#991b1b",
+      "transfer": false,
+      "statuses": []
+    }
+  ],
+  "folder": null,
+  "sort": 100000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}
