@@ -43,9 +43,9 @@ function shouldShowChatBadges() {
 
 function getJojoVfxMode() {
   try {
-    return String(game?.settings?.get(MODULE_ID, "fumbleCritRuleJojoVfx") || "always");
+    return String(game?.settings?.get(MODULE_ID, "fumbleCritRuleJojoMode") || "thirdOnly");
   } catch {
-    return "always";
+    return "thirdOnly";
   }
 }
 
@@ -191,7 +191,7 @@ function resolveMessageToken(message, actor) {
  * @param {Token|null} token
  * @param {{ isOverride?: boolean, countAfter?: number }} info
  */
-export async function playJojoMenacingAroundToken(token, info = {}) {
+export async function playJojoMenacingAroundToken(token, info = { isOverride: true }) {
   const mode = getJojoVfxMode();
   if (mode === "off") return;
   if (mode === "thirdOnly" && !info.isOverride) return;
@@ -245,9 +245,6 @@ export async function playJojoMenacingAroundToken(token, info = {}) {
       spr.position.set(baseX, baseY);
       spr.rotation = ((Math.random() * 14 - 7) * Math.PI) / 180;
       spr.alpha = 0;
-      if (info.isOverride && i % 2 === 1) {
-        spr.tint = 0xfef08a; // Mix golden highlights with iconic purple on 3rd crit override
-      }
 
       container.addChild(spr);
       items.push({
@@ -497,19 +494,19 @@ export function registerFumbleSettings() {
     default: true,
   });
 
-  game.settings.register(MODULE_ID, "fumbleCritRuleJojoVfx", {
+  game.settings.register(MODULE_ID, "fumbleCritRuleJojoMode", {
     name: "SOVAS_BAGS.FumbleRule.JojoVfxName",
     hint: "SOVAS_BAGS.FumbleRule.JojoVfxHint",
     scope: "world",
     config: true,
     type: String,
     choices: {
+      thirdOnly: "SOVAS_BAGS.FumbleRule.JojoVfxChoices.thirdOnly",
       always: "SOVAS_BAGS.FumbleRule.JojoVfxChoices.always",
       fumblesOnly: "SOVAS_BAGS.FumbleRule.JojoVfxChoices.fumblesOnly",
-      thirdOnly: "SOVAS_BAGS.FumbleRule.JojoVfxChoices.thirdOnly",
       off: "SOVAS_BAGS.FumbleRule.JojoVfxChoices.off",
     },
-    default: "always",
+    default: "thirdOnly",
   });
 }
 
