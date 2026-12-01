@@ -28,6 +28,14 @@
       "CharactersOnlyHint": "Si activé, seuls les personnages joueurs suivent le compteur d'échecs critiques (les monstres PNJ sont ignorés).",
       "ChatBadgesName": "Afficher les badges d'échec critique dans le chat",
       "ChatBadgesHint": "Ajoute une mention discrète (1/3, 2/3 ou Succès Critique !) sous les jets concernés dans le chat.",
+      "JojoVfxName": "Effet Kanjis JoJo (Danger ゴゴゴ) autour du token",
+      "JojoVfxHint": "Fait flotter et vibrer les kanjis menaçants de JoJo autour du token du joueur pendant quelques secondes lors d'un échec critique.",
+      "JojoVfxChoices": {
+        "always": "Toujours (1er, 2e et 3e échec critique)",
+        "fumblesOnly": "Uniquement sur les 1er et 2e échecs critiques",
+        "thirdOnly": "Uniquement au 3e (transformation en Succès Critique)",
+        "off": "Désactivé"
+      },
       "Label": "Échecs Crit.",
       "TooltipNormal": "Échecs critiques accumulés : {count} / 3 — Au 3e, l'échec critique devient un Succès Critique ! (Clic : ajuster • Clic droit : 0/3)",
       "TooltipPrimed": "2 / 3 échecs critiques ! Votre prochain 1 naturel conservé comptera comme un SUCCÈS CRITIQUE.",

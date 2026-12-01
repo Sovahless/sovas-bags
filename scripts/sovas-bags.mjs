@@ -6,6 +6,7 @@
 import {
   decorateFumbleChatMessage,
   getFumbleCount,
+  playJojoMenacingAroundToken,
   registerFumbleRule,
   registerFumbleSettings,
   resetSessionFumbles,
@@ -365,7 +366,8 @@ Hooks.once("ready", () => {
       getFumbleCount,
       setFumbleCount,
       resetSessionFumbles,
-      rollHasKeptCriticalFailure
+      rollHasKeptCriticalFailure,
+      playJojoMenacingAroundToken
     };
   }
 });

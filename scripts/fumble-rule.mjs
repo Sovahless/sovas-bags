@@ -6,8 +6,11 @@ export const MODULE_ID = "sovas-bags";
 export const FUMBLE_FLAG = "fumbleCount";
 export const CHAT_FLAG = "fumbleRule";
 export const CRIT_OVERRIDE_SOUND = `modules/${MODULE_ID}/assets/daga-kotowaru.ogg`;
+export const JOJO_KANJI_SPRITE = `modules/${MODULE_ID}/assets/danger-jojo.webp`;
+export const JOJO_KANJI_WEBM = `modules/${MODULE_ID}/assets/danger-jojo.webm`;
 
 const PROCESSED_MESSAGES = new Set();
+const PLAYED_VFX_MESSAGES = new Set();
 
 function t(key, data = null) {
   if (!game?.i18n) return key;
@@ -35,6 +38,14 @@ function shouldShowChatBadges() {
     return Boolean(game?.settings?.get(MODULE_ID, "fumbleCritRuleChatBadges"));
   } catch {
     return true;
+  }
+}
+
+function getJojoVfxMode() {
+  try {
+    return String(game?.settings?.get(MODULE_ID, "fumbleCritRuleJojoVfx") || "always");
+  } catch {
+    return "always";
   }
 }
 
@@ -157,6 +168,143 @@ function computeNextFumbleOutcome(actor) {
     actorUuid: actor.uuid,
     actorName: actor.name,
   };
+}
+
+/**
+ * Resolve the canvas Token object associated with a ChatMessage speaker or Actor.
+ * @param {ChatMessage} message
+ * @param {Actor|null} actor
+ * @returns {Token|null}
+ */
+function resolveMessageToken(message, actor) {
+  const tokenId = message?.speaker?.token;
+  if (tokenId && canvas?.tokens) {
+    const tok = canvas.tokens.get(tokenId);
+    if (tok) return tok;
+  }
+  return actor?.getActiveTokens?.(true, false)?.[0] ?? null;
+}
+
+/**
+ * Spawn transparent JoJo "Menacing" (ゴゴゴゴ) kanjis floating & vibrating around a token on the canvas.
+ * Runs locally on every connected client viewing the scene for ~3.8 seconds.
+ * @param {Token|null} token
+ * @param {{ isOverride?: boolean, countAfter?: number }} info
+ */
+export async function playJojoMenacingAroundToken(token, info = {}) {
+  const mode = getJojoVfxMode();
+  if (mode === "off") return;
+  if (mode === "thirdOnly" && !info.isOverride) return;
+  if (mode === "fumblesOnly" && info.isOverride) return;
+  if (!token || !canvas?.ready || !canvas?.interface || typeof PIXI === "undefined") return;
+
+  try {
+    const loadTex = foundry?.canvas?.loadTexture ?? globalThis.loadTexture;
+    const texture = typeof loadTex === "function"
+      ? await loadTex(JOJO_KANJI_SPRITE)
+      : PIXI.Texture.from(JOJO_KANJI_SPRITE);
+    if (!texture) return;
+
+    const center = token.getCenterPoint?.() ?? token.center ?? { x: token.x, y: token.y };
+    const tokenSize = Math.max(token.w || 100, token.h || 100);
+    const radius = tokenSize * 0.68;
+
+    const kanjiCount = info.isOverride ? 7 : info.countAfter === 2 ? 6 : 4;
+    const durationMs = info.isOverride ? 4200 : 3600;
+    const baseHeight = tokenSize * (info.isOverride ? 0.62 : 0.52);
+
+    const container = new PIXI.Container();
+    container.zIndex = 950;
+    container.eventMode = "none";
+
+    // Subtle menacing aura ring beneath the floating kanjis
+    const aura = new PIXI.Graphics();
+    const auraColor = info.isOverride ? 0xfacc15 : info.countAfter === 2 ? 0xc084fc : 0x9333ea;
+    aura.lineStyle(3, auraColor, 0.55);
+    aura.beginFill(0x581c87, info.isOverride ? 0.18 : 0.14);
+    aura.drawCircle(center.x, center.y, radius * 0.92);
+    aura.endFill();
+    container.addChild(aura);
+
+    // Arrange kanjis around the left & right flanks + upper arc of the token (classic JoJo framing)
+    const anglesDeg = [-155, -25, 150, 28, -115, -65, -90];
+    const items = [];
+
+    for (let i = 0; i < kanjiCount; i++) {
+      const spr = new PIXI.Sprite(texture);
+      spr.anchor.set(0.5);
+      const scale = (baseHeight / Math.max(1, texture.height || 498)) * (0.88 + (i % 3) * 0.12);
+      spr.scale.set(scale);
+
+      const deg = anglesDeg[i % anglesDeg.length] + (Math.random() * 12 - 6);
+      const rad = (deg * Math.PI) / 180;
+      const dist = radius * (0.88 + (i % 2) * 0.22);
+      const baseX = center.x + Math.cos(rad) * dist;
+      const baseY = center.y + Math.sin(rad) * dist;
+
+      spr.position.set(baseX, baseY);
+      spr.rotation = ((Math.random() * 14 - 7) * Math.PI) / 180;
+      spr.alpha = 0;
+      if (info.isOverride && i % 2 === 1) {
+        spr.tint = 0xfef08a; // Mix golden highlights with iconic purple on 3rd crit override
+      }
+
+      container.addChild(spr);
+      items.push({
+        spr,
+        baseX,
+        baseY,
+        baseScale: scale,
+        delayMs: i * 110,
+        driftSpeed: 18 + (i % 3) * 7,
+        phase: Math.random() * Math.PI * 2,
+      });
+    }
+
+    canvas.interface.addChild(container);
+
+    const startTime = performance.now();
+    const tick = () => {
+      if (container.destroyed || !canvas?.app?.ticker) return;
+      const now = performance.now();
+      const elapsed = now - startTime;
+
+      if (elapsed >= durationMs) {
+        canvas.app.ticker.remove(tick);
+        container.destroy({ children: true });
+        return;
+      }
+
+      const globalFadeOut = elapsed > durationMs - 650
+        ? Math.max(0, (durationMs - elapsed) / 650)
+        : 1;
+
+      aura.alpha = globalFadeOut * (0.55 + 0.25 * Math.sin(elapsed * 0.01));
+
+      for (const it of items) {
+        const localT = elapsed - it.delayMs;
+        if (localT < 0) {
+          it.spr.alpha = 0;
+          continue;
+        }
+        const fadeIn = Math.min(1, localT / 220);
+        it.spr.alpha = fadeIn * globalFadeOut;
+
+        // Classic JoJo high-frequency menacing tremble + slow upward float
+        const jitterX = Math.sin(now * 0.055 + it.phase) * 2.4 + (Math.random() - 0.5) * 1.4;
+        const jitterY = Math.cos(now * 0.062 + it.phase) * 2.0;
+        const riseY = -(localT / 1000) * it.driftSpeed;
+        const pulse = 1 + 0.06 * Math.sin(now * 0.014 + it.phase);
+
+        it.spr.position.set(it.baseX + jitterX, it.baseY + riseY + jitterY);
+        it.spr.scale.set(it.baseScale * pulse);
+      }
+    };
+
+    canvas.app.ticker.add(tick);
+  } catch (err) {
+    console.warn("Sova's Bags | JoJo menacing VFX skipped:", err);
+  }
 }
 
 /**
@@ -348,6 +496,21 @@ export function registerFumbleSettings() {
     type: Boolean,
     default: true,
   });
+
+  game.settings.register(MODULE_ID, "fumbleCritRuleJojoVfx", {
+    name: "SOVAS_BAGS.FumbleRule.JojoVfxName",
+    hint: "SOVAS_BAGS.FumbleRule.JojoVfxHint",
+    scope: "world",
+    config: true,
+    type: String,
+    choices: {
+      always: "SOVAS_BAGS.FumbleRule.JojoVfxChoices.always",
+      fumblesOnly: "SOVAS_BAGS.FumbleRule.JojoVfxChoices.fumblesOnly",
+      thirdOnly: "SOVAS_BAGS.FumbleRule.JojoVfxChoices.thirdOnly",
+      off: "SOVAS_BAGS.FumbleRule.JojoVfxChoices.off",
+    },
+    default: "always",
+  });
 }
 
 export function registerFumbleRule() {
@@ -389,11 +552,25 @@ export function registerFumbleRule() {
     if (outcome.isOverride) playCritOverrideFx(actor);
   };
 
+  // Play JoJo menacing kanjis locally on every connected client once when a flagged message arrives
+  const maybePlayClientVfx = (message) => {
+    if (!isFumbleRuleEnabled() || !message?.id) return;
+    if (PLAYED_VFX_MESSAGES.has(message.id)) return;
+    const info = message.flags?.[MODULE_ID]?.[CHAT_FLAG];
+    if (!info?.triggered) return;
+    PLAYED_VFX_MESSAGES.add(message.id);
+    const actor = resolveMessageActor(message);
+    const token = resolveMessageToken(message, actor);
+    void playJojoMenacingAroundToken(token, info);
+  };
+
   Hooks.on("createChatMessage", (message) => {
+    maybePlayClientVfx(message);
     void commitFromMessage(message);
   });
 
   Hooks.on("updateChatMessage", (message) => {
+    maybePlayClientVfx(message);
     void commitFromMessage(message);
   });
 
