@@ -3,6 +3,16 @@
  * Includes Hocus Pocus v2.0 Wild Magic automation, Sequencer/JB2A/PSFX/TokenMagic FX, and custom chat cards.
  */
 
+import {
+  decorateFumbleChatMessage,
+  getFumbleCount,
+  registerFumbleRule,
+  registerFumbleSettings,
+  resetSessionFumbles,
+  rollHasKeptCriticalFailure,
+  setFumbleCount
+} from "./fumble-rule.mjs";
+
 const MODULE_ID = "sovas-bags";
 
 const CATEGORY_META = {
@@ -334,21 +344,28 @@ function attachHocusChatListeners(rootEl) {
 
 Hooks.once("init", () => {
   console.log("Sova's Bags | Initializing Sova's Bags module for D&D 5e 2024 (v6.1.0+)...");
+  registerFumbleSettings();
   const chatHook = (game?.release?.generation >= 13) ? "renderChatMessageHTML" : "renderChatMessage";
-  Hooks.on(chatHook, (_message, html) => {
+  Hooks.on(chatHook, (message, html) => {
     const el = html instanceof HTMLElement ? html : html?.[0];
     attachHocusChatListeners(el);
+    decorateFumbleChatMessage(message, el);
   });
 });
 
 Hooks.once("ready", () => {
   console.log("Sova's Bags | Ready! Subclasses, Species, Hocus Pocus v2.0, and Pouvoir de l'Écho loaded.");
+  registerFumbleRule();
   const mod = game.modules.get(MODULE_ID);
   if (mod) {
     mod.api = {
       triggerHocusPocus,
       getHocusPocusTables,
-      playEchoAnimation
+      playEchoAnimation,
+      getFumbleCount,
+      setFumbleCount,
+      resetSessionFumbles,
+      rollHasKeptCriticalFailure
     };
   }
 });

@@ -20,6 +20,21 @@
     },
     "Echo": {
       "Name": "Pouvoir de l'Écho"
+    },
+    "FumbleRule": {
+      "EnableName": "Règle 3e Échec Critique = Succès Critique",
+      "EnableHint": "Active le suivi automatique des échecs critiques : au 3e échec critique conservé (sur la session), il compte comme un Succès Critique et remet le compteur à 0. Les 1 rejetés (Avantage, Chanceux…) sont ignorés.",
+      "CharactersOnlyName": "Limiter aux personnages joueurs (PJ)",
+      "CharactersOnlyHint": "Si activé, seuls les personnages joueurs suivent le compteur d'échecs critiques (les monstres PNJ sont ignorés).",
+      "ChatBadgesName": "Afficher les badges d'échec critique dans le chat",
+      "ChatBadgesHint": "Ajoute une mention discrète (1/3, 2/3 ou Succès Critique !) sous les jets concernés dans le chat.",
+      "Label": "Échecs Crit.",
+      "TooltipNormal": "Échecs critiques accumulés : {count} / 3 — Au 3e, l'échec critique devient un Succès Critique ! (Clic : ajuster • Clic droit : 0/3)",
+      "TooltipPrimed": "2 / 3 échecs critiques ! Votre prochain 1 naturel conservé comptera comme un SUCCÈS CRITIQUE.",
+      "ChatStacked": "Règle 3e Échec Critique : {actor} ({count} / 3)",
+      "ChatPrimed": "Prochain 1 naturel = Succès Critique !",
+      "ChatCritOverrideTitle": "3e ÉCHEC CRITIQUE → SUCCÈS CRITIQUE !",
+      "ChatCritOverrideDesc": "La roue tourne pour {actor} : ce 3e échec critique compte comme un Succès Critique (compteur réinitialisé à 0/3)."
     }
   }
 }

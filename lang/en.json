@@ -20,6 +20,21 @@
     },
     "Echo": {
       "Name": "Power of the Echo"
+    },
+    "FumbleRule": {
+      "EnableName": "Homebrew: 3rd Critical Failure = Critical Success",
+      "EnableHint": "Tracks kept natural critical failures across the session: on the 3rd critical failure, it counts as a Critical Success and resets to 0/3. Discarded 1s (Advantage, Halfling Lucky, etc.) do not count.",
+      "CharactersOnlyName": "Track Player Characters Only",
+      "CharactersOnlyHint": "When enabled, only player characters track critical failures (NPCs and monsters are ignored).",
+      "ChatBadgesName": "Show Critical Failure Badges in Chat",
+      "ChatBadgesHint": "Appends a discreet badge (1/3, 2/3, or Critical Success override) to qualifying roll cards in chat.",
+      "Label": "Crit. Fails",
+      "TooltipNormal": "Accumulated critical failures: {count} / 3 — The 3rd becomes a Critical Success! (Click: adjust • Right-click: reset)",
+      "TooltipPrimed": "2 / 3 critical failures! Your next kept natural 1 automatically becomes a CRITICAL SUCCESS.",
+      "ChatStacked": "3rd Crit Fail Rule: {actor} ({count} / 3)",
+      "ChatPrimed": "Next kept 1 = Critical Success!",
+      "ChatCritOverrideTitle": "3RD CRITICAL FAILURE → CRITICAL SUCCESS!",
+      "ChatCritOverrideDesc": "Fortune flips for {actor}: this 3rd critical failure counts as a Critical Success (counter reset to 0/3)."
     }
   }
 }
