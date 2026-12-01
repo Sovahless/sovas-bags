@@ -1,0 +1,10 @@
+{
+  "_id": "sovaFolderMob001",
+  "name": "Monstres",
+  "type": "Actor",
+  "folder": null,
+  "sorting": "a",
+  "sort": 0,
+  "color": "#5b21b6",
+  "flags": {}
+}

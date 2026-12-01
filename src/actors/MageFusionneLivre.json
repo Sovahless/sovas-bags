@@ -1,0 +1,507 @@
+{
+  "_id": "sovamobWizBook01",
+  "name": "Mage Fusionné : Livre",
+  "type": "npc",
+  "img": "icons/sundries/books/book-backed-blue-gold.webp",
+  "system": {
+    "identifier": "mage-fusionne-livre",
+    "currency": { "pp": 0, "gp": 0, "ep": 0, "sp": 0, "cp": 0 },
+    "abilities": {
+      "str": { "value": 9, "proficient": 0, "max": null, "bonuses": { "check": "", "save": "" }, "check": { "roll": { "min": null, "max": null, "mode": 0 } }, "save": { "roll": { "min": null, "max": null, "mode": 0 } } },
+      "dex": { "value": 15, "proficient": 0, "max": null, "bonuses": { "check": "", "save": "" }, "check": { "roll": { "min": null, "max": null, "mode": 0 } }, "save": { "roll": { "min": null, "max": null, "mode": 0 } } },
+      "con": { "value": 11, "proficient": 0, "max": null, "bonuses": { "check": "", "save": "" }, "check": { "roll": { "min": null, "max": null, "mode": 0 } }, "save": { "roll": { "min": null, "max": null, "mode": 0 } } },
+      "int": { "value": 16, "proficient": 1, "max": null, "bonuses": { "check": "", "save": "" }, "check": { "roll": { "min": null, "max": null, "mode": 0 } }, "save": { "roll": { "min": null, "max": null, "mode": 0 } } },
+      "wis": { "value": 14, "proficient": 1, "max": null, "bonuses": { "check": "", "save": "" }, "check": { "roll": { "min": null, "max": null, "mode": 0 } }, "save": { "roll": { "min": null, "max": null, "mode": 0 } } },
+      "cha": { "value": 13, "proficient": 0, "max": null, "bonuses": { "check": "", "save": "" }, "check": { "roll": { "min": null, "max": null, "mode": 0 } }, "save": { "roll": { "min": null, "max": null, "mode": 0 } } }
+    },
+    "bonuses": {
+      "mwak": { "attack": "", "damage": "" },
+      "rwak": { "attack": "", "damage": "" },
+      "msak": { "attack": "", "damage": "" },
+      "rsak": { "attack": "", "damage": "" },
+      "abilities": { "check": "", "save": "", "skill": "" },
+      "spell": { "dc": "" }
+    },
+    "skills": {
+      "acr": { "ability": "dex", "roll": { "min": null, "max": null, "mode": 0 }, "value": 0, "bonuses": { "check": "", "passive": "" } },
+      "ani": { "ability": "wis", "roll": { "min": null, "max": null, "mode": 0 }, "value": 0, "bonuses": { "check": "", "passive": "" } },
+      "arc": { "ability": "int", "roll": { "min": null, "max": null, "mode": 0 }, "value": 2, "bonuses": { "check": "", "passive": "" } },
+      "ath": { "ability": "str", "roll": { "min": null, "max": null, "mode": 0 }, "value": 0, "bonuses": { "check": "", "passive": "" } },
+      "dec": { "ability": "cha", "roll": { "min": null, "max": null, "mode": 0 }, "value": 0, "bonuses": { "check": "", "passive": "" } },
+      "his": { "ability": "int", "roll": { "min": null, "max": null, "mode": 0 }, "value": 2, "bonuses": { "check": "", "passive": "" } },
+      "ins": { "ability": "wis", "roll": { "min": null, "max": null, "mode": 0 }, "value": 0, "bonuses": { "check": "", "passive": "" } },
+      "itm": { "ability": "cha", "roll": { "min": null, "max": null, "mode": 0 }, "value": 0, "bonuses": { "check": "", "passive": "" } },
+      "inv": { "ability": "int", "roll": { "min": null, "max": null, "mode": 0 }, "value": 1, "bonuses": { "check": "", "passive": "" } },
+      "med": { "ability": "wis", "roll": { "min": null, "max": null, "mode": 0 }, "value": 0, "bonuses": { "check": "", "passive": "" } },
+      "nat": { "ability": "int", "roll": { "min": null, "max": null, "mode": 0 }, "value": 0, "bonuses": { "check": "", "passive": "" } },
+      "prc": { "ability": "wis", "roll": { "min": null, "max": null, "mode": 0 }, "value": 0, "bonuses": { "check": "", "passive": "" } },
+      "prf": { "ability": "cha", "roll": { "min": null, "max": null, "mode": 0 }, "value": 0, "bonuses": { "check": "", "passive": "" } },
+      "per": { "ability": "cha", "roll": { "min": null, "max": null, "mode": 0 }, "value": 0, "bonuses": { "check": "", "passive": "" } },
+      "rel": { "ability": "int", "roll": { "min": null, "max": null, "mode": 0 }, "value": 1, "bonuses": { "check": "", "passive": "" } },
+      "slt": { "ability": "dex", "roll": { "min": null, "max": null, "mode": 0 }, "value": 0, "bonuses": { "check": "", "passive": "" } },
+      "ste": { "ability": "dex", "roll": { "min": null, "max": null, "mode": 0 }, "value": 0, "bonuses": { "check": "", "passive": "" } },
+      "sur": { "ability": "wis", "roll": { "min": null, "max": null, "mode": 0 }, "value": 0, "bonuses": { "check": "", "passive": "" } }
+    },
+    "tools": {},
+    "spells": {
+      "spell1": { "value": 0, "override": null },
+      "spell2": { "value": 0, "override": null },
+      "spell3": { "value": 0, "override": null },
+      "spell4": { "value": 0, "override": null },
+      "spell5": { "value": 0, "override": null },
+      "spell6": { "value": 0, "override": null },
+      "spell7": { "value": 0, "override": null },
+      "spell8": { "value": 0, "override": null },
+      "spell9": { "value": 0, "override": null },
+      "pact": { "value": 0, "override": null }
+    },
+    "attributes": {
+      "init": { "ability": "", "roll": { "min": null, "max": null, "mode": 0 }, "bonus": "" },
+      "movement": {
+        "walk": "0",
+        "fly": "30",
+        "units": "ft",
+        "hover": true,
+        "ignoredDifficultTerrain": []
+      },
+      "attunement": { "max": 3 },
+      "senses": {
+        "units": "ft",
+        "special": "",
+        "ranges": {
+          "darkvision": 60,
+          "blindsight": null,
+          "tremorsense": null,
+          "truesight": null
+        }
+      },
+      "spellcasting": "int",
+      "exhaustion": 0,
+      "concentration": { "ability": "", "roll": { "min": null, "max": null, "mode": 0 }, "bonuses": { "save": "" }, "limit": 1 },
+      "ac": {
+        "flat": 12,
+        "calc": "natural"
+      },
+      "hd": { "spent": 0 },
+      "hp": {
+        "value": 45,
+        "max": 45,
+        "temp": null,
+        "tempmax": null,
+        "formula": "10d8"
+      },
+      "death": { "roll": { "min": null, "max": null, "mode": 0 }, "success": 0, "failure": 0, "bonuses": { "save": "" } },
+      "spell": { "level": 0 },
+      "loyalty": { "value": null },
+      "price": { "value": null, "denomination": "gp" }
+    },
+    "details": {
+      "biography": {
+        "value": "<p>Le plus érudit des mages fusionnés, ne faisant plus qu'un avec son grimoire lévitant. Fragile de corps (le moins de PV et de CA), il compense par un déluge constant d'énergie arcanique instable.</p>",
+        "public": ""
+      },
+      "alignment": "Neutral",
+      "ideal": "",
+      "bond": "",
+      "flaw": "",
+      "race": null,
+      "type": {
+        "value": "monstrosity",
+        "custom": "Mage Fusionné (Livre)"
+      },
+      "cr": 4,
+      "habitat": { "value": [{ "type": "urban" }], "custom": "" },
+      "treasure": { "value": [] }
+    },
+    "resources": {
+      "legact": { "max": 1, "spent": 0 },
+      "legres": { "max": 0, "spent": 0 },
+      "lair": { "value": false, "initiative": null, "inside": false }
+    },
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "book": "Sova's Bags",
+      "license": "CC-BY-4.0"
+    },
+    "traits": {
+      "size": "med",
+      "di": { "bypasses": [], "value": [], "custom": "" },
+      "dr": { "bypasses": [], "value": [], "custom": "" },
+      "dv": { "bypasses": [], "value": [], "custom": "" },
+      "dm": { "amount": {}, "bypasses": [] },
+      "ci": { "value": [], "custom": "" },
+      "languages": {
+        "value": ["common", "draconic", "elvish", "celestial"],
+        "custom": "",
+        "communication": { "telepathy": { "value": null, "units": "ft" } }
+      },
+      "important": true
+    }
+  },
+  "prototypeToken": {
+    "name": "Mage Fusionné : Livre",
+    "displayName": 20,
+    "actorLink": false,
+    "appendNumber": false,
+    "prependAdjective": false,
+    "width": 1,
+    "height": 1,
+    "texture": {
+      "src": "icons/sundries/books/book-backed-blue-gold.webp",
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "fit": "contain",
+      "scaleX": 1,
+      "scaleY": 1,
+      "tint": "#ffffff",
+      "alphaThreshold": 0.75
+    },
+    "lockRotation": false,
+    "rotation": 0,
+    "alpha": 1,
+    "disposition": -1,
+    "displayBars": 20,
+    "bar1": { "attribute": "attributes.hp" },
+    "bar2": { "attribute": null },
+    "light": {
+      "negative": false, "priority": 0, "alpha": 0.5, "angle": 360, "bright": 0, "color": null, "coloration": 1, "dim": 0,
+      "attenuation": 0.5, "luminosity": 0.5, "saturation": 0, "contrast": 0, "shadows": 0,
+      "animation": { "type": null, "speed": 5, "intensity": 5, "reverse": false },
+      "darkness": { "min": 0, "max": 1 }
+    },
+    "sight": {
+      "enabled": true, "range": 60, "angle": 360, "visionMode": "darkvision", "color": null,
+      "attenuation": 0.1, "brightness": 0, "saturation": -1, "contrast": 0
+    },
+    "detectionModes": {},
+    "occludable": { "radius": 0 },
+    "ring": { "enabled": false, "colors": { "ring": null, "background": null }, "effects": 1, "subject": { "scale": 1, "texture": null } },
+    "flags": {},
+    "randomImg": false,
+    "turnMarker": { "mode": 1, "animation": null, "src": null, "disposition": false },
+    "movementAction": null,
+    "depth": 1
+  },
+  "items": [
+    {
+      "_id": "sovaitmBkMisil01",
+      "name": "Magic Missile (Projectile Magique)",
+      "type": "feat",
+      "system": {
+        "type": { "value": "monster", "subtype": "" },
+        "activities": {
+          "sovaactBkMisil01": {
+            "type": "damage",
+            "_id": "sovaactBkMisil01",
+            "sort": 0,
+            "name": "Salve complète (4 projectiles)",
+            "img": null,
+            "activation": { "type": "action", "value": 1, "override": false, "condition": "" },
+            "consumption": { "scaling": { "allowed": false }, "spellSlot": false, "targets": [] },
+            "description": { "chatFlavor": "4 projectiles de force (1d4 + 1 chacun) touchant automatiquement leur cible." },
+            "duration": { "units": "inst", "concentration": false, "override": false },
+            "effects": [],
+            "range": { "override": false, "units": "ft", "special": "", "value": "120" },
+            "target": {
+              "template": { "contiguous": false, "units": "ft", "type": "" },
+              "affects": { "choice": false, "type": "creature", "count": "4", "special": "1 à 4 créatures visibles" },
+              "override": false,
+              "prompt": true
+            },
+            "uses": { "spent": 0, "recovery": [], "max": "" },
+            "damage": {
+              "critical": { "allow": false, "bonus": "" },
+              "parts": [
+                {
+                  "custom": { "enabled": false, "formula": "" },
+                  "number": 4,
+                  "denomination": 4,
+                  "bonus": "4",
+                  "types": ["force"],
+                  "scaling": { "number": 1 }
+                }
+              ]
+            },
+            "flags": {},
+            "visibility": { "level": {}, "requireAttunement": false, "requireIdentification": false, "requireMagic": false }
+          }
+        },
+        "uses": { "spent": 0, "recovery": [], "max": "" },
+        "description": {
+          "value": "<p>Le mage-livre projette 4 dards luisants de pure force magique à une portée de 120 ft. Chaque dard touche automatiquement une créature visible de son choix et inflige [[/damage 1d4+1 type=force]] dégâts de force (soit [[/damage 4d4+4 average type=force]] au total sur une même cible).</p>",
+          "chat": ""
+        },
+        "identifier": "magic-missile",
+        "source": { "revision": 1, "rules": "2024", "book": "Sova's Bags", "license": "CC-BY-4.0" },
+        "enchant": {},
+        "prerequisites": { "level": null, "repeatable": false, "items": [] },
+        "properties": [],
+        "requirements": "",
+        "advancement": {},
+        "cover": null,
+        "crewed": false
+      },
+      "folder": null,
+      "img": "icons/magic/light/beam-explosion-pink-purple.webp",
+      "effects": [],
+      "flags": { "dnd5e": { "riders": { "activity": [], "effect": [] } } },
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.2",
+        "lastModifiedBy": "sovasbagsbuilder",
+        "createdTime": 1771452714187,
+        "modifiedTime": 1771452714187
+      },
+      "ownership": { "default": 0 },
+      "sort": 0
+    },
+    {
+      "_id": "sovaitmBkWild001",
+      "name": "Pseudo Wild Magic (1d3)",
+      "type": "feat",
+      "system": {
+        "type": { "value": "monster", "subtype": "" },
+        "activities": {
+          "sovaactBkWildR01": {
+            "type": "utility",
+            "_id": "sovaactBkWildR01",
+            "sort": 0,
+            "name": "Tirage Wild Magic (1d3)",
+            "img": null,
+            "activation": { "type": "bonus", "value": 1, "override": false, "condition": "" },
+            "consumption": { "scaling": { "allowed": false }, "spellSlot": false, "targets": [] },
+            "description": { "chatFlavor": "Les pages tournent frénétiquement : 1 = AoE Force (4d6) | 2 = Bouclier (4d4 PV Temp) | 3 = Racine (Vitesse 0)" },
+            "duration": { "units": "inst", "concentration": false, "override": false },
+            "effects": [],
+            "range": { "override": false, "units": "self", "special": "" },
+            "target": {
+              "template": { "contiguous": false, "units": "ft", "type": "" },
+              "affects": { "choice": false, "type": "self", "count": "", "special": "" },
+              "override": false,
+              "prompt": false
+            },
+            "uses": { "spent": 0, "recovery": [], "max": "" },
+            "roll": {
+              "prompt": false,
+              "visible": true,
+              "name": "Pseudo Wild Magic (1d3)",
+              "formula": "1d3"
+            },
+            "flags": {},
+            "visibility": { "level": {}, "requireAttunement": false, "requireIdentification": false, "requireMagic": false }
+          },
+          "sovaactBkWildA01": {
+            "type": "save",
+            "_id": "sovaactBkWildA01",
+            "sort": 1,
+            "name": "[1] Déflagration de Force (Cercle 20 ft)",
+            "img": null,
+            "activation": { "type": "bonus", "value": 1, "override": false, "condition": "Résultat 1 sur 1d3" },
+            "consumption": { "scaling": { "allowed": false }, "spellSlot": false, "targets": [] },
+            "description": { "chatFlavor": "Une onde de force éclate dans un cercle de 20 ft." },
+            "duration": { "units": "inst", "concentration": false, "override": false },
+            "effects": [],
+            "range": { "override": false, "units": "ft", "special": "", "value": "60" },
+            "target": {
+              "template": { "contiguous": false, "units": "ft", "type": "radius", "size": "20" },
+              "affects": { "choice": false, "type": "creature", "count": "", "special": "" },
+              "override": false,
+              "prompt": true
+            },
+            "uses": { "spent": 0, "recovery": [], "max": "" },
+            "save": {
+              "ability": ["dex"],
+              "dc": { "calculation": "spellcasting", "formula": "" }
+            },
+            "damage": {
+              "onSave": "half",
+              "parts": [
+                {
+                  "custom": { "enabled": false, "formula": "" },
+                  "number": 4,
+                  "denomination": 6,
+                  "bonus": "",
+                  "types": ["force"],
+                  "scaling": { "number": 1 }
+                }
+              ]
+            },
+            "flags": {},
+            "visibility": { "level": {}, "requireAttunement": false, "requireIdentification": false, "requireMagic": false }
+          },
+          "sovaactBkWildB01": {
+            "type": "heal",
+            "_id": "sovaactBkWildB01",
+            "sort": 2,
+            "name": "[2] Bouclier Magique (4d4 PV Temp)",
+            "img": null,
+            "activation": { "type": "bonus", "value": 1, "override": false, "condition": "Résultat 2 sur 1d3" },
+            "consumption": { "scaling": { "allowed": false }, "spellSlot": false, "targets": [] },
+            "description": { "chatFlavor": "Un bouclier de parchemins runiques octroie 4d4 PV temporaires." },
+            "duration": { "units": "inst", "concentration": false, "override": false },
+            "effects": [],
+            "range": { "override": false, "units": "self", "special": "" },
+            "target": {
+              "template": { "contiguous": false, "units": "ft", "type": "" },
+              "affects": { "choice": false, "type": "self", "count": "1", "special": "" },
+              "override": false,
+              "prompt": false
+            },
+            "uses": { "spent": 0, "recovery": [], "max": "" },
+            "healing": {
+              "number": 4,
+              "denomination": 4,
+              "bonus": "",
+              "types": ["temphp"],
+              "custom": { "enabled": false, "formula": "" },
+              "scaling": { "mode": "", "number": 1 }
+            },
+            "flags": {},
+            "visibility": { "level": {}, "requireAttunement": false, "requireIdentification": false, "requireMagic": false }
+          },
+          "sovaactBkWildC01": {
+            "type": "save",
+            "_id": "sovaactBkWildC01",
+            "sort": 3,
+            "name": "[3] Racine Entravante (JdS FOR)",
+            "img": null,
+            "activation": { "type": "bonus", "value": 1, "override": false, "condition": "Résultat 3 sur 1d3" },
+            "consumption": { "scaling": { "allowed": false }, "spellSlot": false, "targets": [] },
+            "description": { "chatFlavor": "Une racine jaillit du plancher : en cas d'échec au JdS de FOR, la vitesse de la cible tombe à 0 pour 1 tour." },
+            "duration": { "units": "round", "value": "1", "concentration": false, "override": false },
+            "effects": [],
+            "range": { "override": false, "units": "ft", "special": "", "value": "60" },
+            "target": {
+              "template": { "contiguous": false, "units": "ft", "type": "" },
+              "affects": { "choice": false, "type": "creature", "count": "1", "special": "" },
+              "override": false,
+              "prompt": true
+            },
+            "uses": { "spent": 0, "recovery": [], "max": "" },
+            "save": {
+              "ability": ["str"],
+              "dc": { "calculation": "spellcasting", "formula": "" }
+            },
+            "damage": {
+              "onSave": "none",
+              "parts": []
+            },
+            "flags": {},
+            "visibility": { "level": {}, "requireAttunement": false, "requireIdentification": false, "requireMagic": false }
+          }
+        },
+        "uses": { "spent": 0, "recovery": [], "max": "" },
+        "description": {
+          "value": "<p>En <strong>action bonus</strong>, le mage-livre lance [[/r 1d3]] pour déclencher un effet de magie sauvage :</p><ol><li><strong>Déflagration de Force :</strong> Une AoE (cercle de 20 ft) inflige [[/damage 4d6 average type=force]] dégâts de force ([[/save ability=dex]] pour réduire les dégâts de moitié).</li><li><strong>Bouclier Magique :</strong> Le mage s'entoure d'un bouclier arcanique lui conférant [[/healing 4d4 type=temphp]] points de vie temporaires.</li><li><strong>Racine du Plancher :</strong> Une racine surgit sous une créature à portée ; elle doit réussir un [[/save ability=str]] ou voir sa <strong>vitesse réduite à 0</strong> pendant 1 tour.</li></ol>",
+          "chat": ""
+        },
+        "identifier": "pseudo-wild-magic",
+        "source": { "revision": 1, "rules": "2024", "book": "Sova's Bags", "license": "CC-BY-4.0" },
+        "enchant": {},
+        "prerequisites": { "level": null, "repeatable": false, "items": [] },
+        "properties": [],
+        "requirements": "",
+        "advancement": {},
+        "cover": null,
+        "crewed": false
+      },
+      "folder": null,
+      "img": "icons/sundries/books/book-clasp-spiral-green.webp",
+      "effects": [],
+      "flags": { "dnd5e": { "riders": { "activity": [], "effect": [] } } },
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.2",
+        "lastModifiedBy": "sovasbagsbuilder",
+        "createdTime": 1771452714187,
+        "modifiedTime": 1771452714187
+      },
+      "ownership": { "default": 0 },
+      "sort": 1
+    },
+    {
+      "_id": "sovaitmBkIllit01",
+      "name": "Choc d'Illettrisme",
+      "type": "feat",
+      "system": {
+        "type": { "value": "monster", "subtype": "" },
+        "activities": {
+          "sovaactBkIllit01": {
+            "type": "save",
+            "_id": "sovaactBkIllit01",
+            "sort": 0,
+            "name": "Texte Ésotérique (JdS INT)",
+            "img": null,
+            "activation": { "type": "legendary", "value": 1, "override": false, "condition": "" },
+            "consumption": { "scaling": { "allowed": false }, "spellSlot": false, "targets": [] },
+            "description": { "chatFlavor": "Un texte savant flamboie devant les yeux de la cible : en cas d'échec au JdS d'INT, elle tombe À terre (Prone) sous le choc de son illettrisme !" },
+            "duration": { "units": "inst", "concentration": false, "override": false },
+            "effects": [],
+            "range": { "override": false, "units": "ft", "special": "", "value": "60" },
+            "target": {
+              "template": { "contiguous": false, "units": "ft", "type": "" },
+              "affects": { "choice": false, "type": "creature", "count": "1", "special": "" },
+              "override": false,
+              "prompt": true
+            },
+            "uses": { "spent": 0, "recovery": [], "max": "" },
+            "save": {
+              "ability": ["int"],
+              "dc": { "calculation": "spellcasting", "formula": "" }
+            },
+            "damage": {
+              "onSave": "none",
+              "parts": []
+            },
+            "flags": {},
+            "visibility": { "level": {}, "requireAttunement": false, "requireIdentification": false, "requireMagic": false }
+          }
+        },
+        "uses": { "spent": 0, "recovery": [], "max": "" },
+        "description": {
+          "value": "<p>Le mage-livre fait apparaître des lignes de texte arcanique complexe droit devant les yeux d'une cible à portée. Si la cible est incapable de le lire en échouant à un [[/save ability=int]], elle tombe immédiatement &amp;Reference[Prone] par le choc brutal de son illettrisme.</p>",
+          "chat": ""
+        },
+        "identifier": "choc-d-illettrisme",
+        "source": { "revision": 1, "rules": "2024", "book": "Sova's Bags", "license": "CC-BY-4.0" },
+        "enchant": {},
+        "prerequisites": { "level": null, "repeatable": false, "items": [] },
+        "properties": [],
+        "requirements": "",
+        "advancement": {},
+        "cover": null,
+        "crewed": false
+      },
+      "folder": null,
+      "img": "icons/sundries/books/book-embossed-blue.webp",
+      "effects": [],
+      "flags": { "dnd5e": { "riders": { "activity": [], "effect": [] } } },
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.2",
+        "lastModifiedBy": "sovasbagsbuilder",
+        "createdTime": 1771452714187,
+        "modifiedTime": 1771452714187
+      },
+      "ownership": { "default": 0 },
+      "sort": 2
+    }
+  ],
+  "effects": [],
+  "folder": "sovaFolderMob001",
+  "flags": { "dnd5e": { "showTokenPortrait": false } },
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.2",
+    "createdTime": 1771452714187,
+    "modifiedTime": 1771452714187,
+    "lastModifiedBy": "sovasbagsbuilder"
+  },
+  "sort": 20,
+  "ownership": { "default": 0 }
+}

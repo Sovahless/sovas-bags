@@ -396,7 +396,7 @@
         "value": "monstrosity",
         "custom": "Homme-Chauve-Souris"
       },
-      "cr": 1,
+      "cr": 2,
       "habitat": {
         "value": [
           { "type": "underdark" },
@@ -913,7 +913,7 @@
     }
   ],
   "effects": [],
-  "folder": null,
+  "folder": "sovaFolderMob001",
   "flags": {
     "dnd5e": {
       "showTokenPortrait": false

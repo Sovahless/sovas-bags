@@ -57,6 +57,7 @@ async function compilePack(sourceDir, destDir, docType) {
   const files = fs.readdirSync(absSrc);
 
   let docCount = 0;
+  let folderCount = 0;
   let effectCount = 0;
   let itemCount = 0;
   let resultCount = 0;
@@ -65,6 +66,24 @@ async function compilePack(sourceDir, destDir, docType) {
     if (!f.endsWith('.json')) continue;
     const fullPath = path.join(absSrc, f);
     const data = JSON.parse(fs.readFileSync(fullPath, 'utf8'));
+
+    // Compendium folders
+    if (f.endsWith('.folder.json')) {
+      const key = `!folders!${data._id}`;
+      if (!data._stats) {
+        data._stats = {
+          coreVersion: '14.371',
+          systemId: 'dnd5e',
+          systemVersion: '6.1.2',
+          createdTime: 1726320000000,
+          modifiedTime: 1726320000000,
+          lastModifiedBy: 'sovasbagsbuilder'
+        };
+      }
+      await db.put(key, data);
+      folderCount++;
+      continue;
+    }
 
     // Sidecar files
     if (f.endsWith('.effect.json')) {
@@ -174,6 +193,7 @@ async function compilePack(sourceDir, destDir, docType) {
   }
 
   const subInfo = [
+    folderCount ? `${folderCount} folders` : null,
     effectCount ? `${effectCount} effects` : null,
     itemCount ? `${itemCount} items` : null,
     resultCount ? `${resultCount} results` : null

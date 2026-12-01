@@ -1,0 +1,472 @@
+{
+  "_id": "sovamobWizComp01",
+  "name": "Mage Fusionné : Boussole",
+  "type": "npc",
+  "img": "icons/tools/navigation/compass-brass-blue-red.webp",
+  "system": {
+    "identifier": "mage-fusionne-boussole",
+    "currency": { "pp": 0, "gp": 0, "ep": 0, "sp": 0, "cp": 0 },
+    "abilities": {
+      "str": { "value": 9, "proficient": 0, "max": null, "bonuses": { "check": "", "save": "" }, "check": { "roll": { "min": null, "max": null, "mode": 0 } }, "save": { "roll": { "min": null, "max": null, "mode": 0 } } },
+      "dex": { "value": 15, "proficient": 1, "max": null, "bonuses": { "check": "", "save": "" }, "check": { "roll": { "min": null, "max": null, "mode": 0 } }, "save": { "roll": { "min": null, "max": null, "mode": 0 } } },
+      "con": { "value": 11, "proficient": 0, "max": null, "bonuses": { "check": "", "save": "" }, "check": { "roll": { "min": null, "max": null, "mode": 0 } }, "save": { "roll": { "min": null, "max": null, "mode": 0 } } },
+      "int": { "value": 16, "proficient": 1, "max": null, "bonuses": { "check": "", "save": "" }, "check": { "roll": { "min": null, "max": null, "mode": 0 } }, "save": { "roll": { "min": null, "max": null, "mode": 0 } } },
+      "wis": { "value": 13, "proficient": 0, "max": null, "bonuses": { "check": "", "save": "" }, "check": { "roll": { "min": null, "max": null, "mode": 0 } }, "save": { "roll": { "min": null, "max": null, "mode": 0 } } },
+      "cha": { "value": 14, "proficient": 0, "max": null, "bonuses": { "check": "", "save": "" }, "check": { "roll": { "min": null, "max": null, "mode": 0 } }, "save": { "roll": { "min": null, "max": null, "mode": 0 } } }
+    },
+    "bonuses": {
+      "mwak": { "attack": "", "damage": "" },
+      "rwak": { "attack": "", "damage": "" },
+      "msak": { "attack": "", "damage": "" },
+      "rsak": { "attack": "", "damage": "" },
+      "abilities": { "check": "", "save": "", "skill": "" },
+      "spell": { "dc": "" }
+    },
+    "skills": {
+      "acr": { "ability": "dex", "roll": { "min": null, "max": null, "mode": 0 }, "value": 1, "bonuses": { "check": "", "passive": "" } },
+      "ani": { "ability": "wis", "roll": { "min": null, "max": null, "mode": 0 }, "value": 0, "bonuses": { "check": "", "passive": "" } },
+      "arc": { "ability": "int", "roll": { "min": null, "max": null, "mode": 0 }, "value": 1, "bonuses": { "check": "", "passive": "" } },
+      "ath": { "ability": "str", "roll": { "min": null, "max": null, "mode": 0 }, "value": 0, "bonuses": { "check": "", "passive": "" } },
+      "dec": { "ability": "cha", "roll": { "min": null, "max": null, "mode": 0 }, "value": 1, "bonuses": { "check": "", "passive": "" } },
+      "his": { "ability": "int", "roll": { "min": null, "max": null, "mode": 0 }, "value": 0, "bonuses": { "check": "", "passive": "" } },
+      "ins": { "ability": "wis", "roll": { "min": null, "max": null, "mode": 0 }, "value": 0, "bonuses": { "check": "", "passive": "" } },
+      "itm": { "ability": "cha", "roll": { "min": null, "max": null, "mode": 0 }, "value": 0, "bonuses": { "check": "", "passive": "" } },
+      "inv": { "ability": "int", "roll": { "min": null, "max": null, "mode": 0 }, "value": 0, "bonuses": { "check": "", "passive": "" } },
+      "med": { "ability": "wis", "roll": { "min": null, "max": null, "mode": 0 }, "value": 0, "bonuses": { "check": "", "passive": "" } },
+      "nat": { "ability": "int", "roll": { "min": null, "max": null, "mode": 0 }, "value": 0, "bonuses": { "check": "", "passive": "" } },
+      "prc": { "ability": "wis", "roll": { "min": null, "max": null, "mode": 0 }, "value": 0, "bonuses": { "check": "", "passive": "" } },
+      "prf": { "ability": "cha", "roll": { "min": null, "max": null, "mode": 0 }, "value": 0, "bonuses": { "check": "", "passive": "" } },
+      "per": { "ability": "cha", "roll": { "min": null, "max": null, "mode": 0 }, "value": 0, "bonuses": { "check": "", "passive": "" } },
+      "rel": { "ability": "int", "roll": { "min": null, "max": null, "mode": 0 }, "value": 0, "bonuses": { "check": "", "passive": "" } },
+      "slt": { "ability": "dex", "roll": { "min": null, "max": null, "mode": 0 }, "value": 0, "bonuses": { "check": "", "passive": "" } },
+      "ste": { "ability": "dex", "roll": { "min": null, "max": null, "mode": 0 }, "value": 0, "bonuses": { "check": "", "passive": "" } },
+      "sur": { "ability": "wis", "roll": { "min": null, "max": null, "mode": 0 }, "value": 1, "bonuses": { "check": "", "passive": "" } }
+    },
+    "tools": {},
+    "spells": {
+      "spell1": { "value": 0, "override": null },
+      "spell2": { "value": 0, "override": null },
+      "spell3": { "value": 0, "override": null },
+      "spell4": { "value": 0, "override": null },
+      "spell5": { "value": 0, "override": null },
+      "spell6": { "value": 0, "override": null },
+      "spell7": { "value": 0, "override": null },
+      "spell8": { "value": 0, "override": null },
+      "spell9": { "value": 0, "override": null },
+      "pact": { "value": 0, "override": null }
+    },
+    "attributes": {
+      "init": { "ability": "", "roll": { "min": null, "max": null, "mode": 0 }, "bonus": "" },
+      "movement": {
+        "walk": "30",
+        "fly": "30",
+        "units": "ft",
+        "hover": true,
+        "ignoredDifficultTerrain": []
+      },
+      "attunement": { "max": 3 },
+      "senses": {
+        "units": "ft",
+        "special": "",
+        "ranges": {
+          "darkvision": 60,
+          "blindsight": null,
+          "tremorsense": null,
+          "truesight": null
+        }
+      },
+      "spellcasting": "int",
+      "exhaustion": 0,
+      "concentration": { "ability": "", "roll": { "min": null, "max": null, "mode": 0 }, "bonuses": { "save": "" }, "limit": 1 },
+      "ac": {
+        "flat": 13,
+        "calc": "natural"
+      },
+      "hd": { "spent": 0 },
+      "hp": {
+        "value": 1,
+        "max": 1,
+        "temp": null,
+        "tempmax": null,
+        "formula": "1d4 - 1"
+      },
+      "death": { "roll": { "min": null, "max": null, "mode": 0 }, "success": 0, "failure": 0, "bonuses": { "save": "" } },
+      "spell": { "level": 0 },
+      "loyalty": { "value": null },
+      "price": { "value": null, "denomination": "gp" }
+    },
+    "details": {
+      "biography": {
+        "value": "<p>Un mage complètement fou dont l'esprit et le corps ont fusionné avec une boussole enchantée. Intangible et ne possédant qu'un unique point de vie, il altère frénétiquement les repères cardinaux, les positions et la gravité autour de lui.</p>",
+        "public": ""
+      },
+      "alignment": "Chaotic Neutral",
+      "ideal": "",
+      "bond": "",
+      "flaw": "",
+      "race": null,
+      "type": {
+        "value": "monstrosity",
+        "custom": "Mage Fusionné (Boussole)"
+      },
+      "cr": 4,
+      "habitat": { "value": [{ "type": "urban" }], "custom": "" },
+      "treasure": { "value": [] }
+    },
+    "resources": {
+      "legact": { "max": 0, "spent": 0 },
+      "legres": { "max": 0, "spent": 0 },
+      "lair": { "value": false, "initiative": null, "inside": false }
+    },
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "book": "Sova's Bags",
+      "license": "CC-BY-4.0"
+    },
+    "traits": {
+      "size": "med",
+      "di": { "bypasses": [], "value": [], "custom": "Intangible (mécanique spéciale du MJ)" },
+      "dr": { "bypasses": [], "value": [], "custom": "" },
+      "dv": { "bypasses": [], "value": [], "custom": "" },
+      "dm": { "amount": {}, "bypasses": [] },
+      "ci": { "value": ["grappled", "restrained"], "custom": "" },
+      "languages": {
+        "value": ["common"],
+        "custom": "",
+        "communication": { "telepathy": { "value": null, "units": "ft" } }
+      },
+      "important": true
+    }
+  },
+  "prototypeToken": {
+    "name": "Mage Fusionné : Boussole",
+    "displayName": 20,
+    "actorLink": false,
+    "appendNumber": false,
+    "prependAdjective": false,
+    "width": 1,
+    "height": 1,
+    "texture": {
+      "src": "icons/tools/navigation/compass-brass-blue-red.webp",
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "fit": "contain",
+      "scaleX": 1,
+      "scaleY": 1,
+      "tint": "#ffffff",
+      "alphaThreshold": 0.75
+    },
+    "lockRotation": false,
+    "rotation": 0,
+    "alpha": 0.75,
+    "disposition": -1,
+    "displayBars": 20,
+    "bar1": { "attribute": "attributes.hp" },
+    "bar2": { "attribute": null },
+    "light": {
+      "negative": false, "priority": 0, "alpha": 0.5, "angle": 360, "bright": 0, "color": null, "coloration": 1, "dim": 0,
+      "attenuation": 0.5, "luminosity": 0.5, "saturation": 0, "contrast": 0, "shadows": 0,
+      "animation": { "type": null, "speed": 5, "intensity": 5, "reverse": false },
+      "darkness": { "min": 0, "max": 1 }
+    },
+    "sight": {
+      "enabled": true, "range": 60, "angle": 360, "visionMode": "darkvision", "color": null,
+      "attenuation": 0.1, "brightness": 0, "saturation": -1, "contrast": 0
+    },
+    "detectionModes": {},
+    "occludable": { "radius": 0 },
+    "ring": { "enabled": false, "colors": { "ring": null, "background": null }, "effects": 1, "subject": { "scale": 1, "texture": null } },
+    "flags": {},
+    "randomImg": false,
+    "turnMarker": { "mode": 1, "animation": null, "src": null, "disposition": false },
+    "movementAction": null,
+    "depth": 1
+  },
+  "items": [
+    {
+      "_id": "sovaitmCmpIntg01",
+      "name": "Intangibilité Spatiale",
+      "type": "feat",
+      "system": {
+        "type": { "value": "monster", "subtype": "" },
+        "activities": {},
+        "uses": { "spent": 0, "recovery": [], "max": "" },
+        "description": {
+          "value": "<p>Le mage-boussole est <strong>intangible</strong> et ne possède qu'<strong>1 PV</strong>. Il ne peut être touché que selon la mécanique prévue par le MJ, et peut traverser librement les créatures et les objets.</p>",
+          "chat": ""
+        },
+        "identifier": "intangibilite-spatiale",
+        "source": { "revision": 1, "rules": "2024", "book": "Sova's Bags", "license": "CC-BY-4.0" },
+        "enchant": {},
+        "prerequisites": { "level": null, "repeatable": false, "items": [] },
+        "properties": ["trait"],
+        "requirements": "",
+        "advancement": {},
+        "cover": null,
+        "crewed": false
+      },
+      "folder": null,
+      "img": "icons/tools/navigation/compass-chain-blue.webp",
+      "effects": [],
+      "flags": { "dnd5e": { "riders": { "activity": [], "effect": [] } } },
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.2",
+        "lastModifiedBy": "sovasbagsbuilder",
+        "createdTime": 1771452714187,
+        "modifiedTime": 1771452714187
+      },
+      "ownership": { "default": 0 },
+      "sort": 0
+    },
+    {
+      "_id": "sovaitmCmpConf01",
+      "name": "Confusion",
+      "type": "feat",
+      "system": {
+        "type": { "value": "monster", "subtype": "" },
+        "activities": {
+          "sovaactCmpConf01": {
+            "type": "save",
+            "_id": "sovaactCmpConf01",
+            "sort": 0,
+            "name": "Désorienter (JdS INT)",
+            "img": null,
+            "activation": { "type": "action", "value": 1, "override": false, "condition": "" },
+            "consumption": { "scaling": { "allowed": false }, "spellSlot": false, "targets": [] },
+            "description": { "chatFlavor": "L'aiguille s'affole : en cas d'échec au JdS d'INT, la cible ne peut se déplacer que dans une direction déterminée sur 1d8." },
+            "duration": { "units": "round", "value": "1", "concentration": false, "override": false },
+            "effects": [],
+            "range": { "override": false, "units": "ft", "special": "", "value": "60" },
+            "target": {
+              "template": { "contiguous": false, "units": "ft", "type": "" },
+              "affects": { "choice": false, "type": "creature", "count": "1", "special": "" },
+              "override": false,
+              "prompt": true
+            },
+            "uses": { "spent": 0, "recovery": [], "max": "" },
+            "save": {
+              "ability": ["int"],
+              "dc": { "calculation": "spellcasting", "formula": "" }
+            },
+            "damage": {
+              "onSave": "none",
+              "parts": []
+            },
+            "flags": {},
+            "visibility": { "level": {}, "requireAttunement": false, "requireIdentification": false, "requireMagic": false }
+          },
+          "sovaactCmpDir001": {
+            "type": "utility",
+            "_id": "sovaactCmpDir001",
+            "sort": 1,
+            "name": "Tirage Direction (1d8)",
+            "img": null,
+            "activation": { "type": "special", "value": null, "override": false, "condition": "Déplacement d'une cible désorientée" },
+            "consumption": { "scaling": { "allowed": false }, "spellSlot": false, "targets": [] },
+            "description": { "chatFlavor": "1: N | 2: NE | 3: E | 4: SE | 5: S | 6: SO | 7: O | 8: NO" },
+            "duration": { "units": "inst", "concentration": false, "override": false },
+            "effects": [],
+            "range": { "override": false, "units": "self", "special": "" },
+            "target": {
+              "template": { "contiguous": false, "units": "ft", "type": "" },
+              "affects": { "choice": false, "type": "self", "count": "", "special": "" },
+              "override": false,
+              "prompt": false
+            },
+            "uses": { "spent": 0, "recovery": [], "max": "" },
+            "roll": {
+              "prompt": false,
+              "visible": true,
+              "name": "Direction aléatoire (1d8)",
+              "formula": "1d8"
+            },
+            "flags": {},
+            "visibility": { "level": {}, "requireAttunement": false, "requireIdentification": false, "requireMagic": false }
+          }
+        },
+        "uses": { "spent": 0, "recovery": [], "max": "" },
+        "description": {
+          "value": "<p>Le mage-boussole désoriente un joueur à portée. La cible doit réussir un [[/save ability=int]] ; en cas d'échec, ses repères spatiaux sont brouillés et elle ne peut se déplacer que dans une direction aléatoire déterminée par [[/r 1d8]] (1 : Nord, 2 : Nord-Est, 3 : Est, 4 : Sud-Est, 5 : Sud, 6 : Sud-Ouest, 7 : Ouest, 8 : Nord-Ouest).</p>",
+          "chat": ""
+        },
+        "identifier": "confusion-boussole",
+        "source": { "revision": 1, "rules": "2024", "book": "Sova's Bags", "license": "CC-BY-4.0" },
+        "enchant": {},
+        "prerequisites": { "level": null, "repeatable": false, "items": [] },
+        "properties": [],
+        "requirements": "",
+        "advancement": {},
+        "cover": null,
+        "crewed": false
+      },
+      "folder": null,
+      "img": "icons/magic/movement/pinwheel-turning-blue.webp",
+      "effects": [],
+      "flags": { "dnd5e": { "riders": { "activity": [], "effect": [] } } },
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.2",
+        "lastModifiedBy": "sovasbagsbuilder",
+        "createdTime": 1771452714187,
+        "modifiedTime": 1771452714187
+      },
+      "ownership": { "default": 0 },
+      "sort": 1
+    },
+    {
+      "_id": "sovaitmCmpSwap01",
+      "name": "Misty Swap",
+      "type": "feat",
+      "system": {
+        "type": { "value": "monster", "subtype": "" },
+        "activities": {
+          "sovaactCmpSwap01": {
+            "type": "utility",
+            "_id": "sovaactCmpSwap01",
+            "sort": 0,
+            "name": "Intervertir deux unités",
+            "img": null,
+            "activation": { "type": "action", "value": 1, "override": false, "condition": "" },
+            "consumption": { "scaling": { "allowed": false }, "spellSlot": false, "targets": [] },
+            "description": { "chatFlavor": "Le mage-boussole échange instantanément les positions de deux unités quelconques !" },
+            "duration": { "units": "inst", "concentration": false, "override": false },
+            "effects": [],
+            "range": { "override": false, "units": "ft", "special": "", "value": "90" },
+            "target": {
+              "template": { "contiguous": false, "units": "ft", "type": "" },
+              "affects": { "choice": false, "type": "creature", "count": "2", "special": "Deux unités quelconques" },
+              "override": false,
+              "prompt": true
+            },
+            "uses": { "spent": 0, "recovery": [], "max": "" },
+            "roll": { "prompt": false, "visible": false, "name": "", "formula": "" },
+            "flags": {},
+            "visibility": { "level": {}, "requireAttunement": false, "requireIdentification": false, "requireMagic": false }
+          }
+        },
+        "uses": { "spent": 0, "recovery": [], "max": "" },
+        "description": {
+          "value": "<p>Dans un tourbillon de brume magnétique, le mage-boussole cible <strong>deux unités quelconques</strong> (alliés, ennemis ou lui-même) à portée et <strong>intervertit instantanément leurs positions</strong>.</p>",
+          "chat": ""
+        },
+        "identifier": "misty-swap",
+        "source": { "revision": 1, "rules": "2024", "book": "Sova's Bags", "license": "CC-BY-4.0" },
+        "enchant": {},
+        "prerequisites": { "level": null, "repeatable": false, "items": [] },
+        "properties": [],
+        "requirements": "",
+        "advancement": {},
+        "cover": null,
+        "crewed": false
+      },
+      "folder": null,
+      "img": "icons/magic/movement/portal-vortex-orange.webp",
+      "effects": [],
+      "flags": { "dnd5e": { "riders": { "activity": [], "effect": [] } } },
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.2",
+        "lastModifiedBy": "sovasbagsbuilder",
+        "createdTime": 1771452714187,
+        "modifiedTime": 1771452714187
+      },
+      "ownership": { "default": 0 },
+      "sort": 2
+    },
+    {
+      "_id": "sovaitmCmpGrav01",
+      "name": "Inversion Gravitationnelle",
+      "type": "feat",
+      "system": {
+        "type": { "value": "monster", "subtype": "" },
+        "activities": {
+          "sovaactCmpGrav01": {
+            "type": "save",
+            "_id": "sovaactCmpGrav01",
+            "sort": 0,
+            "name": "Zone d'Inversion (3 tours)",
+            "img": null,
+            "activation": { "type": "action", "value": 1, "override": false, "condition": "" },
+            "consumption": { "scaling": { "allowed": false }, "spellSlot": false, "targets": [] },
+            "description": { "chatFlavor": "La gravité s'inverse dans la zone pendant 3 tours, projetant les créatures vers le plafond !" },
+            "duration": { "units": "round", "value": "3", "concentration": false, "override": false },
+            "effects": [],
+            "range": { "override": false, "units": "ft", "special": "", "value": "60" },
+            "target": {
+              "template": { "contiguous": false, "units": "ft", "type": "radius", "size": "20" },
+              "affects": { "choice": false, "type": "creature", "count": "", "special": "" },
+              "override": false,
+              "prompt": true
+            },
+            "uses": { "spent": 0, "recovery": [], "max": "" },
+            "save": {
+              "ability": ["dex"],
+              "dc": { "calculation": "spellcasting", "formula": "" }
+            },
+            "damage": {
+              "onSave": "half",
+              "parts": [
+                {
+                  "custom": { "enabled": false, "formula": "" },
+                  "number": 3,
+                  "denomination": 6,
+                  "bonus": "",
+                  "types": ["bludgeoning"],
+                  "scaling": { "number": 1 }
+                }
+              ]
+            },
+            "flags": {},
+            "visibility": { "level": {}, "requireAttunement": false, "requireIdentification": false, "requireMagic": false }
+          }
+        },
+        "uses": { "spent": 0, "recovery": [], "max": "" },
+        "description": {
+          "value": "<p>Le mage-boussole crée une zone (rayon de 20 ft) qui dure <strong>3 tours</strong> où la gravité est inversée. Les créatures dans la zone chutent vers le plafond et doivent effectuer un [[/save ability=dex]], subissant [[/damage 3d6 average type=bludgeoning]] dégâts contondants en cas d'échec, ou la moitié en cas de réussite.</p>",
+          "chat": ""
+        },
+        "identifier": "inversion-gravitationnelle",
+        "source": { "revision": 1, "rules": "2024", "book": "Sova's Bags", "license": "CC-BY-4.0" },
+        "enchant": {},
+        "prerequisites": { "level": null, "repeatable": false, "items": [] },
+        "properties": [],
+        "requirements": "",
+        "advancement": {},
+        "cover": null,
+        "crewed": false
+      },
+      "folder": null,
+      "img": "icons/magic/movement/chevrons-down-yellow.webp",
+      "effects": [],
+      "flags": { "dnd5e": { "riders": { "activity": [], "effect": [] } } },
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.2",
+        "lastModifiedBy": "sovasbagsbuilder",
+        "createdTime": 1771452714187,
+        "modifiedTime": 1771452714187
+      },
+      "ownership": { "default": 0 },
+      "sort": 3
+    }
+  ],
+  "effects": [],
+  "folder": "sovaFolderMob001",
+  "flags": { "dnd5e": { "showTokenPortrait": false } },
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.2",
+    "createdTime": 1771452714187,
+    "modifiedTime": 1771452714187,
+    "lastModifiedBy": "sovasbagsbuilder"
+  },
+  "sort": 30,
+  "ownership": { "default": 0 }
+}
