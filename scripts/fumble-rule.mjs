@@ -5,6 +5,7 @@
 export const MODULE_ID = "sovas-bags";
 export const FUMBLE_FLAG = "fumbleCount";
 export const CHAT_FLAG = "fumbleRule";
+export const CRIT_OVERRIDE_SOUND = `modules/${MODULE_ID}/assets/daga-kotowaru.ogg`;
 
 const PROCESSED_MESSAGES = new Set();
 
@@ -159,10 +160,17 @@ function computeNextFumbleOutcome(actor) {
 }
 
 /**
- * Play subtle golden highlight on the speaker's active token when the 3rd fumble becomes a Critical Success.
+ * Play Daga Kotowaru sound + golden highlight on the speaker's active token
+ * when the 3rd critical failure transforms into a Critical Success.
  * @param {Actor} actor
  */
-function playCritOverridePing(actor) {
+function playCritOverrideFx(actor) {
+  try {
+    const audioCls = foundry?.audio?.AudioHelper ?? globalThis.AudioHelper;
+    audioCls?.play?.({ src: CRIT_OVERRIDE_SOUND, volume: 0.85, loop: false, channel: "interface" }, true);
+  } catch {
+    // Non-critical audio fallback
+  }
   try {
     const token = actor?.getActiveTokens?.(true, true)?.[0];
     const center = token?.getCenterPoint?.() || token?.center;
@@ -368,7 +376,7 @@ export function registerFumbleRule() {
     if (existingOutcome?.triggered) {
       PROCESSED_MESSAGES.add(message.id);
       await setFumbleCount(actor, existingOutcome.countAfter);
-      if (existingOutcome.isOverride) playCritOverridePing(actor);
+      if (existingOutcome.isOverride) playCritOverrideFx(actor);
       return;
     }
 
@@ -378,7 +386,7 @@ export function registerFumbleRule() {
     const outcome = computeNextFumbleOutcome(actor);
     await setFumbleCount(actor, outcome.countAfter);
     await message.setFlag(MODULE_ID, CHAT_FLAG, outcome);
-    if (outcome.isOverride) playCritOverridePing(actor);
+    if (outcome.isOverride) playCritOverrideFx(actor);
   };
 
   Hooks.on("createChatMessage", (message) => {
