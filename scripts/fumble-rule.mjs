@@ -6,8 +6,13 @@ export const MODULE_ID = "sovas-bags";
 export const FUMBLE_FLAG = "fumbleCount";
 export const CHAT_FLAG = "fumbleRule";
 export const CRIT_OVERRIDE_SOUND = `modules/${MODULE_ID}/assets/daga-kotowaru.ogg`;
+export const CRIT_FOLLOWUP_SOUND = `modules/${MODULE_ID}/assets/il-vento-doro-finisgde.ogg`;
 export const JOJO_KANJI_SPRITE = `modules/${MODULE_ID}/assets/danger-jojo.webp`;
 export const JOJO_KANJI_WEBM = `modules/${MODULE_ID}/assets/danger-jojo.webm`;
+
+const DAGA_KOTOWARU_DURATION_MS = 1351;
+const IL_VENTO_DORO_DURATION_MS = 6035;
+const CRIT_OVERRIDE_TOTAL_MS = DAGA_KOTOWARU_DURATION_MS + IL_VENTO_DORO_DURATION_MS + 120;
 
 const PROCESSED_MESSAGES = new Set();
 const PLAYED_VFX_MESSAGES = new Set();
@@ -186,8 +191,27 @@ function resolveMessageToken(message, actor) {
 }
 
 /**
+ * Find the currently playing Il Vento d'Oro Sound instance on this client, if any.
+ * @returns {object|null}
+ */
+function findPlayingFollowupSound() {
+  try {
+    const playing = game?.audio?.playing;
+    if (!playing || typeof playing.values !== "function") return null;
+    for (const s of playing.values()) {
+      if (s?.playing && typeof s.src === "string" && s.src.includes("il-vento-doro-finisgde.ogg")) {
+        return s;
+      }
+    }
+  } catch {
+    // Ignore audio inspection errors
+  }
+  return null;
+}
+
+/**
  * Spawn transparent JoJo "Menacing" (ゴゴゴゴ) kanjis floating & vibrating around a token on the canvas.
- * Runs locally on every connected client viewing the scene for ~3.8 seconds.
+ * On a 3rd critical failure override, lasts until the end of Il Vento d'Oro (~7.5s).
  * @param {Token|null} token
  * @param {{ isOverride?: boolean, countAfter?: number }} info
  */
@@ -205,12 +229,13 @@ export async function playJojoMenacingAroundToken(token, info = { isOverride: tr
       : PIXI.Texture.from(JOJO_KANJI_SPRITE);
     if (!texture) return;
 
-    const center = token.getCenterPoint?.() ?? token.center ?? { x: token.x, y: token.y };
+    const originCenter = token.getCenterPoint?.() ?? token.center ?? { x: token.x, y: token.y };
     const tokenSize = Math.max(token.w || 100, token.h || 100);
     const radius = tokenSize * 0.68;
 
     const kanjiCount = info.isOverride ? 7 : info.countAfter === 2 ? 6 : 4;
-    const durationMs = info.isOverride ? 4200 : 3600;
+    let targetDurationMs = info.isOverride ? CRIT_OVERRIDE_TOTAL_MS : 3600;
+    const maxSafetyMs = info.isOverride ? 15000 : 5000;
     const baseHeight = tokenSize * (info.isOverride ? 0.62 : 0.52);
 
     const container = new PIXI.Container();
@@ -222,7 +247,7 @@ export async function playJojoMenacingAroundToken(token, info = { isOverride: tr
     const auraColor = info.isOverride ? 0xfacc15 : info.countAfter === 2 ? 0xc084fc : 0x9333ea;
     aura.lineStyle(3, auraColor, 0.55);
     aura.beginFill(0x581c87, info.isOverride ? 0.18 : 0.14);
-    aura.drawCircle(center.x, center.y, radius * 0.92);
+    aura.drawCircle(originCenter.x, originCenter.y, radius * 0.92);
     aura.endFill();
     container.addChild(aura);
 
@@ -239,8 +264,8 @@ export async function playJojoMenacingAroundToken(token, info = { isOverride: tr
       const deg = anglesDeg[i % anglesDeg.length] + (Math.random() * 12 - 6);
       const rad = (deg * Math.PI) / 180;
       const dist = radius * (0.88 + (i % 2) * 0.22);
-      const baseX = center.x + Math.cos(rad) * dist;
-      const baseY = center.y + Math.sin(rad) * dist;
+      const baseX = originCenter.x + Math.cos(rad) * dist;
+      const baseY = originCenter.y + Math.sin(rad) * dist;
 
       spr.position.set(baseX, baseY);
       spr.rotation = ((Math.random() * 14 - 7) * Math.PI) / 180;
@@ -252,7 +277,8 @@ export async function playJojoMenacingAroundToken(token, info = { isOverride: tr
         baseX,
         baseY,
         baseScale: scale,
-        delayMs: i * 110,
+        delayMs: i * 130,
+        cycleMs: 2400 + (i % 3) * 320,
         driftSpeed: 18 + (i % 3) * 7,
         phase: Math.random() * Math.PI * 2,
       });
@@ -261,19 +287,48 @@ export async function playJojoMenacingAroundToken(token, info = { isOverride: tr
     canvas.interface.addChild(container);
 
     const startTime = performance.now();
+    let sawFollowupPlaying = false;
+
     const tick = () => {
       if (container.destroyed || !canvas?.app?.ticker) return;
       const now = performance.now();
       const elapsed = now - startTime;
 
-      if (elapsed >= durationMs) {
+      // Sync end of "danger" VFX with actual Il Vento d'Oro playback on this client when audible
+      if (info.isOverride && elapsed < maxSafetyMs) {
+        const ventoSound = findPlayingFollowupSound();
+        if (ventoSound) {
+          sawFollowupPlaying = true;
+          const dur = Number(ventoSound.duration);
+          const cur = Number(ventoSound.currentTime);
+          if (Number.isFinite(dur) && dur > 0 && Number.isFinite(cur) && cur >= 0) {
+            const remMs = Math.max(0, (dur - cur) * 1000);
+            targetDurationMs = Math.min(maxSafetyMs, elapsed + remMs + 220);
+          } else {
+            targetDurationMs = Math.min(maxSafetyMs, Math.max(targetDurationMs, elapsed + 450));
+          }
+        } else if (sawFollowupPlaying && targetDurationMs > elapsed + 450) {
+          // Followup track just ended — fade out smoothly right now
+          targetDurationMs = elapsed + 420;
+        }
+      }
+
+      if (elapsed >= targetDurationMs || elapsed >= maxSafetyMs) {
         canvas.app.ticker.remove(tick);
         container.destroy({ children: true });
         return;
       }
 
-      const globalFadeOut = elapsed > durationMs - 650
-        ? Math.max(0, (durationMs - elapsed) / 650)
+      // Follow token smoothly if it moves during Il Vento d'Oro
+      if (!token.destroyed) {
+        const liveCenter = token.getCenterPoint?.() ?? token.center;
+        if (liveCenter) {
+          container.position.set(liveCenter.x - originCenter.x, liveCenter.y - originCenter.y);
+        }
+      }
+
+      const globalFadeOut = elapsed > targetDurationMs - 550
+        ? Math.max(0, (targetDurationMs - elapsed) / 550)
         : 1;
 
       aura.alpha = globalFadeOut * (0.55 + 0.25 * Math.sin(elapsed * 0.01));
@@ -284,13 +339,26 @@ export async function playJojoMenacingAroundToken(token, info = { isOverride: tr
           it.spr.alpha = 0;
           continue;
         }
-        const fadeIn = Math.min(1, localT / 220);
-        it.spr.alpha = fadeIn * globalFadeOut;
 
-        // Classic JoJo high-frequency menacing tremble + slow upward float
+        let riseT = localT;
+        let waveAlpha = Math.min(1, localT / 220);
+
+        // On long override sequences (~7.5s), cycle each kanji around the token so they stay framed around it
+        if (info.isOverride) {
+          const cycleT = localT % it.cycleMs;
+          const p = cycleT / it.cycleMs;
+          riseT = cycleT;
+          if (p < 0.16) waveAlpha = p / 0.16;
+          else if (p > 0.78) waveAlpha = Math.max(0, (1 - p) / 0.22);
+          else waveAlpha = 1;
+        }
+
+        it.spr.alpha = waveAlpha * globalFadeOut;
+
+        // Classic JoJo high-frequency menacing tremble + upward float
         const jitterX = Math.sin(now * 0.055 + it.phase) * 2.4 + (Math.random() - 0.5) * 1.4;
         const jitterY = Math.cos(now * 0.062 + it.phase) * 2.0;
-        const riseY = -(localT / 1000) * it.driftSpeed;
+        const riseY = -(riseT / 1000) * it.driftSpeed;
         const pulse = 1 + 0.06 * Math.sin(now * 0.014 + it.phase);
 
         it.spr.position.set(it.baseX + jitterX, it.baseY + riseY + jitterY);
@@ -305,17 +373,11 @@ export async function playJojoMenacingAroundToken(token, info = { isOverride: tr
 }
 
 /**
- * Play Daga Kotowaru sound + golden highlight on the speaker's active token
- * when the 3rd critical failure transforms into a Critical Success.
+ * Play Daga Kotowaru sound, immediately followed by Il Vento d'Oro when it finishes,
+ * plus golden highlight on the speaker's active token when the 3rd critical failure becomes a Critical Success.
  * @param {Actor} actor
  */
-function playCritOverrideFx(actor) {
-  try {
-    const audioCls = foundry?.audio?.AudioHelper ?? globalThis.AudioHelper;
-    audioCls?.play?.({ src: CRIT_OVERRIDE_SOUND, volume: 0.85, loop: false, channel: "interface" }, true);
-  } catch {
-    // Non-critical audio fallback
-  }
+async function playCritOverrideFx(actor) {
   try {
     const token = actor?.getActiveTokens?.(true, true)?.[0];
     const center = token?.getCenterPoint?.() || token?.center;
@@ -324,6 +386,52 @@ function playCritOverrideFx(actor) {
     }
   } catch {
     // Non-critical visual enhancement
+  }
+
+  try {
+    const audioCls = foundry?.audio?.AudioHelper ?? globalThis.AudioHelper;
+    if (!audioCls?.play) return;
+
+    // Preload Il Vento d'Oro immediately so transition after Daga Kotowaru is gapless
+    try {
+      audioCls.preloadSound?.(CRIT_FOLLOWUP_SOUND);
+    } catch {
+      // Optional preload
+    }
+
+    let followupStarted = false;
+    let fallbackTimer = null;
+    const playFollowup = () => {
+      if (followupStarted) return;
+      followupStarted = true;
+      if (fallbackTimer) clearTimeout(fallbackTimer);
+      try {
+        audioCls.play({ src: CRIT_FOLLOWUP_SOUND, volume: 0.85, loop: false, channel: "interface" }, true);
+      } catch {
+        // Non-critical audio fallback
+      }
+    };
+
+    const startStamp = performance.now();
+    const sound1 = await audioCls.play(
+      { src: CRIT_OVERRIDE_SOUND, volume: 0.85, loop: false, channel: "interface" },
+      true
+    );
+
+    if (sound1?.playing && typeof sound1.addEventListener === "function") {
+      sound1.addEventListener("end", playFollowup, { once: true });
+      sound1.addEventListener("stop", playFollowup, { once: true });
+      const durMs = Number.isFinite(Number(sound1.duration)) && sound1.duration > 0
+        ? Math.ceil(sound1.duration * 1000) + 120
+        : DAGA_KOTOWARU_DURATION_MS + 120;
+      fallbackTimer = setTimeout(playFollowup, durMs);
+    } else {
+      const elapsed = performance.now() - startStamp;
+      const remaining = Math.max(0, DAGA_KOTOWARU_DURATION_MS - elapsed);
+      fallbackTimer = setTimeout(playFollowup, remaining);
+    }
+  } catch {
+    // Non-critical audio fallback
   }
 }
 
