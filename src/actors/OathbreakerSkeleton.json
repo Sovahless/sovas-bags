@@ -839,7 +839,7 @@
                 "allowed": false,
                 "max": ""
               },
-              "spellSlot": true
+              "spellSlot": false
             },
             "description": {
               "chatFlavor": ""
@@ -923,7 +923,7 @@
       },
       "_id": "sovasword0000001",
       "type": "weapon",
-      "folder": "fd3qxAXCv2FhExPp",
+      "folder": null,
       "img": "icons/weapons/swords/sword-guard-worn-purple.webp",
       "effects": [],
       "sort": 0,
@@ -1059,7 +1059,7 @@
                 "allowed": false,
                 "max": ""
               },
-              "spellSlot": true
+              "spellSlot": false
             },
             "description": {
               "chatFlavor": ""
@@ -1145,7 +1145,7 @@
       },
       "_id": "sovabow000000001",
       "type": "weapon",
-      "folder": "atG8UGtcNyNweUOt",
+      "folder": null,
       "img": "icons/weapons/bows/shortbow-leather.webp",
       "effects": [],
       "sort": 0,
@@ -1174,14 +1174,14 @@
     }
   ],
   "effects": [],
-  "folder": "fSNeRtZ6WOSjk4f8",
+  "folder": null,
   "flags": {},
   "_stats": {
     "duplicateSource": null,
     "exportSource": null,
-    "coreVersion": "14.370",
+    "coreVersion": "14.371",
     "systemId": "dnd5e",
-    "systemVersion": "6.1.0",
+    "systemVersion": "6.1.2",
     "createdTime": 1771452713996,
     "modifiedTime": 1771452713996,
     "lastModifiedBy": "dnd5ebuilder0000"

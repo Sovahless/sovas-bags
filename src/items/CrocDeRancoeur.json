@@ -164,8 +164,8 @@
           "parts": []
         }
       },
-      "sovaitmActMors1": {
-        "_id": "sovaitmActMors1",
+      "sovaitmActMors01": {
+        "_id": "sovaitmActMors01",
         "type": "damage",
         "name": "Morsure du Léviathan (+2d6)",
         "sort": 100000,
@@ -243,8 +243,8 @@
           ]
         }
       },
-      "sovaitmActCun01": {
-        "_id": "sovaitmActCun01",
+      "sovaitmActCun001": {
+        "_id": "sovaitmActCun001",
         "type": "damage",
         "name": "Venin de Rancœur (Contrecoup Cunning Strike)",
         "sort": 200000,

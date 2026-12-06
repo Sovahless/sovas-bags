@@ -782,7 +782,7 @@
         "cover": null,
         "crewed": false
       },
-      "folder": "L9Zgr8qAPc3ngKhb",
+      "folder": null,
       "img": "icons/magic/death/undead-ghost-scream-teal.webp",
       "effects": [],
       "flags": {
@@ -849,7 +849,7 @@
         "cover": null,
         "crewed": false
       },
-      "folder": "L9Zgr8qAPc3ngKhb",
+      "folder": null,
       "img": "icons/creatures/eyes/humanoid-single-blind.webp",
       "effects": [],
       "flags": {},
@@ -893,7 +893,7 @@
               "scaling": {
                 "allowed": false
               },
-              "spellSlot": true,
+              "spellSlot": false,
               "targets": []
             },
             "description": {
@@ -1005,7 +1005,7 @@
         "cover": null,
         "crewed": false
       },
-      "folder": "4T18pEvubPMQLzvD",
+      "folder": null,
       "img": "icons/skills/wounds/injury-pain-body-orange.webp",
       "effects": [],
       "flags": {
@@ -1034,7 +1034,7 @@
     }
   ],
   "effects": [],
-  "folder": "fSNeRtZ6WOSjk4f8",
+  "folder": null,
   "flags": {
     "dnd5e": {
       "showTokenPortrait": false
@@ -1043,9 +1043,9 @@
   "_stats": {
     "duplicateSource": null,
     "exportSource": null,
-    "coreVersion": "14.370",
+    "coreVersion": "14.371",
     "systemId": "dnd5e",
-    "systemVersion": "6.1.0",
+    "systemVersion": "6.1.2",
     "createdTime": 1771452714187,
     "modifiedTime": 1771452714187,
     "lastModifiedBy": "dnd5ebuilder0000"

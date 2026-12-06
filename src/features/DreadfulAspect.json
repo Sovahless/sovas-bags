@@ -5,7 +5,7 @@
   "img": "icons/magic/control/fear-fright-monster-grin-red-orange.webp",
   "system": {
     "description": {
-      "value": "<p>Immediately after casting <em>Divine Smite</em>, you can expend one use of your Channel Divinity to unleash a wave of dread. As an action (or trigger: immediately after casting Divine Smite), each creature of your choice in a 30-foot emanation originating from you must make a Wisdom saving throw against your spell save DC. On a failed save, a creature is frightened of you for 1 minute.</p><p>The frightened creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.</p><section class=\"secret\" id=\"secret-dreadful-aspect\"><p><strong>Foundry Note</strong></p><p>This feature includes an Active Effect for the Frightened condition. Creatures repeat the saving throw at the end of their turn.</p></section>",
+      "value": "<p>Immediately after casting <em>Divine Smite</em> (or as a Magic action), you can expend one use of your Channel Divinity to unleash a wave of dread. Each creature of your choice in a 30-foot Emanation originating from you must make a Wisdom saving throw against your spell save DC. On a failed save, a creature has the &amp;Reference[Frightened] condition for 1 minute.</p><p>The frightened creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.</p><section class=\"secret\" id=\"secret-dreadful-aspect\"><p><strong>Foundry Automation</strong></p><p>Consumes 1 use of <em>Channel Divinity</em>, prompts a one-click chain button after casting <em>Divine Smite</em>, applies the Frightened condition on failed saves, and prompts an automatic end-of-turn Wisdom repeat save that removes the condition on success.</p></section>",
       "chat": ""
     },
     "source": {
@@ -22,10 +22,12 @@
       "subtype": "channelDivinity"
     },
     "prerequisites": {
-      "level": 3
+      "level": 3,
+      "repeatable": false,
+      "items": []
     },
     "properties": [],
-    "requirements": "",
+    "requirements": "Oathbreaker",
     "identifier": "dreadful-aspect",
     "activities": {
       "sovadaactivity01": {
@@ -36,7 +38,7 @@
           "type": "special",
           "value": null,
           "override": false,
-          "condition": "Immediately after casting Divine Smite"
+          "condition": "Immediately after casting Divine Smite (or Magic action)"
         },
         "consumption": {
           "scaling": {
@@ -47,13 +49,14 @@
             {
               "type": "itemUses",
               "value": "1",
-              "target": "channel-divinity",
+              "target": "feat:channel-divinity-paladin",
               "scaling": {}
             }
           ]
         },
         "description": {
-          "chatFlavor": ""
+          "chatFlavor": "Unleash a 30-foot wave of dread!",
+          "value": ""
         },
         "duration": {
           "units": "minute",
@@ -98,7 +101,9 @@
           "parts": []
         },
         "save": {
-          "ability": "wis",
+          "ability": [
+            "wis"
+          ],
           "dc": {
             "calculation": "spellcasting",
             "formula": ""
@@ -106,6 +111,7 @@
         },
         "name": "Dreadful Aspect",
         "img": "",
+        "behaviors": [],
         "appliedEffects": [
           "sovadaeffect0001"
         ]
@@ -124,14 +130,19 @@
         "expired": false
       },
       "disabled": false,
-      "flags": {},
+      "flags": {
+        "sovas-bags": {
+          "isDreadfulAspectFear": true,
+          "isOathbreakerFear": true
+        }
+      },
       "_id": "sovadaeffect0001",
       "type": "base",
       "system": {
         "changes": [],
         "magical": true
       },
-      "description": "<p>A creature with this condition is &amp;Reference[frightened]. It can repeat the [[/save ability=wis]] saving throw at the end of each of its turns, ending the effect on itself on a success.</p>",
+      "description": "<p>A creature with this condition is &amp;Reference[frightened] of the Oathbreaker. It repeats the Wisdom saving throw at the end of each of its turns, ending the effect on itself on a success.</p>",
       "tint": "#ffffff",
       "transfer": false,
       "statuses": [
@@ -141,9 +152,9 @@
       "_stats": {
         "compendiumSource": null,
         "duplicateSource": null,
-        "coreVersion": "14.370",
+        "coreVersion": "14.371",
         "systemId": "dnd5e",
-        "systemVersion": "6.1.0",
+        "systemVersion": "6.1.2",
         "createdTime": 1726320000000,
         "modifiedTime": 1726320000000,
         "lastModifiedBy": "sovasbagsbuilder",
@@ -160,9 +171,9 @@
   "_stats": {
     "compendiumSource": null,
     "duplicateSource": null,
-    "coreVersion": "14.370",
+    "coreVersion": "14.371",
     "systemId": "dnd5e",
-    "systemVersion": "6.1.0",
+    "systemVersion": "6.1.2",
     "createdTime": 1726320000000,
     "modifiedTime": 1726320000000,
     "lastModifiedBy": "sovasbagsbuilder",

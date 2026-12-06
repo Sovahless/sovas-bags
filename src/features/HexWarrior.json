@@ -5,13 +5,14 @@
   "img": "icons/weapons/swords/sword-guard-flanged-purple.webp",
   "system": {
     "description": {
-      "value": "<p>You have acquired the training necessary to effectively arm yourself for battle. You gain proficiency with Medium Armor, Shields, and Martial Weapons.</p><p>Whenever you finish a Long Rest, you can touch one weapon that you are proficient with and that lacks the Two-Handed property. When you attack with that weapon, you can use your <strong>Charisma modifier</strong>, instead of Strength or Dexterity, for the attack and damage rolls. This benefit also extends to every weapon you conjure or wield with the <em>Pact of the Blade</em> feature.</p>",
+      "value": "<p>You have acquired the training necessary to effectively arm yourself for battle. You gain proficiency with Medium Armor, Shields, and Martial Weapons.</p><p>Whenever you finish a Long Rest, you can touch one weapon that you are proficient with and that lacks the Two-Handed property. When you attack with that weapon, you can use your <strong>Charisma modifier</strong>, instead of Strength or Dexterity, for the attack and damage rolls. This benefit also extends to every weapon you conjure or wield with the <em>Pact of the Blade</em> feature.</p><section class=\"secret\" id=\"secret-hex-warrior\"><p><strong>Foundry Automation</strong></p><p>Use the <strong>Bind Hex Weapon (Charisma)</strong> enchantment activity to drop or select your weapon after a Long Rest—its attack and damage rolls will automatically switch to your Charisma modifier.</p></section>",
       "chat": ""
     },
     "source": {
       "custom": "XGtE / Sova's Bags",
       "rules": "2024"
     },
+    "enchant": {},
     "uses": {
       "max": "",
       "spent": 0,
@@ -22,12 +23,108 @@
       "subtype": ""
     },
     "prerequisites": {
-      "level": 3
+      "level": 3,
+      "repeatable": false,
+      "items": []
     },
     "properties": [],
     "requirements": "The Hexblade",
     "identifier": "hex-warrior",
-    "activities": {},
+    "activities": {
+      "sovawlkacthexwpn": {
+        "type": "enchant",
+        "name": "Bind Hex Weapon (Charisma)",
+        "_id": "sovawlkacthexwpn",
+        "sort": 0,
+        "activation": {
+          "type": "special",
+          "value": null,
+          "override": false,
+          "condition": "Whenever you finish a Long Rest"
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false
+          },
+          "spellSlot": false,
+          "targets": []
+        },
+        "description": {
+          "chatFlavor": "Channel Shadowfell power into a weapon (Charisma for Attack & Damage)",
+          "value": ""
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false,
+          "expiry": null
+        },
+        "effects": [
+          {
+            "_id": "sovawlkeffhexwpn",
+            "level": {
+              "min": null,
+              "max": null
+            },
+            "riders": {
+              "activity": [],
+              "effect": [],
+              "item": []
+            },
+            "uuid": null
+          }
+        ],
+        "range": {
+          "override": false,
+          "units": "touch",
+          "special": ""
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": "",
+            "stationary": false
+          },
+          "affects": {
+            "choice": false,
+            "count": "1",
+            "type": "object",
+            "special": "One weapon lacking the Two-Handed property"
+          },
+          "override": false,
+          "prompt": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "enchant": {
+          "self": false
+        },
+        "restrictions": {
+          "allowMagical": true,
+          "categories": [
+            "simpleM",
+            "martialM",
+            "simpleR",
+            "martialR"
+          ],
+          "properties": [],
+          "type": "weapon"
+        },
+        "img": "icons/weapons/swords/sword-guard-flanged-purple.webp",
+        "behaviors": [],
+        "flags": {},
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        }
+      }
+    },
     "advancement": [
       {
         "_id": "sovatraitarm0001",
@@ -45,7 +142,8 @@
           "chosen": []
         },
         "level": 3,
-        "title": "Armor Training"
+        "name": "Armor Training",
+        "img": "icons/equipment/chest/breastplate-collared-steel-grey.webp"
       },
       {
         "_id": "sovatraitwep0001",
@@ -54,7 +152,7 @@
           "mode": "default",
           "allowReplacements": false,
           "grants": [
-            "weapon:mar"
+            "weapons:mar"
           ],
           "choices": []
         },
@@ -62,20 +160,107 @@
           "chosen": []
         },
         "level": 3,
-        "title": "Weapon Training"
+        "name": "Weapon Training",
+        "img": "icons/weapons/swords/sword-guard-flanged-purple.webp"
       }
     ]
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "sovawlkeffhexwpn",
+      "type": "enchantment",
+      "name": "Hex Warrior Weapon",
+      "img": "icons/weapons/swords/sword-guard-flanged-purple.webp",
+      "disabled": true,
+      "system": {
+        "changes": [
+          {
+            "_id": "sovahxchgname001",
+            "key": "name",
+            "value": "{} (Hex Warrior)",
+            "priority": null,
+            "type": "override",
+            "phase": "initial",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "_id": "sovahxchgprof001",
+            "key": "system.proficient",
+            "value": "1",
+            "priority": null,
+            "type": "override",
+            "phase": "initial",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "_id": "sovahxchgabil001",
+            "key": "activities[attack].attack.ability",
+            "value": "cha",
+            "priority": null,
+            "type": "override",
+            "phase": "initial",
+            "conditions": "{}",
+            "replacement": ""
+          }
+        ],
+        "magical": true,
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "rider": {
+          "activities": [],
+          "effects": [],
+          "items": []
+        }
+      },
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p>Bound through <strong>Hex Warrior</strong>: attacks and damage rolls with this weapon use your Charisma modifier.</p>",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": false,
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "sovas-bags": {
+          "isHexWarriorEnchantment": true
+        }
+      },
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.2",
+        "createdTime": 1726320000000,
+        "modifiedTime": 1726320000000,
+        "lastModifiedBy": "sovasbagsbuilder",
+        "exportSource": null
+      },
+      "start": null,
+      "showIcon": 1,
+      "folder": null
+    }
+  ],
   "flags": {
     "dnd5e": {}
   },
   "_stats": {
     "compendiumSource": null,
     "duplicateSource": null,
-    "coreVersion": "14.370",
+    "coreVersion": "14.371",
     "systemId": "dnd5e",
-    "systemVersion": "6.1.0",
+    "systemVersion": "6.1.2",
     "createdTime": 1726320000000,
     "modifiedTime": 1726320000000,
     "lastModifiedBy": "sovasbagsbuilder",

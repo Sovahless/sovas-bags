@@ -737,7 +737,77 @@
           "value": "monster",
           "subtype": ""
         },
-        "activities": {},
+        "activities": {
+          "sovaundeadfort01": {
+            "_id": "sovaundeadfort01",
+            "type": "save",
+            "name": "Undead Fortitude Save",
+            "sort": 0,
+            "activation": {
+              "type": "special",
+              "value": null,
+              "override": false,
+              "condition": "When reduced to 0 HP (non-Radiant, non-Critical)"
+            },
+            "consumption": {
+              "scaling": {
+                "allowed": false
+              },
+              "spellSlot": false,
+              "targets": []
+            },
+            "description": {
+              "chatFlavor": "Constitution save (DC 5 + damage taken) to drop to 1 HP instead!",
+              "value": ""
+            },
+            "duration": {
+              "units": "inst",
+              "concentration": false,
+              "override": false
+            },
+            "effects": [],
+            "range": {
+              "override": false,
+              "units": "self",
+              "special": ""
+            },
+            "target": {
+              "template": {
+                "contiguous": false,
+                "units": "ft",
+                "type": ""
+              },
+              "affects": {
+                "choice": false,
+                "count": "",
+                "type": "self"
+              },
+              "override": false,
+              "prompt": false
+            },
+            "uses": {
+              "spent": 0,
+              "recovery": [],
+              "max": ""
+            },
+            "damage": {
+              "onSave": "none",
+              "parts": []
+            },
+            "save": {
+              "ability": [
+                "con"
+              ],
+              "dc": {
+                "calculation": "",
+                "formula": "10"
+              }
+            },
+            "img": "",
+            "behaviors": [],
+            "appliedEffects": []
+          }
+        },
         "uses": {
           "spent": 0,
           "recovery": [],
@@ -768,7 +838,7 @@
         "cover": null,
         "crewed": false
       },
-      "folder": "L9Zgr8qAPc3ngKhb",
+      "folder": null,
       "img": "icons/magic/death/skull-flames-white-blue.webp",
       "effects": [],
       "flags": {},
@@ -804,14 +874,14 @@
             "sort": 0,
             "activation": {
               "type": "action",
-              "value": null,
+              "value": 1,
               "override": false
             },
             "consumption": {
               "scaling": {
                 "allowed": false
               },
-              "spellSlot": true,
+              "spellSlot": false,
               "targets": []
             },
             "description": {},
@@ -823,7 +893,8 @@
             "effects": [],
             "range": {
               "override": false,
-              "units": "self"
+              "value": "5",
+              "units": "ft"
             },
             "target": {
               "template": {
@@ -831,7 +902,9 @@
                 "units": "ft"
               },
               "affects": {
-                "choice": false
+                "choice": false,
+                "count": "1",
+                "type": "creature"
               },
               "override": false,
               "prompt": true
@@ -845,7 +918,10 @@
                 "threshold": null
               },
               "flat": false,
-              "type": {}
+              "type": {
+                "value": "melee",
+                "classification": "weapon"
+              }
             },
             "damage": {
               "critical": {},
@@ -947,7 +1023,7 @@
           "value": []
         }
       },
-      "folder": "pSCWWdqMX9eUATRJ",
+      "folder": null,
       "img": "icons/magic/sonic/explosion-impact-shock-wave.webp",
       "effects": [],
       "flags": {},
@@ -969,7 +1045,7 @@
     }
   ],
   "effects": [],
-  "folder": "fSNeRtZ6WOSjk4f8",
+  "folder": null,
   "flags": {
     "dnd5e": {
       "showTokenPortrait": false
@@ -978,9 +1054,9 @@
   "_stats": {
     "duplicateSource": null,
     "exportSource": null,
-    "coreVersion": "14.370",
+    "coreVersion": "14.371",
     "systemId": "dnd5e",
-    "systemVersion": "6.1.0",
+    "systemVersion": "6.1.2",
     "createdTime": 1771452719406,
     "modifiedTime": 1771452719406,
     "lastModifiedBy": "dnd5ebuilder0000"

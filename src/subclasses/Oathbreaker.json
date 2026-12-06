@@ -34,7 +34,8 @@
         },
         "value": {},
         "level": 3,
-        "title": "Subclass Features"
+        "name": "Oathbreaker Features",
+        "img": "icons/magic/unholy/silhouette-robe-evil-glow.webp"
       },
       {
         "_id": "sovalvl03spls001",
@@ -42,11 +43,11 @@
         "configuration": {
           "items": [
             {
-              "uuid": "Compendium.dnd-players-handbook.spells.Item.phbsplHellishReb",
+              "uuid": "Compendium.dnd5e.spells24.Item.phbsplHellishReb",
               "optional": false
             },
             {
-              "uuid": "Compendium.dnd-players-handbook.spells.Item.phbsplWitchBolt0",
+              "uuid": "Compendium.dnd5e.spells24.Item.phbsplWitchBolt0",
               "optional": false
             }
           ],
@@ -64,7 +65,8 @@
         },
         "value": {},
         "level": 3,
-        "title": "Oathbreaker Spells",
+        "name": "Oathbreaker Spells",
+        "img": "icons/magic/unholy/hand-marked-pink.webp",
         "hint": ""
       },
       {
@@ -73,11 +75,11 @@
         "configuration": {
           "items": [
             {
-              "uuid": "Compendium.dnd-players-handbook.spells.Item.phbsplCrownofMad",
+              "uuid": "Compendium.dnd5e.spells24.Item.phbsplCrownofMad",
               "optional": false
             },
             {
-              "uuid": "Compendium.dnd-players-handbook.spells.Item.phbsplDarkness00",
+              "uuid": "Compendium.dnd5e.spells24.Item.phbsplDarkness00",
               "optional": false
             }
           ],
@@ -95,7 +97,8 @@
         },
         "value": {},
         "level": 5,
-        "title": "Oathbreaker Spells",
+        "name": "Oathbreaker Spells",
+        "img": "icons/magic/unholy/hand-marked-pink.webp",
         "hint": ""
       },
       {
@@ -113,7 +116,8 @@
         },
         "value": {},
         "level": 7,
-        "title": "Subclass Features"
+        "name": "Oathbreaker Features",
+        "img": "icons/magic/unholy/strike-body-life-soul-purple.webp"
       },
       {
         "_id": "sovalvl09spls001",
@@ -121,11 +125,11 @@
         "configuration": {
           "items": [
             {
-              "uuid": "Compendium.dnd-players-handbook.spells.Item.phbsplFear000000",
+              "uuid": "Compendium.dnd5e.spells24.Item.phbsplFear000000",
               "optional": false
             },
             {
-              "uuid": "Compendium.dnd-players-handbook.spells.Item.phbsplSummonUnde",
+              "uuid": "Compendium.dnd5e.spells24.Item.phbsplSummonUnde",
               "optional": false
             }
           ],
@@ -143,7 +147,8 @@
         },
         "value": {},
         "level": 9,
-        "title": "Oathbreaker Spells",
+        "name": "Oathbreaker Spells",
+        "img": "icons/magic/unholy/hand-marked-pink.webp",
         "hint": ""
       },
       {
@@ -152,11 +157,11 @@
         "configuration": {
           "items": [
             {
-              "uuid": "Compendium.dnd-players-handbook.spells.Item.phbsplBlight0000",
+              "uuid": "Compendium.dnd5e.spells24.Item.phbsplBlight0000",
               "optional": false
             },
             {
-              "uuid": "Compendium.dnd-players-handbook.spells.Item.phbsplPhantasmal",
+              "uuid": "Compendium.dnd5e.spells24.Item.phbsplPhantasmal",
               "optional": false
             }
           ],
@@ -174,7 +179,8 @@
         },
         "value": {},
         "level": 13,
-        "title": "Oathbreaker Spells",
+        "name": "Oathbreaker Spells",
+        "img": "icons/magic/unholy/hand-marked-pink.webp",
         "hint": ""
       },
       {
@@ -192,7 +198,8 @@
         },
         "value": {},
         "level": 15,
-        "title": "Subclass Features"
+        "name": "Oathbreaker Features",
+        "img": "icons/magic/defensive/shield-barrier-flaming-pentagon-purple-orange.webp"
       },
       {
         "_id": "sovalvl17spls001",
@@ -200,11 +207,11 @@
         "configuration": {
           "items": [
             {
-              "uuid": "Compendium.dnd-players-handbook.spells.Item.phbsplContagion0",
+              "uuid": "Compendium.dnd5e.spells24.Item.phbsplContagion0",
               "optional": false
             },
             {
-              "uuid": "Compendium.dnd-players-handbook.spells.Item.phbsplSteelWindS",
+              "uuid": "Compendium.dnd5e.spells24.Item.phbsplSteelWindS",
               "optional": false
             }
           ],
@@ -222,7 +229,8 @@
         },
         "value": {},
         "level": 17,
-        "title": "Oathbreaker Spells",
+        "name": "Oathbreaker Spells",
+        "img": "icons/magic/unholy/hand-marked-pink.webp",
         "hint": ""
       },
       {
@@ -240,7 +248,8 @@
         },
         "value": {},
         "level": 20,
-        "title": "Subclass Features"
+        "name": "Oathbreaker Features",
+        "img": "icons/magic/unholy/silhouette-evil-horned-giant.webp"
       }
     ],
     "spellcasting": {
@@ -258,9 +267,9 @@
   "_stats": {
     "compendiumSource": null,
     "duplicateSource": null,
-    "coreVersion": "14.370",
+    "coreVersion": "14.371",
     "systemId": "dnd5e",
-    "systemVersion": "6.1.0",
+    "systemVersion": "6.1.2",
     "createdTime": 1726320000000,
     "modifiedTime": 1726320000000,
     "lastModifiedBy": "sovasbagsbuilder",

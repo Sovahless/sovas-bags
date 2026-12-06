@@ -5,7 +5,7 @@
   "img": "icons/magic/unholy/strike-body-life-soul-purple.webp",
   "system": {
     "description": {
-      "value": "<p>You and any allied fiend or undead within your Aura of Protection gain a bonus to damage rolls equal to your Charisma modifier when making a melee attack. A creature can benefit from this feature from only one paladin at a time.</p><section class=\"secret\" id=\"secret-aura-of-hate\"><p><strong>Foundry Note</strong></p><p>This feature includes a passive effect applying the bonus damage to the Paladin's melee attacks, and an activity to grant the bonus to allied fiends and undead within the aura.</p></section>",
+      "value": "<p>You and any allied Fiend or Undead within your <em>Aura of Protection</em> gain a bonus to damage rolls equal to your Charisma modifier (minimum of +1) when making a melee attack. A creature can benefit from this feature from only one Paladin at a time.</p><section class=\"secret\" id=\"secret-aura-of-hate\"><p><strong>Foundry Automation</strong></p><p>Automatically grants <code>+@abilities.cha.mod</code> melee damage to the Paladin (while not Incapacitated) and dynamically applies/removes the non-stacking melee damage bonus on all allied Fiends and Undead within your <em>Aura of Protection</em> (<code>10 ft</code> at levels 7–17, <code>30 ft</code> at level 18+) as tokens move on the canvas. You can also use <strong>Bestow Aura of Hate</strong> manually if playing without a scene map.</p></section>",
       "chat": ""
     },
     "source": {
@@ -22,10 +22,12 @@
       "subtype": ""
     },
     "prerequisites": {
-      "level": 7
+      "level": 7,
+      "repeatable": false,
+      "items": []
     },
     "properties": [],
-    "requirements": "",
+    "requirements": "Oathbreaker",
     "identifier": "aura-of-hate",
     "activities": {
       "sovaahactivity01": {
@@ -37,7 +39,7 @@
           "type": "special",
           "value": null,
           "override": false,
-          "condition": "Within Aura of Protection"
+          "condition": "Allied Fiend or Undead within Aura of Protection"
         },
         "consumption": {
           "scaling": {
@@ -47,22 +49,20 @@
           "targets": []
         },
         "description": {
-          "chatFlavor": ""
+          "chatFlavor": "Grant Aura of Hate melee damage bonus to targeted Fiend/Undead",
+          "value": ""
         },
         "duration": {
           "units": "inst",
           "concentration": false,
           "override": false
         },
-        "effects": [
-          {
-            "_id": "sovaaaheffally01"
-          }
-        ],
+        "effects": [],
         "range": {
           "override": false,
-          "units": "self",
-          "special": ""
+          "units": "ft",
+          "value": "30",
+          "special": "Within Aura of Protection"
         },
         "target": {
           "template": {
@@ -73,11 +73,11 @@
           "affects": {
             "choice": false,
             "count": "1",
-            "type": "creature",
-            "special": ""
+            "type": "ally",
+            "special": "Allied Fiend or Undead"
           },
           "override": false,
-          "prompt": false
+          "prompt": true
         },
         "uses": {
           "spent": 0,
@@ -91,9 +91,8 @@
           "formula": ""
         },
         "img": "",
-        "appliedEffects": [
-          "sovaaaheffally01"
-        ]
+        "behaviors": [],
+        "appliedEffects": []
       }
     }
   },
@@ -109,30 +108,38 @@
         "expired": false
       },
       "disabled": false,
-      "flags": {},
+      "flags": {
+        "sovas-bags": {
+          "isAuraOfHateSelf": true
+        }
+      },
       "_id": "sovaaaheffself01",
       "type": "base",
       "system": {
         "changes": [
           {
             "key": "system.rolls.damage.mwak.bonus",
-            "value": "+@abilities.cha.mod",
+            "value": "+max(1, @abilities.cha.mod)",
             "priority": null,
             "type": "add",
             "phase": "initial",
+            "conditions": "{}",
+            "replacement": "",
             "_id": "sovacngahself001"
           },
           {
             "key": "system.rolls.damage.msak.bonus",
-            "value": "+@abilities.cha.mod",
+            "value": "+max(1, @abilities.cha.mod)",
             "priority": null,
             "type": "add",
             "phase": "initial",
+            "conditions": "{}",
+            "replacement": "",
             "_id": "sovacngahself002"
           }
         ]
       },
-      "description": "<p>Bonus to melee damage rolls equal to your Charisma modifier.</p>",
+      "description": "<p>Bonus to melee weapon and melee spell damage rolls equal to your Charisma modifier (minimum +1) while not Incapacitated.</p>",
       "tint": "#ffffff",
       "transfer": true,
       "statuses": [],
@@ -140,63 +147,9 @@
       "_stats": {
         "compendiumSource": null,
         "duplicateSource": null,
-        "coreVersion": "14.370",
+        "coreVersion": "14.371",
         "systemId": "dnd5e",
-        "systemVersion": "6.1.0",
-        "createdTime": 1726320000000,
-        "modifiedTime": 1726320000000,
-        "lastModifiedBy": "sovasbagsbuilder",
-        "exportSource": null
-      },
-      "showIcon": 1,
-      "start": null,
-      "folder": null
-    },
-    {
-      "name": "Aura of Hate (Ally)",
-      "img": "icons/magic/unholy/strike-body-life-soul-purple.webp",
-      "origin": "Compendium.sovas-bags.sovas-bags-features.Item.sovapdnAuraOfHat",
-      "duration": {
-        "value": null,
-        "units": "seconds",
-        "expiry": null,
-        "expired": false
-      },
-      "disabled": false,
-      "flags": {},
-      "_id": "sovaaaheffally01",
-      "type": "base",
-      "system": {
-        "changes": [
-          {
-            "key": "system.rolls.damage.mwak.bonus",
-            "value": "+@origin.abilities.cha.mod",
-            "priority": null,
-            "type": "add",
-            "phase": "initial",
-            "_id": "sovacngahally001"
-          },
-          {
-            "key": "system.rolls.damage.msak.bonus",
-            "value": "+@origin.abilities.cha.mod",
-            "priority": null,
-            "type": "add",
-            "phase": "initial",
-            "_id": "sovacngahally002"
-          }
-        ]
-      },
-      "description": "<p>Bonus to melee damage rolls equal to the Paladin's Charisma modifier while within Aura of Protection.</p>",
-      "tint": "#ffffff",
-      "transfer": false,
-      "statuses": [],
-      "sort": 0,
-      "_stats": {
-        "compendiumSource": null,
-        "duplicateSource": null,
-        "coreVersion": "14.370",
-        "systemId": "dnd5e",
-        "systemVersion": "6.1.0",
+        "systemVersion": "6.1.2",
         "createdTime": 1726320000000,
         "modifiedTime": 1726320000000,
         "lastModifiedBy": "sovasbagsbuilder",
@@ -213,9 +166,9 @@
   "_stats": {
     "compendiumSource": null,
     "duplicateSource": null,
-    "coreVersion": "14.370",
+    "coreVersion": "14.371",
     "systemId": "dnd5e",
-    "systemVersion": "6.1.0",
+    "systemVersion": "6.1.2",
     "createdTime": 1726320000000,
     "modifiedTime": 1726320000000,
     "lastModifiedBy": "sovasbagsbuilder",

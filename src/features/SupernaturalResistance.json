@@ -5,7 +5,7 @@
   "img": "icons/magic/defensive/shield-barrier-flaming-pentagon-purple-orange.webp",
   "system": {
     "description": {
-      "value": "<p>You gain resistance to bludgeoning, piercing, and slashing damage.</p>",
+      "value": "<p>You gain Resistance to Bludgeoning, Piercing, and Slashing damage.</p>",
       "chat": ""
     },
     "source": {
@@ -22,10 +22,12 @@
       "subtype": ""
     },
     "prerequisites": {
-      "level": 15
+      "level": 15,
+      "repeatable": false,
+      "items": []
     },
     "properties": [],
-    "requirements": "",
+    "requirements": "Oathbreaker",
     "identifier": "supernatural-resistance",
     "activities": {}
   },
@@ -52,6 +54,8 @@
             "priority": null,
             "type": "add",
             "phase": "initial",
+            "conditions": "{}",
+            "replacement": "",
             "_id": "sovasrcng0000001"
           },
           {
@@ -60,6 +64,8 @@
             "priority": null,
             "type": "add",
             "phase": "initial",
+            "conditions": "{}",
+            "replacement": "",
             "_id": "sovasrcng0000002"
           },
           {
@@ -68,6 +74,8 @@
             "priority": null,
             "type": "add",
             "phase": "initial",
+            "conditions": "{}",
+            "replacement": "",
             "_id": "sovasrcng0000003"
           }
         ]
@@ -80,9 +88,9 @@
       "_stats": {
         "compendiumSource": null,
         "duplicateSource": null,
-        "coreVersion": "14.370",
+        "coreVersion": "14.371",
         "systemId": "dnd5e",
-        "systemVersion": "6.1.0",
+        "systemVersion": "6.1.2",
         "createdTime": 1726320000000,
         "modifiedTime": 1726320000000,
         "lastModifiedBy": "sovasbagsbuilder",
@@ -99,9 +107,9 @@
   "_stats": {
     "compendiumSource": null,
     "duplicateSource": null,
-    "coreVersion": "14.370",
+    "coreVersion": "14.371",
     "systemId": "dnd5e",
-    "systemVersion": "6.1.0",
+    "systemVersion": "6.1.2",
     "createdTime": 1726320000000,
     "modifiedTime": 1726320000000,
     "lastModifiedBy": "sovasbagsbuilder",

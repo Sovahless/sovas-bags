@@ -341,4 +341,32 @@
     border-color: #facc15 !important;
     color: #16a34a !important;
   }
+
+  /* Hexblade Subclass Automation Cards */
+  .sovahex-inline-icon {
+    width: 18px;
+    height: 18px;
+    border-radius: 3px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    object-fit: cover;
+    vertical-align: middle;
+  }
+
+  .sovahex-btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  .sovahex-btn-group .sovahex-action-btn {
+    flex: 1 1 auto;
+    justify-content: center;
+    padding: 5px 9px;
+  }
+
+  .sovahex-btn-group .sovahex-btn-alt {
+    border-color: var(--sovahp-accent-2, #f472b6);
+    background: rgba(192, 132, 252, 0.16);
+  }
 }

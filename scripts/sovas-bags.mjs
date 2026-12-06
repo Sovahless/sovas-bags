@@ -13,6 +13,18 @@ import {
   rollHasKeptCriticalFailure,
   setFumbleCount
 } from "./fumble-rule.mjs";
+import {
+  attachHexbladeChatListeners,
+  getHexCurseHealAmount,
+  getHexCurseOnActor,
+  registerHexbladeAutomation
+} from "./hexblade.mjs";
+import {
+  attachOathbreakerChatListeners,
+  getPaladinAuraRadius,
+  registerOathbreakerAutomation,
+  syncOathbreakerAuras
+} from "./oathbreaker.mjs";
 
 const MODULE_ID = "sovas-bags";
 
@@ -350,6 +362,8 @@ Hooks.once("init", () => {
   Hooks.on(chatHook, (message, html) => {
     const el = html instanceof HTMLElement ? html : html?.[0];
     attachHocusChatListeners(el);
+    attachHexbladeChatListeners(el);
+    attachOathbreakerChatListeners(el);
     decorateFumbleChatMessage(message, el);
   });
 });
@@ -357,6 +371,8 @@ Hooks.once("init", () => {
 Hooks.once("ready", () => {
   console.log("Sova's Bags | Ready! Subclasses, Species, Hocus Pocus v2.0, and Pouvoir de l'Écho loaded.");
   registerFumbleRule();
+  registerHexbladeAutomation();
+  registerOathbreakerAutomation();
   const mod = game.modules.get(MODULE_ID);
   if (mod) {
     mod.api = {
@@ -367,7 +383,11 @@ Hooks.once("ready", () => {
       setFumbleCount,
       resetSessionFumbles,
       rollHasKeptCriticalFailure,
-      playJojoMenacingAroundToken
+      playJojoMenacingAroundToken,
+      getHexCurseOnActor,
+      getHexCurseHealAmount,
+      getPaladinAuraRadius,
+      syncOathbreakerAuras
     };
   }
 });
