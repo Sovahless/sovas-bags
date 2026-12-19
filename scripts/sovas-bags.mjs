@@ -25,7 +25,12 @@ import {
   registerOathbreakerAutomation,
   syncOathbreakerAuras
 } from "./oathbreaker.mjs";
-import { registerTrickWeaponAutomation } from "./trick-weapons.mjs";
+import {
+  attachTrickWeaponChatListeners,
+  getSermentSaveDC,
+  getSolarCharges,
+  registerTrickWeaponAutomation
+} from "./trick-weapons.mjs";
 
 const MODULE_ID = "sovas-bags";
 
@@ -365,6 +370,7 @@ Hooks.once("init", () => {
     attachHocusChatListeners(el);
     attachHexbladeChatListeners(el);
     attachOathbreakerChatListeners(el);
+    attachTrickWeaponChatListeners(el);
     decorateFumbleChatMessage(message, el);
   });
 });
@@ -389,7 +395,9 @@ Hooks.once("ready", () => {
       getHexCurseOnActor,
       getHexCurseHealAmount,
       getPaladinAuraRadius,
-      syncOathbreakerAuras
+      syncOathbreakerAuras,
+      getSolarCharges,
+      getSermentSaveDC
     };
   }
 });

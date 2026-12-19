@@ -5,8 +5,8 @@
   "img": "modules/sovas-bags/assets/SermentSolaire_Masse.webp",
   "system": {
     "description": {
-      "value": "<p><em>Trick Weapon (Masse d'armes, Fouet), Peu commun</em></p><blockquote><p>« Forgé pour représenter la justice implacable et flexible de Lantyr. »</p></blockquote><p>Arme mécanique de précision ornée d'un emblème de spirale solaire dorée sur son collier de verrouillage. En faisant pivoter son pommeau facetté, le porteur libère ou rétracte l'ancrage magnétique et mécanique de la tête à ailettes, déployant une chaîne interne complexe pour frapper à longue distance.</p><hr><h3>Mécanisme (Trick Weapon — Action Bonus)</h3><ul><li><strong>Pommeau rotatif :</strong> tournez le pommeau pour alterner entre les deux formes par une <strong>Action Bonus</strong>.</li><li><strong>Forme Masse (par défaut) :</strong> arme de mêlée simple (<code>mace</code>), <strong>1d8 dégâts contondants</strong>, portée <strong>1,50 m (5 ft)</strong>, Botte d'arme au choix à chaque attaque : <strong>Sap</strong> (Sape) ou <strong>Push</strong> (Poussée).</li><li><strong>Forme Fouet (transformée) :</strong> arme de mêlée de guerre (<code>whip</code>), <strong>1d8 dégâts contondants</strong>, propriété <strong>Reach / Allonge (3 m / 10 ft)</strong>, Botte d'arme : <strong>Sap</strong> (Sape).</li></ul><p><em>Utilise le moteur de transformation Trick Weapon de Steinhardt's Guide to the Eldritch Hunt (<code>sgeh-monkeydm</code>).</em></p>",
-      "chat": "Le pommeau pivote avec un cliquetis métallique : la justice implacable et flexible de Lantyr."
+      "value": "<p><em>Trick Weapon (Masse d'armes, Fouet), Rare (Harmonisation requise)</em></p><blockquote><p>« Forgé pour représenter la justice implacable et flexible de Lantyr. »</p></blockquote><p>Arme magique mécanique de précision ornée d'une spirale solaire dorée sur son collier de verrouillage. En faisant pivoter son pommeau facetté, le porteur libère ou rétracte l'ancrage magnétique et mécanique de la tête à ailettes, déployant une chaîne interne complexe pour frapper à longue distance.</p><hr><h3>Propriétés Magiques</h3><ul><li><strong>Lame de Lantyr (+1) :</strong> Vous bénéficiez d'un bonus de <strong>+1</strong> aux jets d'attaque et de dégâts avec cette arme magique.</li><li><strong>Ardeur Solaire :</strong> Chaque coup inflige <strong>+1d4 dégâts de feu</strong> et <strong>+1d4 dégâts radiants</strong> en plus des <strong>1d8 contondants</strong>.</li></ul><hr><h3>Mécanisme (Trick Weapon — Action Bonus)</h3><ul><li><strong>Forme Masse (par défaut) :</strong> arme de mêlée simple (<code>mace</code>), <strong>1d8 contondants + 1d4 feu + 1d4 radiant</strong>, portée <strong>1,50 m (5 ft)</strong>, Botte d'arme au choix à chaque attaque : <strong>Sap</strong> (Sape) ou <strong>Push</strong> (Poussée).</li><li><strong>Forme Fouet (transformée) :</strong> arme de mêlée de guerre (<code>whip</code>), <strong>1d8 contondants + 1d4 feu + 1d4 radiant</strong>, propriété <strong>Reach / Allonge (3 m / 10 ft)</strong>, Botte d'arme : <strong>Sap</strong> (Sape).</li></ul><hr><h3>Charges Solaires &amp; Jugement Solaire (3 Charges)</h3><ul><li><strong>Accumulation :</strong> À chaque fois que <em>Serment Solaire</em> touche un ennemi, l'arme gagne <strong>1 Charge Solaire</strong> (maximum <strong>3</strong>). Les charges retombent à <strong>0</strong> après un Repos Court ou Long.</li><li><strong>Jugement Solaire (3 charges) :</strong> Lorsque l'arme atteint 3 charges, après avoir touché un ennemi, vous pouvez les consommer pour déclencher le jugement de Lantyr : la cible effectue un <strong>jet de sauvegarde de Constitution</strong> (<code>DD = 8 + Maîtrise + mod. d'attaque de l'arme</code>). En cas d'échec, elle subit <strong>3d8 dégâts de feu</strong> (0 en cas de réussite).</li><li><strong>Explosion Solaire :</strong> Si ces <strong>3d8 dégâts de feu</strong> réduisent la cible à <strong>0 PV</strong>, elle <strong>explose</strong> violemment ! Chaque autre <strong>ennemi</strong> situé dans un rayon de <strong>3 m (10 ft)</strong> doit réussir un <strong>jet de sauvegarde de Dextérité</strong> (même DD) ou subir <strong>1d8 feu + 1d8 radiant</strong> (moitié en cas de réussite).</li></ul><p><em>Utilise le moteur de transformation Trick Weapon de Steinhardt's Guide to the Eldritch Hunt (<code>sgeh-monkeydm</code>).</em></p>",
+      "chat": "Le pommeau pivote dans un éclat doré : la justice implacable et flexible de Lantyr."
     },
     "source": {
       "custom": "Sova's Bags",
@@ -21,25 +21,27 @@
       "units": "lb"
     },
     "price": {
-      "value": 150,
+      "value": 1500,
       "denomination": "gp"
     },
-    "attunement": "",
+    "attunement": "required",
     "attuned": false,
     "equipped": false,
     "identified": true,
     "unidentified": {
       "name": "Trick Weapon non identifiée",
-      "description": "<p>Une masse d'armes en acier gravée d'une spirale solaire dont le pommeau octogonal semble pouvoir pivoter.</p>"
+      "description": "<p>Une masse d'armes en acier gravée d'une spirale solaire dont le pommeau octogonal dégage une chaleur douce et semble pouvoir pivoter.</p>"
     },
-    "rarity": "uncommon",
+    "rarity": "rare",
     "type": {
       "value": "simpleM",
       "baseItem": "mace"
     },
     "properties": [
+      "mgc",
       "trk"
     ],
+    "magicalBonus": 1,
     "mastery": "sap",
     "damage": {
       "base": {
@@ -82,8 +84,8 @@
       "units": "ft"
     },
     "uses": {
-      "max": "",
-      "spent": 0,
+      "max": "3",
+      "spent": 3,
       "recovery": []
     },
     "identifier": "serment-solaire",
@@ -107,7 +109,7 @@
           "targets": []
         },
         "description": {
-          "chatFlavor": "Forme Masse : 1d8 contondant, Botte Sap ou Push au choix. Forme Fouet : 1d8 contondant, Allonge 3 m (10 ft) & Sap."
+          "chatFlavor": "Arme magique +1 : 1d8 contondant + 1d4 feu + 1d4 radiant. Chaque touche confère +1 Charge Solaire (max 3). Forme Masse : Sap ou Push ; Forme Fouet : Allonge 3 m & Sap."
         },
         "duration": {
           "units": "inst",
@@ -157,7 +159,136 @@
             "bonus": ""
           },
           "includeBase": true,
-          "parts": []
+          "parts": [
+            {
+              "number": 1,
+              "denomination": 4,
+              "bonus": "",
+              "types": [
+                "fire"
+              ],
+              "custom": {
+                "enabled": false,
+                "formula": ""
+              },
+              "scaling": {
+                "mode": "",
+                "number": null,
+                "formula": ""
+              }
+            },
+            {
+              "number": 1,
+              "denomination": 4,
+              "bonus": "",
+              "types": [
+                "radiant"
+              ],
+              "custom": {
+                "enabled": false,
+                "formula": ""
+              },
+              "scaling": {
+                "mode": "",
+                "number": null,
+                "formula": ""
+              }
+            }
+          ]
+        }
+      },
+      "sovaActSavSerm01": {
+        "_id": "sovaActSavSerm01",
+        "type": "save",
+        "name": "Jugement Solaire (3 Charges)",
+        "sort": 50000,
+        "activation": {
+          "type": "special",
+          "value": null,
+          "override": false,
+          "condition": "Après avoir touché un ennemi (consomme 3 Charges Solaires)"
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false
+          },
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "3",
+              "scaling": {
+                "mode": ""
+              }
+            }
+          ]
+        },
+        "description": {
+          "chatFlavor": "JDS Constitution : 3d8 dégâts de feu en cas d'échec (0 si réussi). Si la cible tombe à 0 PV, elle explose (1d8 feu + 1d8 radiant aux ennemis à 3 m / 10 ft, JDS DEX demi-dégâts)."
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "range": {
+          "override": true,
+          "units": "ft",
+          "value": "10",
+          "special": ""
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": ""
+          },
+          "affects": {
+            "choice": false,
+            "count": "1",
+            "type": "creature",
+            "special": ""
+          },
+          "override": false,
+          "prompt": true
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "damage": {
+          "onSave": "none",
+          "parts": [
+            {
+              "number": 3,
+              "denomination": 8,
+              "bonus": "",
+              "types": [
+                "fire"
+              ],
+              "custom": {
+                "enabled": false,
+                "formula": ""
+              },
+              "scaling": {
+                "mode": "",
+                "number": null,
+                "formula": ""
+              }
+            }
+          ]
+        },
+        "save": {
+          "ability": [
+            "con"
+          ],
+          "dc": {
+            "calculation": "str",
+            "formula": ""
+          }
         }
       },
       "sovaActTrkSerm01": {
@@ -255,10 +386,10 @@
                 "units": "lb"
               },
               "price": {
-                "value": 150,
+                "value": 1500,
                 "denomination": "gp"
               },
-              "attunement": "",
+              "attunement": "required",
               "attuned": false,
               "equipped": false,
               "identified": true,
@@ -266,14 +397,16 @@
                 "name": "Trick Weapon non identifiée",
                 "description": ""
               },
-              "rarity": "uncommon",
+              "rarity": "rare",
               "type": {
                 "value": "simpleM",
                 "baseItem": "mace"
               },
               "properties": [
+                "mgc",
                 "trk"
               ],
+              "magicalBonus": 1,
               "mastery": "sap",
               "damage": {
                 "base": {
@@ -316,8 +449,8 @@
                 "units": "ft"
               },
               "uses": {
-                "max": "",
-                "spent": 0,
+                "max": "3",
+                "spent": 3,
                 "recovery": []
               },
               "identifier": "serment-solaire",
@@ -364,10 +497,10 @@
                 "units": "lb"
               },
               "price": {
-                "value": 150,
+                "value": 1500,
                 "denomination": "gp"
               },
-              "attunement": "",
+              "attunement": "required",
               "attuned": false,
               "equipped": false,
               "identified": true,
@@ -375,15 +508,17 @@
                 "name": "Trick Weapon non identifiée",
                 "description": ""
               },
-              "rarity": "uncommon",
+              "rarity": "rare",
               "type": {
                 "value": "martialM",
                 "baseItem": "whip"
               },
               "properties": [
+                "mgc",
                 "rch",
                 "trk"
               ],
+              "magicalBonus": 1,
               "mastery": "sap",
               "damage": {
                 "base": {
@@ -426,8 +561,8 @@
                 "units": "ft"
               },
               "uses": {
-                "max": "",
-                "spent": 0,
+                "max": "3",
+                "spent": 3,
                 "recovery": []
               },
               "identifier": "serment-solaire",

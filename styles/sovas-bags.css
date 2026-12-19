@@ -369,4 +369,36 @@
     border-color: var(--sovahp-accent-2, #f472b6);
     background: rgba(192, 132, 252, 0.16);
   }
+
+  /* Serment Solaire (Trick Weapon & Solar Explosion Cards) */
+  .sova-solar-sub {
+    margin: 5px 0 0 0;
+    font-size: 11px;
+    opacity: 0.8;
+  }
+
+  .sova-solar-explosion-box {
+    margin-top: 7px;
+    padding: 7px 9px;
+    border-radius: 5px;
+    background: rgba(154, 52, 18, 0.36);
+    border: 1.5px solid #f59e0b;
+    box-shadow: 0 0 10px rgba(249, 115, 22, 0.35);
+    color: #fef3c7;
+  }
+
+  .sova-solar-explosion-title {
+    font-weight: 800;
+    font-size: 12.5px;
+    color: #fde047;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .sova-solar-blast-list {
+    margin: 4px 0 0 16px;
+    padding: 0;
+    font-size: 11.5px;
+  }
 }
