@@ -25,6 +25,7 @@ import {
   registerOathbreakerAutomation,
   syncOathbreakerAuras
 } from "./oathbreaker.mjs";
+import { registerTrickWeaponAutomation } from "./trick-weapons.mjs";
 
 const MODULE_ID = "sovas-bags";
 
@@ -373,6 +374,7 @@ Hooks.once("ready", () => {
   registerFumbleRule();
   registerHexbladeAutomation();
   registerOathbreakerAutomation();
+  registerTrickWeaponAutomation();
   const mod = game.modules.get(MODULE_ID);
   if (mod) {
     mod.api = {

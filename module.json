@@ -2,7 +2,7 @@
   "id": "sovas-bags",
   "title": "Sova's Bags",
   "description": "The ultimate collection of custom classes, subclasses, species, items, wild magic tables, and companions for D&D 5e (2024 Rules).",
-  "version": "1.4.12",
+  "version": "1.4.13",
   "socket": true,
   "compatibility": {
     "minimum": "12",
@@ -178,6 +178,11 @@
         "id": "dnd-players-handbook",
         "type": "module",
         "reason": "Provides the Player's Handbook (2024) subclass spells for The Hexblade and Oathbreaker."
+      },
+      {
+        "id": "sgeh-monkeydm",
+        "type": "module",
+        "reason": "Provides Steinhardt's Trick Weapon transformation engine (sgeh-monkeydm-transform) used by Serment Solaire."
       }
     ]
   },
