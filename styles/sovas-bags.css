@@ -181,7 +181,8 @@
   margin-top: 8px;
 }
 
-.sovahp-reroll-btn {
+.sovahp-reroll-btn,
+.sova-card-btn {
   display: inline-flex;
   align-items: center;
   gap: 5px;
@@ -196,7 +197,8 @@
   transition: transform 0.15s ease, background 0.15s ease;
 }
 
-.sovahp-reroll-btn:hover {
+.sovahp-reroll-btn:hover,
+.sova-card-btn:hover {
   background: rgba(255, 255, 255, 0.18);
   transform: scale(1.03);
 }
@@ -359,7 +361,9 @@
     margin-top: 8px;
   }
 
-  .sovahex-btn-group .sovahex-action-btn {
+  .sovahex-btn-group .sovahex-action-btn,
+  .sovahex-btn-group .sovaoath-action-btn,
+  .sovahex-btn-group .sova-solar-btn {
     flex: 1 1 auto;
     justify-content: center;
     padding: 5px 9px;

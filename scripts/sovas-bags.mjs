@@ -324,7 +324,7 @@ async function triggerHocusPocus({ actor = null, token = null } = {}) {
       <div class="sovahp-table-name">${foundry.utils.escapeHTML(chosenTable.name)}</div>
       <div class="sovahp-effect-box">${enrichedEffect}</div>
       <div class="sovahp-actions">
-        <button type="button" class="sovahp-reroll-btn" ${actorAttr} ${tokenAttr}>
+        <button type="button" class="sovahp-reroll-btn" data-sovahp-action="reroll" ${actorAttr} ${tokenAttr}>
           <i class="fa-solid fa-dice"></i> Relancer Hocus Pocus
         </button>
       </div>
@@ -342,11 +342,15 @@ async function triggerHocusPocus({ actor = null, token = null } = {}) {
 
 function attachHocusChatListeners(rootEl) {
   if (!rootEl) return;
-  const buttons = rootEl.querySelectorAll(".sovahp-reroll-btn");
+  const buttons = rootEl.querySelectorAll(
+    '.sovahp-reroll-btn[data-sovahp-action="reroll"], .sovahp-actions > .sovahp-reroll-btn:not(.sova-solar-btn):not(.sovahex-action-btn):not(.sovaoath-action-btn):not([data-hex-action]):not([data-oath-action]):not([data-wielder-uuid])'
+  );
   for (const btn of buttons) {
     if (btn.dataset.sovahpBound) continue;
     btn.dataset.sovahpBound = "1";
-    btn.addEventListener("click", async () => {
+    btn.addEventListener("click", async (ev) => {
+      ev.preventDefault();
+      ev.stopPropagation();
       const actorUuid = btn.dataset.actorUuid;
       const tokenUuid = btn.dataset.tokenUuid;
       const actor = actorUuid ? await fromUuid(actorUuid).catch(() => null) : null;

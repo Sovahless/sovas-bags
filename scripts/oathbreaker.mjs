@@ -619,7 +619,7 @@ export function registerOathbreakerAutomation() {
                   <p>Vous venez de lancer <em>Divine Smite</em> : vous pouvez libérer <strong>Dreadful Aspect</strong> (Émanation 30 ft, JdS Sagesse DD ${getPaladinSpellSaveDC(actor)}) !</p>
                 </div>
                 <div class="sovahex-btn-group">
-                  <button type="button" class="sovahp-reroll-btn sovaoath-action-btn"
+                  <button type="button" class="sova-card-btn sovaoath-action-btn"
                     data-oath-action="chainDreadfulAspect"
                     data-paladin-uuid="${pUuid}">
                     <i class="fa-solid fa-skull-crossbones"></i> Libérer Dreadful Aspect (30 ft)
@@ -737,7 +737,7 @@ export function registerOathbreakerAutomation() {
                   <p><strong>${foundry.utils.escapeHTML(actor.name)}</strong> tombe à 0 PV (${dmgTaken} dégâts subis) : s'il réussit un jet de Constitution <strong>DD ${dc}</strong> (sauf dégâts radiants ou critique), il survit à <strong>1 PV</strong> !</p>
                 </div>
                 <div class="sovahex-btn-group">
-                  <button type="button" class="sovahp-reroll-btn sovaoath-action-btn"
+                  <button type="button" class="sova-card-btn sovaoath-action-btn"
                     data-oath-action="undeadFortitude"
                     data-actor-uuid="${zUuid}"
                     data-save-dc="${dc}">
@@ -799,7 +799,7 @@ export function registerOathbreakerAutomation() {
                   <p><strong>${foundry.utils.escapeHTML(prevActor.name)}</strong> termine son tour et peut retenter son jet de Sagesse (<strong>DD ${dc}</strong>) pour mettre fin à l'état Effrayé :</p>
                 </div>
                 <div class="sovahex-btn-group">
-                  <button type="button" class="sovahp-reroll-btn sovaoath-action-btn"
+                  <button type="button" class="sova-card-btn sovaoath-action-btn"
                     data-oath-action="dreadfulRepeatSave"
                     data-actor-uuid="${foundry.utils.escapeHTML(prevActor.uuid)}"
                     data-effect-id="${foundry.utils.escapeHTML(dreadEff.id)}"

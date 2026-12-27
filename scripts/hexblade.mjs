@@ -363,13 +363,13 @@ async function postCurseSlainCard({ warlock, slainActor, healAmount, hasMasterOf
         <p><strong>${slainName}</strong> est tombé(e). <strong>${warlockName}</strong> peut récupérer ses PV ou transférer la malédiction à une nouvelle cible visible (≤ 30 ft) :</p>
       </div>
       <div class="sovahex-btn-group">
-        <button type="button" class="sovahp-reroll-btn sovahex-action-btn"
+        <button type="button" class="sova-card-btn sovahex-action-btn"
           data-hex-action="masterHeal"
           data-warlock-uuid="${wUuid}"
           data-heal-amount="${healAmount}">
           <i class="fa-solid fa-heart-pulse"></i> Récupérer +${healAmount} PV
         </button>
-        <button type="button" class="sovahp-reroll-btn sovahex-action-btn sovahex-btn-alt"
+        <button type="button" class="sova-card-btn sovahex-action-btn sovahex-btn-alt"
           data-hex-action="masterTransfer"
           data-warlock-uuid="${wUuid}"
           data-remaining-sec="${remainingSec}">
@@ -953,7 +953,7 @@ export function registerHexbladeAutomation() {
               <p><strong>${atkName}</strong> (maudit) touche <strong>${defName}</strong> (jet : <strong>${roll.total}</strong> contre CA <strong>${ac}</strong>).</p>
             </div>
             <div class="sovahex-btn-group">
-              <button type="button" class="sovahp-reroll-btn sovahex-action-btn"
+              <button type="button" class="sova-card-btn sovahex-action-btn"
                 data-hex-action="armorOfHexes"
                 data-warlock-uuid="${wUuid}"
                 data-attacker-name="${atkName}">

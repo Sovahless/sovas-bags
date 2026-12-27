@@ -365,7 +365,7 @@ async function postSolarJudgementPromptCard({ wielder, item, targetTokenDoc }) {
           <p>Consommer les <strong>3 Charges</strong> : <strong>JDS CON DD ${dc}</strong> — <strong>3d8 feu</strong> en cas d'échec. Si la cible meurt, elle <strong>explose</strong> (1d8 feu + 1d8 radiant aux ennemis à 3 m).</p>
         </div>
         <div class="sovahex-btn-group">
-          <button type="button" class="sovahp-reroll-btn sova-solar-btn"
+          <button type="button" class="sova-card-btn sova-solar-btn"
             data-wielder-uuid="${wUuid}"
             data-item-uuid="${iUuid}"
             data-target-token-uuid="${tUuid}">
