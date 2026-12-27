@@ -686,6 +686,52 @@ export function registerOathbreakerAutomation() {
     }
   });
 
+  // Track unclamped incoming damage (plus Radiant / Critical flags) so Undead Fortitude
+  // uses the full damage taken (e.g. 20 -> DC 25) even when the zombie only had 1 HP left.
+  const LAST_DAMAGE_BY_ACTOR = new Map();
+
+  Hooks.on("dnd5e.calculateDamage", (actor, damages, options) => {
+    if (!actor?.uuid || !hasFeature(actor, "undead-fortitude", /undead fortitude|vigueur morte-vivante/i)) return;
+    const wasRadiant = Array.isArray(damages)
+      ? damages.some((d) => String(d?.type || "").toLowerCase() === "radiant" && Number(d?.value) > 0)
+      : false;
+    const wasCritical = Boolean(
+      options?.isCritical ||
+      options?.midi?.isCritical ||
+      options?.originatingMessage?.rolls?.some?.((r) => r?.isCritical)
+    );
+    const amount = Math.floor(Number(damages?.amount ?? 0));
+    if (amount > 0 || wasRadiant || wasCritical) {
+      LAST_DAMAGE_BY_ACTOR.set(actor.uuid, { amount, wasRadiant, wasCritical, ts: Date.now() });
+    }
+  });
+
+  Hooks.on("dnd5e.preApplyDamage", (actor, amount, updates, options) => {
+    if (!actor?.uuid || !hasFeature(actor, "undead-fortitude", /undead fortitude|vigueur morte-vivante/i)) return;
+    const numAmount = Math.floor(Number(amount ?? 0));
+    if (numAmount <= 0) return;
+
+    const prev = LAST_DAMAGE_BY_ACTOR.get(actor.uuid);
+    const recent = prev && Date.now() - prev.ts <= 1500 ? prev : null;
+    const wasRadiant = Boolean(recent?.wasRadiant);
+    const wasCritical = Boolean(
+      recent?.wasCritical ||
+      options?.isCritical ||
+      options?.midi?.isCritical ||
+      options?.originatingMessage?.rolls?.some?.((r) => r?.isCritical)
+    );
+    const payload = { amount: numAmount, wasRadiant, wasCritical, ts: Date.now() };
+    LAST_DAMAGE_BY_ACTOR.set(actor.uuid, payload);
+
+    // Attach to the HP update payload when dropping to 0 HP so the GM client always receives
+    // the exact unclamped damage even if a player applied damage on their own client.
+    const prevHp = Number(actor.system?.attributes?.hp?.value ?? 0);
+    const nextHp = Number(foundry.utils.getProperty(updates, "system.attributes.hp.value") ?? prevHp);
+    if (prevHp > 0 && nextHp <= 0 && updates && typeof updates === "object") {
+      updates[`flags.${MODULE_ID}.lastFatalDamage`] = payload;
+    }
+  });
+
   Hooks.on("preUpdateActor", (actor, changes, options) => {
     if (foundry.utils.hasProperty(changes, "system.attributes.hp.value")) {
       options._sovaOathPrevHp = Number(actor.system?.attributes?.hp?.value ?? 0);
@@ -716,13 +762,30 @@ export function registerOathbreakerAutomation() {
       const prevHp = Number(options?._sovaOathPrevHp ?? 0);
       const newHp = Number(actor.system?.attributes?.hp?.value ?? 0);
       if (prevHp > 0 && newHp <= 0 && hasFeature(actor, "undead-fortitude", /undead fortitude|vigueur morte-vivante/i)) {
+        const cached = LAST_DAMAGE_BY_ACTOR.get(actor.uuid);
+        LAST_DAMAGE_BY_ACTOR.delete(actor.uuid);
+        const recentCache = cached && Date.now() - cached.ts <= 3000 ? cached : null;
+        const flagDmg = foundry.utils.getProperty(changes, `flags.${MODULE_ID}.lastFatalDamage`) ?? null;
+        const damageInfo = flagDmg || recentCache;
+
         const dnd5eDmg = options?.dnd5e?.damage;
-        const wasRadiant = Array.isArray(dnd5eDmg?.damages)
-          ? dnd5eDmg.damages.some((d) => d?.type === "radiant" && Number(d?.value) > 0)
-          : false;
-        const wasCritical = Boolean(options?.dnd5e?.isCritical);
+        const wasRadiant = Boolean(
+          damageInfo?.wasRadiant ||
+          (Array.isArray(dnd5eDmg?.damages) && dnd5eDmg.damages.some((d) => String(d?.type || "").toLowerCase() === "radiant" && Number(d?.value) > 0))
+        );
+        const wasCritical = Boolean(
+          damageInfo?.wasCritical ||
+          options?.dnd5e?.isCritical ||
+          options?.midi?.isCritical
+        );
         if (!wasRadiant && !wasCritical) {
-          const dmgTaken = Math.max(1, prevHp - newHp);
+          const unclampedDmg = Number(
+            damageInfo?.amount ||
+            options?.midi?.damageTotal ||
+            options?.dnd5e?.damage?.amount ||
+            0
+          );
+          const dmgTaken = Math.max(1, Math.floor(unclampedDmg > 0 ? unclampedDmg : (prevHp - newHp)));
           const dc = 5 + dmgTaken;
           const zUuid = foundry.utils.escapeHTML(actor.uuid);
           await ChatMessage.create({
