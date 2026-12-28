@@ -31,6 +31,15 @@ import {
   getSolarCharges,
   registerTrickWeaponAutomation
 } from "./trick-weapons.mjs";
+import {
+  getGmPlayerActorIds,
+  getGmPlayerActors,
+  isGmPlayerActor,
+  openGmPlayerActorsConfig,
+  registerGmPlayerActorsRuntime,
+  registerGmPlayerActorsSettings,
+  setGmPlayerActorIds
+} from "./gm-player-actors.mjs";
 
 const MODULE_ID = "sovas-bags";
 
@@ -368,6 +377,7 @@ function attachHocusChatListeners(rootEl) {
 Hooks.once("init", () => {
   console.log("Sova's Bags | Initializing Sova's Bags module for D&D 5e 2024 (v6.1.0+)...");
   registerFumbleSettings();
+  registerGmPlayerActorsSettings();
   const chatHook = (game?.release?.generation >= 13) ? "renderChatMessageHTML" : "renderChatMessage";
   Hooks.on(chatHook, (message, html) => {
     const el = html instanceof HTMLElement ? html : html?.[0];
@@ -379,8 +389,13 @@ Hooks.once("init", () => {
   });
 });
 
+Hooks.once("setup", () => {
+  registerGmPlayerActorsRuntime();
+});
+
 Hooks.once("ready", () => {
   console.log("Sova's Bags | Ready! Subclasses, Species, Hocus Pocus v2.0, and Pouvoir de l'Écho loaded.");
+  registerGmPlayerActorsRuntime();
   registerFumbleRule();
   registerHexbladeAutomation();
   registerOathbreakerAutomation();
@@ -401,7 +416,12 @@ Hooks.once("ready", () => {
       getPaladinAuraRadius,
       syncOathbreakerAuras,
       getSolarCharges,
-      getSermentSaveDC
+      getSermentSaveDC,
+      getGmPlayerActorIds,
+      getGmPlayerActors,
+      isGmPlayerActor,
+      setGmPlayerActorIds,
+      openGmPlayerActorsConfig
     };
   }
 });

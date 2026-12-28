@@ -43,6 +43,26 @@
       "ChatPrimed": "Next kept 1 = Critical Success!",
       "ChatCritOverrideTitle": "3RD CRITICAL FAILURE → CRITICAL SUCCESS!",
       "ChatCritOverrideDesc": "Fortune flips for {actor}: this 3rd critical failure counts as a Critical Success (counter reset to 0/3)."
+    },
+    "GmPlayerActors": {
+      "SettingName": "GM Player Characters",
+      "SettingHint": "List of Actor IDs flagged as GM-played player characters.",
+      "MenuName": "GM Player Characters (Count as PCs)",
+      "MenuButton": "Configure GM Characters",
+      "MenuHint": "Mark one or more actors as the GM's own player characters so other modules (loot, rewards, HUDs, combat…) treat them as player-owned PCs (hasPlayerOwner = true).",
+      "MenuTitle": "Sova's Bags — GM Player Characters",
+      "MenuDesc": "Check the actors played by the GM: they will be recognized as player-owned characters (hasPlayerOwner = true, non-NPC combatant) by Foundry and other modules.",
+      "SearchPlaceholder": "Search actors…",
+      "ClearAll": "Clear All",
+      "CharactersSection": "Characters ({count})",
+      "OtherActorsSection": "Other Actors / NPCs ({count})",
+      "NoCharacters": "No character actors found in this world.",
+      "AlreadyPlayerOwned": "Player Owned",
+      "GmPcBadge": "GM PC",
+      "SyncUserCharLabel": "Also assign the 1st checked actor as the GM's primary character (user.character)",
+      "Save": "Save",
+      "SavedNotification": "Sova's Bags: saved {count} GM player character(s).",
+      "GmOnly": "Only the GM can configure GM player characters."
     }
   }
 }

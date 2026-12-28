@@ -43,6 +43,26 @@
       "ChatPrimed": "Prochain 1 naturel = Succès Critique !",
       "ChatCritOverrideTitle": "3e ÉCHEC CRITIQUE → SUCCÈS CRITIQUE !",
       "ChatCritOverrideDesc": "La roue tourne pour {actor} : ce 3e échec critique compte comme un Succès Critique (compteur réinitialisé à 0/3)."
+    },
+    "GmPlayerActors": {
+      "SettingName": "Personnages joueurs du MJ",
+      "SettingHint": "Liste des IDs d'acteurs marqués comme personnages joueurs du MJ.",
+      "MenuName": "Personnages du MJ (détectés comme PJ)",
+      "MenuButton": "Choisir les personnages du MJ",
+      "MenuHint": "Marque un ou plusieurs acteurs comme personnages joueurs du MJ afin que les autres modules (loot, récompenses, HUD, combat…) les prennent en compte comme des PJ (hasPlayerOwner = true).",
+      "MenuTitle": "Sova's Bags — Personnages du MJ",
+      "MenuDesc": "Cochez les personnages joués par le MJ : ils seront reconnus comme des personnages joueurs (hasPlayerOwner = true, combatant non-PNJ) par Foundry et les autres modules.",
+      "SearchPlaceholder": "Rechercher un acteur…",
+      "ClearAll": "Tout décocher",
+      "CharactersSection": "Personnages ({count})",
+      "OtherActorsSection": "Autres acteurs / PNJ ({count})",
+      "NoCharacters": "Aucun acteur de type personnage trouvé dans ce monde.",
+      "AlreadyPlayerOwned": "Déjà PJ",
+      "GmPcBadge": "PJ du MJ",
+      "SyncUserCharLabel": "Définir aussi le 1er acteur coché comme personnage principal du MJ (user.character)",
+      "Save": "Enregistrer",
+      "SavedNotification": "Sova's Bags : {count} personnage(s) du MJ enregistré(s) comme PJ.",
+      "GmOnly": "Seul le MJ peut modifier la liste des personnages du MJ."
     }
   }
 }
