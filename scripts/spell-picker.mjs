@@ -206,7 +206,7 @@ export function getCasterClasses(actor) {
     if (!progression || progression === "none") continue;
 
     const rules = cls.system?.source?.rules || sub?.system?.source?.rules || "2024";
-    const is2024 = rules !== "2014" && classId !== "spellblade";
+    const is2024 = rules !== "2014";
     const maxSpellLevel = computeMaxSpellLevel(progression, classLevel, is2024);
 
     // Third-casters like Eldritch Knight / Arcane Trickster use the Wizard spell list
@@ -226,28 +226,33 @@ export function getCasterClasses(actor) {
     });
   }
 
+  // If the character has a single caster class, never report a maxSpellLevel lower than
+  // the actual spell slots present on the sheet (e.g. 2024 half-casters / KCLL Spellblade Lv. 1).
+  const spellsObj = actor.system?.spells ?? {};
+  let highestSlot = 0;
+  for (let lvl = 1; lvl <= 9; lvl++) {
+    if (Number(spellsObj[`spell${lvl}`]?.max ?? 0) > 0) highestSlot = lvl;
+  }
+  if (Number(spellsObj.pact?.max ?? 0) > 0) {
+    highestSlot = Math.max(highestSlot, Number(spellsObj.pact?.level ?? 1));
+  }
+
+  if (result.length === 1 && highestSlot > result[0].maxSpellLevel) {
+    result[0].maxSpellLevel = highestSlot;
+  }
+
   // Fallback: character has spell slots (e.g. from custom feat/background) even without a standard caster class
-  if (!result.length) {
-    const spellsObj = actor.system?.spells ?? {};
-    let highestSlot = 0;
-    for (let lvl = 1; lvl <= 9; lvl++) {
-      if (Number(spellsObj[`spell${lvl}`]?.max ?? 0) > 0) highestSlot = lvl;
-    }
-    if (Number(spellsObj.pact?.max ?? 0) > 0) {
-      highestSlot = Math.max(highestSlot, Number(spellsObj.pact?.level ?? 1));
-    }
-    if (highestSlot > 0) {
-      result.push({
-        identifier: "all",
-        name: t("SOVAS_BAGS.SpellPicker.GenericCaster"),
-        level: Number(actor.system?.details?.level ?? 1),
-        progression: "custom",
-        maxSpellLevel: highestSlot,
-        spellListId: "",
-        subclassId: null,
-        subclassName: null
-      });
-    }
+  if (!result.length && highestSlot > 0) {
+    result.push({
+      identifier: "all",
+      name: t("SOVAS_BAGS.SpellPicker.GenericCaster"),
+      level: Number(actor.system?.details?.level ?? 1),
+      progression: "custom",
+      maxSpellLevel: highestSlot,
+      spellListId: "",
+      subclassId: null,
+      subclassName: null
+    });
   }
 
   return result;
