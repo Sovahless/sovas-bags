@@ -195,32 +195,41 @@ export class GmPlayerActorsConfig extends BaseApp {
   async _renderHTML() {
     refreshCache();
     const selected = new Set(cachedGmActorIds);
-    const syncChar = Boolean(game.settings.get(MODULE_ID, SYNC_USER_CHAR_KEY));
+    const currentMainId = game.user?.character?.id ?? null;
     const actors = Array.from(game.actors ?? []).sort((a, b) => (a.name || "").localeCompare(b.name || ""));
 
     const characters = actors.filter((a) => a.type === "character");
     const others = actors.filter((a) => a.type !== "character");
 
     const buildRow = (actor) => {
-      const checked = selected.has(actor.id) ? "checked" : "";
+      const isSelected = selected.has(actor.id);
+      const checked = isSelected ? "checked" : "";
+      const isMain = isSelected && currentMainId === actor.id;
       const nonGmOwners = Array.from(game.users ?? []).filter(
         (u) => !u.isGM && actor.testUserPermission?.(u, "OWNER")
       );
       const badgeHtml = nonGmOwners.length
         ? `<span class="sova-gma-badge is-player">${foundry.utils.escapeHTML(t("SOVAS_BAGS.GmPlayerActors.AlreadyPlayerOwned"))}</span>`
-        : checked
-          ? `<span class="sova-gma-badge is-gm-pc">${foundry.utils.escapeHTML(t("SOVAS_BAGS.GmPlayerActors.GmPcBadge"))}</span>`
-          : "";
+        : "";
       const img = foundry.utils.escapeHTML(actor.img || "icons/svg/mystery-man.svg");
       const name = foundry.utils.escapeHTML(actor.name || actor.id);
+      const idEsc = foundry.utils.escapeHTML(actor.id);
       const typeLabel = foundry.utils.escapeHTML(actor.type || "");
+      const mainTip = foundry.utils.escapeHTML(t("SOVAS_BAGS.GmPlayerActors.MainPcHint"));
       return `
-        <label class="sova-gma-row" data-search="${name.toLowerCase()} ${typeLabel.toLowerCase()}">
-          <input type="checkbox" name="actorIds" value="${foundry.utils.escapeHTML(actor.id)}" ${checked} />
-          <img class="sova-gma-avatar" src="${img}" alt="" />
-          <span class="sova-gma-name">${name}</span>
-          ${badgeHtml}
-        </label>
+        <div class="sova-gma-row" data-search="${name.toLowerCase()} ${typeLabel.toLowerCase()}">
+          <label class="sova-gma-actor-toggle">
+            <input type="checkbox" name="actorIds" value="${idEsc}" ${checked} />
+            <img class="sova-gma-avatar" src="${img}" alt="" />
+            <span class="sova-gma-name">${name}</span>
+            ${badgeHtml}
+          </label>
+          <label class="sova-gma-main-toggle ${isSelected ? "" : "is-hidden"} ${isMain ? "is-active" : ""}" title="${mainTip}">
+            <input type="checkbox" name="mainActorId" value="${idEsc}" ${isMain ? "checked" : ""} />
+            <i class="fa-solid fa-crown" inert></i>
+            <span>${foundry.utils.escapeHTML(t("SOVAS_BAGS.GmPlayerActors.MainPcLabel"))}</span>
+          </label>
+        </div>
       `;
     };
 
@@ -252,10 +261,6 @@ export class GmPlayerActorsConfig extends BaseApp {
         <div class="sova-gma-list">${charRows}</div>
         ${otherSection}
       </div>
-      <label class="sova-gma-sync-opt">
-        <input type="checkbox" name="syncUserCharacter" ${syncChar ? "checked" : ""} />
-        <span>${foundry.utils.escapeHTML(t("SOVAS_BAGS.GmPlayerActors.SyncUserCharLabel"))}</span>
-      </label>
       <footer class="sova-gma-footer">
         <button type="submit" class="sova-gma-save-btn">
           <i class="fa-solid fa-floppy-disk"></i> ${foundry.utils.escapeHTML(t("SOVAS_BAGS.GmPlayerActors.Save"))}
@@ -272,10 +277,43 @@ export class GmPlayerActorsConfig extends BaseApp {
       });
     });
 
+    // Show/hide per-actor "Main PC" checkbox when selecting/deselecting an actor
+    wrapper.querySelectorAll('input[name="actorIds"]').forEach((actorCb) => {
+      actorCb.addEventListener("change", () => {
+        const row = actorCb.closest(".sova-gma-row");
+        const mainToggle = row?.querySelector(".sova-gma-main-toggle");
+        const mainCb = mainToggle?.querySelector('input[name="mainActorId"]');
+        if (!mainToggle || !mainCb) return;
+        mainToggle.classList.toggle("is-hidden", !actorCb.checked);
+        if (!actorCb.checked) {
+          mainCb.checked = false;
+          mainToggle.classList.remove("is-active");
+        }
+      });
+    });
+
+    // Enforce single Main PC selection (checking one unchecks any other, unchecking clears Main PC)
+    wrapper.querySelectorAll('input[name="mainActorId"]').forEach((mainCb) => {
+      mainCb.addEventListener("change", () => {
+        wrapper.querySelectorAll('input[name="mainActorId"]').forEach((other) => {
+          if (other !== mainCb && mainCb.checked) {
+            other.checked = false;
+          }
+          other.closest(".sova-gma-main-toggle")?.classList.toggle("is-active", other.checked);
+        });
+      });
+    });
+
     const clearBtn = wrapper.querySelector(".sova-gma-clear-btn");
     clearBtn?.addEventListener("click", () => {
       wrapper.querySelectorAll('input[name="actorIds"]').forEach((cb) => {
         cb.checked = false;
+      });
+      wrapper.querySelectorAll('input[name="mainActorId"]').forEach((cb) => {
+        cb.checked = false;
+        const toggle = cb.closest(".sova-gma-main-toggle");
+        toggle?.classList.add("is-hidden");
+        toggle?.classList.remove("is-active");
       });
     });
 
@@ -288,15 +326,15 @@ export class GmPlayerActorsConfig extends BaseApp {
 
   static async #onSubmit(_event, form) {
     const checkedIds = Array.from(form.querySelectorAll('input[name="actorIds"]:checked')).map((el) => el.value);
-    const syncChar = Boolean(form.querySelector('input[name="syncUserCharacter"]')?.checked);
+    const checkedSet = new Set(checkedIds);
+    const rawMain = form.querySelector('input[name="mainActorId"]:checked')?.value || null;
+    const targetMainId = rawMain && checkedSet.has(rawMain) ? rawMain : null;
 
-    await game.settings.set(MODULE_ID, SYNC_USER_CHAR_KEY, syncChar);
     await setGmPlayerActorIds(checkedIds);
 
-    if (syncChar && game.user?.isGM) {
-      const targetCharId = checkedIds[0] || null;
-      if ((game.user.character?.id ?? null) !== targetCharId) {
-        await game.user.update({ character: targetCharId }).catch(() => {});
+    if (game.user?.isGM) {
+      if ((game.user.character?.id ?? null) !== targetMainId) {
+        await game.user.update({ character: targetMainId }).catch(() => {});
       }
     }
 

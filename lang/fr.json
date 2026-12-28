@@ -59,6 +59,8 @@
       "NoCharacters": "Aucun acteur de type personnage trouvé dans ce monde.",
       "AlreadyPlayerOwned": "Déjà PJ",
       "GmPcBadge": "PJ du MJ",
+      "MainPcLabel": "Main PC",
+      "MainPcHint": "Définir ce personnage comme le personnage principal du MJ (user.character)",
       "SyncUserCharLabel": "Définir aussi le 1er acteur coché comme personnage principal du MJ (user.character)",
       "Save": "Enregistrer",
       "SavedNotification": "Sova's Bags : {count} personnage(s) du MJ enregistré(s) comme PJ.",

@@ -463,15 +463,54 @@
   .sova-gma-row {
     display: flex;
     align-items: center;
+    justify-content: space-between;
     gap: 8px;
     padding: 4px 7px;
     border-radius: 5px;
-    cursor: pointer;
     transition: background 0.12s ease;
   }
 
   .sova-gma-row:hover {
     background: rgba(255, 255, 255, 0.08);
+  }
+
+  .sova-gma-actor-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1 1 auto;
+    min-width: 0;
+    cursor: pointer;
+  }
+
+  .sova-gma-main-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    flex: 0 0 auto;
+    padding: 2px 7px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.06);
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.12s ease, border-color 0.12s ease;
+  }
+
+  .sova-gma-main-toggle input {
+    margin: 0;
+  }
+
+  .sova-gma-main-toggle.is-active {
+    background: rgba(250, 204, 21, 0.22);
+    border-color: rgba(250, 204, 21, 0.7);
+    color: #fde047;
+  }
+
+  .sova-gma-main-toggle.is-hidden {
+    display: none;
   }
 
   .sova-gma-avatar {

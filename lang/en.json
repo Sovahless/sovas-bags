@@ -59,6 +59,8 @@
       "NoCharacters": "No character actors found in this world.",
       "AlreadyPlayerOwned": "Player Owned",
       "GmPcBadge": "GM PC",
+      "MainPcLabel": "Main PC",
+      "MainPcHint": "Set this actor as the GM's primary character (user.character)",
       "SyncUserCharLabel": "Also assign the 1st checked actor as the GM's primary character (user.character)",
       "Save": "Save",
       "SavedNotification": "Sova's Bags: saved {count} GM player character(s).",
