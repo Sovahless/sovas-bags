@@ -90,7 +90,13 @@
       "InspectHint": "Cliquer pour ouvrir la fiche du sort",
       "NoPermission": "Vous n'avez pas la permission de modifier les sorts de ce personnage.",
       "SpellNotFound": "Impossible de charger ce sort depuis le compendium.",
-      "NoActor": "Sélectionnez un personnage pour ouvrir le sélecteur de sorts."
+      "NoActor": "Sélectionnez un personnage pour ouvrir le sélecteur de sorts.",
+      "CustomClassPrompt": "Classe custom détectée ({cls}) — Choisissez dans quelle(s) liste(s) de sorts vous pouvez piocher :",
+      "CustomListsTitle": "Listes de sorts actives pour {cls} (cochez une ou plusieurs listes) :",
+      "CustomListsButton": "Listes…",
+      "CustomListsButtonActive": "Listes ({count})",
+      "CustomListsButtonHint": "Choisir manuellement dans quelle(s) liste(s) de sorts de classe piocher",
+      "ResetLists": "Auto"
     }
   }
 }

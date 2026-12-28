@@ -90,7 +90,13 @@
       "InspectHint": "Click to inspect spell sheet",
       "NoPermission": "You do not have permission to edit spells on this character.",
       "SpellNotFound": "Could not load this spell from the compendium.",
-      "NoActor": "Select a character to open the Spell Picker."
+      "NoActor": "Select a character to open the Spell Picker.",
+      "CustomClassPrompt": "Custom class detected ({cls}) — Choose which class spell list(s) you can pick from:",
+      "CustomListsTitle": "Active spell lists for {cls} (check one or more lists):",
+      "CustomListsButton": "Lists…",
+      "CustomListsButtonActive": "Lists ({count})",
+      "CustomListsButtonHint": "Manually choose which class spell list(s) to draw from",
+      "ResetLists": "Auto"
     }
   }
 }

@@ -595,6 +595,93 @@
     flex-wrap: wrap;
   }
 
+  .sova-sp-header-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .sova-sp-lists-btn {
+    height: 24px;
+    padding: 0 8px;
+    border-radius: 5px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.06);
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .sova-sp-lists-btn.is-active {
+    border-color: rgba(192, 132, 252, 0.7);
+    background: rgba(192, 132, 252, 0.22);
+  }
+
+  .sova-sp-custom-drawer {
+    padding: 8px 10px;
+    border-radius: 6px;
+    background: rgba(192, 132, 252, 0.09);
+    border: 1px solid rgba(192, 132, 252, 0.35);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .sova-sp-custom-drawer.is-prompt {
+    background: rgba(250, 204, 21, 0.12);
+    border-color: rgba(250, 204, 21, 0.55);
+  }
+
+  .sova-sp-custom-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .sova-sp-reset-lists-btn {
+    height: 22px;
+    padding: 0 8px;
+    font-size: 11px;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+
+  .sova-sp-custom-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .sova-sp-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.06);
+    font-size: 11.5px;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .sova-sp-chip input {
+    margin: 0;
+  }
+
+  .sova-sp-chip.is-selected {
+    border-color: rgba(192, 132, 252, 0.8);
+    background: rgba(192, 132, 252, 0.26);
+    font-weight: 700;
+  }
+
   .sova-sp-class-pill {
     display: inline-flex;
     align-items: center;

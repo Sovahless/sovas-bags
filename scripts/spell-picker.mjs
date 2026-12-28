@@ -254,37 +254,100 @@ export function getCasterClasses(actor) {
 }
 
 /**
- * Retrieve the set of allowed spell identifiers & UUIDs for a given class/subclass
- * from dnd5e v6's official SpellListRegistry.
+ * Collect all available class spell list choices (from dnd5e registry + supplemental lists).
+ * @returns {Array<{ id: string, label: string }>}
  */
-function getClassSpellMatcher(spellListId, subclassId = null) {
-  const identifiers = new Set();
-  const uuids = new Set();
+export function getAvailableSpellLists() {
+  const byId = new Map();
   const registry = globalThis.dnd5e?.registry?.spellLists;
 
-  if (registry && typeof registry.forType === "function") {
-    const mergeList = (list) => {
-      if (!list) return;
-      if (list.identifiers) {
-        for (const id of list.identifiers) identifiers.add(String(id).toLowerCase());
+  if (registry?.options && Array.isArray(registry.options)) {
+    for (const opt of registry.options) {
+      const [type, id] = String(opt?.value || "").split(":");
+      if (type !== "class" || !id) continue;
+      const list = registry.forType?.("class", id);
+      if (list?.identifiers?.size || list?.uuids?.size) {
+        byId.set(id.toLowerCase(), opt.label || id);
       }
-      if (list.uuids) {
-        for (const u of list.uuids) uuids.add(String(u));
-      }
-    };
-
-    if (spellListId) {
-      mergeList(registry.forType("class", spellListId));
-    }
-    if (subclassId) {
-      mergeList(registry.forType("subclass", subclassId));
     }
   }
 
-  // Merge supplemental spell lists (Arcana Unleashed & Book of Many Things)
-  const extra = SUPPLEMENTAL_CLASS_SPELLS[String(spellListId || "").toLowerCase()];
-  if (Array.isArray(extra)) {
-    for (const id of extra) identifiers.add(id);
+  const prettyLabels = {
+    artificer: "Artificer",
+    bard: "Bard",
+    cleric: "Cleric",
+    druid: "Druid",
+    paladin: "Paladin",
+    ranger: "Ranger",
+    sorcerer: "Sorcerer",
+    warlock: "Warlock",
+    wizard: "Wizard",
+    spellblade: "Spellblade"
+  };
+
+  for (const id of Object.keys(SUPPLEMENTAL_CLASS_SPELLS)) {
+    if (!byId.has(id)) {
+      byId.set(id, prettyLabels[id] || id.charAt(0).toUpperCase() + id.slice(1));
+    }
+  }
+
+  return Array.from(byId.entries())
+    .map(([id, label]) => ({ id, label }))
+    .sort((a, b) => a.label.localeCompare(b.label));
+}
+
+function getSavedCustomSpellLists(actor, classIdentifier) {
+  const raw = actor?.getFlag?.(MODULE_ID, "customSpellLists")?.[classIdentifier];
+  if (!Array.isArray(raw)) return [];
+  return raw.filter((id) => typeof id === "string" && id.length > 0);
+}
+
+async function saveCustomSpellLists(actor, classIdentifier, listIds) {
+  if (!actor || !classIdentifier || (!actor.isOwner && !game.user?.isGM)) return;
+  const current = foundry.utils.deepClone(actor.getFlag(MODULE_ID, "customSpellLists") || {});
+  if (listIds.length) {
+    current[classIdentifier] = listIds;
+  } else {
+    delete current[classIdentifier];
+  }
+  await actor.setFlag(MODULE_ID, "customSpellLists", current);
+}
+
+/**
+ * Retrieve the set of allowed spell identifiers & UUIDs for one or more class spell lists
+ * (+ optional subclass list) from dnd5e v6's official SpellListRegistry & supplemental lists.
+ */
+function getClassSpellMatcher(spellListIds, subclassId = null) {
+  const identifiers = new Set();
+  const uuids = new Set();
+  const registry = globalThis.dnd5e?.registry?.spellLists;
+  const idArray = Array.isArray(spellListIds)
+    ? spellListIds.filter(Boolean)
+    : spellListIds ? [spellListIds] : [];
+
+  const mergeList = (list) => {
+    if (!list) return;
+    if (list.identifiers) {
+      for (const id of list.identifiers) identifiers.add(String(id).toLowerCase());
+    }
+    if (list.uuids) {
+      for (const u of list.uuids) uuids.add(String(u));
+    }
+  };
+
+  for (const listId of idArray) {
+    const key = String(listId).toLowerCase();
+    if (registry && typeof registry.forType === "function") {
+      mergeList(registry.forType("class", key));
+    }
+    const extra = SUPPLEMENTAL_CLASS_SPELLS[key];
+    if (Array.isArray(extra)) {
+      for (const id of extra) identifiers.add(id);
+    }
+  }
+
+  if (subclassId && registry && typeof registry.forType === "function") {
+    mergeList(registry.forType("subclass", subclassId));
   }
 
   return {
@@ -429,10 +492,12 @@ export class SovaSpellPickerApp extends BaseApp {
       onlyClassList: true,
       onlyAllowedLevel: true,
       deduplicate: true,
+      showCustomListPicker: false,
       loading: true
     };
     this._spells = [];
     this._packs = [];
+    this._availableLists = [];
   }
 
   static DEFAULT_OPTIONS = {
@@ -471,6 +536,7 @@ export class SovaSpellPickerApp extends BaseApp {
       const { spells, packs } = await loadAllCompendiumSpells(false);
       this._spells = spells;
       this._packs = packs;
+      this._availableLists = getAvailableSpellLists();
       this.state.loading = false;
     }
 
@@ -484,9 +550,22 @@ export class SovaSpellPickerApp extends BaseApp {
     content.replaceChildren(result);
   }
 
+  _getEffectiveListIds() {
+    const cls = this.activeClass;
+    const saved = getSavedCustomSpellLists(this.actor, cls.identifier);
+    if (saved.length) return { ids: saved, isCustomOverride: true, hasNativeList: getClassSpellMatcher(cls.spellListId, cls.subclassId).hasList };
+    const nativeMatcher = getClassSpellMatcher(cls.spellListId, cls.subclassId);
+    return {
+      ids: cls.spellListId ? [cls.spellListId] : [],
+      isCustomOverride: false,
+      hasNativeList: nativeMatcher.hasList
+    };
+  }
+
   _getFilteredSpells() {
     const cls = this.activeClass;
-    const matcher = getClassSpellMatcher(cls.spellListId, cls.subclassId);
+    const { ids, isCustomOverride, hasNativeList } = this._getEffectiveListIds();
+    const matcher = getClassSpellMatcher(ids, isCustomOverride ? null : cls.subclassId);
     const enforceClass = this.state.onlyClassList && matcher.hasList;
     const q = this.state.search.trim().toLowerCase();
 
@@ -514,13 +593,15 @@ export class SovaSpellPickerApp extends BaseApp {
       });
     }
 
-    return { list, hasClassRegistry: matcher.hasList };
+    return { list, hasClassRegistry: matcher.hasList, isCustomOverride, hasNativeList, selectedListIds: ids };
   }
 
   _populateWrapper(wrapper) {
     const cls = this.activeClass;
     const owned = getOwnedSpellMap(this.actor);
-    const { list, hasClassRegistry } = this._getFilteredSpells();
+    const { list, hasClassRegistry, isCustomOverride, hasNativeList, selectedListIds } = this._getFilteredSpells();
+    const autoPromptCustom = !hasNativeList && !isCustomOverride;
+    const showListDrawer = this.state.showCustomListPicker || autoPromptCustom;
 
     const classSelectorHtml = this.casterClasses.length > 1
       ? `
@@ -557,13 +638,50 @@ export class SovaSpellPickerApp extends BaseApp {
       `).join("")}
     `;
 
-    const noRegistryNotice = (!hasClassRegistry && cls.spellListId)
-      ? `<div class="sova-sp-notice">${foundry.utils.escapeHTML(t("SOVAS_BAGS.SpellPicker.NoClassListFallback", { cls: cls.name }))}</div>`
+    const activeSet = new Set(isCustomOverride ? selectedListIds : []);
+    const customListDrawerHtml = showListDrawer
+      ? `
+        <div class="sova-sp-custom-drawer ${autoPromptCustom ? "is-prompt" : ""}">
+          <div class="sova-sp-custom-header">
+            <span>
+              <i class="fa-solid fa-list-check" inert></i>
+              ${foundry.utils.escapeHTML(
+                autoPromptCustom
+                  ? t("SOVAS_BAGS.SpellPicker.CustomClassPrompt", { cls: cls.name })
+                  : t("SOVAS_BAGS.SpellPicker.CustomListsTitle", { cls: cls.name })
+              )}
+            </span>
+            ${isCustomOverride
+              ? `<button type="button" class="sova-sp-reset-lists-btn">${foundry.utils.escapeHTML(t("SOVAS_BAGS.SpellPicker.ResetLists"))}</button>`
+              : ""}
+          </div>
+          <div class="sova-sp-custom-chips">
+            ${this._availableLists.map((opt) => {
+              const checked = activeSet.has(opt.id) ? "checked" : "";
+              return `
+                <label class="sova-sp-chip ${checked ? "is-selected" : ""}">
+                  <input type="checkbox" name="customSpellList" value="${foundry.utils.escapeHTML(opt.id)}" ${checked} />
+                  <span>${foundry.utils.escapeHTML(opt.label)}</span>
+                </label>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `
       : "";
+
+    const customListBtnLabel = isCustomOverride
+      ? t("SOVAS_BAGS.SpellPicker.CustomListsButtonActive", { count: selectedListIds.length })
+      : t("SOVAS_BAGS.SpellPicker.CustomListsButton");
 
     wrapper.innerHTML = `
       <div class="sova-sp-header">
-        ${classSelectorHtml}
+        <div class="sova-sp-header-left">
+          ${classSelectorHtml}
+          <button type="button" class="sova-sp-lists-btn ${isCustomOverride || showListDrawer ? "is-active" : ""}" title="${foundry.utils.escapeHTML(t("SOVAS_BAGS.SpellPicker.CustomListsButtonHint"))}">
+            <i class="fa-solid fa-sliders" inert></i> ${foundry.utils.escapeHTML(customListBtnLabel)}
+          </button>
+        </div>
         <div class="sova-sp-stats">
           <span class="sova-sp-stat-pill" data-sp-owned-count>${foundry.utils.escapeHTML(t("SOVAS_BAGS.SpellPicker.OnSheetCount", { count: owned.count }))}</span>
           <span class="sova-sp-stat-pill" data-sp-shown-count>${foundry.utils.escapeHTML(t("SOVAS_BAGS.SpellPicker.ShownCount", { count: list.length }))}</span>
@@ -572,6 +690,8 @@ export class SovaSpellPickerApp extends BaseApp {
           </button>
         </div>
       </div>
+
+      ${customListDrawerHtml}
 
       <div class="sova-sp-controls">
         <input type="search" class="sova-sp-search" value="${foundry.utils.escapeHTML(this.state.search)}" placeholder="${foundry.utils.escapeHTML(t("SOVAS_BAGS.SpellPicker.SearchPlaceholder"))}" />
@@ -595,7 +715,6 @@ export class SovaSpellPickerApp extends BaseApp {
         </label>
       </div>
 
-      ${noRegistryNotice}
       <div class="sova-sp-list"></div>
     `;
 
@@ -680,6 +799,26 @@ export class SovaSpellPickerApp extends BaseApp {
         this.state.levelFilter = "all";
       }
       this._populateWrapper(wrapper);
+    });
+
+    wrapper.querySelector(".sova-sp-lists-btn")?.addEventListener("click", () => {
+      this.state.showCustomListPicker = !this.state.showCustomListPicker;
+      this._populateWrapper(wrapper);
+    });
+
+    wrapper.querySelector(".sova-sp-reset-lists-btn")?.addEventListener("click", async () => {
+      await saveCustomSpellLists(this.actor, this.activeClass.identifier, []);
+      this.state.showCustomListPicker = false;
+      this._populateWrapper(wrapper);
+    });
+
+    wrapper.querySelectorAll('input[name="customSpellList"]').forEach((cb) => {
+      cb.addEventListener("change", async () => {
+        const picked = Array.from(wrapper.querySelectorAll('input[name="customSpellList"]:checked')).map((el) => el.value);
+        await saveCustomSpellLists(this.actor, this.activeClass.identifier, picked);
+        this.state.showCustomListPicker = true;
+        this._populateWrapper(wrapper);
+      });
     });
 
     wrapper.querySelector(".sova-sp-search")?.addEventListener("input", (ev) => {
