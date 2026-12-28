@@ -97,6 +97,35 @@
       "CustomListsButtonActive": "Listes ({count})",
       "CustomListsButtonHint": "Choisir manuellement dans quelle(s) liste(s) de sorts de classe piocher",
       "ResetLists": "Auto"
+    },
+    "FeatPicker": {
+      "ButtonLabel": "Dons",
+      "ButtonTooltip": "Sélection rapide de dons par catégorie et niveau autorisé (tous compendiums)",
+      "WindowTitle": "Sélecteur de Dons",
+      "ActorLevelBadge": "Niv. {level}",
+      "AllCategories": "Tous",
+      "CatOrigin": "Origine",
+      "CatGeneral": "Général",
+      "CatFightingStyle": "Style de combat",
+      "CatEpicBoon": "Don épique",
+      "CatOther": "Autres",
+      "AllCompendiums": "Tous les compendiums ({count})",
+      "OnSheetCount": "{count} sur la fiche",
+      "ShownCount": "{count} affiché(s)",
+      "RefreshTitle": "Rafraîchir l'index des dons",
+      "Refreshed": "Sova's Bags : {count} dons indexés depuis les compendiums.",
+      "SearchPlaceholder": "Rechercher un don, prérequis ou source…",
+      "OnlyAllowedLevel": "Niveaux autorisés (≤ Niv. {level})",
+      "Deduplicate": "Masquer les doublons",
+      "MinLevelTag": "Niv. {level}+",
+      "RepeatableTag": "Répétable",
+      "Empty": "Aucun don ne correspond aux filtres actuels.",
+      "Add": "Ajouter",
+      "Added": "Ajouté",
+      "InspectHint": "Cliquer pour ouvrir la fiche du don",
+      "NoPermission": "Vous n'avez pas la permission de modifier les dons de ce personnage.",
+      "FeatNotFound": "Impossible de charger ce don depuis le compendium.",
+      "NoActor": "Sélectionnez un personnage pour ouvrir le sélecteur de dons."
     }
   }
 }

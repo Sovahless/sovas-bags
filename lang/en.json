@@ -97,6 +97,35 @@
       "CustomListsButtonActive": "Lists ({count})",
       "CustomListsButtonHint": "Manually choose which class spell list(s) to draw from",
       "ResetLists": "Auto"
+    },
+    "FeatPicker": {
+      "ButtonLabel": "Feats",
+      "ButtonTooltip": "Quick feat browser filtered by category & allowed level across all compendiums",
+      "WindowTitle": "Feat Picker",
+      "ActorLevelBadge": "Lv. {level}",
+      "AllCategories": "All",
+      "CatOrigin": "Origin",
+      "CatGeneral": "General",
+      "CatFightingStyle": "Fighting Style",
+      "CatEpicBoon": "Epic Boon",
+      "CatOther": "Other",
+      "AllCompendiums": "All compendiums ({count})",
+      "OnSheetCount": "{count} on sheet",
+      "ShownCount": "{count} shown",
+      "RefreshTitle": "Refresh compendium feat index",
+      "Refreshed": "Sova's Bags: indexed {count} feats across compendiums.",
+      "SearchPlaceholder": "Search feat, prerequisite, or source…",
+      "OnlyAllowedLevel": "Allowed levels (≤ Lv. {level})",
+      "Deduplicate": "Hide duplicates",
+      "MinLevelTag": "Lv. {level}+",
+      "RepeatableTag": "Repeatable",
+      "Empty": "No feats match the current filters.",
+      "Add": "Add",
+      "Added": "Added",
+      "InspectHint": "Click to inspect feat sheet",
+      "NoPermission": "You do not have permission to edit feats on this character.",
+      "FeatNotFound": "Could not load this feat from the compendium.",
+      "NoActor": "Select a character to open the Feat Picker."
     }
   }
 }

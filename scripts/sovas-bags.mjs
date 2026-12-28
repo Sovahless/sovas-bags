@@ -47,6 +47,11 @@ import {
   openSpellPicker,
   registerSpellPicker
 } from "./spell-picker.mjs";
+import {
+  loadAllCompendiumFeats,
+  openFeatPicker,
+  registerFeatPicker
+} from "./feat-picker.mjs";
 
 const MODULE_ID = "sovas-bags";
 
@@ -408,6 +413,7 @@ Hooks.once("ready", () => {
   registerOathbreakerAutomation();
   registerTrickWeaponAutomation();
   registerSpellPicker();
+  registerFeatPicker();
   const mod = game.modules.get(MODULE_ID);
   if (mod) {
     mod.api = {
@@ -433,7 +439,9 @@ Hooks.once("ready", () => {
       openSpellPicker,
       getCasterClasses,
       computeMaxSpellLevel,
-      loadAllCompendiumSpells
+      loadAllCompendiumSpells,
+      openFeatPicker,
+      loadAllCompendiumFeats
     };
   }
 });
