@@ -66,6 +66,56 @@ const SUPPLEMENTAL_CLASS_SPELLS = {
     "negative-energy-flood", "power-word-pain", "reweave-fate", "spirit-lantern",
     "spirit-of-death", "spray-of-cards", "transfix", "uncertain-footing",
     "vision-of-elapsing-eons", "wail-of-the-banshee", "waves-of-exhaustion", "wither-and-bloom"
+  ],
+  // Verified from SpellbladeV1.3.pdf (p. 18)
+  spellblade: [
+    // Cantrips (0)
+    "acid-splash", "chill-touch", "dancing-lights", "decaying-touch", "electric-arc",
+    "fire-bolt", "force-bolt", "freeze", "illusionary-dart", "light", "mage-hand",
+    "message", "minor-illusion", "poison-spray", "preservation", "prestidigitation",
+    "produce-flame", "ray-of-frost", "resistance", "shocking-grasp", "true-strike",
+    "water-bullet",
+    // Level 1
+    "acid-bubble", "alarm", "aldricors-elemental-rebuke", "aldricor-s-elemental-rebuke",
+    "arcane-ablation", "arcane-weapon", "arctic-breath", "bad-blood", "bane",
+    "burning-hands", "blade-mirage", "crashing-wave", "crippling-agony", "electrify",
+    "elemental-orb", "entomb", "eyes-of-immolation", "faerie-fire", "feather-fall",
+    "fog-cloud", "gale-bolt", "grease", "grip-of-the-dead", "inflict-wounds",
+    "ice-arrow", "lightning-tendril", "longstrider", "mage-armor", "magic-missile",
+    "melting-glob", "prismatic-flash", "shield", "shadow-bind", "hideous-laughter",
+    "tashas-hideous-laughter", "tasha-s-hideous-laughter", "thunder-punch", "thunderwave",
+    "tranquil-moment", "unseen-servant", "violent-updraft", "water-blast",
+    // Level 2
+    "alacrity", "become-fire", "become-stone", "become-water", "become-wind",
+    "blindness-deafness", "blur", "boil-blood", "burning-strike", "clay-touch",
+    "cold-snap", "crackle", "crescent-wind-slash", "disorient", "darkness", "darkvision",
+    "dragon-surge", "earth-ripple", "elemental-exhalation", "enhance-ability",
+    "enlarge-reduce", "ethereal-immolation", "fling", "gravity-surge", "hold-person",
+    "hurricane-slash", "infernal-shackles", "instant-counter", "invisibility",
+    "iron-wind-strike", "mirror-image", "misty-step", "poison-dart", "pseudopod-slam",
+    "ray-of-enfeeblement", "see-invisibility", "shatter", "shattering-shield",
+    "spider-climb", "star-dust", "time-skip", "time-trap", "vacuum-pull", "web",
+    "wind-cutter",
+    // Level 3
+    "acidic-pit", "aether-lance", "arctic-aura", "blink", "counterspell",
+    "crushing-singularity", "dispel-magic", "electrocute", "erode", "fireball",
+    "fire-cyclone", "flash-freeze", "fly", "ghost-step", "haste", "hungering-void",
+    "lightning-bolt", "meteor-jump", "seismic-wave", "sleet-storm", "spider-bite",
+    "static-field", "stinking-cloud", "tongues", "vampiric-touch", "vortex-blast",
+    "water-breathing", "water-cannon", "water-walk", "wither",
+    // Level 4
+    "aero-barrage", "arcane-eye", "banishment", "bile-beam", "black-tentacles",
+    "evards-black-tentacles", "evard-s-black-tentacles", "blight", "confusion",
+    "devour-shadow", "dimension-cutter", "dimension-door", "echoing-lance", "fire-shield",
+    "force-blade", "freedom-of-movement", "geyser", "greater-invisibility", "ice-spike",
+    "ice-storm", "iron-garden", "jumping-jolt", "orbital-stones", "phantasmal-killer",
+    "pillar-of-fire", "poison-puff", "quicksilver-steps", "stoneskin", "suffocate",
+    "wall-of-fire",
+    // Level 5
+    "acid-rain", "aether-storm", "anvil-drop", "blastwave", "burial-barrage", "cloudkill",
+    "cone-of-cold", "deglove-creature", "devouring-darkness", "fissure",
+    "flickering-strikes", "hold-monster", "mislead", "passwall", "pressure-cutter",
+    "pyroclastic-lance", "scrying", "sky-burst", "sonic-shriek", "telekinesis", "tornado"
   ]
 };
 
@@ -156,7 +206,7 @@ export function getCasterClasses(actor) {
     if (!progression || progression === "none") continue;
 
     const rules = cls.system?.source?.rules || sub?.system?.source?.rules || "2024";
-    const is2024 = rules !== "2014";
+    const is2024 = rules !== "2014" && classId !== "spellblade";
     const maxSpellLevel = computeMaxSpellLevel(progression, classLevel, is2024);
 
     // Third-casters like Eldritch Knight / Arcane Trickster use the Wizard spell list
