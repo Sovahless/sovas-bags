@@ -484,7 +484,7 @@ export class SovaSpellPickerApp extends BaseApp {
     super(options);
     this.actor = actor;
     this.casterClasses = getCasterClasses(actor);
-    this.state = {
+    this.pickerState = {
       classIdx: 0,
       search: "",
       levelFilter: "all", // "all" or 0..9
@@ -520,7 +520,7 @@ export class SovaSpellPickerApp extends BaseApp {
   }
 
   get activeClass() {
-    return this.casterClasses[this.state.classIdx] || this.casterClasses[0] || {
+    return this.casterClasses[this.pickerState.classIdx] || this.casterClasses[0] || {
       identifier: "all",
       name: t("SOVAS_BAGS.SpellPicker.GenericCaster"),
       level: 1,
@@ -532,12 +532,12 @@ export class SovaSpellPickerApp extends BaseApp {
   }
 
   async _renderHTML() {
-    if (this.state.loading) {
+    if (this.pickerState.loading) {
       const { spells, packs } = await loadAllCompendiumSpells(false);
       this._spells = spells;
       this._packs = packs;
       this._availableLists = getAvailableSpellLists();
-      this.state.loading = false;
+      this.pickerState.loading = false;
     }
 
     const wrapper = document.createElement("div");
@@ -566,19 +566,19 @@ export class SovaSpellPickerApp extends BaseApp {
     const cls = this.activeClass;
     const { ids, isCustomOverride, hasNativeList } = this._getEffectiveListIds();
     const matcher = getClassSpellMatcher(ids, isCustomOverride ? null : cls.subclassId);
-    const enforceClass = this.state.onlyClassList && matcher.hasList;
-    const q = this.state.search.trim().toLowerCase();
+    const enforceClass = this.pickerState.onlyClassList && matcher.hasList;
+    const q = this.pickerState.search.trim().toLowerCase();
 
     let list = this._spells.filter((sp) => {
-      if (this.state.packFilter !== "all" && sp.packCollection !== this.state.packFilter) return false;
-      if (this.state.onlyAllowedLevel && sp.level > cls.maxSpellLevel) return false;
-      if (this.state.levelFilter !== "all" && sp.level !== Number(this.state.levelFilter)) return false;
+      if (this.pickerState.packFilter !== "all" && sp.packCollection !== this.pickerState.packFilter) return false;
+      if (this.pickerState.onlyAllowedLevel && sp.level > cls.maxSpellLevel) return false;
+      if (this.pickerState.levelFilter !== "all" && sp.level !== Number(this.pickerState.levelFilter)) return false;
       if (enforceClass && !matcher.matches(sp)) return false;
       if (q && !sp.name.toLowerCase().includes(q) && !sp.packLabel.toLowerCase().includes(q)) return false;
       return true;
     });
 
-    if (this.state.deduplicate && this.state.packFilter === "all") {
+    if (this.pickerState.deduplicate && this.pickerState.packFilter === "all") {
       const bestByKey = new Map();
       for (const sp of list) {
         const key = `${sp.level}:${sp.slug || sp.identifier}`;
@@ -601,13 +601,13 @@ export class SovaSpellPickerApp extends BaseApp {
     const owned = getOwnedSpellMap(this.actor);
     const { list, hasClassRegistry, isCustomOverride, hasNativeList, selectedListIds } = this._getFilteredSpells();
     const autoPromptCustom = !hasNativeList && !isCustomOverride;
-    const showListDrawer = this.state.showCustomListPicker || autoPromptCustom;
+    const showListDrawer = this.pickerState.showCustomListPicker || autoPromptCustom;
 
     const classSelectorHtml = this.casterClasses.length > 1
       ? `
         <select class="sova-sp-class-select">
           ${this.casterClasses.map((c, idx) => `
-            <option value="${idx}" ${idx === this.state.classIdx ? "selected" : ""}>
+            <option value="${idx}" ${idx === this.pickerState.classIdx ? "selected" : ""}>
               ${foundry.utils.escapeHTML(c.name)} (${t("SOVAS_BAGS.SpellPicker.LevelShort", { level: c.level })} • ${t("SOVAS_BAGS.SpellPicker.MaxSpellShort", { max: c.maxSpellLevel })})
             </option>
           `).join("")}
@@ -621,18 +621,18 @@ export class SovaSpellPickerApp extends BaseApp {
         </div>
       `;
 
-    const maxPillLevel = this.state.onlyAllowedLevel ? cls.maxSpellLevel : 9;
-    let levelPillsHtml = `<button type="button" class="sova-sp-lvl-pill ${this.state.levelFilter === "all" ? "is-active" : ""}" data-lvl="all">${foundry.utils.escapeHTML(t("SOVAS_BAGS.SpellPicker.AllLevels"))}</button>`;
+    const maxPillLevel = this.pickerState.onlyAllowedLevel ? cls.maxSpellLevel : 9;
+    let levelPillsHtml = `<button type="button" class="sova-sp-lvl-pill ${this.pickerState.levelFilter === "all" ? "is-active" : ""}" data-lvl="all">${foundry.utils.escapeHTML(t("SOVAS_BAGS.SpellPicker.AllLevels"))}</button>`;
     for (let l = 0; l <= maxPillLevel; l++) {
       const label = l === 0 ? "0" : String(l);
-      const active = this.state.levelFilter !== "all" && Number(this.state.levelFilter) === l ? "is-active" : "";
+      const active = this.pickerState.levelFilter !== "all" && Number(this.pickerState.levelFilter) === l ? "is-active" : "";
       levelPillsHtml += `<button type="button" class="sova-sp-lvl-pill ${active}" data-lvl="${l}">${label}</button>`;
     }
 
     const packOptionsHtml = `
-      <option value="all" ${this.state.packFilter === "all" ? "selected" : ""}>${foundry.utils.escapeHTML(t("SOVAS_BAGS.SpellPicker.AllCompendiums", { count: this._packs.length }))}</option>
+      <option value="all" ${this.pickerState.packFilter === "all" ? "selected" : ""}>${foundry.utils.escapeHTML(t("SOVAS_BAGS.SpellPicker.AllCompendiums", { count: this._packs.length }))}</option>
       ${this._packs.map((p) => `
-        <option value="${foundry.utils.escapeHTML(p.collection)}" ${this.state.packFilter === p.collection ? "selected" : ""}>
+        <option value="${foundry.utils.escapeHTML(p.collection)}" ${this.pickerState.packFilter === p.collection ? "selected" : ""}>
           ${foundry.utils.escapeHTML(p.label)} (${p.count})
         </option>
       `).join("")}
@@ -694,7 +694,7 @@ export class SovaSpellPickerApp extends BaseApp {
       ${customListDrawerHtml}
 
       <div class="sova-sp-controls">
-        <input type="search" class="sova-sp-search" value="${foundry.utils.escapeHTML(this.state.search)}" placeholder="${foundry.utils.escapeHTML(t("SOVAS_BAGS.SpellPicker.SearchPlaceholder"))}" />
+        <input type="search" class="sova-sp-search" value="${foundry.utils.escapeHTML(this.pickerState.search)}" placeholder="${foundry.utils.escapeHTML(t("SOVAS_BAGS.SpellPicker.SearchPlaceholder"))}" />
         <select class="sova-sp-pack-select">${packOptionsHtml}</select>
       </div>
 
@@ -702,15 +702,15 @@ export class SovaSpellPickerApp extends BaseApp {
 
       <div class="sova-sp-toggles">
         <label class="sova-sp-toggle">
-          <input type="checkbox" data-toggle="onlyClassList" ${this.state.onlyClassList ? "checked" : ""} ${hasClassRegistry ? "" : "disabled"} />
+          <input type="checkbox" data-toggle="onlyClassList" ${this.pickerState.onlyClassList ? "checked" : ""} ${hasClassRegistry ? "" : "disabled"} />
           <span>${foundry.utils.escapeHTML(t("SOVAS_BAGS.SpellPicker.OnlyClassList"))}</span>
         </label>
         <label class="sova-sp-toggle">
-          <input type="checkbox" data-toggle="onlyAllowedLevel" ${this.state.onlyAllowedLevel ? "checked" : ""} />
+          <input type="checkbox" data-toggle="onlyAllowedLevel" ${this.pickerState.onlyAllowedLevel ? "checked" : ""} />
           <span>${foundry.utils.escapeHTML(t("SOVAS_BAGS.SpellPicker.OnlyAllowedLevel", { max: cls.maxSpellLevel }))}</span>
         </label>
         <label class="sova-sp-toggle">
-          <input type="checkbox" data-toggle="deduplicate" ${this.state.deduplicate ? "checked" : ""} />
+          <input type="checkbox" data-toggle="deduplicate" ${this.pickerState.deduplicate ? "checked" : ""} />
           <span>${foundry.utils.escapeHTML(t("SOVAS_BAGS.SpellPicker.Deduplicate"))}</span>
         </label>
       </div>
@@ -794,21 +794,21 @@ export class SovaSpellPickerApp extends BaseApp {
 
   _bindEvents(wrapper) {
     wrapper.querySelector(".sova-sp-class-select")?.addEventListener("change", (ev) => {
-      this.state.classIdx = Number(ev.target.value) || 0;
-      if (this.state.onlyAllowedLevel && this.state.levelFilter !== "all" && Number(this.state.levelFilter) > this.activeClass.maxSpellLevel) {
-        this.state.levelFilter = "all";
+      this.pickerState.classIdx = Number(ev.target.value) || 0;
+      if (this.pickerState.onlyAllowedLevel && this.pickerState.levelFilter !== "all" && Number(this.pickerState.levelFilter) > this.activeClass.maxSpellLevel) {
+        this.pickerState.levelFilter = "all";
       }
       this._populateWrapper(wrapper);
     });
 
     wrapper.querySelector(".sova-sp-lists-btn")?.addEventListener("click", () => {
-      this.state.showCustomListPicker = !this.state.showCustomListPicker;
+      this.pickerState.showCustomListPicker = !this.pickerState.showCustomListPicker;
       this._populateWrapper(wrapper);
     });
 
     wrapper.querySelector(".sova-sp-reset-lists-btn")?.addEventListener("click", async () => {
       await saveCustomSpellLists(this.actor, this.activeClass.identifier, []);
-      this.state.showCustomListPicker = false;
+      this.pickerState.showCustomListPicker = false;
       this._populateWrapper(wrapper);
     });
 
@@ -816,24 +816,24 @@ export class SovaSpellPickerApp extends BaseApp {
       cb.addEventListener("change", async () => {
         const picked = Array.from(wrapper.querySelectorAll('input[name="customSpellList"]:checked')).map((el) => el.value);
         await saveCustomSpellLists(this.actor, this.activeClass.identifier, picked);
-        this.state.showCustomListPicker = true;
+        this.pickerState.showCustomListPicker = true;
         this._populateWrapper(wrapper);
       });
     });
 
     wrapper.querySelector(".sova-sp-search")?.addEventListener("input", (ev) => {
-      this.state.search = ev.target.value;
+      this.pickerState.search = ev.target.value;
       this._updateListInPlace(wrapper);
     });
 
     wrapper.querySelector(".sova-sp-pack-select")?.addEventListener("change", (ev) => {
-      this.state.packFilter = ev.target.value;
+      this.pickerState.packFilter = ev.target.value;
       this._updateListInPlace(wrapper);
     });
 
     wrapper.querySelectorAll(".sova-sp-lvl-pill").forEach((btn) => {
       btn.addEventListener("click", () => {
-        this.state.levelFilter = btn.dataset.lvl === "all" ? "all" : Number(btn.dataset.lvl);
+        this.pickerState.levelFilter = btn.dataset.lvl === "all" ? "all" : Number(btn.dataset.lvl);
         wrapper.querySelectorAll(".sova-sp-lvl-pill").forEach((b) => b.classList.toggle("is-active", b === btn));
         this._updateListInPlace(wrapper);
       });
@@ -842,10 +842,10 @@ export class SovaSpellPickerApp extends BaseApp {
     wrapper.querySelectorAll(".sova-sp-toggles input[data-toggle]").forEach((cb) => {
       cb.addEventListener("change", () => {
         const key = cb.dataset.toggle;
-        this.state[key] = cb.checked;
+        this.pickerState[key] = cb.checked;
         if (key === "onlyAllowedLevel") {
-          if (cb.checked && this.state.levelFilter !== "all" && Number(this.state.levelFilter) > this.activeClass.maxSpellLevel) {
-            this.state.levelFilter = "all";
+          if (cb.checked && this.pickerState.levelFilter !== "all" && Number(this.pickerState.levelFilter) > this.activeClass.maxSpellLevel) {
+            this.pickerState.levelFilter = "all";
           }
           this._populateWrapper(wrapper);
         } else {
