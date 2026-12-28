@@ -14,6 +14,61 @@ const THIRD_CASTER_SUBCLASS_LISTS = {
   "arcane-trickster": "wizard"
 };
 
+/**
+ * Supplemental class spell lists for modules that do not register `flags.dnd5e.spellLists`
+ * (Arcana Unleashed: 33 spells verified from Arcana Unleashed.pdf pp. 39–49,
+ *  The Book of Many Things: Antagonize, Spirit of Death, Spray of Cards).
+ */
+const SUPPLEMENTAL_CLASS_SPELLS = {
+  artificer: [
+    "catnap", "distorted-distance", "dueling-ground", "spirit-lantern", "uncertain-footing"
+  ],
+  bard: [
+    "antagonize", "catnap", "disruptive-tune", "distorted-distance", "dueling-ground",
+    "entrancing-mirrors", "fractured-awareness", "inflict-doubt", "power-word-pain",
+    "reweave-fate", "spray-of-cards", "transfix", "uncertain-footing",
+    "vision-of-elapsing-eons", "zone-of-amicability"
+  ],
+  cleric: [
+    "dueling-ground", "grave-ground", "reweave-fate", "spirit-lantern"
+  ],
+  druid: [
+    "battle-familiar", "dueling-ground", "festering-blast", "lightning-ring",
+    "summon-dinosaur", "summon-plant", "wither-and-bloom"
+  ],
+  paladin: [
+    "dueling-ground"
+  ],
+  ranger: [
+    "dueling-ground", "summon-plant"
+  ],
+  sorcerer: [
+    "antagonize", "aura-of-evasion", "catnap", "detonate", "disruptive-tune",
+    "dueling-ground", "enervation", "entrancing-mirrors", "festering-blast",
+    "fractured-awareness", "inflict-doubt", "iron-body", "lightning-ring",
+    "power-word-pain", "spirit-of-death", "spray-of-cards",
+    "vision-of-elapsing-eons", "wail-of-the-banshee", "waves-of-exhaustion", "wither-and-bloom"
+  ],
+  warlock: [
+    "antagonize", "aura-of-evasion", "battle-familiar", "detonate", "distorted-distance",
+    "dueling-ground", "enervation", "entrancing-mirrors", "festering-blast",
+    "fractured-awareness", "grave-ground", "inflict-doubt", "iron-body", "lightning-ring",
+    "negative-energy-flood", "power-word-pain", "reweave-fate", "spirit-lantern",
+    "spirit-of-death", "spray-of-cards", "transfix", "uncertain-footing",
+    "vision-of-elapsing-eons", "wail-of-the-banshee", "waves-of-exhaustion", "zone-of-amicability"
+  ],
+  wizard: [
+    "antagonize", "aura-of-evasion", "battle-familiar", "catnap", "detonate",
+    "disruptive-tune", "distorted-distance", "dueling-ground", "enervation",
+    "entrancing-mirrors", "festering-blast", "fractured-awareness", "grave-ground",
+    "hindsight", "illusory-dragon", "inflict-doubt", "invulnerability", "iron-body",
+    "lightning-ring", "moment-of-prescience", "mordenkainens-lucubration", "mordenkainen-s-lucubration",
+    "negative-energy-flood", "power-word-pain", "reweave-fate", "spirit-lantern",
+    "spirit-of-death", "spray-of-cards", "transfix", "uncertain-footing",
+    "vision-of-elapsing-eons", "wail-of-the-banshee", "waves-of-exhaustion", "wither-and-bloom"
+  ]
+};
+
 let cachedSpellIndex = null;
 let cachedPackList = null;
 
@@ -174,6 +229,12 @@ function getClassSpellMatcher(spellListId, subclassId = null) {
     if (subclassId) {
       mergeList(registry.forType("subclass", subclassId));
     }
+  }
+
+  // Merge supplemental spell lists (Arcana Unleashed & Book of Many Things)
+  const extra = SUPPLEMENTAL_CLASS_SPELLS[String(spellListId || "").toLowerCase()];
+  if (Array.isArray(extra)) {
+    for (const id of extra) identifiers.add(id);
   }
 
   return {
