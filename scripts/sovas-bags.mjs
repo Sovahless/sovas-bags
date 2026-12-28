@@ -40,6 +40,13 @@ import {
   registerGmPlayerActorsSettings,
   setGmPlayerActorIds
 } from "./gm-player-actors.mjs";
+import {
+  computeMaxSpellLevel,
+  getCasterClasses,
+  loadAllCompendiumSpells,
+  openSpellPicker,
+  registerSpellPicker
+} from "./spell-picker.mjs";
 
 const MODULE_ID = "sovas-bags";
 
@@ -400,6 +407,7 @@ Hooks.once("ready", () => {
   registerHexbladeAutomation();
   registerOathbreakerAutomation();
   registerTrickWeaponAutomation();
+  registerSpellPicker();
   const mod = game.modules.get(MODULE_ID);
   if (mod) {
     mod.api = {
@@ -421,7 +429,11 @@ Hooks.once("ready", () => {
       getGmPlayerActors,
       isGmPlayerActor,
       setGmPlayerActorIds,
-      openGmPlayerActorsConfig
+      openGmPlayerActorsConfig,
+      openSpellPicker,
+      getCasterClasses,
+      computeMaxSpellLevel,
+      loadAllCompendiumSpells
     };
   }
 });

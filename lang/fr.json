@@ -63,6 +63,34 @@
       "Save": "Enregistrer",
       "SavedNotification": "Sova's Bags : {count} personnage(s) du MJ enregistré(s) comme PJ.",
       "GmOnly": "Seul le MJ peut modifier la liste des personnages du MJ."
+    },
+    "SpellPicker": {
+      "ButtonLabel": "Sorts",
+      "ButtonTooltip": "Sélection rapide de sorts par classe et niveau autorisé (tous compendiums)",
+      "WindowTitle": "Sélecteur de Sorts",
+      "GenericCaster": "Lanceur de sorts",
+      "LevelShort": "Niv. {level}",
+      "MaxSpellShort": "Max Niv. {max}",
+      "AllLevels": "Tous",
+      "AllCompendiums": "Tous les compendiums ({count})",
+      "OnSheetCount": "{count} sur la fiche",
+      "ShownCount": "{count} affiché(s)",
+      "RefreshTitle": "Rafraîchir l'index des compendiums",
+      "Refreshed": "Sova's Bags : {count} sorts indexés depuis les compendiums.",
+      "SearchPlaceholder": "Rechercher un sort ou une source…",
+      "OnlyClassList": "Liste de classe uniquement",
+      "OnlyAllowedLevel": "Niveaux autorisés (≤ Niv. {max})",
+      "Deduplicate": "Masquer les doublons",
+      "NoClassListFallback": "Aucune liste officielle trouvée pour {cls} — affichage de tous les sorts jusqu'au niveau autorisé.",
+      "Cantrips": "Tours de magie (Niv. 0)",
+      "SpellLevelHeading": "Sorts de niveau {level}",
+      "Empty": "Aucun sort ne correspond aux filtres actuels.",
+      "Add": "Ajouter",
+      "Added": "Ajouté",
+      "InspectHint": "Cliquer pour ouvrir la fiche du sort",
+      "NoPermission": "Vous n'avez pas la permission de modifier les sorts de ce personnage.",
+      "SpellNotFound": "Impossible de charger ce sort depuis le compendium.",
+      "NoActor": "Sélectionnez un personnage pour ouvrir le sélecteur de sorts."
     }
   }
 }

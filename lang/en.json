@@ -63,6 +63,34 @@
       "Save": "Save",
       "SavedNotification": "Sova's Bags: saved {count} GM player character(s).",
       "GmOnly": "Only the GM can configure GM player characters."
+    },
+    "SpellPicker": {
+      "ButtonLabel": "Spells",
+      "ButtonTooltip": "Quick spell browser filtered by class & allowed level across all compendiums",
+      "WindowTitle": "Spell Picker",
+      "GenericCaster": "Spellcaster",
+      "LevelShort": "Lv. {level}",
+      "MaxSpellShort": "Max Lv. {max}",
+      "AllLevels": "All",
+      "AllCompendiums": "All compendiums ({count})",
+      "OnSheetCount": "{count} on sheet",
+      "ShownCount": "{count} shown",
+      "RefreshTitle": "Refresh compendium spell index",
+      "Refreshed": "Sova's Bags: indexed {count} spells across compendiums.",
+      "SearchPlaceholder": "Search spell or source…",
+      "OnlyClassList": "Class list only",
+      "OnlyAllowedLevel": "Allowed levels (≤ Lv. {max})",
+      "Deduplicate": "Hide duplicates",
+      "NoClassListFallback": "No official spell list registered for {cls} — showing all spells up to allowed level.",
+      "Cantrips": "Cantrips (Level 0)",
+      "SpellLevelHeading": "Level {level} Spells",
+      "Empty": "No spells match the current filters.",
+      "Add": "Add",
+      "Added": "Added",
+      "InspectHint": "Click to inspect spell sheet",
+      "NoPermission": "You do not have permission to edit spells on this character.",
+      "SpellNotFound": "Could not load this spell from the compendium.",
+      "NoActor": "Select a character to open the Spell Picker."
     }
   }
 }
