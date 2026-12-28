@@ -115,7 +115,7 @@
       "RefreshTitle": "Rafraîchir l'index des dons",
       "Refreshed": "Sova's Bags : {count} dons indexés depuis les compendiums.",
       "SearchPlaceholder": "Rechercher un don, prérequis ou source…",
-      "OnlyAllowedLevel": "Niveaux autorisés (≤ Niv. {level})",
+      "OnlyAllowedLevel": "Filtrer les Dons épiques (< Niv. 19)",
       "Deduplicate": "Masquer les doublons",
       "MinLevelTag": "Niv. {level}+",
       "RepeatableTag": "Répétable",

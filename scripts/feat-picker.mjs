@@ -270,7 +270,8 @@ export class SovaFeatPickerApp extends BaseApp {
 
     let list = this._feats.filter((f) => {
       if (this.pickerState.packFilter !== "all" && f.packCollection !== this.pickerState.packFilter) return false;
-      if (this.pickerState.onlyAllowedLevel && f.minLevel > actorLevel) return false;
+      // Only enforce automatic level restriction for Epic Boons (Lv 19+)
+      if (this.pickerState.onlyAllowedLevel && f.category === "epicBoon" && f.minLevel > actorLevel) return false;
       if (this.pickerState.categoryFilter !== "all" && f.category !== this.pickerState.categoryFilter) return false;
       if (
         q &&

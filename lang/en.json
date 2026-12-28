@@ -115,7 +115,7 @@
       "RefreshTitle": "Refresh compendium feat index",
       "Refreshed": "Sova's Bags: indexed {count} feats across compendiums.",
       "SearchPlaceholder": "Search feat, prerequisite, or source…",
-      "OnlyAllowedLevel": "Allowed levels (≤ Lv. {level})",
+      "OnlyAllowedLevel": "Hide Epic Boons (< Lv. 19)",
       "Deduplicate": "Hide duplicates",
       "MinLevelTag": "Lv. {level}+",
       "RepeatableTag": "Repeatable",
