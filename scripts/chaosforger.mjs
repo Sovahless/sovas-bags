@@ -23,6 +23,8 @@ const HOT_FORGE_AFFIXES = [
   {
     kind: "prefix",
     name: "Flamme de Vaal",
+    titlePos: "prefix",
+    titleWord: "Flaming",
     bonusText: "+1d6 dégâts de feu sur chaque touche",
     malusText: "",
     damagePart: { number: 1, denomination: 6, types: ["fire"] },
@@ -31,6 +33,8 @@ const HOT_FORGE_AFFIXES = [
   {
     kind: "prefix",
     name: "Foudre Instable",
+    titlePos: "prefix",
+    titleWord: "Shocking",
     bonusText: "+1d6 dégâts de foudre (arc 5 ft sur critique)",
     malusText: "",
     damagePart: { number: 1, denomination: 6, types: ["lightning"] },
@@ -40,6 +44,8 @@ const HOT_FORGE_AFFIXES = [
   {
     kind: "prefix",
     name: "Tranchant du Chaos",
+    titlePos: "prefix",
+    titleWord: "Chaotic",
     bonusText: "+1 aux jets d'attaque et de dégâts",
     malusText: "",
     changes: [
@@ -52,6 +58,8 @@ const HOT_FORGE_AFFIXES = [
   {
     kind: "prefix",
     name: "Brutalité Forge-Sang",
+    titlePos: "prefix",
+    titleWord: "Brutal",
     bonusText: "+2 aux dégâts des attaques d'arme",
     malusText: "",
     changes: [
@@ -62,6 +70,8 @@ const HOT_FORGE_AFFIXES = [
   {
     kind: "prefix",
     name: "Carapace Runique",
+    titlePos: "prefix",
+    titleWord: "Runic",
     bonusText: "+1 à la Classe d'Armure (CA)",
     malusText: "",
     changes: [
@@ -71,6 +81,8 @@ const HOT_FORGE_AFFIXES = [
   {
     kind: "suffix",
     name: "de Vitesse d'Étincelle",
+    titlePos: "suffix",
+    titleWord: "of Spark Speed",
     bonusText: "+10 ft de vitesse de déplacement",
     malusText: "",
     changes: [
@@ -80,6 +92,8 @@ const HOT_FORGE_AFFIXES = [
   {
     kind: "suffix",
     name: "de Surcharge Critique",
+    titlePos: "suffix",
+    titleWord: "of Critical Overload",
     bonusText: "Critique élargi sur 19–20 avec cette pièce",
     malusText: "",
     critThreshold: 19,
@@ -88,6 +102,8 @@ const HOT_FORGE_AFFIXES = [
   {
     kind: "suffix",
     name: "d'Acier Vampirique",
+    titlePos: "suffix",
+    titleWord: "of Vampiric Steel",
     bonusText: "Récupère 1d4 PV à chaque attaque qui touche",
     malusText: "",
     triggers: { onHitHeal: "1d4" },
@@ -96,6 +112,8 @@ const HOT_FORGE_AFFIXES = [
   {
     kind: "suffix",
     name: "d'Épines de Scories",
+    titlePos: "suffix",
+    titleWord: "of Slag Thorns",
     bonusText: "Renvoie 1d6 dégâts perforants aux attaquants au CaC",
     malusText: "",
     triggers: { thorns: { formula: "1d6", type: "perforants" } },
@@ -104,6 +122,8 @@ const HOT_FORGE_AFFIXES = [
   {
     kind: "suffix",
     name: "de Poids Plume",
+    titlePos: "suffix",
+    titleWord: "of Featherweight",
     bonusText: "+2 aux jets d'Initiative",
     malusText: "",
     changes: [
@@ -113,6 +133,8 @@ const HOT_FORGE_AFFIXES = [
   {
     kind: "suffix",
     name: "d'Impact Sismique",
+    titlePos: "suffix",
+    titleWord: "of Seismic Impact",
     bonusText: "Repousse la cible de 5 ft sur chaque touche",
     malusText: "",
     triggers: { pushFt: 5 },
@@ -121,6 +143,8 @@ const HOT_FORGE_AFFIXES = [
   {
     kind: "suffix",
     name: "de Trempe Ignifuge",
+    titlePos: "suffix",
+    titleWord: "of Fireproofing",
     bonusText: "Réduit les dégâts de feu subis de 3",
     malusText: "",
     changes: [
@@ -133,6 +157,8 @@ const VAAL_IMPLICITS = [
   {
     kind: "implicit",
     name: "Implicite de Vaal : Fil Sanglant",
+    titlePos: "prefix",
+    titleWord: "Blood-Edged",
     bonusText: "+1 aux attaques et +1d4 dégâts nécrotiques",
     malusText: "",
     damagePart: { number: 1, denomination: 4, types: ["necrotic"] },
@@ -144,6 +170,8 @@ const VAAL_IMPLICITS = [
   {
     kind: "implicit",
     name: "Implicite de Vaal : Blindage Cendreux",
+    titlePos: "prefix",
+    titleWord: "Ashen",
     bonusText: "+1 CA et +1 aux jets de sauvegarde de CON",
     malusText: "",
     changes: [
@@ -154,6 +182,8 @@ const VAAL_IMPLICITS = [
   {
     kind: "implicit",
     name: "Implicite de Vaal : Élan Volcanique",
+    titlePos: "prefix",
+    titleWord: "Volcanic",
     bonusText: "+5 ft de vitesse et +2 Initiative",
     malusText: "",
     changes: [
@@ -167,6 +197,8 @@ const VAAL_MAJOR_CORRUPTIONS = [
   {
     kind: "corruption",
     name: "Corruption : Lame Vorpale Instable",
+    titlePos: "prefix",
+    titleWord: "Vorpal",
     bonusText: "Critique élargi 18–20 et +1d8 dégâts de force",
     malusText: "Malus : -2 à tous les jets de sauvegarde",
     critThreshold: 18,
@@ -178,6 +210,8 @@ const VAAL_MAJOR_CORRUPTIONS = [
   {
     kind: "corruption",
     name: "Corruption : Cœur de Magma",
+    titlePos: "prefix",
+    titleWord: "Magma-Hearted",
     bonusText: "+2d6 dégâts de feu sur chaque attaque d'arme",
     malusText: "Malus : 1d4 auto-dégâts de feu à chaque attaque effectuée",
     damagePart: { number: 2, denomination: 6, types: ["fire"] },
@@ -187,6 +221,8 @@ const VAAL_MAJOR_CORRUPTIONS = [
   {
     kind: "corruption",
     name: "Corruption : Plastron d'Obsidienne",
+    titlePos: "prefix",
+    titleWord: "Obsidian",
     bonusText: "+3 CA tant que la pièce tient",
     malusText: "Malus : -10 ft de vitesse de déplacement",
     changes: [
@@ -197,6 +233,8 @@ const VAAL_MAJOR_CORRUPTIONS = [
   {
     kind: "corruption",
     name: "Corruption : Siphon de Fureur",
+    titlePos: "suffix",
+    titleWord: "of Fury Siphon",
     bonusText: "Récupère 1d8 PV à chaque touche",
     malusText: "Malus : -2 CA (armure fissurée)",
     triggers: { onHitHeal: "1d8" },
@@ -210,6 +248,8 @@ const VAAL_JACKPOTS = [
   {
     kind: "jackpot",
     name: "JACKPOT : Sangsue de Vaal",
+    titlePos: "suffix",
+    titleWord: "of the Vaal Leech",
     bonusText: "Vol de vie massif : récupère 50% des dégâts infligés en PV",
     malusText: "Contrepartie sale : Aimant à aggro (les ennemis ont Avantage aux attaques contre vous)",
     triggers: { lifestealPct: 0.5, aggroMagnet: true },
@@ -218,6 +258,8 @@ const VAAL_JACKPOTS = [
   {
     kind: "jackpot",
     name: "JACKPOT : Exécution Absolue",
+    titlePos: "suffix",
+    titleWord: "of Absolute Execution",
     bonusText: "Critique élargi 17–20 + triple les dés de dégâts sur coup critique",
     malusText: "Contrepartie sale : Auto-dégâts (subissez 1d6 dégâts de feu/nécrotiques par attaque)",
     critThreshold: 17,
@@ -227,6 +269,8 @@ const VAAL_JACKPOTS = [
   {
     kind: "jackpot",
     name: "JACKPOT : Écho de Double Frappe",
+    titlePos: "prefix",
+    titleWord: "Echoing",
     bonusText: "Double Frappe : 1 attaque d'arme gratuite supplémentaire par tour",
     malusText: "Contrepartie sale : Désavantage aux jets de sauvegarde (-3 aux JdS)",
     triggers: { extraAttack: true },
@@ -238,6 +282,8 @@ const VAAL_JACKPOTS = [
   {
     kind: "jackpot",
     name: "JACKPOT : Bastion de Sang-Fer",
+    titlePos: "prefix",
+    titleWord: "Blood-Iron",
     bonusText: "+4 CA et renvoie 2d6 dégâts de force à chaque attaque reçue",
     malusText: "Contrepartie sale : -15 ft de vitesse + Aimant à aggro",
     triggers: { thorns: { formula: "2d6", type: "force" }, aggroMagnet: true },
@@ -249,6 +295,8 @@ const VAAL_JACKPOTS = [
   {
     kind: "jackpot",
     name: "JACKPOT : Fureur du Cataclysme",
+    titlePos: "prefix",
+    titleWord: "Cataclysmic",
     bonusText: "+3d6 dégâts de feu/force sur chaque touche",
     malusText: "Contrepartie sale : 1d8 auto-dégâts de feu par attaque et -2 CA",
     damagePart: { number: 3, denomination: 6, types: ["fire"] },
@@ -391,9 +439,60 @@ function buildItemChaosDescriptionBlock(data) {
   return `<details class="sova-cf-item-block"><summary><strong>⚡ Chaosforger — Instab. ${data.instability} • ${data.affixes.length} affixe(s)</strong></summary><ul>${rows}</ul></details>`;
 }
 
+/**
+ * Build a gloriously escalating Diablo/PoE-style item name from baseName + all active affixes.
+ * Example: "Longsword" -> "Flaming Longsword of Chaos" -> "Brutal Flaming Longsword of Chaos & of Spark Speed"
+ * Duplicate stacks escalate playfully ("Double-Flaming", "Triple-Flaming", "Omega-Flaming ×4").
+ */
+function buildChaosItemName(baseName, affixes) {
+  const cleanBase = String(baseName || "").trim();
+  if (!cleanBase || !Array.isArray(affixes) || !affixes.length) return cleanBase;
+
+  const prefixCounts = new Map();
+  const suffixCounts = new Map();
+
+  for (const aff of affixes) {
+    const def = ALL_AFFIX_DEFS_BY_NAME.get(aff.name);
+    const pos = def?.titlePos || (aff.kind === "suffix" ? "suffix" : "prefix");
+    const word = def?.titleWord;
+    if (!word) continue;
+    const target = pos === "suffix" ? suffixCounts : prefixCounts;
+    target.set(word, (target.get(word) || 0) + 1);
+  }
+
+  const formatPrefix = (word, count) => {
+    if (count === 1) return word;
+    if (count === 2) return `Double-${word}`;
+    if (count === 3) return `Triple-${word}`;
+    return `Omega-${word} ×${count}`;
+  };
+
+  const formatSuffix = (word, count) => (count > 1 ? `${word} ×${count}` : word);
+
+  // Reverse prefix order so the newest prefix lands right at the front ("Precise Flaming Longsword")
+  const prefixes = Array.from(prefixCounts.entries())
+    .reverse()
+    .map(([w, c]) => formatPrefix(w, c));
+
+  const suffixes = Array.from(suffixCounts.entries()).map(([w, c]) => formatSuffix(w, c));
+
+  let result = prefixes.length ? `${prefixes.join(" ")} ${cleanBase}` : cleanBase;
+  if (suffixes.length === 1) {
+    result = `${result} ${suffixes[0]}`;
+  } else if (suffixes.length > 1) {
+    const last = suffixes[suffixes.length - 1];
+    const head = suffixes.slice(0, -1).join(", ");
+    result = `${result} ${head} & ${last}`;
+  }
+  return result;
+}
+
 async function applyAffixesToItem(item, newAffixes, instabilityDelta, { temporary = false } = {}) {
   const rawFlag = item?.getFlag?.(MODULE_ID, FLAG_KEY) || {};
   const current = getItemChaosData(item);
+  const baseName = typeof rawFlag.baseName === "string" && rawFlag.baseName.trim()
+    ? rawFlag.baseName
+    : item.name;
   const baseDescription = typeof rawFlag.baseDescription === "string"
     ? rawFlag.baseDescription
     : stripLegacyChaosBlocks(item.system?.description?.value || "");
@@ -417,6 +516,7 @@ async function applyAffixesToItem(item, newAffixes, instabilityDelta, { temporar
   const nextData = {
     instability: Math.max(0, current.instability + instabilityDelta),
     permanentInstability: Math.max(0, current.permanentInstability + (temporary ? 0 : instabilityDelta)),
+    baseName,
     baseDescription,
     baseAttackSnapshot,
     affixes: [
@@ -435,8 +535,10 @@ async function applyAffixesToItem(item, newAffixes, instabilityDelta, { temporar
   };
 
   const updatedDesc = `${baseDescription}${buildItemChaosDescriptionBlock(nextData)}`;
+  const forgedName = buildChaosItemName(baseName, nextData.affixes);
 
   const updatePayload = {
+    name: forgedName,
     [`flags.${MODULE_ID}.${FLAG_KEY}`]: nextData,
     "system.description.value": updatedDesc
   };
@@ -552,6 +654,9 @@ export async function cooldownHotForgeItems(actor) {
     removedTotal += removedCount;
     affectedNames.push(item.name);
 
+    const baseName = typeof rawFlag.baseName === "string" && rawFlag.baseName.trim()
+      ? rawFlag.baseName
+      : item.name;
     const baseDescription = typeof rawFlag.baseDescription === "string"
       ? rawFlag.baseDescription
       : stripLegacyChaosBlocks(item.system?.description?.value || "");
@@ -560,6 +665,7 @@ export async function cooldownHotForgeItems(actor) {
     const nextData = {
       instability: permInst,
       permanentInstability: permInst,
+      baseName,
       baseDescription,
       baseAttackSnapshot,
       affixes: keptAffixes
@@ -568,8 +674,10 @@ export async function cooldownHotForgeItems(actor) {
     const updatedDesc = keptAffixes.length
       ? `${baseDescription}${buildItemChaosDescriptionBlock(nextData)}`
       : baseDescription;
+    const restoredName = keptAffixes.length ? buildChaosItemName(baseName, keptAffixes) : baseName;
 
     const updatePayload = {
+      name: restoredName,
       [`flags.${MODULE_ID}.${FLAG_KEY}`]: nextData,
       "system.description.value": updatedDesc
     };
@@ -699,7 +807,7 @@ export async function executeHotForge(actor, item) {
     const next = await applyAffixesToItem(item, [a1, a2], 0, { temporary: true });
     playChaosForgeVfx(actor, "hotforge-crit", {
       title: "🌟 20 NATUREL — FORGE CRITIQUE !",
-      subtitle: `${a1.name} + ${a2.name}`
+      subtitle: item.name
     });
 
     await ChatMessage.create({
@@ -712,7 +820,7 @@ export async function executeHotForge(actor, item) {
             <span class="sovahp-badge">20 NATUREL</span>
           </div>
           <div class="sovahp-effect-box">
-            <p><strong>${esc(itemName)}</strong> reçoit <strong>2 affixes sans augmenter son Instabilité</strong> (Instabilité : <strong>${next.instability}</strong>, Total : ${next.affixes.length} affixes) :</p>
+            <p><strong>${esc(item.name)}</strong> reçoit <strong>2 affixes sans augmenter son Instabilité</strong> (Instabilité : <strong>${next.instability}</strong>, Total : ${next.affixes.length} affixes) :</p>
             <ul>
               <li>🔥 <strong>${esc(a1.name)}</strong> : ${esc(a1.bonusText)}</li>
               <li>🔥 <strong>${esc(a2.name)}</strong> : ${esc(a2.bonusText)}</li>
@@ -729,7 +837,7 @@ export async function executeHotForge(actor, item) {
   const next = await applyAffixesToItem(item, [aff], 1, { temporary: true });
   playChaosForgeVfx(actor, "hotforge-success", {
     title: "🔥 FORGE À CHAUD",
-    subtitle: `${itemName} → ${aff.name}`
+    subtitle: item.name
   });
 
   await ChatMessage.create({
@@ -742,7 +850,7 @@ export async function executeHotForge(actor, item) {
           <span class="sovahp-badge">d20 : ${total} • Instab. ${next.instability}</span>
         </div>
         <div class="sovahp-effect-box">
-          <p><strong>${esc(itemName)}</strong> empile un nouvel affixe (${next.affixes.length} au total) :</p>
+          <p><strong>${esc(item.name)}</strong> empile un nouvel affixe (${next.affixes.length} au total) :</p>
           <p>🔥 <strong>${esc(aff.name)}</strong> — ${esc(aff.bonusText)}</p>
         </div>
       </div>
@@ -827,7 +935,7 @@ export async function executeVaalCorruption(actor, item, mode = "d100") {
   const vaalTitle = tier === "jackpot" ? "🏆 JACKPOT DE VAAL !" : tier === "major" ? "🩸 CORRUPTION MAJEURE" : "💎 IMPLICITE DE VAAL";
   playChaosForgeVfx(actor, vaalPreset, {
     title: vaalTitle,
-    subtitle: `${itemName} → ${chosen.name}`
+    subtitle: item.name
   });
 
   const cat = tier === "jackpot" ? "cat-overdrive" : tier === "major" ? "cat-chaos" : "cat-positive";
@@ -846,7 +954,7 @@ export async function executeVaalCorruption(actor, item, mode = "d100") {
           <span class="sovahp-badge">${formula} : ${total} • Instab. ${next.instability}</span>
         </div>
         <div class="sovahp-effect-box">
-          <p><strong>${esc(itemName)}</strong> survit à la Corruption (${next.affixes.length} affixes empilés) :</p>
+          <p><strong>${esc(item.name)}</strong> survit à la Corruption (${next.affixes.length} affixes empilés) :</p>
           <p><strong>${esc(chosen.name)}</strong> — ${esc(chosen.bonusText)}</p>
           ${malusLine}
         </div>
