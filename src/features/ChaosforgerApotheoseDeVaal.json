@@ -5,7 +5,7 @@
   "img": "icons/magic/fire/barrier-wall-explosion-orange.webp",
   "system": {
     "description": {
-      "value": "<p>Au niveau 20, vous devenez une enclume vivante du Chaos :</p><ul><li><strong>Double Corruption (1/Repos Long) :</strong> Par une Action, appliquez immédiatement <strong>2 affixes de Forge à Chaud + 1 Jackpot de Vaal garanti</strong> sur une pièce (qui gagne <code>+3 Instabilité</code>).</li><li><strong>À Poil Mais Mortel :</strong> Même si toutes vos armes et armures ont été réduites en cendres, votre peau incandescente vous confère <strong>CA 15 + mod CON</strong> sans armure, et vos coups à mains nues / débris infligent <code>2d10 + mod FOR</code> dégâts de feu/force.</li></ul>",
+      "value": "<p>Au niveau 20, vous devenez une enclume vivante du Chaos :</p><ul><li><strong>Double Corruption (1/Repos Long) :</strong> Par une Action, appliquez immédiatement <strong>2 affixes de Forge à Chaud + 1 Jackpot de Vaal garanti</strong> sur une pièce (qui gagne <code>+3 Instabilité</code>).</li><li><strong>Mains Nues Incandescentes :</strong> Même si toutes vos armes et armures ont été réduites en cendres, votre peau incandescente vous confère <strong>CA 15 + mod CON</strong> sans armure, et vos coups à mains nues / débris infligent <code>2d10 + mod FOR</code> dégâts de feu/force.</li></ul>",
       "chat": ""
     },
     "identifier": "apotheose-de-vaal",

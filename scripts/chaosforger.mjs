@@ -5,7 +5,7 @@
  * - Infinite affix & corruption stacking on weapons, armor, and shields (stored in item flags + description + live ActiveEffects v2)
  * - Per-item Instability counter with optional Escalier de Risque (world setting)
  * - Forge à Chaud (Bonus Action, 1d20): Nat 1 (or Instability threshold) explodes AoE + destroys the item; 20 = double affix with +0 Instability
- * - Orbe de Vaal Corruption (1d100 or 1d6): Brick/Cendre literally deletes the item from the sheet ("à poil"); Jackpots grant extreme power + dirty maluses
+ * - Orbe de Vaal Corruption (1d100 or 1d6): Brick/Cendre deletes the item from the sheet; Jackpots grant extreme power + dirty maluses
  * - Bricolage de Survie: 1-click scrap weapon or scrap armor creation when left naked
  */
 
@@ -581,7 +581,7 @@ export async function executeVaalCorruption(actor, item, mode = "d100") {
     else tier = "implicit";
   }
 
-  // BRICK / CENDRE -> ITEM DELETED ("À POIL"!)
+  // BRICK / CENDRE -> ITEM DELETED
   if (tier === "brick") {
     playForgeFx(actor, true);
     await actor.deleteEmbeddedDocuments("Item", [item.id]);
@@ -597,7 +597,7 @@ export async function executeVaalCorruption(actor, item, mode = "d100") {
             <span class="sovahp-badge">${formula} : ${total}</span>
           </div>
           <div class="sovahp-effect-box">
-            <p>💀 <strong>${esc(itemName)}</strong> s'effrite en cendres noires ! La pièce est <strong>rayée de la fiche de ${esc(actor.name)}</strong> — tu finis à poil jusqu'à craft ou récupération !</p>
+            <p>💀 <strong>${esc(itemName)}</strong> s'effrite en cendres noires ! La pièce est <strong>rayée de la fiche de ${esc(actor.name)}</strong> jusqu'à craft ou récupération !</p>
             <p><em>+1 Cendre de Vaal récupérée. Utilise <strong>Bricolage de Survie</strong> si tu as besoin de débris en urgence.</em></p>
           </div>
         </div>
@@ -643,7 +643,7 @@ export async function executeVaalCorruption(actor, item, mode = "d100") {
 }
 
 /**
- * Craft an emergency scrap weapon or scrap armor ("Bricolage de Survie — À Poil").
+ * Craft an emergency scrap weapon or scrap armor ("Bricolage de Survie").
  */
 export async function openScrapCraftDialog(actor) {
   if (!actor) return;
@@ -651,7 +651,7 @@ export async function openScrapCraftDialog(actor) {
   const startInst = isJugg ? 0 : 1;
 
   const choice = await foundry.applications.api.DialogV2.wait({
-    window: { title: "Bricolage de Survie (À Poil)", icon: "fa-solid fa-wrench" },
+    window: { title: "Bricolage de Survie", icon: "fa-solid fa-wrench" },
     content: `<p>Assemblez des débris fumants en pièce de fortune (démarre avec <strong>Instabilité ${startInst}</strong>) :</p>`,
     buttons: [
       { action: "weapon", label: isJugg ? "Lame de Débris +1 (1d8)" : "Lame de Débris (1d8)", icon: "fa-solid fa-hammer" },
@@ -770,7 +770,7 @@ export class SovaChaosForgeApp extends BaseApp {
             </div>
           `;
         }).join("")
-      : `<p class="sova-sp-empty">Aucune arme, armure ou bouclier dans l'inventaire — tu es à poil ! Utilise <strong>Bricolage de Survie</strong>.</p>`;
+      : `<p class="sova-sp-empty">Aucune arme, armure ou bouclier dans l'inventaire. Utilise <strong>Bricolage de Survie</strong> pour forger une pièce de fortune.</p>`;
 
     const detailHtml = selectedItem
       ? `
@@ -806,7 +806,7 @@ export class SovaChaosForgeApp extends BaseApp {
           <span>Cendres de Vaal : <strong>${ash.feat ? `${ash.value} / ${ash.max}` : "∞"}</strong></span>
         </div>
         <button type="button" class="sova-card-btn" data-chaos-action="scrap">
-          <i class="fa-solid fa-wrench"></i> Bricolage de Survie (À Poil)
+          <i class="fa-solid fa-wrench"></i> Bricolage de Survie
         </button>
       </div>
       <div class="sova-cf-items">${itemRows}</div>
