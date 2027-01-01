@@ -313,8 +313,34 @@ async function adjustAsh(actor, delta) {
   }
 }
 
+function stripLegacyChaosBlocks(html) {
+  let s = String(html || "");
+  // Remove comment-wrapped blocks, <div class="sova-cf-item-block"> blocks, and <details class="sova-cf-item-block"> blocks
+  s = s.replace(/<!-- sova-chaosforge-start -->[\s\S]*?<!-- sova-chaosforge-end -->/g, "");
+  s = s.replace(/(?:<hr\s*\/?>)?\s*<(?:div|details)[^>]*class="[^"]*sova-cf-item-block[^"]*"[^>]*>[\s\S]*?<\/(?:div|details)>/gi, "");
+  // Also clean up any already-duplicated ProseMirror-stripped blocks from v1.5.0
+  s = s.replace(/(?:<hr\s*\/?>)?\s*<p>\s*<strong>\s*⚡\s*Chaosforger[\s\S]*?<\/ul>/gi, "");
+  return s.trim();
+}
+
+function groupAffixes(affixes) {
+  const map = new Map();
+  for (const a of affixes) {
+    const key = `${a.kind}:${a.name}`;
+    const existing = map.get(key);
+    if (existing) {
+      existing.count += 1;
+    } else {
+      map.set(key, { ...a, count: 1 });
+    }
+  }
+  return Array.from(map.values());
+}
+
 function buildItemChaosDescriptionBlock(data) {
-  const rows = data.affixes.map((a) => {
+  const esc = foundry.utils.escapeHTML;
+  const grouped = groupAffixes(data.affixes);
+  const rows = grouped.map((a) => {
     const badge = a.kind === "jackpot"
       ? "🏆"
       : a.kind === "corruption"
@@ -322,17 +348,24 @@ function buildItemChaosDescriptionBlock(data) {
         : a.kind === "implicit"
           ? "💎"
           : "🔥";
-    const malus = a.malusText ? ` <span style="color:#f87171;">(${foundry.utils.escapeHTML(a.malusText)})</span>` : "";
-    return `<li>${badge} <strong>${foundry.utils.escapeHTML(a.name)}</strong> : ${foundry.utils.escapeHTML(a.bonusText)}${malus}</li>`;
+    const qty = a.count > 1 ? ` <strong>(×${a.count})</strong>` : "";
+    const malus = a.malusText ? ` <span style="color:#f87171;">[${esc(a.malusText)}]</span>` : "";
+    return `<li>${badge} <strong>${esc(a.name)}</strong>${qty} : ${esc(a.bonusText)}${malus}</li>`;
   }).join("");
 
-  return `<!-- sova-chaosforge-start --><hr><div class="sova-cf-item-block"><p><strong>⚡ Chaosforger — Instabilité : ${data.instability} (${data.affixes.length} affixe(s))</strong></p><ul>${rows}</ul></div><!-- sova-chaosforge-end -->`;
+  return `<details class="sova-cf-item-block"><summary><strong>⚡ Chaosforger — Instab. ${data.instability} • ${data.affixes.length} affixe(s)</strong></summary><ul>${rows}</ul></details>`;
 }
 
 async function applyAffixesToItem(item, newAffixes, instabilityDelta) {
+  const rawFlag = item?.getFlag?.(MODULE_ID, FLAG_KEY) || {};
   const current = getItemChaosData(item);
+  const baseDescription = typeof rawFlag.baseDescription === "string"
+    ? rawFlag.baseDescription
+    : stripLegacyChaosBlocks(item.system?.description?.value || "");
+
   const nextData = {
     instability: Math.max(0, current.instability + instabilityDelta),
+    baseDescription,
     affixes: [
       ...current.affixes,
       ...newAffixes.map((a) => ({
@@ -345,10 +378,7 @@ async function applyAffixesToItem(item, newAffixes, instabilityDelta) {
     ]
   };
 
-  // Update description block cleanly without losing original item description
-  const origDesc = String(item.system?.description?.value || "");
-  const stripped = origDesc.replace(/<!-- sova-chaosforge-start -->[\s\S]*?<!-- sova-chaosforge-end -->/g, "").trim();
-  const updatedDesc = `${stripped}${buildItemChaosDescriptionBlock(nextData)}`;
+  const updatedDesc = `${baseDescription}${buildItemChaosDescriptionBlock(nextData)}`;
 
   await item.update({
     [`flags.${MODULE_ID}.${FLAG_KEY}`]: nextData,
@@ -751,7 +781,7 @@ export class SovaChaosForgeApp extends BaseApp {
           </div>
           <div class="sova-cf-affix-list">
             ${selectedData.affixes.length
-              ? `<ul>${selectedData.affixes.map((a) => `<li><strong>${esc(a.name)}</strong> : ${esc(a.bonusText)}${a.malusText ? ` <em>(${esc(a.malusText)})</em>` : ""}</li>`).join("")}</ul>`
+              ? `<ul>${groupAffixes(selectedData.affixes).map((a) => `<li><strong>${esc(a.name)}</strong>${a.count > 1 ? ` (×${a.count})` : ""} : ${esc(a.bonusText)}${a.malusText ? ` <em>(${esc(a.malusText)})</em>` : ""}</li>`).join("")}</ul>`
               : `<p class="sova-cf-clean">Pièce vierge (0 affixe empilé).</p>`}
           </div>
           <div class="sova-cf-actions">

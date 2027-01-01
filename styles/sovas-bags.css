@@ -1041,4 +1041,26 @@
     flex: 1 1 auto;
     justify-content: center;
   }
+
+  /* Compact collapsible Chaosforger affix block inside item descriptions */
+  details.sova-cf-item-block {
+    margin-top: 8px;
+    padding: 5px 8px;
+    border-radius: 5px;
+    border: 1px solid rgba(249, 115, 22, 0.45);
+    background: rgba(154, 52, 18, 0.14);
+    font-size: 12px;
+  }
+
+  details.sova-cf-item-block > summary {
+    cursor: pointer;
+    user-select: none;
+    list-style-position: inside;
+  }
+
+  details.sova-cf-item-block > ul {
+    margin: 6px 0 2px;
+    padding-left: 16px;
+    line-height: 1.35;
+  }
 }
