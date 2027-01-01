@@ -1063,4 +1063,150 @@
     padding-left: 16px;
     line-height: 1.35;
   }
+
+  /* Chaosforger Cinematic Forge VFX Overlay */
+  .sova-cf-vfx-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    animation: sova-cf-overlay-fade 1.95s ease-out forwards;
+  }
+
+  .sova-cf-vfx-overlay.theme-disaster {
+    background: radial-gradient(circle at center, rgba(239, 68, 68, 0.06) 25%, rgba(127, 29, 29, 0.55) 100%);
+  }
+
+  .sova-cf-vfx-overlay.theme-jackpot,
+  .sova-cf-vfx-overlay.theme-crit {
+    background: radial-gradient(circle at center, rgba(250, 204, 21, 0.12) 15%, rgba(0, 0, 0, 0) 70%);
+  }
+
+  .sova-cf-vfx-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .sova-cf-vfx-banner {
+    position: relative;
+    z-index: 2;
+    padding: 14px 28px;
+    border-radius: 10px;
+    text-align: center;
+    backdrop-filter: blur(4px);
+    background: rgba(12, 10, 14, 0.84);
+    border: 2px solid rgba(251, 146, 60, 0.85);
+    box-shadow: 0 0 36px rgba(249, 115, 22, 0.65), inset 0 0 20px rgba(249, 115, 22, 0.25);
+    animation: sova-cf-banner-slam 1.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .sova-cf-vfx-overlay.theme-vaal .sova-cf-vfx-banner {
+    border-color: rgba(244, 63, 94, 0.9);
+    box-shadow: 0 0 42px rgba(225, 29, 72, 0.75), inset 0 0 22px rgba(159, 18, 57, 0.35);
+  }
+
+  .sova-cf-vfx-overlay.theme-jackpot .sova-cf-vfx-banner,
+  .sova-cf-vfx-overlay.theme-crit .sova-cf-vfx-banner {
+    border-color: rgba(250, 204, 21, 0.95);
+    box-shadow: 0 0 54px rgba(250, 204, 21, 0.85), inset 0 0 26px rgba(245, 158, 11, 0.35);
+  }
+
+  .sova-cf-vfx-overlay.theme-disaster .sova-cf-vfx-banner {
+    border-color: rgba(239, 68, 68, 0.95);
+    box-shadow: 0 0 54px rgba(220, 38, 38, 0.9), inset 0 0 28px rgba(127, 29, 29, 0.5);
+  }
+
+  .sova-cf-vfx-title {
+    font-size: 24px;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #fff7ed;
+    text-shadow: 0 0 14px rgba(251, 146, 60, 0.9), 0 2px 4px rgba(0, 0, 0, 0.9);
+  }
+
+  .sova-cf-vfx-overlay.theme-jackpot .sova-cf-vfx-title,
+  .sova-cf-vfx-overlay.theme-crit .sova-cf-vfx-title {
+    color: #fef08a;
+    text-shadow: 0 0 18px rgba(250, 204, 21, 0.95), 0 2px 5px rgba(0, 0, 0, 0.95);
+  }
+
+  .sova-cf-vfx-overlay.theme-disaster .sova-cf-vfx-title {
+    color: #fecaca;
+    text-shadow: 0 0 18px rgba(239, 68, 68, 0.95), 0 2px 5px rgba(0, 0, 0, 0.95);
+  }
+
+  .sova-cf-vfx-sub {
+    margin-top: 5px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.92);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+  }
+
+  /* Workshop Window Impact Flash & Shake */
+  .sova-cf-shake-light {
+    animation: sova-cf-shake-sm 0.35s ease-out;
+  }
+  .sova-cf-shake-heavy {
+    animation: sova-cf-shake-md 0.55s ease-out;
+  }
+  .sova-cf-shake-violent {
+    animation: sova-cf-shake-lg 0.72s ease-out;
+  }
+  .sova-cf-flash-forge {
+    box-shadow: 0 0 40px rgba(249, 115, 22, 0.85) !important;
+  }
+  .sova-cf-flash-vaal {
+    box-shadow: 0 0 44px rgba(225, 29, 72, 0.9) !important;
+  }
+  .sova-cf-flash-disaster {
+    box-shadow: 0 0 54px rgba(239, 68, 68, 0.95) !important;
+  }
+
+  @keyframes sova-cf-overlay-fade {
+    0% { opacity: 0; }
+    8% { opacity: 1; }
+    78% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+
+  @keyframes sova-cf-banner-slam {
+    0% { transform: scale(1.75) translateY(-18px); opacity: 0; }
+    14% { transform: scale(0.96) translateY(0); opacity: 1; }
+    22% { transform: scale(1.02); opacity: 1; }
+    80% { transform: scale(1); opacity: 1; }
+    100% { transform: scale(0.94) translateY(-12px); opacity: 0; }
+  }
+
+  @keyframes sova-cf-shake-sm {
+    0%, 100% { transform: translate(0, 0); }
+    25% { transform: translate(-4px, 3px); }
+    50% { transform: translate(4px, -3px); }
+    75% { transform: translate(-2px, 2px); }
+  }
+
+  @keyframes sova-cf-shake-md {
+    0%, 100% { transform: translate(0, 0); }
+    15% { transform: translate(-8px, 5px) rotate(-0.6deg); }
+    35% { transform: translate(8px, -6px) rotate(0.6deg); }
+    55% { transform: translate(-6px, 4px) rotate(-0.4deg); }
+    75% { transform: translate(5px, -3px) rotate(0.3deg); }
+  }
+
+  @keyframes sova-cf-shake-lg {
+    0%, 100% { transform: translate(0, 0); }
+    12% { transform: translate(-14px, 9px) rotate(-1.4deg); }
+    25% { transform: translate(14px, -10px) rotate(1.4deg); }
+    38% { transform: translate(-11px, 7px) rotate(-1deg); }
+    52% { transform: translate(10px, -7px) rotate(0.9deg); }
+    68% { transform: translate(-6px, 5px) rotate(-0.5deg); }
+    84% { transform: translate(4px, -3px) rotate(0.3deg); }
+  }
 }

@@ -9,6 +9,8 @@
  * - Bricolage de Survie: 1-click scrap weapon or scrap armor creation when left naked
  */
 
+import { playChaosForgeVfx } from "./chaosforger-vfx.mjs";
+
 const MODULE_ID = "sovas-bags";
 const FLAG_KEY = "chaosforge";
 const RISK_SETTING = "chaosforgerEscalatingRisk";
@@ -630,25 +632,6 @@ export async function cooldownHotForgeItems(actor) {
   return removedTotal;
 }
 
-function playForgeFx(actor, isDisaster = false) {
-  try {
-    const token = actor?.getActiveTokens?.(true, true)?.[0];
-    const center = token?.getCenterPoint?.() || token?.center;
-    if (center && typeof canvas?.ping === "function") {
-      canvas.ping(center, { color: isDisaster ? 0xef4444 : 0xf97316, size: isDisaster ? 150 : 110, duration: 1500 });
-    }
-    if (token && typeof Sequence !== "undefined") {
-      const seq = new Sequence();
-      if (isDisaster) {
-        seq.canvasPan().shake({ duration: 500, strength: 16, rotation: true, fadeOutDuration: 250 });
-      }
-      seq.play();
-    }
-  } catch {
-    // Non-critical FX
-  }
-}
-
 /**
  * Execute Forge à Chaud (1d20, 1 Cendre de Vaal) on a chosen item.
  */
@@ -681,7 +664,10 @@ export async function executeHotForge(actor, item) {
     );
     const dc = 8 + pb + mod;
 
-    playForgeFx(actor, true);
+    playChaosForgeVfx(actor, "hotforge-explode", {
+      title: "💥 EXPLOSION DE FORGE !",
+      subtitle: `${itemName} se désintègre (${dmgRoll.total} dégâts feu)`
+    });
     await actor.deleteEmbeddedDocuments("Item", [item.id]);
     await adjustAsh(actor, +1); // +1 consolation Cendre de Vaal
 
@@ -711,7 +697,10 @@ export async function executeHotForge(actor, item) {
     let a2 = randomPick(HOT_FORGE_AFFIXES);
     if (a2.name === a1.name) a2 = randomPick(HOT_FORGE_AFFIXES);
     const next = await applyAffixesToItem(item, [a1, a2], 0, { temporary: true });
-    playForgeFx(actor, false);
+    playChaosForgeVfx(actor, "hotforge-crit", {
+      title: "🌟 20 NATUREL — FORGE CRITIQUE !",
+      subtitle: `${a1.name} + ${a2.name}`
+    });
 
     await ChatMessage.create({
       speaker: ChatMessage.getSpeaker({ actor }),
@@ -738,7 +727,10 @@ export async function executeHotForge(actor, item) {
   // NORMAL SUCCESS (2–19) -> +1 Temporary Affix + 1 Instability
   const aff = randomPick(HOT_FORGE_AFFIXES);
   const next = await applyAffixesToItem(item, [aff], 1, { temporary: true });
-  playForgeFx(actor, false);
+  playChaosForgeVfx(actor, "hotforge-success", {
+    title: "🔥 FORGE À CHAUD",
+    subtitle: `${itemName} → ${aff.name}`
+  });
 
   await ChatMessage.create({
     speaker: ChatMessage.getSpeaker({ actor }),
@@ -797,7 +789,10 @@ export async function executeVaalCorruption(actor, item, mode = "d100") {
 
   // BRICK / CENDRE -> ITEM DELETED
   if (tier === "brick") {
-    playForgeFx(actor, true);
+    playChaosForgeVfx(actor, "vaal-brick", {
+      title: "💀 BRICK — RÉDUIT EN CENDRES",
+      subtitle: `${itemName} est détruit !`
+    });
     await actor.deleteEmbeddedDocuments("Item", [item.id]);
     await adjustAsh(actor, +1);
 
@@ -828,7 +823,12 @@ export async function executeVaalCorruption(actor, item, mode = "d100") {
   const chosen = randomPick(pool);
   const instDelta = tier === "implicit" ? 1 : 2;
   const next = await applyAffixesToItem(item, [chosen], instDelta);
-  playForgeFx(actor, false);
+  const vaalPreset = tier === "jackpot" ? "vaal-jackpot" : tier === "major" ? "vaal-major" : "vaal-implicit";
+  const vaalTitle = tier === "jackpot" ? "🏆 JACKPOT DE VAAL !" : tier === "major" ? "🩸 CORRUPTION MAJEURE" : "💎 IMPLICITE DE VAAL";
+  playChaosForgeVfx(actor, vaalPreset, {
+    title: vaalTitle,
+    subtitle: `${itemName} → ${chosen.name}`
+  });
 
   const cat = tier === "jackpot" ? "cat-overdrive" : tier === "major" ? "cat-chaos" : "cat-positive";
   const label = tier === "jackpot" ? "🏆 JACKPOT DE VAAL !" : tier === "major" ? "🩸 Corruption Majeure" : "💎 Implicite de Vaal";
@@ -890,6 +890,10 @@ export async function openScrapCraftDialog(actor) {
       },
       flags: { [MODULE_ID]: { [FLAG_KEY]: { instability: startInst, affixes: [] } } }
     }]);
+    playChaosForgeVfx(actor, "scrap-craft", {
+      title: "🔧 BRICOLAGE DE SURVIE",
+      subtitle: "Lame de Débris assemblée"
+    });
     ui.notifications?.info(`Lame de Débris ajoutée à ${actor.name} !`);
   } else if (choice === "armor") {
     await actor.createEmbeddedDocuments("Item", [{
@@ -905,6 +909,10 @@ export async function openScrapCraftDialog(actor) {
       },
       flags: { [MODULE_ID]: { [FLAG_KEY]: { instability: startInst, affixes: [] } } }
     }]);
+    playChaosForgeVfx(actor, "scrap-craft", {
+      title: "🔧 BRICOLAGE DE SURVIE",
+      subtitle: "Plaque de Ferraille assemblée"
+    });
     ui.notifications?.info(`Plaque de Ferraille ajoutée à ${actor.name} !`);
   }
 }
