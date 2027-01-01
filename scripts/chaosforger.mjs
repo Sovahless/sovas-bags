@@ -859,11 +859,33 @@ export async function executeHotForge(actor, item) {
   return { outcome: "success", d20, affix: aff };
 }
 
+function getChaosforgerLevel(actor) {
+  if (!actor) return 0;
+  const cls = actor.classes?.chaosforger
+    || actor.items?.find((i) => i.type === "class" && (i.system?.identifier === "chaosforger" || /^chaosforger$/i.test(i.name || "")));
+  return Number(cls?.system?.levels ?? 0);
+}
+
+function hasChaosFeature(actor, identifier, nameRegex, minLevel = 2) {
+  if (!actor?.items) return false;
+  const hasFeat = actor.items.some(
+    (i) => i.type === "feat" && (String(i.system?.identifier || "").toLowerCase() === identifier || nameRegex.test(i.name || ""))
+  );
+  if (hasFeat) return true;
+  const lvl = getChaosforgerLevel(actor);
+  // If actor has Chaosforger class, enforce level gate; if GM tests on a non-Chaosforger actor, allow.
+  return lvl === 0 ? true : lvl >= minLevel;
+}
+
 /**
  * Execute Orbe de Vaal : Corruption (mode "d100" or "d6", 2 Cendres de Vaal).
  */
 export async function executeVaalCorruption(actor, item, mode = "d100") {
   if (!actor || !item) return null;
+  if (!hasChaosFeature(actor, "orbe-de-vaal", /^orbe de vaal/i, 2)) {
+    ui.notifications?.warn("Sova's Bags | Orbe de Vaal : Corruption se débloque au niveau 2 de Chaosforger.");
+    return null;
+  }
   const ash = getAshRemaining(actor);
   if (ash.feat && ash.value < 2) {
     ui.notifications?.warn("Sova's Bags | Il faut 2 Cendres de Vaal pour une Corruption.");
@@ -969,6 +991,10 @@ export async function executeVaalCorruption(actor, item, mode = "d100") {
  */
 export async function openScrapCraftDialog(actor) {
   if (!actor) return;
+  if (!hasChaosFeature(actor, "bricolage-de-survie", /^bricolage de survie/i, 2)) {
+    ui.notifications?.warn("Sova's Bags | Bricolage de Survie se débloque au niveau 2 de Chaosforger.");
+    return;
+  }
   const isJugg = hasSubclass(actor, "scrap-juggernaut") && Number(actor.classes?.chaosforger?.system?.levels ?? 0) >= 7;
   const startInst = isJugg ? 0 : 1;
 
@@ -1069,6 +1095,8 @@ export class SovaChaosForgeApp extends BaseApp {
   _populate(wrapper) {
     const esc = foundry.utils.escapeHTML;
     const ash = getAshRemaining(this.actor);
+    const canVaal = hasChaosFeature(this.actor, "orbe-de-vaal", /^orbe de vaal/i, 2);
+    const canScrap = hasChaosFeature(this.actor, "bricolage-de-survie", /^bricolage de survie/i, 2);
     const items = Array.from(this.actor?.items ?? []).filter(isForgeableItem);
 
     if (!items.some((i) => i.id === this.forgeState.selectedItemId)) {
@@ -1118,11 +1146,11 @@ export class SovaChaosForgeApp extends BaseApp {
             <button type="button" class="sova-card-btn" data-chaos-action="hotForge">
               <i class="fa-solid fa-fire"></i> Forge à Chaud (1d20 • 1 Cendre)
             </button>
-            <button type="button" class="sova-card-btn" data-chaos-action="vaal100">
-              <i class="fa-solid fa-gem"></i> Orbe de Vaal d100 (2 Cendres)
+            <button type="button" class="sova-card-btn" data-chaos-action="vaal100" ${canVaal ? "" : 'disabled title="Débloqué au niveau 2 (Orbe de Vaal : Corruption)"'}>
+              <i class="fa-solid fa-gem"></i> ${canVaal ? "Orbe de Vaal d100 (2 Cendres)" : "🔒 Orbe de Vaal d100 (Niv. 2)"}
             </button>
-            <button type="button" class="sova-card-btn" data-chaos-action="vaal6">
-              <i class="fa-solid fa-dice-d6"></i> Orbe de Vaal d6 (2 Cendres)
+            <button type="button" class="sova-card-btn" data-chaos-action="vaal6" ${canVaal ? "" : 'disabled title="Débloqué au niveau 2 (Orbe de Vaal : Corruption)"'}>
+              <i class="fa-solid fa-dice-d6"></i> ${canVaal ? "Orbe de Vaal d6 (2 Cendres)" : "🔒 Orbe de Vaal d6 (Niv. 2)"}
             </button>
           </div>
         </div>
@@ -1135,8 +1163,8 @@ export class SovaChaosForgeApp extends BaseApp {
           <i class="fa-solid fa-fire-flame-curved" inert></i>
           <span>Cendres de Vaal : <strong>${ash.feat ? `${ash.value} / ${ash.max}` : "∞"}</strong></span>
         </div>
-        <button type="button" class="sova-card-btn" data-chaos-action="scrap">
-          <i class="fa-solid fa-wrench"></i> Bricolage de Survie
+        <button type="button" class="sova-card-btn" data-chaos-action="scrap" ${canScrap ? "" : 'disabled title="Débloqué au niveau 2 (Bricolage de Survie)"'}>
+          <i class="fa-solid fa-wrench"></i> ${canScrap ? "Bricolage de Survie" : "🔒 Bricolage de Survie (Niv. 2)"}
         </button>
       </div>
       <div class="sova-cf-items">${itemRows}</div>
