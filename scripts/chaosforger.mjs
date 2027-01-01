@@ -496,6 +496,9 @@ async function applyAffixesToItem(item, newAffixes, instabilityDelta, { temporar
   const baseDescription = typeof rawFlag.baseDescription === "string"
     ? rawFlag.baseDescription
     : stripLegacyChaosBlocks(item.system?.description?.value || "");
+  const hadMgc = typeof rawFlag.hadMgc === "boolean"
+    ? rawFlag.hadMgc
+    : Boolean(item.system?.properties?.has?.("mgc") || (Array.isArray(item.system?.properties) && item.system.properties.includes("mgc")));
 
   // Snapshot original weapon attack damage.parts & crit thresholds once before any Chaosforger modification
   const baseAttackSnapshot = rawFlag.baseAttackSnapshot
@@ -518,6 +521,7 @@ async function applyAffixesToItem(item, newAffixes, instabilityDelta, { temporar
     permanentInstability: Math.max(0, current.permanentInstability + (temporary ? 0 : instabilityDelta)),
     baseName,
     baseDescription,
+    hadMgc,
     baseAttackSnapshot,
     affixes: [
       ...current.affixes,
@@ -542,6 +546,16 @@ async function applyAffixesToItem(item, newAffixes, instabilityDelta, { temporar
     [`flags.${MODULE_ID}.${FLAG_KEY}`]: nextData,
     "system.description.value": updatedDesc
   };
+
+  // Lv. 6 Résonance d'Instabilité: forged weapons with >= 1 affix count as magical ("mgc")
+  if (item.type === "weapon" && nextData.affixes.length >= 1 && hasChaosFeature(item.actor, "resonance-instabilite", /r[eé]sonance d'instabilit[eé]/i, 6)) {
+    const curProps = item.system?.properties instanceof Set
+      ? Array.from(item.system.properties)
+      : Array.isArray(item.system?.properties) ? [...item.system.properties] : [];
+    if (!curProps.includes("mgc")) {
+      updatePayload["system.properties"] = [...curProps, "mgc"];
+    }
+  }
 
   // Rebuild weapon attack damage.parts & crit threshold cleanly from base snapshot + all active affixes
   let appliedDirectDamage = false;
@@ -667,6 +681,7 @@ export async function cooldownHotForgeItems(actor) {
       permanentInstability: permInst,
       baseName,
       baseDescription,
+      hadMgc: Boolean(rawFlag.hadMgc),
       baseAttackSnapshot,
       affixes: keptAffixes
     };
@@ -681,6 +696,15 @@ export async function cooldownHotForgeItems(actor) {
       [`flags.${MODULE_ID}.${FLAG_KEY}`]: nextData,
       "system.description.value": updatedDesc
     };
+
+    if (item.type === "weapon" && keptAffixes.length === 0 && !rawFlag.hadMgc) {
+      const curProps = item.system?.properties instanceof Set
+        ? Array.from(item.system.properties)
+        : Array.isArray(item.system?.properties) ? [...item.system.properties] : [];
+      if (curProps.includes("mgc")) {
+        updatePayload["system.properties"] = curProps.filter((p) => p !== "mgc");
+      }
+    }
 
     if (item.type === "weapon" && item.system?.activities) {
       for (const act of Array.from(item.system.activities)) {
@@ -762,8 +786,48 @@ export async function executeHotForge(actor, item) {
 
   // DISASTER: Nat 1 (or <= Escalier de Risque threshold) -> EXPLOSION + DESTRUCTION!
   if (total <= risk.hotForgeExplodeMax) {
+    // Lv. 9 Trempe du Chaos (1/Long Rest): save the item by quenching it in blood (+2 Instability, 2d6 fire self-damage)
+    const quench = findChaosFeatWithUses(actor, "trempe-du-chaos", /^trempe du chaos/i);
+    if (quench.feat && quench.remaining >= 1) {
+      const saveIt = await foundry.applications.api.DialogV2.confirm({
+        window: { title: "Trempe du Chaos (1/Repos Long)", icon: "fa-solid fa-droplet" },
+        content: `<p>Votre jet de Forge à Chaud est <strong>${total}</strong> (≤ ${risk.hotForgeExplodeMax}) : <strong>${esc(itemName)}</strong> va <strong>exploser</strong> !</p><p>Voulez-vous utiliser <strong>Trempe du Chaos</strong> (1/Repos Long) pour la sauver ?<br><em>L'objet survit avec tous ses affixes, mais gagne <strong>+2 Instabilité</strong> et vous subissez <strong>2d6 dégâts de feu</strong>.</em></p>`
+      });
+      if (saveIt) {
+        await consumeFeatUse(quench.feat);
+        const selfRoll = await new Roll("2d6").evaluate();
+        await actor.applyDamage(selfRoll.total, { sovaChaosSelfDamage: true }).catch(() => {});
+        const nextInst = await bumpItemInstability(item, 2);
+        playChaosForgeVfx(actor, "vaal-major", {
+          title: "🩸 TREMPE DU CHAOS !",
+          subtitle: `${itemName} survit (+2 Instab. • ${selfRoll.total} dégâts feu)`
+        });
+        await ChatMessage.create({
+          speaker: ChatMessage.getSpeaker({ actor }),
+          rolls: [d20, selfRoll],
+          content: `
+            <div class="sovahp-card cat-chaos sova-cf-card">
+              <div class="sovahp-header">
+                <span class="sovahp-title"><img src="${ANVIL_ICON}" class="sovahex-inline-icon" alt=""> Trempe du Chaos — Pièce sauvée !</span>
+                <span class="sovahp-badge">d20 : ${total} • Instab. ${nextInst}</span>
+              </div>
+              <div class="sovahp-effect-box">
+                <p>🩸 <strong>${esc(actor.name)}</strong> trempe <strong>${esc(itemName)}</strong> dans son propre sang ! La pièce survit avec ses ${data.affixes.length} affixe(s), gagne <strong>+2 Instabilité</strong> (total : <strong>${nextInst}</strong>) et inflige <strong>${selfRoll.total} dégâts de feu</strong> au Chaosforger.</p>
+              </div>
+            </div>
+          `
+        });
+        return { outcome: "quenched", d20, selfRoll };
+      }
+    }
+
+    // Lv. 14 Alchimie des Cendres (Reaction): transfer 1 random affix before destruction
+    await promptAshAlchemyTransfer(actor, item, data.affixes);
+
     const bonusDice = Math.max(0, data.instability);
-    const dmgFormula = `${2 + bonusDice}d6`;
+    const hasResonance = hasChaosFeature(actor, "resonance-instabilite", /r[eé]sonance d'instabilit[eé]/i, 6);
+    const resonanceFlat = hasResonance ? data.affixes.length * 2 : 0;
+    const dmgFormula = resonanceFlat > 0 ? `${2 + bonusDice}d6 + ${resonanceFlat}` : `${2 + bonusDice}d6`;
     const dmgRoll = await new Roll(dmgFormula).evaluate();
     const pb = Number(actor.system?.attributes?.prof ?? 2);
     const mod = Math.max(
@@ -779,6 +843,10 @@ export async function executeHotForge(actor, item) {
     await actor.deleteEmbeddedDocuments("Item", [item.id]);
     await adjustAsh(actor, +1); // +1 consolation Cendre de Vaal
 
+    const resonanceNote = resonanceFlat > 0
+      ? `<p>⚡ <em>Résonance d'Instabilité : +${resonanceFlat} dégâts de feu inclus (+2 × ${data.affixes.length} affixes, ennemis uniquement).</em></p>`
+      : "";
+
     await ChatMessage.create({
       speaker: ChatMessage.getSpeaker({ actor }),
       rolls: [d20, dmgRoll],
@@ -791,6 +859,7 @@ export async function executeHotForge(actor, item) {
           <div class="sovahp-effect-box">
             <p><strong>${esc(itemName)}</strong> (Instabilité ${data.instability}) <strong>EXPLOSE et se désintègre en cendres</strong> — la pièce est rayée de la fiche de <strong>${esc(actor.name)}</strong> !</p>
             <p><strong>Explosion (10 ft) :</strong> <strong>${dmgRoll.total} dégâts de feu</strong> (<code>${dmgFormula}</code>, JdS DEX DD <strong>${dc}</strong> pour moitié).</p>
+            ${resonanceNote}
             <p><em>+1 Cendre de Vaal récupérée dans les décombres.</em></p>
           </div>
         </div>
@@ -877,8 +946,134 @@ function hasChaosFeature(actor, identifier, nameRegex, minLevel = 2) {
   return lvl === 0 ? true : lvl >= minLevel;
 }
 
+function findChaosFeatWithUses(actor, identifier, nameRegex) {
+  const feat = actor?.items?.find(
+    (i) => i.type === "feat" && (String(i.system?.identifier || "").toLowerCase() === identifier || nameRegex.test(i.name || ""))
+  ) ?? null;
+  if (!feat) return { feat: null, remaining: 0, max: 0 };
+  const max = Number(feat.system?.uses?.max ?? 0) || 1;
+  const spent = Number(feat.system?.uses?.spent ?? 0);
+  return { feat, remaining: Math.max(0, max - spent), max };
+}
+
+async function consumeFeatUse(feat) {
+  if (!feat) return;
+  const max = Number(feat.system?.uses?.max ?? 0) || 1;
+  const curSpent = Number(feat.system?.uses?.spent ?? 0);
+  await feat.update({ "system.uses.spent": Math.min(max, curSpent + 1) }).catch(() => {});
+}
+
+async function bumpItemInstability(item, delta = 1) {
+  const rawFlag = item?.getFlag?.(MODULE_ID, FLAG_KEY) || {};
+  const cur = getItemChaosData(item);
+  const nextInst = Math.max(0, cur.instability + delta);
+  const nextData = {
+    ...rawFlag,
+    instability: nextInst,
+    permanentInstability: Math.max(0, cur.permanentInstability + delta),
+    baseName: rawFlag.baseName || item.name,
+    baseDescription: typeof rawFlag.baseDescription === "string"
+      ? rawFlag.baseDescription
+      : stripLegacyChaosBlocks(item.system?.description?.value || ""),
+    affixes: cur.affixes
+  };
+  const updatedDesc = nextData.affixes.length
+    ? `${nextData.baseDescription}${buildItemChaosDescriptionBlock(nextData)}`
+    : nextData.baseDescription;
+  await item.update({
+    [`flags.${MODULE_ID}.${FLAG_KEY}`]: nextData,
+    "system.description.value": updatedDesc
+  }).catch(() => {});
+  return nextInst;
+}
+
+function countEquippedAffixes(actor) {
+  if (!actor?.items) return 0;
+  let total = 0;
+  for (const it of actor.items) {
+    if (!it.system?.equipped || !isForgeableItem(it)) continue;
+    total += getItemChaosData(it).affixes.length;
+  }
+  return total;
+}
+
+/**
+ * Lv. 14 Alchimie des Cendres: on item destruction (Explosion or Brick), offer Reaction
+ * to transfer 1 random affix onto another equipped weapon/armor/shield (+1 Instability).
+ */
+async function promptAshAlchemyTransfer(actor, destroyedItem, destroyedAffixes) {
+  if (!actor || !Array.isArray(destroyedAffixes) || !destroyedAffixes.length) return false;
+  if (!hasChaosFeature(actor, "alchimie-des-cendres", /alchimie des cendres/i, 14)) return false;
+
+  const targets = Array.from(actor.items ?? []).filter(
+    (it) => it.id !== destroyedItem?.id && it.system?.equipped && isForgeableItem(it)
+  );
+  if (!targets.length) return false;
+
+  const esc = foundry.utils.escapeHTML;
+  const buttons = targets.map((t) => ({
+    action: t.id,
+    label: t.name,
+    icon: "fa-solid fa-fire-flame-curved"
+  }));
+  buttons.push({ action: "skip", label: "Ne pas utiliser la Réaction" });
+
+  const pickedId = await foundry.applications.api.DialogV2.wait({
+    window: { title: "Alchimie des Cendres (Réaction — Niv. 14)", icon: "fa-solid fa-recycle" },
+    content: `<p><strong>${esc(destroyedItem.name)}</strong> est détruite ! Utilisez votre <strong>Réaction</strong> pour transférer <strong>1 affixe aléatoire</strong> sur une autre pièce équipée (<code>+1 Instabilité</code>) :</p>`,
+    buttons
+  });
+
+  if (!pickedId || pickedId === "skip") return false;
+  const targetItem = targets.find((t) => t.id === pickedId);
+  if (!targetItem) return false;
+
+  const pickedAffix = randomPick(destroyedAffixes);
+  const def = ALL_AFFIX_DEFS_BY_NAME.get(pickedAffix.name) || pickedAffix;
+  const next = await applyAffixesToItem(targetItem, [def], 1, { temporary: Boolean(pickedAffix.temporary) });
+
+  playChaosForgeVfx(actor, "vaal-implicit", {
+    title: "♻️ ALCHIMIE DES CENDRES",
+    subtitle: `${def.name} → ${targetItem.name}`
+  });
+
+  await ChatMessage.create({
+    speaker: ChatMessage.getSpeaker({ actor }),
+    content: `
+      <div class="sovahp-card cat-positive sova-cf-card">
+        <div class="sovahp-header">
+          <span class="sovahp-title"><img src="${VAAL_ICON}" class="sovahex-inline-icon" alt=""> Alchimie des Cendres (Réaction)</span>
+          <span class="sovahp-badge">Instab. ${next.instability}</span>
+        </div>
+        <div class="sovahp-effect-box">
+          <p>♻️ L'affixe <strong>${esc(def.name)}</strong> est sauvé des cendres de <strong>${esc(destroyedItem.name)}</strong> et soudé sur <strong>${esc(targetItem.name)}</strong> (<code>+1 Instabilité</code>) !</p>
+        </div>
+      </div>
+    `
+  });
+  return true;
+}
+
+function evaluateVaalTier(total, mode, data, risk, actor) {
+  if (mode === "d6") {
+    const brickMax = risk.escalating ? Math.min(5, 1 + Math.floor(data.instability / 2)) : 1;
+    const jackpotMin = (hasSubclass(actor, "vaal-gambler") && data.instability >= 3) ? 5 : 6;
+    if (total <= brickMax) return "brick";
+    if (total >= jackpotMin) return "jackpot";
+    if (total >= 4) return "major";
+    return "implicit";
+  }
+  if (total <= risk.vaalBrickPct) return "brick";
+  if (total >= risk.vaalJackpotMin) return "jackpot";
+  if (total >= 56) return "major";
+  return "implicit";
+}
+
+const VAAL_TIER_RANK = { brick: 0, implicit: 1, major: 2, jackpot: 3 };
+
 /**
  * Execute Orbe de Vaal : Corruption (mode "d100" or "d6", 2 Cendres de Vaal).
+ * Lv. 18 Maître de l'Orbe de Vaal rolls twice and keeps the best (double Brick = 8d6 cataclysm!).
  */
 export async function executeVaalCorruption(actor, item, mode = "d100") {
   if (!actor || !item) return null;
@@ -897,52 +1092,75 @@ export async function executeVaalCorruption(actor, item, mode = "d100") {
   await adjustAsh(actor, -2);
 
   const formula = mode === "d6" ? "1d6" : "1d100";
-  const roll = await new Roll(formula).evaluate();
+  const isMaster = hasChaosFeature(actor, "maitre-orbe-vaal", /ma[iî]tre de l'orbe de vaal/i, 18);
+  const roll1 = await new Roll(formula).evaluate();
+  const roll2 = isMaster ? await new Roll(formula).evaluate() : null;
+
+  const t1 = evaluateVaalTier(roll1.total, mode, data, risk, actor);
+  const t2 = roll2 ? evaluateVaalTier(roll2.total, mode, data, risk, actor) : null;
+
+  let roll = roll1;
+  let tier = t1;
+  let doubleBrickCataclysm = false;
+  let rollBadge = `${formula} : ${roll1.total}`;
+  const chatRolls = roll2 ? [roll1, roll2] : [roll1];
+
+  if (roll2) {
+    if (t1 === "brick" && t2 === "brick") {
+      doubleBrickCataclysm = true;
+      tier = "brick";
+    } else if (VAAL_TIER_RANK[t2] > VAAL_TIER_RANK[t1] || (VAAL_TIER_RANK[t2] === VAAL_TIER_RANK[t1] && roll2.total > roll1.total)) {
+      roll = roll2;
+      tier = t2;
+    }
+    rollBadge = `Maître Vaal (${roll1.total} / ${roll2.total}) → ${roll.total}`;
+  }
+
   const total = roll.total;
   const itemName = item.name;
   const esc = foundry.utils.escapeHTML;
 
-  let tier = "implicit";
-  if (mode === "d6") {
-    const brickMax = risk.escalating ? Math.min(5, 1 + Math.floor(data.instability / 2)) : 1;
-    const jackpotMin = (hasSubclass(actor, "vaal-gambler") && data.instability >= 3) ? 5 : 6;
-    if (total <= brickMax) tier = "brick";
-    else if (total >= jackpotMin) tier = "jackpot";
-    else if (total >= 4) tier = "major";
-    else tier = "implicit";
-  } else {
-    if (total <= risk.vaalBrickPct) tier = "brick";
-    else if (total >= risk.vaalJackpotMin) tier = "jackpot";
-    else if (total >= 56) tier = "major";
-    else tier = "implicit";
-  }
-
   // BRICK / CENDRE -> ITEM DELETED
   if (tier === "brick") {
-    playChaosForgeVfx(actor, "vaal-brick", {
-      title: "💀 BRICK — RÉDUIT EN CENDRES",
-      subtitle: `${itemName} est détruit !`
+    // Lv. 14 Alchimie des Cendres (Reaction)
+    await promptAshAlchemyTransfer(actor, item, data.affixes);
+
+    let cataclysmRoll = null;
+    let cataclysmHtml = "";
+    if (doubleBrickCataclysm) {
+      cataclysmRoll = await new Roll("8d6").evaluate();
+      chatRolls.push(cataclysmRoll);
+      cataclysmHtml = `
+        <p style="color:#fca5a5;"><strong>☄️ DOUBLE BRICK — CATACLYSME (Maître de l'Orbe de Vaal) :</strong> <strong>${cataclysmRoll.total} dégâts de feu/force</strong> (<code>8d6</code>) dans un rayon de 20 ft (ennemis et vous-même) !</p>
+        <div class="sovahp-actions"><button type="button" class="sova-card-btn" data-chaos-combat="selfdmg" data-actor-uuid="${esc(actor.uuid)}" data-amount="${cataclysmRoll.total}">🩸 Subir ${cataclysmRoll.total} dégâts du Cataclysme</button></div>
+      `;
+    }
+
+    playChaosForgeVfx(actor, doubleBrickCataclysm ? "hotforge-explode" : "vaal-brick", {
+      title: doubleBrickCataclysm ? "☄️ DOUBLE BRICK — CATACLYSME !" : "💀 BRICK — RÉDUIT EN CENDRES",
+      subtitle: doubleBrickCataclysm ? `${itemName} explose (${cataclysmRoll.total} dégâts)` : `${itemName} est détruit !`
     });
     await actor.deleteEmbeddedDocuments("Item", [item.id]);
     await adjustAsh(actor, +1);
 
     await ChatMessage.create({
       speaker: ChatMessage.getSpeaker({ actor }),
-      rolls: [roll],
+      rolls: chatRolls,
       content: `
         <div class="sovahp-card cat-negative sova-cf-card">
           <div class="sovahp-header">
-            <span class="sovahp-title"><img src="${VAAL_ICON}" class="sovahex-inline-icon" alt=""> Orbe de Vaal — BRICK !</span>
-            <span class="sovahp-badge">${formula} : ${total}</span>
+            <span class="sovahp-title"><img src="${VAAL_ICON}" class="sovahex-inline-icon" alt=""> Orbe de Vaal — ${doubleBrickCataclysm ? "DOUBLE BRICK !" : "BRICK !"}</span>
+            <span class="sovahp-badge">${rollBadge}</span>
           </div>
           <div class="sovahp-effect-box">
             <p>💀 <strong>${esc(itemName)}</strong> s'effrite en cendres noires ! La pièce est <strong>rayée de la fiche de ${esc(actor.name)}</strong> jusqu'à craft ou récupération !</p>
+            ${cataclysmHtml}
             <p><em>+1 Cendre de Vaal récupérée. Utilise <strong>Bricolage de Survie</strong> si tu as besoin de débris en urgence.</em></p>
           </div>
         </div>
       `
     });
-    return { outcome: "brick", roll };
+    return { outcome: "brick", roll, cataclysmRoll };
   }
 
   const pool = tier === "jackpot"
@@ -968,12 +1186,12 @@ export async function executeVaalCorruption(actor, item, mode = "d100") {
 
   await ChatMessage.create({
     speaker: ChatMessage.getSpeaker({ actor }),
-    rolls: [roll],
+    rolls: chatRolls,
     content: `
       <div class="sovahp-card ${cat} sova-cf-card">
         <div class="sovahp-header">
           <span class="sovahp-title"><img src="${VAAL_ICON}" class="sovahex-inline-icon" alt=""> ${label}</span>
-          <span class="sovahp-badge">${formula} : ${total} • Instab. ${next.instability}</span>
+          <span class="sovahp-badge">${rollBadge} • Instab. ${next.instability}</span>
         </div>
         <div class="sovahp-effect-box">
           <p><strong>${esc(item.name)}</strong> survit à la Corruption (${next.affixes.length} affixes empilés) :</p>
@@ -984,6 +1202,61 @@ export async function executeVaalCorruption(actor, item, mode = "d100") {
     `
   });
   return { outcome: tier, roll, affix: chosen };
+}
+
+/**
+ * Lv. 20 Apothéose de Vaal — Double Corruption (1/Long Rest):
+ * Immediately grants 2 Hot-Forge affixes (temporary) + 1 guaranteed Vaal Jackpot (permanent) (+3 Instability).
+ */
+export async function executeDoubleCorruption(actor, item) {
+  if (!actor || !item) return null;
+  if (!hasChaosFeature(actor, "apotheose-de-vaal", /apoth[eé]ose de vaal/i, 20)) {
+    ui.notifications?.warn("Sova's Bags | Double Corruption se débloque au niveau 20 (Apothéose de Vaal).");
+    return null;
+  }
+  const apoth = findChaosFeatWithUses(actor, "apotheose-de-vaal", /apoth[eé]ose de vaal/i);
+  if (apoth.feat && apoth.remaining < 1) {
+    ui.notifications?.warn("Sova's Bags | Double Corruption a déjà été utilisée (1/Repos Long).");
+    return null;
+  }
+
+  if (apoth.feat) await consumeFeatUse(apoth.feat);
+
+  const a1 = randomPick(HOT_FORGE_AFFIXES);
+  let a2 = randomPick(HOT_FORGE_AFFIXES);
+  if (a2.name === a1.name) a2 = randomPick(HOT_FORGE_AFFIXES);
+  const jackpot = randomPick(VAAL_JACKPOTS);
+
+  // Apply 2 temporary Hot-Forge affixes (+1 Instab) then 1 permanent Vaal Jackpot (+2 Instab) => +3 total Instability
+  await applyAffixesToItem(item, [a1, a2], 1, { temporary: true });
+  const next = await applyAffixesToItem(item, [jackpot], 2, { temporary: false });
+
+  playChaosForgeVfx(actor, "vaal-jackpot", {
+    title: "👑 APOTHÉOSE — DOUBLE CORRUPTION !",
+    subtitle: item.name
+  });
+
+  const esc = foundry.utils.escapeHTML;
+  await ChatMessage.create({
+    speaker: ChatMessage.getSpeaker({ actor }),
+    content: `
+      <div class="sovahp-card cat-overdrive sova-cf-card">
+        <div class="sovahp-header">
+          <span class="sovahp-title"><img src="${VAAL_ICON}" class="sovahex-inline-icon" alt=""> Apothéose de Vaal — Double Corruption !</span>
+          <span class="sovahp-badge">1/Repos Long • Instab. ${next.instability}</span>
+        </div>
+        <div class="sovahp-effect-box">
+          <p>👑 <strong>${esc(item.name)}</strong> reçoit <strong>2 affixes de Forge à Chaud + 1 Jackpot de Vaal garanti</strong> (<code>+3 Instabilité</code>) :</p>
+          <ul>
+            <li>🔥 <strong>${esc(a1.name)}</strong> : ${esc(a1.bonusText)} <em>(Repos Long)</em></li>
+            <li>🔥 <strong>${esc(a2.name)}</strong> : ${esc(a2.bonusText)} <em>(Repos Long)</em></li>
+            <li>🏆 <strong>${esc(jackpot.name)}</strong> : ${esc(jackpot.bonusText)} <span style="color:#fca5a5;">[${esc(jackpot.malusText)}]</span></li>
+          </ul>
+        </div>
+      </div>
+    `
+  });
+  return { outcome: "double-corruption", affixes: [a1, a2, jackpot] };
 }
 
 /**
@@ -1097,6 +1370,9 @@ export class SovaChaosForgeApp extends BaseApp {
     const ash = getAshRemaining(this.actor);
     const canVaal = hasChaosFeature(this.actor, "orbe-de-vaal", /^orbe de vaal/i, 2);
     const canScrap = hasChaosFeature(this.actor, "bricolage-de-survie", /^bricolage de survie/i, 2);
+    const hasApoth = hasChaosFeature(this.actor, "apotheose-de-vaal", /apoth[eé]ose de vaal/i, 20);
+    const apothUses = findChaosFeatWithUses(this.actor, "apotheose-de-vaal", /apoth[eé]ose de vaal/i);
+    const canDoubleCorrupt = hasApoth && (!apothUses.feat || apothUses.remaining > 0);
     const items = Array.from(this.actor?.items ?? []).filter(isForgeableItem);
 
     if (!items.some((i) => i.id === this.forgeState.selectedItemId)) {
@@ -1152,6 +1428,7 @@ export class SovaChaosForgeApp extends BaseApp {
             <button type="button" class="sova-card-btn" data-chaos-action="vaal6" ${canVaal ? "" : 'disabled title="Débloqué au niveau 2 (Orbe de Vaal : Corruption)"'}>
               <i class="fa-solid fa-dice-d6"></i> ${canVaal ? "Orbe de Vaal d6 (2 Cendres)" : "🔒 Orbe de Vaal d6 (Niv. 2)"}
             </button>
+            ${hasApoth ? `<button type="button" class="sova-card-btn" data-chaos-action="doubleCorrupt" ${canDoubleCorrupt ? "" : 'disabled title="Déjà utilisée (1/Repos Long)"'}><i class="fa-solid fa-crown"></i> ${canDoubleCorrupt ? "Double Corruption (1/RL)" : "✓ Double Corruption (utilisée)"}</button>` : ""}
           </div>
         </div>
       `
@@ -1190,6 +1467,7 @@ export class SovaChaosForgeApp extends BaseApp {
             if (act === "hotForge") await executeHotForge(this.actor, selectedItem);
             else if (act === "vaal100") await executeVaalCorruption(this.actor, selectedItem, "d100");
             else if (act === "vaal6") await executeVaalCorruption(this.actor, selectedItem, "d6");
+            else if (act === "doubleCorrupt") await executeDoubleCorruption(this.actor, selectedItem);
           }
           this._populate(wrapper);
         } finally {
@@ -1266,7 +1544,7 @@ export function registerChaosforgerAutomation() {
     const id = String(item.system?.identifier || "").toLowerCase();
     const nameLower = String(item.name || "").trim().toLowerCase();
 
-    if (id === "forge-a-chaud" || id === "orbe-de-vaal" || nameLower === "forge à chaud" || nameLower.startsWith("orbe de vaal")) {
+    if (id === "forge-a-chaud" || id === "orbe-de-vaal" || id === "apotheose-de-vaal" || nameLower === "forge à chaud" || nameLower.startsWith("orbe de vaal") || nameLower.startsWith("apothéose de vaal")) {
       openChaosForge(actor);
       return;
     }
@@ -1366,6 +1644,15 @@ export function registerChaosforgerAutomation() {
     if (t.pushFt > 0) {
       lines.push(`<li>💥 <strong>Impact Sismique :</strong> la cible est repoussée de <strong>${t.pushFt} ft</strong>.</li>`);
     }
+    // Lv. 11 Surcharge d'Équipement: >= 4 equipped affixes => +1d8 bonus fire/force damage
+    if (hasChaosFeature(actor, "surcharge-equipement", /surcharge d'[eé]quipement/i, 11)) {
+      const equippedCount = countEquippedAffixes(actor);
+      if (equippedCount >= 4) {
+        const overRoll = await new Roll("1d8").evaluate();
+        extraRolls.push(overRoll);
+        lines.push(`<li>🔥 <strong>Surcharge d'Équipement (${equippedCount} affixes) :</strong> +<strong>${overRoll.total}</strong> dégâts de feu/force supplémentaires (<code>1d8</code>)</li>`);
+      }
+    }
     if (!lines.length) return;
 
     const btnHtml = totalHeal > 0
@@ -1390,18 +1677,26 @@ export function registerChaosforgerAutomation() {
     });
   });
 
-  // Combat triggers when taking damage: Thorns reflect + Aggro Magnet reminder
+  // Track incoming critical hits for Lv. 11 Surcharge d'Équipement
+  const lastIncomingCrit = new WeakMap();
+  Hooks.on("dnd5e.calculateDamage", (actor, _damages, options) => {
+    if (!actor) return;
+    if (options?.isCritical) {
+      lastIncomingCrit.set(actor, Date.now());
+    }
+  });
+
+  // Combat triggers when taking damage: Thorns reflect, Aggro Magnet, and Lv. 11 Surcharge crit instability
   Hooks.on("dnd5e.applyDamage", async (actor, amount, options) => {
     if (!actor || !(Number(amount) > 0) || options?.sovaChaosSelfDamage) return;
     if (!game.user?.isGM && !actor.isOwner) return;
     // Prevent duplicate messages when both GM and player are connected
     if (!game.user?.isGM && game.users?.some((u) => u.active && u.isGM)) return;
 
-    const t = collectActiveTriggers(actor);
-    if (!t.thorns.length && !t.aggroMagnet) return;
-
     const lines = [];
     const extraRolls = [];
+    const t = collectActiveTriggers(actor);
+
     for (const th of t.thorns) {
       const r = await new Roll(th.formula).evaluate();
       extraRolls.push(r);
@@ -1410,6 +1705,22 @@ export function registerChaosforgerAutomation() {
     if (t.aggroMagnet) {
       lines.push(`<li>🎯 <strong>Aimant à aggro :</strong> les ennemis ont l'Avantage aux attaques contre ${foundry.utils.escapeHTML(actor.name)}.</li>`);
     }
+
+    // Lv. 11 Surcharge d'Équipement: taking a critical hit adds +1 Instability to equipped armor/shield
+    const critTs = lastIncomingCrit.get(actor);
+    const wasCrit = Boolean(options?.isCritical) || (critTs && Date.now() - critTs < 5000);
+    if (wasCrit) lastIncomingCrit.delete(actor);
+    if (wasCrit && hasChaosFeature(actor, "surcharge-equipement", /surcharge d'[eé]quipement/i, 11)) {
+      const armorPiece = Array.from(actor.items ?? []).find(
+        (it) => it.type === "equipment" && it.system?.equipped && isForgeableItem(it)
+      );
+      if (armorPiece) {
+        const nextInst = await bumpItemInstability(armorPiece, 1);
+        lines.push(`<li>⚠️ <strong>Surcharge d'Équipement (Critique subi) :</strong> <strong>${foundry.utils.escapeHTML(armorPiece.name)}</strong> gagne <strong>+1 Instabilité</strong> (total : ${nextInst}).</li>`);
+      }
+    }
+
+    if (!lines.length) return;
 
     await ChatMessage.create({
       speaker: ChatMessage.getSpeaker({ actor }),

@@ -15,12 +15,66 @@
     "prerequisites": { "level": 20, "repeatable": false, "items": [] },
     "properties": [],
     "requirements": "Chaosforger 20",
-    "activities": {},
+    "activities": {
+      "sovaActApothUnar": {
+        "_id": "sovaActApothUnar",
+        "type": "attack",
+        "name": "Coup à Mains Nues Incandescent",
+        "activation": { "type": "action", "value": 1, "condition": "" },
+        "consumption": { "targets": [], "scaling": { "allowed": false } },
+        "duration": { "units": "inst", "concentration": false, "override": false },
+        "range": { "units": "ft", "value": "5", "override": false },
+        "target": { "affects": { "type": "creature", "count": "1" }, "override": false },
+        "attack": {
+          "ability": "str",
+          "bonus": "",
+          "critical": { "threshold": null },
+          "flat": false,
+          "type": { "value": "melee", "classification": "unarmed" }
+        },
+        "damage": {
+          "critical": { "bonus": "" },
+          "includeBase": false,
+          "parts": [
+            {
+              "number": 2,
+              "denomination": 10,
+              "bonus": "@mod",
+              "types": ["fire", "force"],
+              "custom": { "enabled": false, "formula": "" },
+              "scaling": { "mode": "", "number": 1, "formula": "" }
+            }
+          ]
+        },
+        "uses": { "spent": 0, "recovery": [] },
+        "sort": 0
+      }
+    },
     "enchant": {},
     "advancement": {},
     "crewed": false
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "sovaEfChfApoth01",
+      "name": "Mains Nues Incandescentes (CA 15 + CON)",
+      "img": "icons/magic/fire/barrier-wall-explosion-orange.webp",
+      "type": "base",
+      "statuses": [],
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "system.attributes.ac.formulas",
+            "type": "add",
+            "value": "15 + @abilities.con.mod"
+          }
+        ]
+      },
+      "flags": {}
+    }
+  ],
   "flags": {},
   "_stats": { "coreVersion": "14.371", "systemId": "dnd5e", "systemVersion": "6.1.2", "createdTime": 1771452714187, "modifiedTime": 1771452714187, "lastModifiedBy": "sovasbagsbuilder" }
 }
