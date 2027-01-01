@@ -1,0 +1,55 @@
+{
+  "_id": "sovachfForgeCh01",
+  "name": "Forge à Chaud",
+  "type": "feat",
+  "img": "icons/skills/trades/smithing-anvil-silver-red.webp",
+  "system": {
+    "description": {
+      "value": "<p>Par une <strong>Action Bonus</strong> (coût : <strong>1 Cendre de Vaal</strong>), vous frappez à vif une arme, une armure ou un bouclier en votre possession pour y souder un affixe aléatoire.</p><ul><li>Lancez <strong>1d20</strong> :</li><li><strong>1 naturel (ou seuil d'Instabilité atteint) :</strong> <strong>EXPLOSION !</strong> La pièce se désintègre instantanément en cendres (rayée de votre fiche) et inflige <code>2d6</code> + <code>1d6</code> par point d'Instabilité de dégâts de feu dans un rayon de 10 ft (JdS DEX DD <code>8 + BM + mod CON/INT</code> pour moitié). Vous gagnez <code>+1 Cendre de Vaal</code>.</li><li><strong>2–19 :</strong> Un <strong>préfixe</strong> ou <strong>suffixe</strong> aléatoire s'empile sur l'objet (sans limite) et augmente son <strong>Instabilité de +1</strong>.</li><li><strong>20 naturel :</strong> <strong>Critique de Forge !</strong> Deux affixes s'empilent sur l'objet <strong>sans augmenter son Instabilité</strong>.</li></ul><p><em>Automation Sova's Bags :</em> Utiliser cette aptitude ouvre automatiquement l'<strong>Atelier de Forge à Chaud</strong> pour choisir votre pièce et appliquer l'affixe ou l'explosion en direct.</p>",
+      "chat": ""
+    },
+    "identifier": "forge-a-chaud",
+    "source": { "custom": "Sova's Bags", "rules": "2024", "book": "Sova's Bags", "license": "CC-BY-4.0", "revision": 1 },
+    "type": { "value": "class", "subtype": "" },
+    "uses": { "spent": 0, "max": "", "recovery": [] },
+    "prerequisites": { "level": 1, "repeatable": false, "items": [] },
+    "properties": [],
+    "requirements": "Chaosforger 1",
+    "activities": {
+      "sovaActChfHot001": {
+        "_id": "sovaActChfHot001",
+        "type": "utility",
+        "name": "Forger à Chaud (1d20)",
+        "sort": 0,
+        "activation": { "type": "bonus", "value": 1, "override": false, "condition": "" },
+        "consumption": { "scaling": { "allowed": false }, "spellSlot": false, "targets": [] },
+        "description": { "chatFlavor": "Ouvre l'Atelier de Forge à Chaud du Chaosforger (1 Cendre de Vaal)." },
+        "duration": { "units": "inst", "concentration": false, "override": false },
+        "effects": [],
+        "range": { "units": "self", "override": false, "special": "" },
+        "target": {
+          "template": { "contiguous": false, "units": "ft", "type": "" },
+          "affects": { "choice": false, "type": "self", "count": "", "special": "" },
+          "override": false,
+          "prompt": false
+        },
+        "uses": { "spent": 0, "recovery": [], "max": "" },
+        "roll": { "prompt": false, "visible": false, "name": "", "formula": "" },
+        "img": ""
+      }
+    },
+    "enchant": {},
+    "advancement": {},
+    "crewed": false
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.2",
+    "createdTime": 1771452714187,
+    "modifiedTime": 1771452714187,
+    "lastModifiedBy": "sovasbagsbuilder"
+  }
+}

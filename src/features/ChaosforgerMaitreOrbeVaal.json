@@ -1,0 +1,26 @@
+{
+  "_id": "sovachfMaitre001",
+  "name": "Maître de l'Orbe de Vaal",
+  "type": "feat",
+  "img": "icons/commodities/gems/gem-cut-faceted-princess-purple.webp",
+  "system": {
+    "description": {
+      "value": "<p>À partir du niveau 18, lorsque vous utilisez <em>Orbe de Vaal : Corruption</em>, vous lancez <strong>2 jets</strong> et conservez le résultat le plus favorable — sauf si les deux jets tombent sur <strong>Brick</strong>, auquel cas l'objet explose dans un cataclysme de <code>8d6</code> dégâts de feu/force dans 20 ft (ennemis et vous-même).</p>",
+      "chat": ""
+    },
+    "identifier": "maitre-orbe-vaal",
+    "source": { "custom": "Sova's Bags", "rules": "2024", "book": "Sova's Bags", "license": "CC-BY-4.0", "revision": 1 },
+    "type": { "value": "class", "subtype": "" },
+    "uses": { "spent": 0, "max": "", "recovery": [] },
+    "prerequisites": { "level": 18, "repeatable": false, "items": [] },
+    "properties": [],
+    "requirements": "Chaosforger 18",
+    "activities": {},
+    "enchant": {},
+    "advancement": {},
+    "crewed": false
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": { "coreVersion": "14.371", "systemId": "dnd5e", "systemVersion": "6.1.2", "createdTime": 1771452714187, "modifiedTime": 1771452714187, "lastModifiedBy": "sovasbagsbuilder" }
+}

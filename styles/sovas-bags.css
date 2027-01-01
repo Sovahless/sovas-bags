@@ -953,4 +953,92 @@
     font-style: italic;
     margin: 24px 0;
   }
+
+  /* Chaosforger Workshop */
+  .sova-cf-root {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px 12px 12px;
+  }
+
+  .sova-cf-items {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    max-height: 210px;
+    overflow-y: auto;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 6px;
+    padding: 6px;
+    background: rgba(0, 0, 0, 0.18);
+  }
+
+  .sova-cf-item-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 7px;
+    border-radius: 5px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: background 0.12s ease, border-color 0.12s ease;
+  }
+
+  .sova-cf-item-row:hover {
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .sova-cf-item-row.is-selected {
+    background: rgba(249, 115, 22, 0.16);
+    border-color: rgba(249, 115, 22, 0.6);
+  }
+
+  .sova-cf-detail {
+    border: 1px solid rgba(249, 115, 22, 0.4);
+    border-radius: 6px;
+    padding: 9px 10px;
+    background: rgba(154, 52, 18, 0.14);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .sova-cf-detail-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px;
+    font-size: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    padding-bottom: 5px;
+  }
+
+  .sova-cf-affix-list {
+    max-height: 150px;
+    overflow-y: auto;
+    font-size: 12px;
+  }
+
+  .sova-cf-affix-list ul {
+    margin: 0;
+    padding-left: 18px;
+  }
+
+  .sova-cf-clean {
+    margin: 2px 0;
+    opacity: 0.7;
+    font-style: italic;
+  }
+
+  .sova-cf-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .sova-cf-actions .sova-card-btn {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
 }

@@ -1,0 +1,55 @@
+{
+  "_id": "sovachfBricol001",
+  "name": "Bricolage de Survie (À Poil)",
+  "type": "feat",
+  "img": "icons/skills/trades/smithing-tongs-metal-red.webp",
+  "system": {
+    "description": {
+      "value": "<p>Quand vos pièces partent en cendres en plein combat, vous refusez de mourir les mains vides. Par une <strong>Action</strong> (ou 1 minute hors combat), vous assemblez des débris fumants en une pièce de fortune directement ajoutée à votre fiche :</p><ul><li><strong>Lame de Débris :</strong> Arme de mêlée brute (<code>1d8</code> tranchant/contondant, polyvalente <code>1d10</code>, démarre avec <strong>Instabilité 1</strong>).</li><li><strong>Plaque de Ferraille :</strong> Armure intermédiaire brute (<strong>CA 13 + mod DEX max 2</strong>, démarre avec <strong>Instabilité 1</strong>).</li></ul>",
+      "chat": ""
+    },
+    "identifier": "bricolage-de-survie",
+    "source": { "custom": "Sova's Bags", "rules": "2024", "book": "Sova's Bags", "license": "CC-BY-4.0", "revision": 1 },
+    "type": { "value": "class", "subtype": "" },
+    "uses": { "spent": 0, "max": "", "recovery": [] },
+    "prerequisites": { "level": 2, "repeatable": false, "items": [] },
+    "properties": [],
+    "requirements": "Chaosforger 2",
+    "activities": {
+      "sovaActChfBrc001": {
+        "_id": "sovaActChfBrc001",
+        "type": "utility",
+        "name": "Assembler une pièce de fortune",
+        "sort": 0,
+        "activation": { "type": "action", "value": 1, "override": false, "condition": "" },
+        "consumption": { "scaling": { "allowed": false }, "spellSlot": false, "targets": [] },
+        "description": { "chatFlavor": "Crée une Lame de Débris ou une Plaque de Ferraille (Instabilité 1) sur votre fiche." },
+        "duration": { "units": "inst", "concentration": false, "override": false },
+        "effects": [],
+        "range": { "units": "self", "override": false, "special": "" },
+        "target": {
+          "template": { "contiguous": false, "units": "ft", "type": "" },
+          "affects": { "choice": false, "type": "self", "count": "", "special": "" },
+          "override": false,
+          "prompt": false
+        },
+        "uses": { "spent": 0, "recovery": [], "max": "" },
+        "roll": { "prompt": false, "visible": false, "name": "", "formula": "" },
+        "img": ""
+      }
+    },
+    "enchant": {},
+    "advancement": {},
+    "crewed": false
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.2",
+    "createdTime": 1771452714187,
+    "modifiedTime": 1771452714187,
+    "lastModifiedBy": "sovasbagsbuilder"
+  }
+}

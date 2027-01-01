@@ -1,0 +1,26 @@
+{
+  "_id": "sovachfSurchg001",
+  "name": "Surcharge d'Équipement",
+  "type": "feat",
+  "img": "icons/magic/fire/beam-jet-stream-trails-orange.webp",
+  "system": {
+    "description": {
+      "value": "<p>À partir du niveau 11, tant que vous portez au moins <strong>4 affixes cumulés</strong> sur vos pièces équipées, toutes vos attaques d'arme infligent <code>+1d8</code> dégâts de feu ou de force supplémentaires. En contrepartie, chaque coup critique que vous subissez ajoute <strong>+1 Instabilité</strong> à votre armure ou bouclier équipé.</p>",
+      "chat": ""
+    },
+    "identifier": "surcharge-equipement",
+    "source": { "custom": "Sova's Bags", "rules": "2024", "book": "Sova's Bags", "license": "CC-BY-4.0", "revision": 1 },
+    "type": { "value": "class", "subtype": "" },
+    "uses": { "spent": 0, "max": "", "recovery": [] },
+    "prerequisites": { "level": 11, "repeatable": false, "items": [] },
+    "properties": [],
+    "requirements": "Chaosforger 11",
+    "activities": {},
+    "enchant": {},
+    "advancement": {},
+    "crewed": false
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": { "coreVersion": "14.371", "systemId": "dnd5e", "systemVersion": "6.1.2", "createdTime": 1771452714187, "modifiedTime": 1771452714187, "lastModifiedBy": "sovasbagsbuilder" }
+}

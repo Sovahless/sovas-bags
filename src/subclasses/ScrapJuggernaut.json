@@ -1,0 +1,19 @@
+{
+  "_id": "sovasubScrapJg01",
+  "name": "Voie du Ferrailleur Blindé",
+  "type": "subclass",
+  "img": "icons/skills/trades/smithing-anvil-brown.webp",
+  "system": {
+    "description": {
+      "value": "<p>Les <strong>Ferrailleurs Blindés</strong> transforment chaque explosion d'armure et chaque tas de débris en cuirasse improvisée. Même quand tout part en cendres, ils tiennent la ligne.</p><ul><li><strong>Niv. 3 — Carapace de Scories :</strong> Lorsque l'une de vos pièces explose lors d'une <em>Forge à Chaud</em>, vous subissez <strong>moitié moins de dégâts</strong> et gagnez immédiatement <code>5 × Instabilité</code> points de vie temporaires.</li><li><strong>Niv. 7 — Ferraille de Qualité :</strong> Vos pièces assemblées via <em>Bricolage de Survie</em> démarrent avec <strong>Instabilité 0</strong>, la Lame de Débris gagne <code>+1</code> et la Plaque de Ferraille passe à <strong>CA 15 + DEX max 2</strong>.</li><li><strong>Niv. 10 — Bouclier d'Éclats :</strong> Lorsque votre armure ou bouclier se <em>Brick</em>, les éclats infligent <code>3d6</code> dégâts perforants aux ennemis à 10 ft et vous confèrent une résistance aux dégâts non magiques pendant 1 tour.</li><li><strong>Niv. 15 — Forteresse d'Instabilité :</strong> Tant que vous portez une armure ou un bouclier ayant au moins <strong>3 d'Instabilité</strong>, vous gagnez <strong>+2 aux jets de sauvegarde</strong> et réduisez tous les dégâts subis de <strong>3</strong>.</li></ul>",
+      "chat": ""
+    },
+    "identifier": "scrap-juggernaut",
+    "classIdentifier": "chaosforger",
+    "source": { "custom": "Sova's Bags", "rules": "2024", "book": "Sova's Bags", "license": "CC-BY-4.0", "revision": 1 },
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": { "coreVersion": "14.371", "systemId": "dnd5e", "systemVersion": "6.1.2", "createdTime": 1771452714187, "modifiedTime": 1771452714187, "lastModifiedBy": "sovasbagsbuilder" }
+}

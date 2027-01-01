@@ -1,0 +1,26 @@
+{
+  "_id": "sovachfReson0001",
+  "name": "Résonance d'Instabilité",
+  "type": "feat",
+  "img": "icons/tools/smithing/anvil.webp",
+  "system": {
+    "description": {
+      "value": "<p>À partir du niveau 6, vos armes portant au moins 1 affixe de Chaosforger comptent comme <strong>magiques</strong> pour passer les résistances et immunités. De plus, lorsqu'une de vos pièces explose lors d'une <em>Forge à Chaud</em>, vous ajoutez <strong>+2 dégâts de feu par affixe empilé</strong> aux dégâts d'explosion (ennemis uniquement).</p>",
+      "chat": ""
+    },
+    "identifier": "resonance-instabilite",
+    "source": { "custom": "Sova's Bags", "rules": "2024", "book": "Sova's Bags", "license": "CC-BY-4.0", "revision": 1 },
+    "type": { "value": "class", "subtype": "" },
+    "uses": { "spent": 0, "max": "", "recovery": [] },
+    "prerequisites": { "level": 6, "repeatable": false, "items": [] },
+    "properties": [],
+    "requirements": "Chaosforger 6",
+    "activities": {},
+    "enchant": {},
+    "advancement": {},
+    "crewed": false
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": { "coreVersion": "14.371", "systemId": "dnd5e", "systemVersion": "6.1.2", "createdTime": 1771452714187, "modifiedTime": 1771452714187, "lastModifiedBy": "sovasbagsbuilder" }
+}

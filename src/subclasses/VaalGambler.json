@@ -1,0 +1,19 @@
+{
+  "_id": "sovasubVaalGmb01",
+  "name": "Voie du Parieur de Vaal",
+  "type": "subclass",
+  "img": "icons/commodities/gems/gem-cluster-red.webp",
+  "system": {
+    "description": {
+      "value": "<p>Les <strong>Parieurs de Vaal</strong> vivent pour le frisson du quitte ou double absolu. Plus leur équipement tremble au bord de la désintégration, plus leurs coups frappent fort — et plus ils attirent les Jackpots de Vaal.</p><ul><li><strong>Niv. 3 — Tout pour le Tout :</strong> Vos attaques d'arme gagnent un bonus aux dégâts égal à la moitié de l'<strong>Instabilité</strong> de l'arme (arrondi au supérieur). De plus, votre seuil de <strong>Jackpot de Vaal</strong> s'élargit à <strong>81–100</strong> sur d100 (ou <strong>5–6</strong> sur 1d6 si l'Instabilité est ≥ 3).</li><li><strong>Niv. 7 — Relance du Désespoir (1/Repos Court) :</strong> Relancez un jet de <em>Forge à Chaud</em> qui vient de tomber sur 1 naturel (ou seuil d'explosion).</li><li><strong>Niv. 10 — Aura d'Adrénaline :</strong> Lorsqu'une pièce explose ou se Brick, vous gagnez l'<strong>Avantage</strong> à tous vos jets d'attaque jusqu'à la fin de votre prochain tour.</li><li><strong>Niv. 15 — Jackpot en Chaîne :</strong> Obtenir un Jackpot de Vaal vous rend immédiatement <strong>2 Cendres de Vaal</strong> et vous octroie une attaque d'arme gratuite.</li></ul>",
+      "chat": ""
+    },
+    "identifier": "vaal-gambler",
+    "classIdentifier": "chaosforger",
+    "source": { "custom": "Sova's Bags", "rules": "2024", "book": "Sova's Bags", "license": "CC-BY-4.0", "revision": 1 },
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": { "coreVersion": "14.371", "systemId": "dnd5e", "systemVersion": "6.1.2", "createdTime": 1771452714187, "modifiedTime": 1771452714187, "lastModifiedBy": "sovasbagsbuilder" }
+}

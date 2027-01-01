@@ -1,0 +1,26 @@
+{
+  "_id": "sovachfTrempe001",
+  "name": "Trempe du Chaos",
+  "type": "feat",
+  "img": "icons/magic/fire/barrier-wall-flame-ring-yellow.webp",
+  "system": {
+    "description": {
+      "value": "<p>À partir du niveau 9, une fois par <strong>Repos Long</strong>, lorsque votre jet de <em>Forge à Chaud</em> devrait faire exploser une pièce (1 naturel ou seuil d'Instabilité), vous pouvez la tremper d'urgence dans votre propre sang : l'objet <strong>survit</strong> et conserve ses affixes, mais son <strong>Instabilité augmente de +2</strong> et vous subissez <code>2d6</code> dégâts de feu.</p>",
+      "chat": ""
+    },
+    "identifier": "trempe-du-chaos",
+    "source": { "custom": "Sova's Bags", "rules": "2024", "book": "Sova's Bags", "license": "CC-BY-4.0", "revision": 1 },
+    "type": { "value": "class", "subtype": "" },
+    "uses": { "spent": 0, "max": "1", "recovery": [{ "period": "lr", "type": "recoverAll" }] },
+    "prerequisites": { "level": 9, "repeatable": false, "items": [] },
+    "properties": [],
+    "requirements": "Chaosforger 9",
+    "activities": {},
+    "enchant": {},
+    "advancement": {},
+    "crewed": false
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": { "coreVersion": "14.371", "systemId": "dnd5e", "systemVersion": "6.1.2", "createdTime": 1771452714187, "modifiedTime": 1771452714187, "lastModifiedBy": "sovasbagsbuilder" }
+}

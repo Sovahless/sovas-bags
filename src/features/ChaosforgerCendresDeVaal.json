@@ -1,0 +1,40 @@
+{
+  "_id": "sovachfCendres01",
+  "name": "Cendres de Vaal",
+  "type": "feat",
+  "img": "icons/magic/fire/beam-jet-stream-embers.webp",
+  "system": {
+    "description": {
+      "value": "<p>Vous canalisez une braise arcanique volatile appelée <strong>Cendres de Vaal</strong> pour altérer votre équipement en plein combat.</p><ul><li><strong>Réserve :</strong> Vous disposez d'un nombre de Cendres de Vaal égal à votre valeur de classe (<code>3</code> au niv. 1, jusqu'à <code>12</code> au niv. 19). Vous récupérez toutes vos Cendres après un <strong>Repos Long</strong>, <strong>2 Cendres</strong> après un <strong>Repos Court</strong>, et <strong>+1 Cendre immédiate</strong> chaque fois qu'une de vos pièces explose ou se réduit en cendres (<em>Brick</em>).</li><li><strong>Stacking infini :</strong> Il n'existe <strong>aucun plafond</strong> au nombre de préfixes, suffixes et corruptions empilés sur une même arme, armure ou bouclier. Tant que la pièce tient, tous ses effets s'appliquent ensemble.</li><li><strong>Escalier d'Instabilité :</strong> Chaque couche ajoutée augmente le compteur d'<strong>Instabilité</strong> de la pièce de <code>+1</code>, accroissant son risque de rupture sans jamais bloquer de nouveaux empilements.</li></ul>",
+      "chat": ""
+    },
+    "identifier": "cendres-de-vaal",
+    "source": { "custom": "Sova's Bags", "rules": "2024", "book": "Sova's Bags", "license": "CC-BY-4.0", "revision": 1 },
+    "type": { "value": "class", "subtype": "" },
+    "uses": {
+      "spent": 0,
+      "max": "@scale.chaosforger.cendres-de-vaal",
+      "recovery": [
+        { "period": "lr", "type": "recoverAll" },
+        { "period": "sr", "type": "formula", "formula": "2" }
+      ]
+    },
+    "prerequisites": { "level": 1, "repeatable": false, "items": [] },
+    "properties": [],
+    "requirements": "Chaosforger 1",
+    "activities": {},
+    "enchant": {},
+    "advancement": {},
+    "crewed": false
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.2",
+    "createdTime": 1771452714187,
+    "modifiedTime": 1771452714187,
+    "lastModifiedBy": "sovasbagsbuilder"
+  }
+}

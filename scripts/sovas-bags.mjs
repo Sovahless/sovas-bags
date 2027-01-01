@@ -52,6 +52,16 @@ import {
   openFeatPicker,
   registerFeatPicker
 } from "./feat-picker.mjs";
+import {
+  computeChaosRisk,
+  executeHotForge,
+  executeVaalCorruption,
+  getItemChaosData,
+  openChaosForge,
+  openScrapCraftDialog,
+  registerChaosforgerAutomation,
+  registerChaosforgerSettings
+} from "./chaosforger.mjs";
 
 const MODULE_ID = "sovas-bags";
 
@@ -390,6 +400,7 @@ Hooks.once("init", () => {
   console.log("Sova's Bags | Initializing Sova's Bags module for D&D 5e 2024 (v6.1.0+)...");
   registerFumbleSettings();
   registerGmPlayerActorsSettings();
+  registerChaosforgerSettings();
   const chatHook = (game?.release?.generation >= 13) ? "renderChatMessageHTML" : "renderChatMessage";
   Hooks.on(chatHook, (message, html) => {
     const el = html instanceof HTMLElement ? html : html?.[0];
@@ -414,6 +425,7 @@ Hooks.once("ready", () => {
   registerTrickWeaponAutomation();
   registerSpellPicker();
   registerFeatPicker();
+  registerChaosforgerAutomation();
   const mod = game.modules.get(MODULE_ID);
   if (mod) {
     mod.api = {
@@ -441,7 +453,13 @@ Hooks.once("ready", () => {
       computeMaxSpellLevel,
       loadAllCompendiumSpells,
       openFeatPicker,
-      loadAllCompendiumFeats
+      loadAllCompendiumFeats,
+      openChaosForge,
+      openScrapCraftDialog,
+      executeHotForge,
+      executeVaalCorruption,
+      getItemChaosData,
+      computeChaosRisk
     };
   }
 });

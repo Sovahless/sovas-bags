@@ -1,0 +1,855 @@
+/**
+ * Sova's Bags — Chaosforger (5.5 / RNG Absolu) Automation Engine
+ *
+ * Features:
+ * - Infinite affix & corruption stacking on weapons, armor, and shields (stored in item flags + description + live ActiveEffects v2)
+ * - Per-item Instability counter with optional Escalier de Risque (world setting)
+ * - Forge à Chaud (Bonus Action, 1d20): Nat 1 (or Instability threshold) explodes AoE + destroys the item; 20 = double affix with +0 Instability
+ * - Orbe de Vaal Corruption (1d100 or 1d6): Brick/Cendre literally deletes the item from the sheet ("à poil"); Jackpots grant extreme power + dirty maluses
+ * - Bricolage de Survie: 1-click scrap weapon or scrap armor creation when left naked
+ */
+
+const MODULE_ID = "sovas-bags";
+const FLAG_KEY = "chaosforge";
+const RISK_SETTING = "chaosforgerEscalatingRisk";
+
+const ANVIL_ICON = "icons/skills/trades/smithing-anvil-silver-red.webp";
+const VAAL_ICON = "icons/commodities/gems/gem-cluster-red.webp";
+const SCRAP_ICON = "icons/skills/trades/smithing-tongs-metal-red.webp";
+
+const HOT_FORGE_AFFIXES = [
+  {
+    kind: "prefix",
+    name: "Flamme de Vaal",
+    bonusText: "+1d6 dégâts de feu sur chaque touche",
+    malusText: "",
+    changes: []
+  },
+  {
+    kind: "prefix",
+    name: "Foudre Instable",
+    bonusText: "+1d6 dégâts de foudre (arc 5 ft sur critique)",
+    malusText: "",
+    changes: []
+  },
+  {
+    kind: "prefix",
+    name: "Tranchant du Chaos",
+    bonusText: "+1 aux jets d'attaque et de dégâts",
+    malusText: "",
+    changes: [
+      { key: "system.rolls.attack.mwak.bonus", type: "add", value: "1" },
+      { key: "system.rolls.damage.mwak.bonus", type: "add", value: "1" }
+    ]
+  },
+  {
+    kind: "prefix",
+    name: "Brutalité Forge-Sang",
+    bonusText: "+2 aux dégâts des attaques d'arme",
+    malusText: "",
+    changes: [
+      { key: "system.rolls.damage.mwak.bonus", type: "add", value: "2" }
+    ]
+  },
+  {
+    kind: "prefix",
+    name: "Carapace Runique",
+    bonusText: "+1 à la Classe d'Armure (CA)",
+    malusText: "",
+    changes: [
+      { key: "system.attributes.ac.bonus", type: "add", value: "1" }
+    ]
+  },
+  {
+    kind: "suffix",
+    name: "de Vitesse d'Étincelle",
+    bonusText: "+10 ft de vitesse de déplacement",
+    malusText: "",
+    changes: [
+      { key: "system.attributes.movement.walk", type: "add", value: "10" }
+    ]
+  },
+  {
+    kind: "suffix",
+    name: "de Surcharge Critique",
+    bonusText: "Critique élargi sur 19–20 avec cette pièce",
+    malusText: "",
+    changes: []
+  },
+  {
+    kind: "suffix",
+    name: "d'Acier Vampirique",
+    bonusText: "Récupère 1d4 PV à chaque attaque qui touche",
+    malusText: "",
+    changes: []
+  },
+  {
+    kind: "suffix",
+    name: "d'Épines de Scories",
+    bonusText: "Renvoie 1d6 dégâts perforants aux attaquants au CaC",
+    malusText: "",
+    changes: []
+  },
+  {
+    kind: "suffix",
+    name: "de Poids Plume",
+    bonusText: "+2 aux jets d'Initiative",
+    malusText: "",
+    changes: [
+      { key: "system.attributes.init.roll.bonus", type: "add", value: "2" }
+    ]
+  },
+  {
+    kind: "suffix",
+    name: "d'Impact Sismique",
+    bonusText: "Repousse la cible de 5 ft sur chaque touche",
+    malusText: "",
+    changes: []
+  },
+  {
+    kind: "suffix",
+    name: "de Trempe Ignifuge",
+    bonusText: "Réduit les dégâts de feu subis de 3",
+    malusText: "",
+    changes: [
+      { key: "system.traits.dm.amount.fire", type: "add", value: "-3" }
+    ]
+  }
+];
+
+const VAAL_IMPLICITS = [
+  {
+    kind: "implicit",
+    name: "Implicite de Vaal : Fil Sanglant",
+    bonusText: "+1 aux attaques et +1d4 dégâts nécrotiques",
+    malusText: "",
+    changes: [
+      { key: "system.rolls.attack.mwak.bonus", type: "add", value: "1" }
+    ]
+  },
+  {
+    kind: "implicit",
+    name: "Implicite de Vaal : Blindage Cendreux",
+    bonusText: "+1 CA et +1 aux jets de sauvegarde de CON",
+    malusText: "",
+    changes: [
+      { key: "system.attributes.ac.bonus", type: "add", value: "1" },
+      { key: "system.abilities.con.bonuses.save", type: "add", value: "1" }
+    ]
+  },
+  {
+    kind: "implicit",
+    name: "Implicite de Vaal : Élan Volcanique",
+    bonusText: "+5 ft de vitesse et +2 Initiative",
+    malusText: "",
+    changes: [
+      { key: "system.attributes.movement.walk", type: "add", value: "5" },
+      { key: "system.attributes.init.roll.bonus", type: "add", value: "2" }
+    ]
+  }
+];
+
+const VAAL_MAJOR_CORRUPTIONS = [
+  {
+    kind: "corruption",
+    name: "Corruption : Lame Vorpale Instable",
+    bonusText: "Critique élargi 18–20 et +1d8 dégâts de force",
+    malusText: "Malus : -2 à tous les jets de sauvegarde",
+    changes: [
+      { key: "system.rolls.ability.save.bonus", type: "add", value: "-2" }
+    ]
+  },
+  {
+    kind: "corruption",
+    name: "Corruption : Cœur de Magma",
+    bonusText: "+2d6 dégâts de feu sur chaque attaque d'arme",
+    malusText: "Malus : 1d4 auto-dégâts de feu à chaque attaque effectuée",
+    changes: []
+  },
+  {
+    kind: "corruption",
+    name: "Corruption : Plastron d'Obsidienne",
+    bonusText: "+3 CA tant que la pièce tient",
+    malusText: "Malus : -10 ft de vitesse de déplacement",
+    changes: [
+      { key: "system.attributes.ac.bonus", type: "add", value: "3" },
+      { key: "system.attributes.movement.walk", type: "add", value: "-10" }
+    ]
+  },
+  {
+    kind: "corruption",
+    name: "Corruption : Siphon de Fureur",
+    bonusText: "Récupère 1d8 PV à chaque touche",
+    malusText: "Malus : -2 CA (armure fissurée)",
+    changes: [
+      { key: "system.attributes.ac.bonus", type: "add", value: "-2" }
+    ]
+  }
+];
+
+const VAAL_JACKPOTS = [
+  {
+    kind: "jackpot",
+    name: "JACKPOT : Sangsue de Vaal",
+    bonusText: "Vol de vie massif : récupère 50% des dégâts infligés en PV",
+    malusText: "Contrepartie sale : Aimant à aggro (les ennemis ont Avantage aux attaques contre vous)",
+    changes: []
+  },
+  {
+    kind: "jackpot",
+    name: "JACKPOT : Exécution Absolue",
+    bonusText: "Critique élargi 17–20 + triple les dés de dégâts sur coup critique",
+    malusText: "Contrepartie sale : Auto-dégâts (subissez 1d6 dégâts de feu/nécrotiques par attaque)",
+    changes: []
+  },
+  {
+    kind: "jackpot",
+    name: "JACKPOT : Écho de Double Frappe",
+    bonusText: "Double Frappe : 1 attaque d'arme gratuite supplémentaire par tour",
+    malusText: "Contrepartie sale : Désavantage aux jets de sauvegarde (-3 aux JdS)",
+    changes: [
+      { key: "system.rolls.ability.save.bonus", type: "add", value: "-3" }
+    ]
+  },
+  {
+    kind: "jackpot",
+    name: "JACKPOT : Bastion de Sang-Fer",
+    bonusText: "+4 CA et renvoie 2d6 dégâts de force à chaque attaque reçue",
+    malusText: "Contrepartie sale : -15 ft de vitesse + Aimant à aggro",
+    changes: [
+      { key: "system.attributes.ac.bonus", type: "add", value: "4" },
+      { key: "system.attributes.movement.walk", type: "add", value: "-15" }
+    ]
+  },
+  {
+    kind: "jackpot",
+    name: "JACKPOT : Fureur du Cataclysme",
+    bonusText: "+3d6 dégâts de feu/force sur chaque touche",
+    malusText: "Contrepartie sale : 1d8 auto-dégâts de feu par attaque et -2 CA",
+    changes: [
+      { key: "system.attributes.ac.bonus", type: "add", value: "-2" }
+    ]
+  }
+];
+
+function isEscalatingRiskEnabled() {
+  try {
+    return Boolean(game?.settings?.get(MODULE_ID, RISK_SETTING));
+  } catch {
+    return true;
+  }
+}
+
+function randomPick(arr) {
+  return arr[Math.floor(Math.random() * arr.length)];
+}
+
+function isForgeableItem(item) {
+  if (!item) return false;
+  if (item.type === "weapon") return true;
+  if (item.type === "equipment") {
+    const t = String(item.system?.type?.value || "").toLowerCase();
+    return ["light", "medium", "heavy", "shield", "clothing"].includes(t) || Boolean(item.system?.armor?.value);
+  }
+  return false;
+}
+
+export function getItemChaosData(item) {
+  const raw = item?.getFlag?.(MODULE_ID, FLAG_KEY);
+  return {
+    instability: Math.max(0, Math.floor(Number(raw?.instability ?? 0))),
+    affixes: Array.isArray(raw?.affixes) ? [...raw.affixes] : []
+  };
+}
+
+/**
+ * Compute live risk thresholds for an item based on its Instability and the Escalier de Risque setting.
+ */
+export function computeChaosRisk(instability, actor = null) {
+  const inst = Math.max(0, Math.floor(Number(instability) || 0));
+  const escalating = isEscalatingRiskEnabled();
+  const hotForgeExplodeMax = escalating ? Math.min(5, 1 + Math.floor(inst / 3)) : 1;
+  const vaalBrickPct = Math.min(85, 20 + (escalating ? inst * 5 : 0));
+  const isGambler = hasSubclass(actor, "vaal-gambler");
+  const vaalJackpotMin = isGambler ? 81 : 86;
+  return {
+    instability: inst,
+    escalating,
+    hotForgeExplodeMax,
+    hotForgeExplodePct: hotForgeExplodeMax * 5,
+    vaalBrickPct,
+    vaalJackpotMin
+  };
+}
+
+function hasSubclass(actor, identifier) {
+  if (!actor?.items) return false;
+  return actor.items.some(
+    (i) => i.type === "subclass" && (i.system?.identifier === identifier || i.identifier === identifier)
+  );
+}
+
+function findAshFeature(actor) {
+  return actor?.items?.find(
+    (i) => i.type === "feat" && (i.system?.identifier === "cendres-de-vaal" || /cendres de vaal/i.test(i.name || ""))
+  ) ?? null;
+}
+
+function getAshRemaining(actor) {
+  const feat = findAshFeature(actor);
+  if (!feat) return { feat: null, value: 99, max: 99 };
+  const max = Number(feat.system?.uses?.max ?? 0) || 3;
+  const spent = Number(feat.system?.uses?.spent ?? 0);
+  return { feat, value: Math.max(0, max - spent), max };
+}
+
+async function adjustAsh(actor, delta) {
+  const { feat, max } = getAshRemaining(actor);
+  if (!feat) return;
+  const curSpent = Number(feat.system?.uses?.spent ?? 0);
+  const nextSpent = Math.max(0, Math.min(max, curSpent - delta));
+  if (nextSpent !== curSpent) {
+    await feat.update({ "system.uses.spent": nextSpent }).catch(() => {});
+  }
+}
+
+function buildItemChaosDescriptionBlock(data) {
+  const rows = data.affixes.map((a) => {
+    const badge = a.kind === "jackpot"
+      ? "🏆"
+      : a.kind === "corruption"
+        ? "🩸"
+        : a.kind === "implicit"
+          ? "💎"
+          : "🔥";
+    const malus = a.malusText ? ` <span style="color:#f87171;">(${foundry.utils.escapeHTML(a.malusText)})</span>` : "";
+    return `<li>${badge} <strong>${foundry.utils.escapeHTML(a.name)}</strong> : ${foundry.utils.escapeHTML(a.bonusText)}${malus}</li>`;
+  }).join("");
+
+  return `<!-- sova-chaosforge-start --><hr><div class="sova-cf-item-block"><p><strong>⚡ Chaosforger — Instabilité : ${data.instability} (${data.affixes.length} affixe(s))</strong></p><ul>${rows}</ul></div><!-- sova-chaosforge-end -->`;
+}
+
+async function applyAffixesToItem(item, newAffixes, instabilityDelta) {
+  const current = getItemChaosData(item);
+  const nextData = {
+    instability: Math.max(0, current.instability + instabilityDelta),
+    affixes: [
+      ...current.affixes,
+      ...newAffixes.map((a) => ({
+        kind: a.kind,
+        name: a.name,
+        bonusText: a.bonusText,
+        malusText: a.malusText || "",
+        ts: Date.now()
+      }))
+    ]
+  };
+
+  // Update description block cleanly without losing original item description
+  const origDesc = String(item.system?.description?.value || "");
+  const stripped = origDesc.replace(/<!-- sova-chaosforge-start -->[\s\S]*?<!-- sova-chaosforge-end -->/g, "").trim();
+  const updatedDesc = `${stripped}${buildItemChaosDescriptionBlock(nextData)}`;
+
+  await item.update({
+    [`flags.${MODULE_ID}.${FLAG_KEY}`]: nextData,
+    "system.description.value": updatedDesc
+  });
+
+  // Create real dnd5e v6 ActiveEffect v2 entries for mechanical changes
+  const effectsToCreate = [];
+  for (const aff of newAffixes) {
+    if (!Array.isArray(aff.changes) || !aff.changes.length) continue;
+    effectsToCreate.push({
+      _id: foundry.utils.randomID(),
+      name: `Chaosforge : ${aff.name}`,
+      img: aff.kind === "jackpot" || aff.kind === "corruption" ? VAAL_ICON : ANVIL_ICON,
+      type: "base",
+      statuses: [],
+      transfer: true,
+      disabled: false,
+      system: {
+        changes: aff.changes.map((ch) => ({
+          key: ch.key,
+          type: ch.type || "add",
+          value: String(ch.value)
+        }))
+      },
+      flags: { [MODULE_ID]: { chaosforgeAffix: aff.name } }
+    });
+  }
+  if (effectsToCreate.length) {
+    await item.createEmbeddedDocuments("ActiveEffect", effectsToCreate).catch((err) => {
+      console.warn("Sova's Bags | Could not attach Chaosforge ActiveEffect:", err);
+    });
+  }
+
+  return nextData;
+}
+
+function playForgeFx(actor, isDisaster = false) {
+  try {
+    const token = actor?.getActiveTokens?.(true, true)?.[0];
+    const center = token?.getCenterPoint?.() || token?.center;
+    if (center && typeof canvas?.ping === "function") {
+      canvas.ping(center, { color: isDisaster ? 0xef4444 : 0xf97316, size: isDisaster ? 150 : 110, duration: 1500 });
+    }
+    if (token && typeof Sequence !== "undefined") {
+      const seq = new Sequence();
+      if (isDisaster) {
+        seq.canvasPan().shake({ duration: 500, strength: 16, rotation: true, fadeOutDuration: 250 });
+      }
+      seq.play();
+    }
+  } catch {
+    // Non-critical FX
+  }
+}
+
+/**
+ * Execute Forge à Chaud (1d20, 1 Cendre de Vaal) on a chosen item.
+ */
+export async function executeHotForge(actor, item) {
+  if (!actor || !item) return null;
+  const ash = getAshRemaining(actor);
+  if (ash.feat && ash.value < 1) {
+    ui.notifications?.warn("Sova's Bags | Plus assez de Cendres de Vaal (coût : 1 Cendre).");
+    return null;
+  }
+
+  const data = getItemChaosData(item);
+  const risk = computeChaosRisk(data.instability, actor);
+  await adjustAsh(actor, -1);
+
+  const d20 = await new Roll("1d20").evaluate();
+  const total = d20.total;
+  const itemName = item.name;
+  const esc = foundry.utils.escapeHTML;
+
+  // DISASTER: Nat 1 (or <= Escalier de Risque threshold) -> EXPLOSION + DESTRUCTION!
+  if (total <= risk.hotForgeExplodeMax) {
+    const bonusDice = Math.max(0, data.instability);
+    const dmgFormula = `${2 + bonusDice}d6`;
+    const dmgRoll = await new Roll(dmgFormula).evaluate();
+    const pb = Number(actor.system?.attributes?.prof ?? 2);
+    const mod = Math.max(
+      Number(actor.system?.abilities?.con?.mod ?? 0),
+      Number(actor.system?.abilities?.int?.mod ?? 0)
+    );
+    const dc = 8 + pb + mod;
+
+    playForgeFx(actor, true);
+    await actor.deleteEmbeddedDocuments("Item", [item.id]);
+    await adjustAsh(actor, +1); // +1 consolation Cendre de Vaal
+
+    await ChatMessage.create({
+      speaker: ChatMessage.getSpeaker({ actor }),
+      rolls: [d20, dmgRoll],
+      content: `
+        <div class="sovahp-card cat-negative sova-cf-card">
+          <div class="sovahp-header">
+            <span class="sovahp-title"><img src="${ANVIL_ICON}" class="sovahex-inline-icon" alt=""> Forge à Chaud — EXPLOSION !</span>
+            <span class="sovahp-badge">d20 : ${total} (≤ ${risk.hotForgeExplodeMax})</span>
+          </div>
+          <div class="sovahp-effect-box">
+            <p><strong>${esc(itemName)}</strong> (Instabilité ${data.instability}) <strong>EXPLOSE et se désintègre en cendres</strong> — la pièce est rayée de la fiche de <strong>${esc(actor.name)}</strong> !</p>
+            <p><strong>Explosion (10 ft) :</strong> <strong>${dmgRoll.total} dégâts de feu</strong> (<code>${dmgFormula}</code>, JdS DEX DD <strong>${dc}</strong> pour moitié).</p>
+            <p><em>+1 Cendre de Vaal récupérée dans les décombres.</em></p>
+          </div>
+        </div>
+      `
+    });
+    return { outcome: "explode", d20, dmgRoll };
+  }
+
+  // CRIT: Nat 20 -> DOUBLE AFFIX + 0 INSTABILITY!
+  if (total === 20) {
+    const a1 = randomPick(HOT_FORGE_AFFIXES);
+    let a2 = randomPick(HOT_FORGE_AFFIXES);
+    if (a2.name === a1.name) a2 = randomPick(HOT_FORGE_AFFIXES);
+    const next = await applyAffixesToItem(item, [a1, a2], 0);
+    playForgeFx(actor, false);
+
+    await ChatMessage.create({
+      speaker: ChatMessage.getSpeaker({ actor }),
+      rolls: [d20],
+      content: `
+        <div class="sovahp-card cat-overdrive sova-cf-card">
+          <div class="sovahp-header">
+            <span class="sovahp-title"><img src="${ANVIL_ICON}" class="sovahex-inline-icon" alt=""> Forge à Chaud — CRITIQUE !</span>
+            <span class="sovahp-badge">20 NATUREL</span>
+          </div>
+          <div class="sovahp-effect-box">
+            <p><strong>${esc(itemName)}</strong> reçoit <strong>2 affixes sans augmenter son Instabilité</strong> (Instabilité : <strong>${next.instability}</strong>, Total : ${next.affixes.length} affixes) :</p>
+            <ul>
+              <li>🔥 <strong>${esc(a1.name)}</strong> : ${esc(a1.bonusText)}</li>
+              <li>🔥 <strong>${esc(a2.name)}</strong> : ${esc(a2.bonusText)}</li>
+            </ul>
+          </div>
+        </div>
+      `
+    });
+    return { outcome: "crit", d20, affixes: [a1, a2] };
+  }
+
+  // NORMAL SUCCESS (2–19) -> +1 Affix + 1 Instability
+  const aff = randomPick(HOT_FORGE_AFFIXES);
+  const next = await applyAffixesToItem(item, [aff], 1);
+  playForgeFx(actor, false);
+
+  await ChatMessage.create({
+    speaker: ChatMessage.getSpeaker({ actor }),
+    rolls: [d20],
+    content: `
+      <div class="sovahp-card cat-positive sova-cf-card">
+        <div class="sovahp-header">
+          <span class="sovahp-title"><img src="${ANVIL_ICON}" class="sovahex-inline-icon" alt=""> Forge à Chaud</span>
+          <span class="sovahp-badge">d20 : ${total} • Instab. ${next.instability}</span>
+        </div>
+        <div class="sovahp-effect-box">
+          <p><strong>${esc(itemName)}</strong> empile un nouvel affixe (${next.affixes.length} au total) :</p>
+          <p>🔥 <strong>${esc(aff.name)}</strong> — ${esc(aff.bonusText)}</p>
+        </div>
+      </div>
+    `
+  });
+  return { outcome: "success", d20, affix: aff };
+}
+
+/**
+ * Execute Orbe de Vaal : Corruption (mode "d100" or "d6", 2 Cendres de Vaal).
+ */
+export async function executeVaalCorruption(actor, item, mode = "d100") {
+  if (!actor || !item) return null;
+  const ash = getAshRemaining(actor);
+  if (ash.feat && ash.value < 2) {
+    ui.notifications?.warn("Sova's Bags | Il faut 2 Cendres de Vaal pour une Corruption.");
+    return null;
+  }
+
+  const data = getItemChaosData(item);
+  const risk = computeChaosRisk(data.instability, actor);
+  await adjustAsh(actor, -2);
+
+  const formula = mode === "d6" ? "1d6" : "1d100";
+  const roll = await new Roll(formula).evaluate();
+  const total = roll.total;
+  const itemName = item.name;
+  const esc = foundry.utils.escapeHTML;
+
+  let tier = "implicit";
+  if (mode === "d6") {
+    const brickMax = risk.escalating ? Math.min(4, 1 + Math.floor(data.instability / 3)) : 1;
+    const jackpotMin = (hasSubclass(actor, "vaal-gambler") && data.instability >= 3) ? 5 : 6;
+    if (total <= brickMax) tier = "brick";
+    else if (total >= jackpotMin) tier = "jackpot";
+    else if (total >= 4) tier = "major";
+    else tier = "implicit";
+  } else {
+    if (total <= risk.vaalBrickPct) tier = "brick";
+    else if (total >= risk.vaalJackpotMin) tier = "jackpot";
+    else if (total >= 56) tier = "major";
+    else tier = "implicit";
+  }
+
+  // BRICK / CENDRE -> ITEM DELETED ("À POIL"!)
+  if (tier === "brick") {
+    playForgeFx(actor, true);
+    await actor.deleteEmbeddedDocuments("Item", [item.id]);
+    await adjustAsh(actor, +1);
+
+    await ChatMessage.create({
+      speaker: ChatMessage.getSpeaker({ actor }),
+      rolls: [roll],
+      content: `
+        <div class="sovahp-card cat-negative sova-cf-card">
+          <div class="sovahp-header">
+            <span class="sovahp-title"><img src="${VAAL_ICON}" class="sovahex-inline-icon" alt=""> Orbe de Vaal — BRICK !</span>
+            <span class="sovahp-badge">${formula} : ${total}</span>
+          </div>
+          <div class="sovahp-effect-box">
+            <p>💀 <strong>${esc(itemName)}</strong> s'effrite en cendres noires ! La pièce est <strong>rayée de la fiche de ${esc(actor.name)}</strong> — tu finis à poil jusqu'à craft ou récupération !</p>
+            <p><em>+1 Cendre de Vaal récupérée. Utilise <strong>Bricolage de Survie</strong> si tu as besoin de débris en urgence.</em></p>
+          </div>
+        </div>
+      `
+    });
+    return { outcome: "brick", roll };
+  }
+
+  const pool = tier === "jackpot"
+    ? VAAL_JACKPOTS
+    : tier === "major"
+      ? VAAL_MAJOR_CORRUPTIONS
+      : VAAL_IMPLICITS;
+  const chosen = randomPick(pool);
+  const instDelta = tier === "implicit" ? 1 : 2;
+  const next = await applyAffixesToItem(item, [chosen], instDelta);
+  playForgeFx(actor, false);
+
+  const cat = tier === "jackpot" ? "cat-overdrive" : tier === "major" ? "cat-chaos" : "cat-positive";
+  const label = tier === "jackpot" ? "🏆 JACKPOT DE VAAL !" : tier === "major" ? "🩸 Corruption Majeure" : "💎 Implicite de Vaal";
+  const malusLine = chosen.malusText
+    ? `<p style="color:#fca5a5;"><strong>⚠ ${esc(chosen.malusText)}</strong></p>`
+    : "";
+
+  await ChatMessage.create({
+    speaker: ChatMessage.getSpeaker({ actor }),
+    rolls: [roll],
+    content: `
+      <div class="sovahp-card ${cat} sova-cf-card">
+        <div class="sovahp-header">
+          <span class="sovahp-title"><img src="${VAAL_ICON}" class="sovahex-inline-icon" alt=""> ${label}</span>
+          <span class="sovahp-badge">${formula} : ${total} • Instab. ${next.instability}</span>
+        </div>
+        <div class="sovahp-effect-box">
+          <p><strong>${esc(itemName)}</strong> survit à la Corruption (${next.affixes.length} affixes empilés) :</p>
+          <p><strong>${esc(chosen.name)}</strong> — ${esc(chosen.bonusText)}</p>
+          ${malusLine}
+        </div>
+      </div>
+    `
+  });
+  return { outcome: tier, roll, affix: chosen };
+}
+
+/**
+ * Craft an emergency scrap weapon or scrap armor ("Bricolage de Survie — À Poil").
+ */
+export async function openScrapCraftDialog(actor) {
+  if (!actor) return;
+  const isJugg = hasSubclass(actor, "scrap-juggernaut") && Number(actor.classes?.chaosforger?.system?.levels ?? 0) >= 7;
+  const startInst = isJugg ? 0 : 1;
+
+  const choice = await foundry.applications.api.DialogV2.wait({
+    window: { title: "Bricolage de Survie (À Poil)", icon: "fa-solid fa-wrench" },
+    content: `<p>Assemblez des débris fumants en pièce de fortune (démarre avec <strong>Instabilité ${startInst}</strong>) :</p>`,
+    buttons: [
+      { action: "weapon", label: isJugg ? "Lame de Débris +1 (1d8)" : "Lame de Débris (1d8)", icon: "fa-solid fa-hammer" },
+      { action: "armor", label: isJugg ? "Plaque de Ferraille (CA 15)" : "Plaque de Ferraille (CA 13)", icon: "fa-solid fa-shield" },
+      { action: "cancel", label: "Annuler" }
+    ]
+  });
+
+  if (choice === "weapon") {
+    await actor.createEmbeddedDocuments("Item", [{
+      name: "Lame de Débris (Fortune)",
+      type: "weapon",
+      img: "icons/tools/smithing/hammer-sledge-steel-grey.webp",
+      system: {
+        description: { value: `<p>Arme de fortune assemblée en urgence par un Chaosforger (Instabilité initiale : ${startInst}).</p>` },
+        equipped: true,
+        proficient: 1,
+        magicalBonus: isJugg ? 1 : null,
+        type: { value: "martialM", baseItem: "" },
+        damage: { base: { number: 1, denomination: 8, types: ["slashing"], bonus: "" } },
+        properties: ["ver"]
+      },
+      flags: { [MODULE_ID]: { [FLAG_KEY]: { instability: startInst, affixes: [] } } }
+    }]);
+    ui.notifications?.info(`Lame de Débris ajoutée à ${actor.name} !`);
+  } else if (choice === "armor") {
+    await actor.createEmbeddedDocuments("Item", [{
+      name: "Plaque de Ferraille (Fortune)",
+      type: "equipment",
+      img: "icons/skills/trades/smithing-anvil-brown.webp",
+      system: {
+        description: { value: `<p>Armure de fortune assemblée en urgence par un Chaosforger (Instabilité initiale : ${startInst}).</p>` },
+        equipped: true,
+        proficient: 1,
+        type: { value: "medium", baseItem: "" },
+        armor: { value: isJugg ? 15 : 13, dex: 2 }
+      },
+      flags: { [MODULE_ID]: { [FLAG_KEY]: { instability: startInst, affixes: [] } } }
+    }]);
+    ui.notifications?.info(`Plaque de Ferraille ajoutée à ${actor.name} !`);
+  }
+}
+
+const BaseApp = globalThis.foundry?.applications?.api?.ApplicationV2 ?? globalThis.Application ?? class {};
+
+export class SovaChaosForgeApp extends BaseApp {
+  constructor(actor, options = {}) {
+    super(options);
+    this.actor = actor;
+    this.forgeState = {
+      selectedItemId: null
+    };
+  }
+
+  static DEFAULT_OPTIONS = {
+    id: "sovas-bags-chaosforge",
+    tag: "div",
+    classes: ["sova-chaosforge-app"],
+    window: {
+      title: "Atelier du Chaosforger (Forge à Chaud & Orbe de Vaal)",
+      icon: "fa-solid fa-fire-flame-curved",
+      resizable: true
+    },
+    position: {
+      width: 620,
+      height: "auto"
+    }
+  };
+
+  get title() {
+    return `Atelier du Chaosforger — ${this.actor?.name || ""}`;
+  }
+
+  async _renderHTML() {
+    const wrapper = document.createElement("div");
+    wrapper.className = "sova-cf-root";
+    this._populate(wrapper);
+    return wrapper;
+  }
+
+  _replaceHTML(result, content) {
+    content.replaceChildren(result);
+  }
+
+  _populate(wrapper) {
+    const esc = foundry.utils.escapeHTML;
+    const ash = getAshRemaining(this.actor);
+    const items = Array.from(this.actor?.items ?? []).filter(isForgeableItem);
+
+    if (!items.some((i) => i.id === this.forgeState.selectedItemId)) {
+      this.forgeState.selectedItemId = items.find((i) => i.system?.equipped)?.id || items[0]?.id || null;
+    }
+
+    const selectedItem = items.find((i) => i.id === this.forgeState.selectedItemId) || null;
+    const selectedData = selectedItem ? getItemChaosData(selectedItem) : null;
+    const selectedRisk = selectedData ? computeChaosRisk(selectedData.instability, this.actor) : null;
+
+    const itemRows = items.length
+      ? items.map((it) => {
+          const d = getItemChaosData(it);
+          const r = computeChaosRisk(d.instability, this.actor);
+          const active = it.id === this.forgeState.selectedItemId ? "is-selected" : "";
+          const eqTag = it.system?.equipped ? `<span class="sova-sp-tag is-conc">Équipé</span>` : "";
+          return `
+            <div class="sova-cf-item-row ${active}" data-item-id="${esc(it.id)}">
+              <img class="sova-sp-icon" src="${esc(it.img || ANVIL_ICON)}" alt="" />
+              <div class="sova-sp-main">
+                <span class="sova-sp-name">${esc(it.name)}</span>
+                <div class="sova-sp-meta">
+                  ${eqTag}
+                  <span class="sova-sp-tag">Affixes : ${d.affixes.length}</span>
+                  <span class="sova-sp-tag is-ritual">⚡ Instab. ${d.instability}</span>
+                  <span class="sova-sp-tag">Brick : ${r.vaalBrickPct}%</span>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("")
+      : `<p class="sova-sp-empty">Aucune arme, armure ou bouclier dans l'inventaire — tu es à poil ! Utilise <strong>Bricolage de Survie</strong>.</p>`;
+
+    const detailHtml = selectedItem
+      ? `
+        <div class="sova-cf-detail">
+          <div class="sova-cf-detail-head">
+            <strong>${esc(selectedItem.name)}</strong>
+            <span>⚡ Instabilité : <strong>${selectedData.instability}</strong> • Explosion Forge : ≤ ${selectedRisk.hotForgeExplodeMax} (${selectedRisk.hotForgeExplodePct}%) • Brick Vaal : ${selectedRisk.vaalBrickPct}%</span>
+          </div>
+          <div class="sova-cf-affix-list">
+            ${selectedData.affixes.length
+              ? `<ul>${selectedData.affixes.map((a) => `<li><strong>${esc(a.name)}</strong> : ${esc(a.bonusText)}${a.malusText ? ` <em>(${esc(a.malusText)})</em>` : ""}</li>`).join("")}</ul>`
+              : `<p class="sova-cf-clean">Pièce vierge (0 affixe empilé).</p>`}
+          </div>
+          <div class="sova-cf-actions">
+            <button type="button" class="sova-card-btn" data-chaos-action="hotForge">
+              <i class="fa-solid fa-fire"></i> Forge à Chaud (1d20 • 1 Cendre)
+            </button>
+            <button type="button" class="sova-card-btn" data-chaos-action="vaal100">
+              <i class="fa-solid fa-gem"></i> Orbe de Vaal d100 (2 Cendres)
+            </button>
+            <button type="button" class="sova-card-btn" data-chaos-action="vaal6">
+              <i class="fa-solid fa-dice-d6"></i> Orbe de Vaal d6 (2 Cendres)
+            </button>
+          </div>
+        </div>
+      `
+      : "";
+
+    wrapper.innerHTML = `
+      <div class="sova-sp-header">
+        <div class="sova-sp-class-pill">
+          <i class="fa-solid fa-fire-flame-curved" inert></i>
+          <span>Cendres de Vaal : <strong>${ash.feat ? `${ash.value} / ${ash.max}` : "∞"}</strong></span>
+        </div>
+        <button type="button" class="sova-card-btn" data-chaos-action="scrap">
+          <i class="fa-solid fa-wrench"></i> Bricolage de Survie (À Poil)
+        </button>
+      </div>
+      <div class="sova-cf-items">${itemRows}</div>
+      ${detailHtml}
+    `;
+
+    wrapper.querySelectorAll(".sova-cf-item-row").forEach((row) => {
+      row.addEventListener("click", () => {
+        this.forgeState.selectedItemId = row.dataset.itemId;
+        this._populate(wrapper);
+      });
+    });
+
+    wrapper.querySelectorAll("[data-chaos-action]").forEach((btn) => {
+      btn.addEventListener("click", async (ev) => {
+        ev.preventDefault();
+        const act = btn.dataset.chaosAction;
+        btn.disabled = true;
+        try {
+          if (act === "scrap") {
+            await openScrapCraftDialog(this.actor);
+          } else if (selectedItem) {
+            if (act === "hotForge") await executeHotForge(this.actor, selectedItem);
+            else if (act === "vaal100") await executeVaalCorruption(this.actor, selectedItem, "d100");
+            else if (act === "vaal6") await executeVaalCorruption(this.actor, selectedItem, "d6");
+          }
+          this._populate(wrapper);
+        } finally {
+          btn.disabled = false;
+        }
+      });
+    });
+  }
+}
+
+export function openChaosForge(actor) {
+  const resolved = actor || canvas.tokens?.controlled?.[0]?.actor || game.user?.character;
+  if (!resolved) {
+    ui.notifications?.warn("Sova's Bags | Sélectionnez un personnage Chaosforger.");
+    return null;
+  }
+  const app = new SovaChaosForgeApp(resolved);
+  app.render(true);
+  return app;
+}
+
+export function registerChaosforgerSettings() {
+  game.settings.register(MODULE_ID, RISK_SETTING, {
+    name: "SOVAS_BAGS.Chaosforger.EscalatingRiskName",
+    hint: "SOVAS_BAGS.Chaosforger.EscalatingRiskHint",
+    scope: "world",
+    config: true,
+    type: Boolean,
+    default: true
+  });
+}
+
+export function registerChaosforgerAutomation() {
+  Hooks.on("dnd5e.postUseActivity", (activity) => {
+    const item = activity?.item;
+    const actor = activity?.actor;
+    if (!item || !actor) return;
+
+    const id = String(item.system?.identifier || "").toLowerCase();
+    const nameLower = String(item.name || "").trim().toLowerCase();
+
+    if (id === "forge-a-chaud" || id === "orbe-de-vaal" || nameLower === "forge à chaud" || nameLower.startsWith("orbe de vaal")) {
+      openChaosForge(actor);
+      return;
+    }
+
+    if (id === "bricolage-de-survie" || nameLower.startsWith("bricolage de survie")) {
+      openScrapCraftDialog(actor);
+    }
+  });
+}

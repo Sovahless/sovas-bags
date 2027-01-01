@@ -1,0 +1,26 @@
+{
+  "_id": "sovachfExtAtk001",
+  "name": "Attaque Supplémentaire (Chaosforger)",
+  "type": "feat",
+  "img": "icons/weapons/hammers/hammer-double-engraved-ruby.webp",
+  "system": {
+    "description": {
+      "value": "<p>À partir du niveau 5, vous pouvez attaquer <strong>deux fois</strong>, au lieu d'une, chaque fois que vous choisissez l'action <strong>Attaquer</strong> pendant votre tour.</p>",
+      "chat": ""
+    },
+    "identifier": "chaosforger-extra-attack",
+    "source": { "custom": "Sova's Bags", "rules": "2024", "book": "Sova's Bags", "license": "CC-BY-4.0", "revision": 1 },
+    "type": { "value": "class", "subtype": "" },
+    "uses": { "spent": 0, "max": "", "recovery": [] },
+    "prerequisites": { "level": 5, "repeatable": false, "items": [] },
+    "properties": [],
+    "requirements": "Chaosforger 5",
+    "activities": {},
+    "enchant": {},
+    "advancement": {},
+    "crewed": false
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": { "coreVersion": "14.371", "systemId": "dnd5e", "systemVersion": "6.1.2", "createdTime": 1771452714187, "modifiedTime": 1771452714187, "lastModifiedBy": "sovasbagsbuilder" }
+}

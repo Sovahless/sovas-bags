@@ -1,0 +1,33 @@
+{
+  "_id": "sovachfMastery01",
+  "name": "Maîtrise d'Arme Brute",
+  "type": "feat",
+  "img": "icons/tools/smithing/hammer-maul-steel-grey.webp",
+  "system": {
+    "description": {
+      "value": "<p>Votre entraînement de forgeron de guerre vous permet d'exploiter les propriétés de <strong>Maîtrise d'arme (Weapon Mastery 5.5)</strong> de <strong>2 types d'armes</strong> de votre choix (3 au niveau 4, 4 au niveau 10). Vous pouvez changer vos choix à la fin d'un Repos Long.</p><p>Avec l'accord du MJ, vous pouvez également appliquer une Maîtrise d'arme (<em>Sap</em>, <em>Push</em>, <em>Cleave</em> ou <em>Topple</em>) à vos <strong>pièces brutes / débris</strong> forgées sur le terrain.</p>",
+      "chat": ""
+    },
+    "identifier": "maitrise-arme-brute",
+    "source": { "custom": "Sova's Bags", "rules": "2024", "book": "Sova's Bags", "license": "CC-BY-4.0", "revision": 1 },
+    "type": { "value": "class", "subtype": "" },
+    "uses": { "spent": 0, "max": "", "recovery": [] },
+    "prerequisites": { "level": 1, "repeatable": false, "items": [] },
+    "properties": [],
+    "requirements": "Chaosforger 1",
+    "activities": {},
+    "enchant": {},
+    "advancement": {},
+    "crewed": false
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.2",
+    "createdTime": 1771452714187,
+    "modifiedTime": 1771452714187,
+    "lastModifiedBy": "sovasbagsbuilder"
+  }
+}

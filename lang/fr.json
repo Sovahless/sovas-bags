@@ -128,6 +128,10 @@
       "NoPermission": "Vous n'avez pas la permission de modifier les dons de ce personnage.",
       "FeatNotFound": "Impossible de charger ce don depuis le compendium.",
       "NoActor": "Sélectionnez un personnage pour ouvrir le sélecteur de dons."
+    },
+    "Chaosforger": {
+      "EscalatingRiskName": "Chaosforger — Escalier de risque (Instabilité)",
+      "EscalatingRiskHint": "Si activé, chaque point d'Instabilité empilé sur un objet augmente sa probabilité de Brick (+5% sur d100) et élargit le seuil d'explosion à la Forge à Chaud (sans jamais bloquer le nombre d'affixes)."
     }
   }
 }

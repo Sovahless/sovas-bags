@@ -1,0 +1,311 @@
+{
+  "_id": "sovaclsChaosFrg1",
+  "name": "Chaosforger",
+  "type": "class",
+  "img": "icons/tools/smithing/furnace-fire-metal-orange.webp",
+  "system": {
+    "description": {
+      "value": "<p><strong>Chaosforger (5.5 / RNG Absolu)</strong> — Un forgeron-combattant possédé par les flammes imprévisibles des <em>Cendres de Vaal</em>. Là où un artificier stabilise prudemment ses créations, le Chaosforger empile sans aucune limite préfixes, suffixes et corruptions sur ses propres armes et armures en plein combat.</p><p>Tant que la pièce tient, <strong>tous les affixes empilés s'appliquent simultanément</strong>. Mais chaque couche augmente l'<strong>Instabilité</strong> de l'objet : un <strong>1 naturel</strong> à la Forge à Chaud la fait exploser, et un <strong>Brick</strong> à l'Orbe de Vaal la raye purement et simplement de votre fiche — vous laissant littéralement <strong>à poil</strong> au milieu du champ de bataille.</p><ul><li><strong>Dé de vie :</strong> 1d10 par niveau de Chaosforger</li><li><strong>Ressource :</strong> Cendres de Vaal (aucun plafond d'affixes sur une pièce)</li><li><strong>Maîtrises :</strong> Toutes les armures, boucliers, armes courantes &amp; de guerre, outils de forgeron</li></ul>",
+      "chat": ""
+    },
+    "identifier": "chaosforger",
+    "source": {
+      "custom": "Sova's Bags",
+      "rules": "2024",
+      "book": "Sova's Bags",
+      "page": "",
+      "license": "CC-BY-4.0",
+      "revision": 1
+    },
+    "hd": {
+      "denomination": "d10",
+      "spent": 0,
+      "additional": ""
+    },
+    "levels": 1,
+    "primaryAbility": {
+      "value": ["str", "int"],
+      "all": false
+    },
+    "spellcasting": {
+      "progression": "none",
+      "ability": "int",
+      "preparation": {}
+    },
+    "startingEquipment": [],
+    "wealth": "5d4 * 10",
+    "advancement": [
+      {
+        "_id": "sovaAdvChfHP0001",
+        "type": "HitPoints",
+        "name": "Points de vie",
+        "img": "systems/dnd5e/icons/svg/hit-points.svg",
+        "configuration": {},
+        "value": {}
+      },
+      {
+        "_id": "sovaAdvChfSav001",
+        "type": "Trait",
+        "level": 1,
+        "name": "Jets de sauvegarde",
+        "configuration": {
+          "allowReplacements": false,
+          "mode": "default",
+          "grants": ["saves:con", "saves:int"],
+          "choices": []
+        },
+        "value": {}
+      },
+      {
+        "_id": "sovaAdvChfPro001",
+        "type": "Trait",
+        "level": 1,
+        "name": "Maîtrises d'armures, armes et outils",
+        "configuration": {
+          "allowReplacements": false,
+          "mode": "default",
+          "grants": [
+            "armor:lgt",
+            "armor:med",
+            "armor:hvy",
+            "armor:shl",
+            "weapons:sim",
+            "weapons:mar",
+            "tool:art:smith"
+          ],
+          "choices": []
+        },
+        "value": {}
+      },
+      {
+        "_id": "sovaAdvChfSkl001",
+        "type": "Trait",
+        "level": 1,
+        "name": "Compétences",
+        "configuration": {
+          "allowReplacements": false,
+          "mode": "default",
+          "grants": [],
+          "choices": [
+            {
+              "count": 2,
+              "pool": [
+                "skills:arc",
+                "skills:ath",
+                "skills:his",
+                "skills:itm",
+                "skills:inv",
+                "skills:prc",
+                "skills:slt"
+              ]
+            }
+          ]
+        },
+        "value": {}
+      },
+      {
+        "_id": "sovaAdvChfScAsh1",
+        "type": "ScaleValue",
+        "level": 1,
+        "name": "Cendres de Vaal",
+        "img": "icons/magic/fire/beam-jet-stream-embers.webp",
+        "configuration": {
+          "identifier": "cendres-de-vaal",
+          "type": "number",
+          "scale": {
+            "1": { "value": 3 },
+            "3": { "value": 4 },
+            "5": { "value": 5 },
+            "7": { "value": 6 },
+            "9": { "value": 7 },
+            "11": { "value": 8 },
+            "13": { "value": 9 },
+            "15": { "value": 10 },
+            "17": { "value": 11 },
+            "19": { "value": 12 }
+          }
+        },
+        "value": {}
+      },
+      {
+        "_id": "sovaAdvChfFet001",
+        "type": "ItemGrant",
+        "level": 1,
+        "name": "Aptitudes de niveau 1",
+        "configuration": {
+          "items": [
+            { "uuid": "Compendium.sovas-bags.sovas-bags-features.Item.sovachfCendres01", "optional": false },
+            { "uuid": "Compendium.sovas-bags.sovas-bags-features.Item.sovachfForgeCh01", "optional": false },
+            { "uuid": "Compendium.sovas-bags.sovas-bags-features.Item.sovachfMastery01", "optional": false }
+          ],
+          "optional": false
+        },
+        "value": {}
+      },
+      {
+        "_id": "sovaAdvChfFet002",
+        "type": "ItemGrant",
+        "level": 2,
+        "name": "Aptitudes de niveau 2",
+        "configuration": {
+          "items": [
+            { "uuid": "Compendium.sovas-bags.sovas-bags-features.Item.sovachfVaalOrb01", "optional": false },
+            { "uuid": "Compendium.sovas-bags.sovas-bags-features.Item.sovachfBricol001", "optional": false }
+          ],
+          "optional": false
+        },
+        "value": {}
+      },
+      {
+        "_id": "sovaAdvChfSub003",
+        "type": "Subclass",
+        "level": 3,
+        "name": "Voie du Chaosforger",
+        "img": "icons/skills/trades/smithing-anvil-silver-red.webp",
+        "configuration": {},
+        "value": {}
+      },
+      {
+        "_id": "sovaAdvChfASI004",
+        "type": "AbilityScoreImprovement",
+        "level": 4,
+        "name": "Amélioration de caractéristiques",
+        "configuration": { "cap": 2, "fixed": {}, "locked": [], "max": 20, "points": 2, "recommendation": null },
+        "value": {}
+      },
+      {
+        "_id": "sovaAdvChfFet005",
+        "type": "ItemGrant",
+        "level": 5,
+        "name": "Attaque supplémentaire",
+        "configuration": {
+          "items": [
+            { "uuid": "Compendium.sovas-bags.sovas-bags-features.Item.sovachfExtAtk001", "optional": false }
+          ],
+          "optional": false
+        },
+        "value": {}
+      },
+      {
+        "_id": "sovaAdvChfFet006",
+        "type": "ItemGrant",
+        "level": 6,
+        "name": "Résonance d'Instabilité",
+        "configuration": {
+          "items": [
+            { "uuid": "Compendium.sovas-bags.sovas-bags-features.Item.sovachfReson0001", "optional": false }
+          ],
+          "optional": false
+        },
+        "value": {}
+      },
+      {
+        "_id": "sovaAdvChfASI008",
+        "type": "AbilityScoreImprovement",
+        "level": 8,
+        "name": "Amélioration de caractéristiques",
+        "configuration": { "cap": 2, "fixed": {}, "locked": [], "max": 20, "points": 2, "recommendation": null },
+        "value": {}
+      },
+      {
+        "_id": "sovaAdvChfFet009",
+        "type": "ItemGrant",
+        "level": 9,
+        "name": "Trempe du Chaos",
+        "configuration": {
+          "items": [
+            { "uuid": "Compendium.sovas-bags.sovas-bags-features.Item.sovachfTrempe001", "optional": false }
+          ],
+          "optional": false
+        },
+        "value": {}
+      },
+      {
+        "_id": "sovaAdvChfFet011",
+        "type": "ItemGrant",
+        "level": 11,
+        "name": "Surcharge d'Équipement",
+        "configuration": {
+          "items": [
+            { "uuid": "Compendium.sovas-bags.sovas-bags-features.Item.sovachfSurchg001", "optional": false }
+          ],
+          "optional": false
+        },
+        "value": {}
+      },
+      {
+        "_id": "sovaAdvChfASI012",
+        "type": "AbilityScoreImprovement",
+        "level": 12,
+        "name": "Amélioration de caractéristiques",
+        "configuration": { "cap": 2, "fixed": {}, "locked": [], "max": 20, "points": 2, "recommendation": null },
+        "value": {}
+      },
+      {
+        "_id": "sovaAdvChfFet014",
+        "type": "ItemGrant",
+        "level": 14,
+        "name": "Alchimie des Cendres",
+        "configuration": {
+          "items": [
+            { "uuid": "Compendium.sovas-bags.sovas-bags-features.Item.sovachfAlchim001", "optional": false }
+          ],
+          "optional": false
+        },
+        "value": {}
+      },
+      {
+        "_id": "sovaAdvChfASI016",
+        "type": "AbilityScoreImprovement",
+        "level": 16,
+        "name": "Amélioration de caractéristiques",
+        "configuration": { "cap": 2, "fixed": {}, "locked": [], "max": 20, "points": 2, "recommendation": null },
+        "value": {}
+      },
+      {
+        "_id": "sovaAdvChfFet018",
+        "type": "ItemGrant",
+        "level": 18,
+        "name": "Maître de l'Orbe de Vaal",
+        "configuration": {
+          "items": [
+            { "uuid": "Compendium.sovas-bags.sovas-bags-features.Item.sovachfMaitre001", "optional": false }
+          ],
+          "optional": false
+        },
+        "value": {}
+      },
+      {
+        "_id": "sovaAdvChfASI019",
+        "type": "AbilityScoreImprovement",
+        "level": 19,
+        "name": "Don épique / Amélioration de caractéristiques",
+        "configuration": { "cap": 2, "fixed": {}, "locked": [], "max": 20, "points": 2, "recommendation": null },
+        "value": {}
+      },
+      {
+        "_id": "sovaAdvChfFet020",
+        "type": "ItemGrant",
+        "level": 20,
+        "name": "Apothéose de Vaal",
+        "configuration": {
+          "items": [
+            { "uuid": "Compendium.sovas-bags.sovas-bags-features.Item.sovachfApoth0001", "optional": false }
+          ],
+          "optional": false
+        },
+        "value": {}
+      }
+    ]
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.2",
+    "createdTime": 1771452714187,
+    "modifiedTime": 1771452714187,
+    "lastModifiedBy": "sovasbagsbuilder"
+  }
+}
