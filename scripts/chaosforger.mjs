@@ -23,6 +23,7 @@ const HOT_FORGE_AFFIXES = [
     name: "Flamme de Vaal",
     bonusText: "+1d6 dégâts de feu sur chaque touche",
     malusText: "",
+    damagePart: { number: 1, denomination: 6, types: ["fire"] },
     changes: []
   },
   {
@@ -30,6 +31,7 @@ const HOT_FORGE_AFFIXES = [
     name: "Foudre Instable",
     bonusText: "+1d6 dégâts de foudre (arc 5 ft sur critique)",
     malusText: "",
+    damagePart: { number: 1, denomination: 6, types: ["lightning"] },
     changes: []
   },
   {
@@ -74,6 +76,7 @@ const HOT_FORGE_AFFIXES = [
     name: "de Surcharge Critique",
     bonusText: "Critique élargi sur 19–20 avec cette pièce",
     malusText: "",
+    critThreshold: 19,
     changes: []
   },
   {
@@ -123,6 +126,7 @@ const VAAL_IMPLICITS = [
     name: "Implicite de Vaal : Fil Sanglant",
     bonusText: "+1 aux attaques et +1d4 dégâts nécrotiques",
     malusText: "",
+    damagePart: { number: 1, denomination: 4, types: ["necrotic"] },
     changes: [
       { key: "system.rolls.attack.mwak.bonus", type: "add", value: "1" }
     ]
@@ -155,6 +159,8 @@ const VAAL_MAJOR_CORRUPTIONS = [
     name: "Corruption : Lame Vorpale Instable",
     bonusText: "Critique élargi 18–20 et +1d8 dégâts de force",
     malusText: "Malus : -2 à tous les jets de sauvegarde",
+    critThreshold: 18,
+    damagePart: { number: 1, denomination: 8, types: ["force"] },
     changes: [
       { key: "system.rolls.ability.save.bonus", type: "add", value: "-2" }
     ]
@@ -164,6 +170,7 @@ const VAAL_MAJOR_CORRUPTIONS = [
     name: "Corruption : Cœur de Magma",
     bonusText: "+2d6 dégâts de feu sur chaque attaque d'arme",
     malusText: "Malus : 1d4 auto-dégâts de feu à chaque attaque effectuée",
+    damagePart: { number: 2, denomination: 6, types: ["fire"] },
     changes: []
   },
   {
@@ -200,6 +207,7 @@ const VAAL_JACKPOTS = [
     name: "JACKPOT : Exécution Absolue",
     bonusText: "Critique élargi 17–20 + triple les dés de dégâts sur coup critique",
     malusText: "Contrepartie sale : Auto-dégâts (subissez 1d6 dégâts de feu/nécrotiques par attaque)",
+    critThreshold: 17,
     changes: []
   },
   {
@@ -226,6 +234,7 @@ const VAAL_JACKPOTS = [
     name: "JACKPOT : Fureur du Cataclysme",
     bonusText: "+3d6 dégâts de feu/force sur chaque touche",
     malusText: "Contrepartie sale : 1d8 auto-dégâts de feu par attaque et -2 CA",
+    damagePart: { number: 3, denomination: 6, types: ["fire"] },
     changes: [
       { key: "system.attributes.ac.bonus", type: "add", value: "-2" }
     ]
@@ -380,15 +389,66 @@ async function applyAffixesToItem(item, newAffixes, instabilityDelta) {
 
   const updatedDesc = `${baseDescription}${buildItemChaosDescriptionBlock(nextData)}`;
 
-  await item.update({
+  const updatePayload = {
     [`flags.${MODULE_ID}.${FLAG_KEY}`]: nextData,
     "system.description.value": updatedDesc
-  });
+  };
 
-  // Create real dnd5e v6 ActiveEffect v2 entries for mechanical changes
+  // Inject bonus damage dice & expanded critical threshold directly onto weapon attack activities
+  let appliedDirectDamage = false;
+  if (item.type === "weapon" && item.system?.activities) {
+    const attackActivities = Array.from(item.system.activities).filter((a) => a?.type === "attack");
+    for (const act of attackActivities) {
+      const existingParts = Array.isArray(act.damage?.parts)
+        ? act.damage.parts.map((p) => (typeof p.toObject === "function" ? p.toObject() : foundry.utils.deepClone(p)))
+        : [];
+      let partsChanged = false;
+      let curCrit = Number(act.attack?.critical?.threshold) || 20;
+      let critChanged = false;
+
+      for (const aff of newAffixes) {
+        if (aff.damagePart) {
+          existingParts.push({
+            number: aff.damagePart.number,
+            denomination: aff.damagePart.denomination,
+            bonus: aff.damagePart.bonus || "",
+            types: [...aff.damagePart.types],
+            custom: { enabled: false, formula: "" },
+            scaling: { mode: "", number: 1, formula: "" }
+          });
+          partsChanged = true;
+          appliedDirectDamage = true;
+        }
+        if (Number.isFinite(aff.critThreshold) && aff.critThreshold < curCrit) {
+          curCrit = aff.critThreshold;
+          critChanged = true;
+        }
+      }
+
+      if (partsChanged) {
+        updatePayload[`system.activities.${act.id}.damage.parts`] = existingParts;
+      }
+      if (critChanged) {
+        updatePayload[`system.activities.${act.id}.attack.critical.threshold`] = curCrit;
+      }
+    }
+  }
+
+  await item.update(updatePayload);
+
+  // Create real dnd5e v6 ActiveEffect v2 entries for mechanical changes (and fallback damage bonus on armor/shields)
   const effectsToCreate = [];
   for (const aff of newAffixes) {
-    if (!Array.isArray(aff.changes) || !aff.changes.length) continue;
+    const chList = Array.isArray(aff.changes) ? [...aff.changes] : [];
+    if (aff.damagePart && !appliedDirectDamage) {
+      const dtype = aff.damagePart.types?.[0] || "fire";
+      chList.push({
+        key: "system.rolls.damage.mwak.bonus",
+        type: "add",
+        value: `${aff.damagePart.number}d${aff.damagePart.denomination}[${dtype}]`
+      });
+    }
+    if (!chList.length) continue;
     effectsToCreate.push({
       _id: foundry.utils.randomID(),
       name: `Chaosforge : ${aff.name}`,
@@ -398,7 +458,7 @@ async function applyAffixesToItem(item, newAffixes, instabilityDelta) {
       transfer: true,
       disabled: false,
       system: {
-        changes: aff.changes.map((ch) => ({
+        changes: chList.map((ch) => ({
           key: ch.key,
           type: ch.type || "add",
           value: String(ch.value)
