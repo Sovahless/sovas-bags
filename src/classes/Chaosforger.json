@@ -57,10 +57,10 @@
         "value": {}
       },
       {
-        "_id": "sovaAdvChfPro001",
+        "_id": "sovaAdvChfArm001",
         "type": "Trait",
         "level": 1,
-        "name": "Maîtrises d'armures, armes et outils",
+        "name": "Maîtrises d'armures",
         "configuration": {
           "allowReplacements": false,
           "mode": "default",
@@ -68,9 +68,37 @@
             "armor:lgt",
             "armor:med",
             "armor:hvy",
-            "armor:shl",
-            "weapons:sim",
-            "weapons:mar",
+            "armor:shl"
+          ],
+          "choices": []
+        },
+        "value": {}
+      },
+      {
+        "_id": "sovaAdvChfWpn001",
+        "type": "Trait",
+        "level": 1,
+        "name": "Maîtrises d'armes",
+        "configuration": {
+          "allowReplacements": false,
+          "mode": "default",
+          "grants": [
+            "weapon:sim",
+            "weapon:mar"
+          ],
+          "choices": []
+        },
+        "value": {}
+      },
+      {
+        "_id": "sovaAdvChfTol001",
+        "type": "Trait",
+        "level": 1,
+        "name": "Outils de forgeron",
+        "configuration": {
+          "allowReplacements": false,
+          "mode": "default",
+          "grants": [
             "tool:art:smith"
           ],
           "choices": []
@@ -98,6 +126,25 @@
                 "skills:prc",
                 "skills:slt"
               ]
+            }
+          ]
+        },
+        "value": {}
+      },
+      {
+        "_id": "sovaAdvChfMst001",
+        "type": "Trait",
+        "level": 1,
+        "name": "Maîtrises d'armes",
+        "img": "icons/tools/smithing/hammer-maul-steel-grey.webp",
+        "configuration": {
+          "allowReplacements": false,
+          "mode": "mastery",
+          "grants": [],
+          "choices": [
+            {
+              "count": 2,
+              "pool": ["weapon:*"]
             }
           ]
         },
@@ -174,6 +221,25 @@
         "value": {}
       },
       {
+        "_id": "sovaAdvChfMst004",
+        "type": "Trait",
+        "level": 4,
+        "name": "Maîtrise d'arme supplémentaire",
+        "img": "icons/tools/smithing/hammer-maul-steel-grey.webp",
+        "configuration": {
+          "allowReplacements": false,
+          "mode": "mastery",
+          "grants": [],
+          "choices": [
+            {
+              "count": 1,
+              "pool": ["weapon:*"]
+            }
+          ]
+        },
+        "value": {}
+      },
+      {
         "_id": "sovaAdvChfFet005",
         "type": "ItemGrant",
         "level": 5,
@@ -217,6 +283,25 @@
             { "uuid": "Compendium.sovas-bags.sovas-bags-features.Item.sovachfTrempe001", "optional": false }
           ],
           "optional": false
+        },
+        "value": {}
+      },
+      {
+        "_id": "sovaAdvChfMst010",
+        "type": "Trait",
+        "level": 10,
+        "name": "Maîtrise d'arme supplémentaire",
+        "img": "icons/tools/smithing/hammer-maul-steel-grey.webp",
+        "configuration": {
+          "allowReplacements": false,
+          "mode": "mastery",
+          "grants": [],
+          "choices": [
+            {
+              "count": 1,
+              "pool": ["weapon:*"]
+            }
+          ]
         },
         "value": {}
       },
