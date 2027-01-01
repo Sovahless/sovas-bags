@@ -32,6 +32,7 @@ const HOT_FORGE_AFFIXES = [
     bonusText: "+1d6 dégâts de foudre (arc 5 ft sur critique)",
     malusText: "",
     damagePart: { number: 1, denomination: 6, types: ["lightning"] },
+    triggers: { critArc: true },
     changes: []
   },
   {
@@ -41,7 +42,9 @@ const HOT_FORGE_AFFIXES = [
     malusText: "",
     changes: [
       { key: "system.rolls.attack.mwak.bonus", type: "add", value: "1" },
-      { key: "system.rolls.damage.mwak.bonus", type: "add", value: "1" }
+      { key: "system.rolls.damage.mwak.bonus", type: "add", value: "1" },
+      { key: "system.rolls.attack.rwak.bonus", type: "add", value: "1" },
+      { key: "system.rolls.damage.rwak.bonus", type: "add", value: "1" }
     ]
   },
   {
@@ -50,7 +53,8 @@ const HOT_FORGE_AFFIXES = [
     bonusText: "+2 aux dégâts des attaques d'arme",
     malusText: "",
     changes: [
-      { key: "system.rolls.damage.mwak.bonus", type: "add", value: "2" }
+      { key: "system.rolls.damage.mwak.bonus", type: "add", value: "2" },
+      { key: "system.rolls.damage.rwak.bonus", type: "add", value: "2" }
     ]
   },
   {
@@ -68,7 +72,7 @@ const HOT_FORGE_AFFIXES = [
     bonusText: "+10 ft de vitesse de déplacement",
     malusText: "",
     changes: [
-      { key: "system.attributes.movement.walk", type: "add", value: "10" }
+      { key: "system.attributes.movement.speeds.walk", type: "add", value: "10" }
     ]
   },
   {
@@ -84,6 +88,7 @@ const HOT_FORGE_AFFIXES = [
     name: "d'Acier Vampirique",
     bonusText: "Récupère 1d4 PV à chaque attaque qui touche",
     malusText: "",
+    triggers: { onHitHeal: "1d4" },
     changes: []
   },
   {
@@ -91,6 +96,7 @@ const HOT_FORGE_AFFIXES = [
     name: "d'Épines de Scories",
     bonusText: "Renvoie 1d6 dégâts perforants aux attaquants au CaC",
     malusText: "",
+    triggers: { thorns: { formula: "1d6", type: "perforants" } },
     changes: []
   },
   {
@@ -107,6 +113,7 @@ const HOT_FORGE_AFFIXES = [
     name: "d'Impact Sismique",
     bonusText: "Repousse la cible de 5 ft sur chaque touche",
     malusText: "",
+    triggers: { pushFt: 5 },
     changes: []
   },
   {
@@ -128,7 +135,8 @@ const VAAL_IMPLICITS = [
     malusText: "",
     damagePart: { number: 1, denomination: 4, types: ["necrotic"] },
     changes: [
-      { key: "system.rolls.attack.mwak.bonus", type: "add", value: "1" }
+      { key: "system.rolls.attack.mwak.bonus", type: "add", value: "1" },
+      { key: "system.rolls.attack.rwak.bonus", type: "add", value: "1" }
     ]
   },
   {
@@ -138,7 +146,7 @@ const VAAL_IMPLICITS = [
     malusText: "",
     changes: [
       { key: "system.attributes.ac.bonus", type: "add", value: "1" },
-      { key: "system.abilities.con.bonuses.save", type: "add", value: "1" }
+      { key: "system.abilities.con.save.roll.bonus", type: "add", value: "1" }
     ]
   },
   {
@@ -147,7 +155,7 @@ const VAAL_IMPLICITS = [
     bonusText: "+5 ft de vitesse et +2 Initiative",
     malusText: "",
     changes: [
-      { key: "system.attributes.movement.walk", type: "add", value: "5" },
+      { key: "system.attributes.movement.speeds.walk", type: "add", value: "5" },
       { key: "system.attributes.init.roll.bonus", type: "add", value: "2" }
     ]
   }
@@ -171,6 +179,7 @@ const VAAL_MAJOR_CORRUPTIONS = [
     bonusText: "+2d6 dégâts de feu sur chaque attaque d'arme",
     malusText: "Malus : 1d4 auto-dégâts de feu à chaque attaque effectuée",
     damagePart: { number: 2, denomination: 6, types: ["fire"] },
+    triggers: { selfDamage: { formula: "1d4", type: "feu" } },
     changes: []
   },
   {
@@ -180,7 +189,7 @@ const VAAL_MAJOR_CORRUPTIONS = [
     malusText: "Malus : -10 ft de vitesse de déplacement",
     changes: [
       { key: "system.attributes.ac.bonus", type: "add", value: "3" },
-      { key: "system.attributes.movement.walk", type: "add", value: "-10" }
+      { key: "system.attributes.movement.speeds.walk", type: "add", value: "-10" }
     ]
   },
   {
@@ -188,6 +197,7 @@ const VAAL_MAJOR_CORRUPTIONS = [
     name: "Corruption : Siphon de Fureur",
     bonusText: "Récupère 1d8 PV à chaque touche",
     malusText: "Malus : -2 CA (armure fissurée)",
+    triggers: { onHitHeal: "1d8" },
     changes: [
       { key: "system.attributes.ac.bonus", type: "add", value: "-2" }
     ]
@@ -200,6 +210,7 @@ const VAAL_JACKPOTS = [
     name: "JACKPOT : Sangsue de Vaal",
     bonusText: "Vol de vie massif : récupère 50% des dégâts infligés en PV",
     malusText: "Contrepartie sale : Aimant à aggro (les ennemis ont Avantage aux attaques contre vous)",
+    triggers: { lifestealPct: 0.5, aggroMagnet: true },
     changes: []
   },
   {
@@ -208,6 +219,7 @@ const VAAL_JACKPOTS = [
     bonusText: "Critique élargi 17–20 + triple les dés de dégâts sur coup critique",
     malusText: "Contrepartie sale : Auto-dégâts (subissez 1d6 dégâts de feu/nécrotiques par attaque)",
     critThreshold: 17,
+    triggers: { tripleCrit: true, selfDamage: { formula: "1d6", type: "feu/nécrotiques" } },
     changes: []
   },
   {
@@ -215,8 +227,10 @@ const VAAL_JACKPOTS = [
     name: "JACKPOT : Écho de Double Frappe",
     bonusText: "Double Frappe : 1 attaque d'arme gratuite supplémentaire par tour",
     malusText: "Contrepartie sale : Désavantage aux jets de sauvegarde (-3 aux JdS)",
+    triggers: { extraAttack: true },
     changes: [
-      { key: "system.rolls.ability.save.bonus", type: "add", value: "-3" }
+      { key: "system.rolls.ability.save.bonus", type: "add", value: "-3" },
+      { key: "system.rolls.ability.save.mode", type: "add", value: "-1" }
     ]
   },
   {
@@ -224,9 +238,10 @@ const VAAL_JACKPOTS = [
     name: "JACKPOT : Bastion de Sang-Fer",
     bonusText: "+4 CA et renvoie 2d6 dégâts de force à chaque attaque reçue",
     malusText: "Contrepartie sale : -15 ft de vitesse + Aimant à aggro",
+    triggers: { thorns: { formula: "2d6", type: "force" }, aggroMagnet: true },
     changes: [
       { key: "system.attributes.ac.bonus", type: "add", value: "4" },
-      { key: "system.attributes.movement.walk", type: "add", value: "-15" }
+      { key: "system.attributes.movement.speeds.walk", type: "add", value: "-15" }
     ]
   },
   {
@@ -235,11 +250,16 @@ const VAAL_JACKPOTS = [
     bonusText: "+3d6 dégâts de feu/force sur chaque touche",
     malusText: "Contrepartie sale : 1d8 auto-dégâts de feu par attaque et -2 CA",
     damagePart: { number: 3, denomination: 6, types: ["fire"] },
+    triggers: { selfDamage: { formula: "1d8", type: "feu" } },
     changes: [
       { key: "system.attributes.ac.bonus", type: "add", value: "-2" }
     ]
   }
 ];
+
+const ALL_AFFIX_DEFS_BY_NAME = new Map(
+  [...HOT_FORGE_AFFIXES, ...VAAL_IMPLICITS, ...VAAL_MAJOR_CORRUPTIONS, ...VAAL_JACKPOTS].map((a) => [a.name, a])
+);
 
 function isEscalatingRiskEnabled() {
   try {
@@ -267,18 +287,21 @@ export function getItemChaosData(item) {
   const raw = item?.getFlag?.(MODULE_ID, FLAG_KEY);
   return {
     instability: Math.max(0, Math.floor(Number(raw?.instability ?? 0))),
+    permanentInstability: Math.max(0, Math.floor(Number(raw?.permanentInstability ?? 0))),
     affixes: Array.isArray(raw?.affixes) ? [...raw.affixes] : []
   };
 }
 
 /**
  * Compute live risk thresholds for an item based on its Instability and the Escalier de Risque setting.
+ * Punitive curve with no low cap: +1 explosion threshold every 2 Instability on d20 (up to 19),
+ * and +5% Brick chance per Instability on d100 (up to 95%).
  */
 export function computeChaosRisk(instability, actor = null) {
   const inst = Math.max(0, Math.floor(Number(instability) || 0));
   const escalating = isEscalatingRiskEnabled();
-  const hotForgeExplodeMax = escalating ? Math.min(5, 1 + Math.floor(inst / 3)) : 1;
-  const vaalBrickPct = Math.min(85, 20 + (escalating ? inst * 5 : 0));
+  const hotForgeExplodeMax = escalating ? Math.min(19, 1 + Math.floor(inst / 2)) : 1;
+  const vaalBrickPct = Math.min(95, 20 + (escalating ? inst * 5 : 0));
   const isGambler = hasSubclass(actor, "vaal-gambler");
   const vaalJackpotMin = isGambler ? 81 : 86;
   return {
@@ -358,23 +381,42 @@ function buildItemChaosDescriptionBlock(data) {
           ? "💎"
           : "🔥";
     const qty = a.count > 1 ? ` <strong>(×${a.count})</strong>` : "";
+    const tempTag = a.temporary ? ` <em>(Repos Long)</em>` : "";
     const malus = a.malusText ? ` <span style="color:#f87171;">[${esc(a.malusText)}]</span>` : "";
-    return `<li>${badge} <strong>${esc(a.name)}</strong>${qty} : ${esc(a.bonusText)}${malus}</li>`;
+    return `<li>${badge} <strong>${esc(a.name)}</strong>${qty}${tempTag} : ${esc(a.bonusText)}${malus}</li>`;
   }).join("");
 
   return `<details class="sova-cf-item-block"><summary><strong>⚡ Chaosforger — Instab. ${data.instability} • ${data.affixes.length} affixe(s)</strong></summary><ul>${rows}</ul></details>`;
 }
 
-async function applyAffixesToItem(item, newAffixes, instabilityDelta) {
+async function applyAffixesToItem(item, newAffixes, instabilityDelta, { temporary = false } = {}) {
   const rawFlag = item?.getFlag?.(MODULE_ID, FLAG_KEY) || {};
   const current = getItemChaosData(item);
   const baseDescription = typeof rawFlag.baseDescription === "string"
     ? rawFlag.baseDescription
     : stripLegacyChaosBlocks(item.system?.description?.value || "");
 
+  // Snapshot original weapon attack damage.parts & crit thresholds once before any Chaosforger modification
+  const baseAttackSnapshot = rawFlag.baseAttackSnapshot
+    ? foundry.utils.deepClone(rawFlag.baseAttackSnapshot)
+    : {};
+  if (item.type === "weapon" && item.system?.activities && !rawFlag.baseAttackSnapshot) {
+    for (const act of Array.from(item.system.activities)) {
+      if (act?.type !== "attack") continue;
+      baseAttackSnapshot[act.id] = {
+        parts: Array.isArray(act.damage?.parts)
+          ? act.damage.parts.map((p) => (typeof p.toObject === "function" ? p.toObject() : foundry.utils.deepClone(p)))
+          : [],
+        critThreshold: Number(act.attack?.critical?.threshold) || null
+      };
+    }
+  }
+
   const nextData = {
     instability: Math.max(0, current.instability + instabilityDelta),
+    permanentInstability: Math.max(0, current.permanentInstability + (temporary ? 0 : instabilityDelta)),
     baseDescription,
+    baseAttackSnapshot,
     affixes: [
       ...current.affixes,
       ...newAffixes.map((a) => ({
@@ -382,6 +424,9 @@ async function applyAffixesToItem(item, newAffixes, instabilityDelta) {
         name: a.name,
         bonusText: a.bonusText,
         malusText: a.malusText || "",
+        damagePart: a.damagePart ? foundry.utils.deepClone(a.damagePart) : null,
+        critThreshold: Number.isFinite(a.critThreshold) ? a.critThreshold : null,
+        temporary: Boolean(temporary),
         ts: Date.now()
       }))
     ]
@@ -394,21 +439,19 @@ async function applyAffixesToItem(item, newAffixes, instabilityDelta) {
     "system.description.value": updatedDesc
   };
 
-  // Inject bonus damage dice & expanded critical threshold directly onto weapon attack activities
+  // Rebuild weapon attack damage.parts & crit threshold cleanly from base snapshot + all active affixes
   let appliedDirectDamage = false;
+  let appliedDirectCrit = false;
   if (item.type === "weapon" && item.system?.activities) {
     const attackActivities = Array.from(item.system.activities).filter((a) => a?.type === "attack");
     for (const act of attackActivities) {
-      const existingParts = Array.isArray(act.damage?.parts)
-        ? act.damage.parts.map((p) => (typeof p.toObject === "function" ? p.toObject() : foundry.utils.deepClone(p)))
-        : [];
-      let partsChanged = false;
-      let curCrit = Number(act.attack?.critical?.threshold) || 20;
-      let critChanged = false;
+      const snap = baseAttackSnapshot[act.id] || { parts: [], critThreshold: null };
+      const rebuiltParts = foundry.utils.deepClone(snap.parts);
+      let curCrit = Number(snap.critThreshold) || 20;
 
-      for (const aff of newAffixes) {
+      for (const aff of nextData.affixes) {
         if (aff.damagePart) {
-          existingParts.push({
+          rebuiltParts.push({
             number: aff.damagePart.number,
             denomination: aff.damagePart.denomination,
             bonus: aff.damagePart.bonus || "",
@@ -416,36 +459,38 @@ async function applyAffixesToItem(item, newAffixes, instabilityDelta) {
             custom: { enabled: false, formula: "" },
             scaling: { mode: "", number: 1, formula: "" }
           });
-          partsChanged = true;
           appliedDirectDamage = true;
         }
         if (Number.isFinite(aff.critThreshold) && aff.critThreshold < curCrit) {
           curCrit = aff.critThreshold;
-          critChanged = true;
+          appliedDirectCrit = true;
         }
       }
 
-      if (partsChanged) {
-        updatePayload[`system.activities.${act.id}.damage.parts`] = existingParts;
-      }
-      if (critChanged) {
-        updatePayload[`system.activities.${act.id}.attack.critical.threshold`] = curCrit;
-      }
+      updatePayload[`system.activities.${act.id}.damage.parts`] = rebuiltParts;
+      updatePayload[`system.activities.${act.id}.attack.critical.threshold`] = curCrit < 20 ? curCrit : snap.critThreshold;
     }
   }
 
   await item.update(updatePayload);
 
-  // Create real dnd5e v6 ActiveEffect v2 entries for mechanical changes (and fallback damage bonus on armor/shields)
+  // Create real dnd5e v6 ActiveEffect v2 entries for mechanical changes (and fallbacks on armor/shields)
   const effectsToCreate = [];
   for (const aff of newAffixes) {
     const chList = Array.isArray(aff.changes) ? [...aff.changes] : [];
     if (aff.damagePart && !appliedDirectDamage) {
       const dtype = aff.damagePart.types?.[0] || "fire";
+      const dmgVal = `${aff.damagePart.number}d${aff.damagePart.denomination}[${dtype}]`;
+      chList.push(
+        { key: "system.rolls.damage.mwak.bonus", type: "add", value: dmgVal },
+        { key: "system.rolls.damage.rwak.bonus", type: "add", value: dmgVal }
+      );
+    }
+    if (Number.isFinite(aff.critThreshold) && !appliedDirectCrit) {
       chList.push({
-        key: "system.rolls.damage.mwak.bonus",
-        type: "add",
-        value: `${aff.damagePart.number}d${aff.damagePart.denomination}[${dtype}]`
+        key: "flags.dnd5e.weaponCriticalThreshold",
+        type: "downgrade",
+        value: String(aff.critThreshold)
       });
     }
     if (!chList.length) continue;
@@ -464,7 +509,12 @@ async function applyAffixesToItem(item, newAffixes, instabilityDelta) {
           value: String(ch.value)
         }))
       },
-      flags: { [MODULE_ID]: { chaosforgeAffix: aff.name } }
+      flags: {
+        [MODULE_ID]: {
+          chaosforgeAffix: aff.name,
+          chaosforgeTemporary: Boolean(temporary)
+        }
+      }
     });
   }
   if (effectsToCreate.length) {
@@ -474,6 +524,110 @@ async function applyAffixesToItem(item, newAffixes, instabilityDelta) {
   }
 
   return nextData;
+}
+
+/**
+ * Cool down all temporary Hot-Forge affixes on an actor's items (called on Long Rest).
+ * Permanent Orbe de Vaal corruptions & their Instability remain intact.
+ */
+export async function cooldownHotForgeItems(actor) {
+  if (!actor?.items) return 0;
+  let removedTotal = 0;
+  const affectedNames = [];
+
+  for (const item of actor.items) {
+    const rawFlag = item.getFlag?.(MODULE_ID, FLAG_KEY);
+    if (!rawFlag) continue;
+
+    const allAffixes = Array.isArray(rawFlag.affixes) ? rawFlag.affixes : [];
+    const keptAffixes = allAffixes.filter((a) => !a.temporary && a.kind !== "prefix" && a.kind !== "suffix");
+    const removedCount = allAffixes.length - keptAffixes.length;
+    const permInst = Math.max(0, Math.floor(Number(rawFlag.permanentInstability ?? 0)));
+    const curInst = Math.max(0, Math.floor(Number(rawFlag.instability ?? 0)));
+
+    if (removedCount === 0 && curInst === permInst) continue;
+
+    removedTotal += removedCount;
+    affectedNames.push(item.name);
+
+    const baseDescription = typeof rawFlag.baseDescription === "string"
+      ? rawFlag.baseDescription
+      : stripLegacyChaosBlocks(item.system?.description?.value || "");
+    const baseAttackSnapshot = rawFlag.baseAttackSnapshot || {};
+
+    const nextData = {
+      instability: permInst,
+      permanentInstability: permInst,
+      baseDescription,
+      baseAttackSnapshot,
+      affixes: keptAffixes
+    };
+
+    const updatedDesc = keptAffixes.length
+      ? `${baseDescription}${buildItemChaosDescriptionBlock(nextData)}`
+      : baseDescription;
+
+    const updatePayload = {
+      [`flags.${MODULE_ID}.${FLAG_KEY}`]: nextData,
+      "system.description.value": updatedDesc
+    };
+
+    if (item.type === "weapon" && item.system?.activities) {
+      for (const act of Array.from(item.system.activities)) {
+        if (act?.type !== "attack") continue;
+        const snap = baseAttackSnapshot[act.id];
+        if (!snap) continue;
+        const rebuiltParts = foundry.utils.deepClone(snap.parts || []);
+        let curCrit = Number(snap.critThreshold) || 20;
+        for (const aff of keptAffixes) {
+          if (aff.damagePart) {
+            rebuiltParts.push({
+              number: aff.damagePart.number,
+              denomination: aff.damagePart.denomination,
+              bonus: aff.damagePart.bonus || "",
+              types: [...aff.damagePart.types],
+              custom: { enabled: false, formula: "" },
+              scaling: { mode: "", number: 1, formula: "" }
+            });
+          }
+          if (Number.isFinite(aff.critThreshold) && aff.critThreshold < curCrit) {
+            curCrit = aff.critThreshold;
+          }
+        }
+        updatePayload[`system.activities.${act.id}.damage.parts`] = rebuiltParts;
+        updatePayload[`system.activities.${act.id}.attack.critical.threshold`] = curCrit < 20 ? curCrit : snap.critThreshold;
+      }
+    }
+
+    await item.update(updatePayload).catch(() => {});
+
+    // Remove temporary Hot-Forge ActiveEffects on this item
+    const tempEffectIds = Array.from(item.effects ?? [])
+      .filter((e) => e.flags?.[MODULE_ID]?.chaosforgeTemporary === true)
+      .map((e) => e.id);
+    if (tempEffectIds.length) {
+      await item.deleteEmbeddedDocuments("ActiveEffect", tempEffectIds).catch(() => {});
+    }
+  }
+
+  if (affectedNames.length) {
+    await ChatMessage.create({
+      speaker: ChatMessage.getSpeaker({ actor }),
+      content: `
+        <div class="sovahp-card cat-chaos sova-cf-card">
+          <div class="sovahp-header">
+            <span class="sovahp-title"><img src="${ANVIL_ICON}" class="sovahex-inline-icon" alt=""> Refroidissement de Forge</span>
+            <span class="sovahp-badge">Repos Long</span>
+          </div>
+          <div class="sovahp-effect-box">
+            <p>Les affixes temporaires de <strong>Forge à Chaud</strong> (${removedTotal}) refroidissent et se dissipent sur : <strong>${foundry.utils.escapeHTML(affectedNames.join(", "))}</strong>. <em>Les Corruptions d'Orbe de Vaal restent permanentes.</em></p>
+          </div>
+        </div>
+      `
+    });
+  }
+
+  return removedTotal;
 }
 
 function playForgeFx(actor, isDisaster = false) {
@@ -551,12 +705,12 @@ export async function executeHotForge(actor, item) {
     return { outcome: "explode", d20, dmgRoll };
   }
 
-  // CRIT: Nat 20 -> DOUBLE AFFIX + 0 INSTABILITY!
+  // CRIT: Nat 20 -> DOUBLE AFFIX (TEMPORARY) + 0 INSTABILITY!
   if (total === 20) {
     const a1 = randomPick(HOT_FORGE_AFFIXES);
     let a2 = randomPick(HOT_FORGE_AFFIXES);
     if (a2.name === a1.name) a2 = randomPick(HOT_FORGE_AFFIXES);
-    const next = await applyAffixesToItem(item, [a1, a2], 0);
+    const next = await applyAffixesToItem(item, [a1, a2], 0, { temporary: true });
     playForgeFx(actor, false);
 
     await ChatMessage.create({
@@ -581,9 +735,9 @@ export async function executeHotForge(actor, item) {
     return { outcome: "crit", d20, affixes: [a1, a2] };
   }
 
-  // NORMAL SUCCESS (2–19) -> +1 Affix + 1 Instability
+  // NORMAL SUCCESS (2–19) -> +1 Temporary Affix + 1 Instability
   const aff = randomPick(HOT_FORGE_AFFIXES);
-  const next = await applyAffixesToItem(item, [aff], 1);
+  const next = await applyAffixesToItem(item, [aff], 1, { temporary: true });
   playForgeFx(actor, false);
 
   await ChatMessage.create({
@@ -628,7 +782,7 @@ export async function executeVaalCorruption(actor, item, mode = "d100") {
 
   let tier = "implicit";
   if (mode === "d6") {
-    const brickMax = risk.escalating ? Math.min(4, 1 + Math.floor(data.instability / 3)) : 1;
+    const brickMax = risk.escalating ? Math.min(5, 1 + Math.floor(data.instability / 2)) : 1;
     const jackpotMin = (hasSubclass(actor, "vaal-gambler") && data.instability >= 3) ? 5 : 6;
     if (total <= brickMax) tier = "brick";
     else if (total >= jackpotMin) tier = "jackpot";
@@ -924,6 +1078,41 @@ export function registerChaosforgerSettings() {
   });
 }
 
+function collectActiveTriggers(actor, weaponItem = null) {
+  const out = {
+    onHitHeals: [],
+    lifestealPct: 0,
+    selfDamages: [],
+    thorns: [],
+    pushFt: 0,
+    critArc: false,
+    tripleCrit: false,
+    extraAttack: false,
+    aggroMagnet: false
+  };
+  if (!actor?.items) return out;
+
+  for (const it of actor.items) {
+    if (!it.system?.equipped && it.id !== weaponItem?.id) continue;
+    const data = getItemChaosData(it);
+    for (const aff of data.affixes) {
+      const def = ALL_AFFIX_DEFS_BY_NAME.get(aff.name);
+      const t = def?.triggers;
+      if (!t) continue;
+      if (t.onHitHeal) out.onHitHeals.push(t.onHitHeal);
+      if (t.lifestealPct) out.lifestealPct = Math.min(1, out.lifestealPct + t.lifestealPct);
+      if (t.selfDamage) out.selfDamages.push(t.selfDamage);
+      if (t.thorns) out.thorns.push(t.thorns);
+      if (t.pushFt) out.pushFt += t.pushFt;
+      if (t.critArc) out.critArc = true;
+      if (t.tripleCrit) out.tripleCrit = true;
+      if (t.extraAttack) out.extraAttack = true;
+      if (t.aggroMagnet) out.aggroMagnet = true;
+    }
+  }
+  return out;
+}
+
 export function registerChaosforgerAutomation() {
   Hooks.on("dnd5e.postUseActivity", (activity) => {
     const item = activity?.item;
@@ -941,5 +1130,185 @@ export function registerChaosforgerAutomation() {
     if (id === "bricolage-de-survie" || nameLower.startsWith("bricolage de survie")) {
       openScrapCraftDialog(actor);
     }
+  });
+
+  // Automatically cool down temporary Hot-Forge affixes when finishing a Long Rest
+  Hooks.on("dnd5e.restCompleted", (actor, result) => {
+    if (!actor || !result?.longRest) return;
+    if (!actor.isOwner && !game.user?.isGM) return;
+    void cooldownHotForgeItems(actor);
+  });
+
+  // Combat triggers on weapon attack roll: self-damage, crit arc, triple crit, double strike
+  Hooks.on("dnd5e.rollAttackV2", async (rolls, { subject } = {}) => {
+    const actor = subject?.actor;
+    const item = subject?.item;
+    if (!actor || item?.type !== "weapon") return;
+    if (!actor.isOwner && !game.user?.isGM) return;
+
+    const t = collectActiveTriggers(actor, item);
+    const isCrit = Array.isArray(rolls) && rolls.some((r) => r?.isCritical);
+    const lines = [];
+    const extraRolls = [];
+    let selfDmgTotal = 0;
+
+    if (t.selfDamages.length) {
+      for (const sd of t.selfDamages) {
+        const r = await new Roll(sd.formula).evaluate();
+        extraRolls.push(r);
+        selfDmgTotal += r.total;
+        lines.push(`<li>🩸 <strong>Auto-dégâts :</strong> <strong>${r.total}</strong> dégâts (${sd.formula} ${sd.type})</li>`);
+      }
+    }
+    if (isCrit && t.tripleCrit) {
+      lines.push(`<li>💀 <strong>Exécution Absolue (CRITIQUE) :</strong> triplez les dés de dégâts de cette attaque !</li>`);
+    }
+    if (isCrit && t.critArc) {
+      lines.push(`<li>⚡ <strong>Foudre Instable (CRITIQUE) :</strong> arc électrique sur une cible à 5 ft !</li>`);
+    }
+    if (t.extraAttack) {
+      lines.push(`<li>⚔️ <strong>Écho de Double Frappe :</strong> +1 attaque d'arme gratuite disponible ce tour.</li>`);
+    }
+    if (!lines.length) return;
+
+    const btnHtml = selfDmgTotal > 0
+      ? `<div class="sovahp-actions"><button type="button" class="sova-card-btn" data-chaos-combat="selfdmg" data-actor-uuid="${foundry.utils.escapeHTML(actor.uuid)}" data-amount="${selfDmgTotal}">🩸 Appliquer ${selfDmgTotal} auto-dégâts à ${foundry.utils.escapeHTML(actor.name)}</button></div>`
+      : "";
+
+    await ChatMessage.create({
+      speaker: ChatMessage.getSpeaker({ actor }),
+      rolls: extraRolls,
+      content: `
+        <div class="sovahp-card cat-chaos sova-cf-card">
+          <div class="sovahp-header">
+            <span class="sovahp-title"><img src="${VAAL_ICON}" class="sovahex-inline-icon" alt=""> Effets Chaosforge (Attaque)</span>
+            <span class="sovahp-badge">${foundry.utils.escapeHTML(item.name)}</span>
+          </div>
+          <div class="sovahp-effect-box">
+            <ul>${lines.join("")}</ul>
+            ${btnHtml}
+          </div>
+        </div>
+      `
+    });
+  });
+
+  // Combat triggers on weapon damage roll: on-hit heal, 50% lifesteal, seismic push
+  Hooks.on("dnd5e.rollDamageV2", async (rolls, { subject } = {}) => {
+    const actor = subject?.actor;
+    const item = subject?.item;
+    if (!actor || item?.type !== "weapon") return;
+    if (!actor.isOwner && !game.user?.isGM) return;
+
+    const t = collectActiveTriggers(actor, item);
+    const totalDmg = Array.isArray(rolls) ? rolls.reduce((sum, r) => sum + (Number(r?.total) || 0), 0) : 0;
+    const lines = [];
+    const extraRolls = [];
+    let totalHeal = 0;
+
+    for (const formula of t.onHitHeals) {
+      const r = await new Roll(formula).evaluate();
+      extraRolls.push(r);
+      totalHeal += r.total;
+      lines.push(`<li>💚 <strong>Vol de vie (${formula}) :</strong> +<strong>${r.total}</strong> PV</li>`);
+    }
+    if (t.lifestealPct > 0 && totalDmg > 0) {
+      const ls = Math.floor(totalDmg * t.lifestealPct);
+      if (ls > 0) {
+        totalHeal += ls;
+        lines.push(`<li>🩸 <strong>Sangsue de Vaal (${Math.round(t.lifestealPct * 100)}%) :</strong> +<strong>${ls}</strong> PV sur ${totalDmg} dégâts</li>`);
+      }
+    }
+    if (t.pushFt > 0) {
+      lines.push(`<li>💥 <strong>Impact Sismique :</strong> la cible est repoussée de <strong>${t.pushFt} ft</strong>.</li>`);
+    }
+    if (!lines.length) return;
+
+    const btnHtml = totalHeal > 0
+      ? `<div class="sovahp-actions"><button type="button" class="sova-card-btn" data-chaos-combat="heal" data-actor-uuid="${foundry.utils.escapeHTML(actor.uuid)}" data-amount="${totalHeal}">💚 Soigner +${totalHeal} PV sur ${foundry.utils.escapeHTML(actor.name)}</button></div>`
+      : "";
+
+    await ChatMessage.create({
+      speaker: ChatMessage.getSpeaker({ actor }),
+      rolls: extraRolls,
+      content: `
+        <div class="sovahp-card cat-positive sova-cf-card">
+          <div class="sovahp-header">
+            <span class="sovahp-title"><img src="${ANVIL_ICON}" class="sovahex-inline-icon" alt=""> Effets Chaosforge (Touche)</span>
+            <span class="sovahp-badge">${foundry.utils.escapeHTML(item.name)}</span>
+          </div>
+          <div class="sovahp-effect-box">
+            <ul>${lines.join("")}</ul>
+            ${btnHtml}
+          </div>
+        </div>
+      `
+    });
+  });
+
+  // Combat triggers when taking damage: Thorns reflect + Aggro Magnet reminder
+  Hooks.on("dnd5e.applyDamage", async (actor, amount, options) => {
+    if (!actor || !(Number(amount) > 0) || options?.sovaChaosSelfDamage) return;
+    if (!game.user?.isGM && !actor.isOwner) return;
+    // Prevent duplicate messages when both GM and player are connected
+    if (!game.user?.isGM && game.users?.some((u) => u.active && u.isGM)) return;
+
+    const t = collectActiveTriggers(actor);
+    if (!t.thorns.length && !t.aggroMagnet) return;
+
+    const lines = [];
+    const extraRolls = [];
+    for (const th of t.thorns) {
+      const r = await new Roll(th.formula).evaluate();
+      extraRolls.push(r);
+      lines.push(`<li>🛡️ <strong>Épines / Renvoi :</strong> l'attaquant subit <strong>${r.total}</strong> dégâts ${th.type} (<code>${th.formula}</code>)</li>`);
+    }
+    if (t.aggroMagnet) {
+      lines.push(`<li>🎯 <strong>Aimant à aggro :</strong> les ennemis ont l'Avantage aux attaques contre ${foundry.utils.escapeHTML(actor.name)}.</li>`);
+    }
+
+    await ChatMessage.create({
+      speaker: ChatMessage.getSpeaker({ actor }),
+      rolls: extraRolls,
+      content: `
+        <div class="sovahp-card cat-chaos sova-cf-card">
+          <div class="sovahp-header">
+            <span class="sovahp-title"><img src="${VAAL_ICON}" class="sovahex-inline-icon" alt=""> Réaction Chaosforge</span>
+            <span class="sovahp-badge">${foundry.utils.escapeHTML(actor.name)}</span>
+          </div>
+          <div class="sovahp-effect-box">
+            <ul>${lines.join("")}</ul>
+          </div>
+        </div>
+      `
+    });
+  });
+
+  // Chat button handler for 1-click heal / self-damage (strictly isolated via data-chaos-combat)
+  Hooks.on("renderChatMessageHTML", (_message, html) => {
+    html.querySelectorAll("[data-chaos-combat]").forEach((btn) => {
+      btn.addEventListener("click", async (ev) => {
+        ev.preventDefault();
+        const action = btn.dataset.chaosCombat;
+        const uuid = btn.dataset.actorUuid;
+        const amount = Math.max(0, Math.floor(Number(btn.dataset.amount) || 0));
+        if (!uuid || !amount) return;
+
+        const actor = await fromUuid(uuid).catch(() => null);
+        if (!actor || (!actor.isOwner && !game.user?.isGM)) {
+          ui.notifications?.warn("Vous n'avez pas la permission de modifier cet acteur.");
+          return;
+        }
+
+        btn.disabled = true;
+        if (action === "heal") {
+          await actor.applyDamage(-amount);
+          btn.textContent = `✓ +${amount} PV appliqués`;
+        } else if (action === "selfdmg") {
+          await actor.applyDamage(amount, { sovaChaosSelfDamage: true });
+          btn.textContent = `✓ ${amount} auto-dégâts appliqués`;
+        }
+      });
+    });
   });
 }
