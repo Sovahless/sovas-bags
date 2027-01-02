@@ -1142,7 +1142,7 @@ export async function executeVaalCorruption(actor, item, mode = "d100") {
   const itemName = item.name;
   const esc = foundry.utils.escapeHTML;
   const allyNote = isOtherActor
-    ? `<p style="color:#fca5a5;"><strong>💀 Équipement de ${esc(ownerActor.name)}</strong> (+45% risque de Brick)</p>`
+    ? `<p style="color:#fca5a5;"><strong>💀 Équipement de ${esc(ownerActor.name)}</strong> (+45% risque de Brick — détruit l'objet)</p>`
     : "";
 
   // BRICK / CENDRE -> ITEM DELETED
@@ -1471,7 +1471,7 @@ export class SovaChaosForgeApp extends BaseApp {
     }).join("");
 
     const allyWarningHtml = isOtherActor
-      ? `<div class="sova-cf-ally-warning">💀 <strong>Équipement de ${esc(targetActor.name)}</strong> — Risque extrême : <strong>+45% explosion</strong> • <strong>+45% Brick</strong> (+3 sur d6)</div>`
+      ? `<div class="sova-cf-ally-warning">💀 <strong>Équipement de ${esc(targetActor.name)}</strong> — Risque extrême : <strong>+45% explosion</strong> • <strong>+45% Brick</strong> <em>(détruit l'objet)</em></div>`
       : "";
 
     const detailHtml = selectedItem
