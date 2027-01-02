@@ -795,7 +795,7 @@ export async function executeHotForge(actor, item) {
   const itemName = item.name;
   const esc = foundry.utils.escapeHTML;
   const allyNote = isOtherActor
-    ? `<p style="color:#fca5a5;"><strong>⚠️ Forge suicidaire sur l'équipement de ${esc(ownerActor.name)}</strong> (+9 seuil d'explosion).</p>`
+    ? `<p style="color:#fca5a5;"><strong>💀 Équipement de ${esc(ownerActor.name)}</strong> (+45% risque d'explosion)</p>`
     : "";
 
   // DISASTER: Nat 1 (or <= Escalier de Risque threshold) -> EXPLOSION + DESTRUCTION!
@@ -1142,7 +1142,7 @@ export async function executeVaalCorruption(actor, item, mode = "d100") {
   const itemName = item.name;
   const esc = foundry.utils.escapeHTML;
   const allyNote = isOtherActor
-    ? `<p style="color:#fca5a5;"><strong>⚠️ Corruption suicidaire sur l'équipement de ${esc(ownerActor.name)}</strong> (+45% Brick d100 / +3 Brick d6).</p>`
+    ? `<p style="color:#fca5a5;"><strong>💀 Équipement de ${esc(ownerActor.name)}</strong> (+45% risque de Brick)</p>`
     : "";
 
   // BRICK / CENDRE -> ITEM DELETED
@@ -1471,7 +1471,7 @@ export class SovaChaosForgeApp extends BaseApp {
     }).join("");
 
     const allyWarningHtml = isOtherActor
-      ? `<div class="sova-cf-ally-warning">💀 <strong>FORGE SUICIDAIRE SUR L'ÉQUIPEMENT DE ${esc(targetActor.name)} :</strong> +9 au seuil d'explosion Forge à Chaud (+45%, soit 50% dès Instab. 0) • +45% Brick sur Orbe de Vaal d100 (65% dès Instab. 0) • +3 Brick sur d6 !</div>`
+      ? `<div class="sova-cf-ally-warning">💀 <strong>Équipement de ${esc(targetActor.name)}</strong> — Risque extrême : <strong>+45% explosion</strong> • <strong>+45% Brick</strong> (+3 sur d6)</div>`
       : "";
 
     const detailHtml = selectedItem
