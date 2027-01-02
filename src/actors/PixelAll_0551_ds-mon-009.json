@@ -575,7 +575,9 @@
         "tier": 3,
         "role": "Assassin / Ninja",
         "portrait": "modules/sovas-bags/assets/pixelmancer/ds-mon-009.webp",
-        "tokenAnim": "modules/sovas-bags/assets/pixelmancer/ds-mon-009.webm"
+        "tokenAnim": "modules/sovas-bags/assets/pixelmancer/ds-mon-009.webm",
+        "skinId": "base",
+        "skinCount": 3
       }
     }
   },

@@ -598,7 +598,9 @@
         "tier": 4,
         "role": "Seigneur Démoniaque",
         "portrait": "modules/sovas-bags/assets/pixelmancer/diablo-ecarlate.webp",
-        "tokenAnim": "modules/sovas-bags/assets/pixelmancer/diablo-ecarlate.webm"
+        "tokenAnim": "modules/sovas-bags/assets/pixelmancer/diablo-ecarlate.webm",
+        "skinId": "base",
+        "skinCount": 3
       }
     }
   },

@@ -64,6 +64,8 @@ import {
 } from "./chaosforger.mjs";
 import {
   PIXEL_MONSTER_CATALOG,
+  PIXEL_SKINS_BY_SLUG,
+  applyPixelSkin,
   attachPixelmancerChatListeners,
   computeGachaRates,
   executeAdminMode,
@@ -73,6 +75,8 @@ import {
   executeTierTransmutation,
   getActivePixelTokens,
   getPixelState,
+  getSkinsForSlug,
+  openPixelSkinPicker,
   openPixelTerminal,
   registerPixelmancerAutomation
 } from "./pixelmancer.mjs";
@@ -477,6 +481,10 @@ Hooks.once("ready", () => {
       getItemChaosData,
       computeChaosRisk,
       PIXEL_MONSTER_CATALOG,
+      PIXEL_SKINS_BY_SLUG,
+      getSkinsForSlug,
+      openPixelSkinPicker,
+      applyPixelSkin,
       openPixelTerminal,
       executeGachaPull,
       executeDuplicateFusion,

@@ -577,7 +577,9 @@
         "tier": 4,
         "role": "Seigneur de Sang",
         "portrait": "modules/sovas-bags/assets/pixelmancer/dm-mon-0002.webp",
-        "tokenAnim": "modules/sovas-bags/assets/pixelmancer/dm-mon-0002.webm"
+        "tokenAnim": "modules/sovas-bags/assets/pixelmancer/dm-mon-0002.webm",
+        "skinId": "base",
+        "skinCount": 13
       }
     }
   },

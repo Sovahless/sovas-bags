@@ -577,7 +577,9 @@
         "tier": 4,
         "role": "Pyromancien",
         "portrait": "modules/sovas-bags/assets/pixelmancer/dm-mon-0005.webp",
-        "tokenAnim": "modules/sovas-bags/assets/pixelmancer/dm-mon-0005.webm"
+        "tokenAnim": "modules/sovas-bags/assets/pixelmancer/dm-mon-0005.webm",
+        "skinId": "base",
+        "skinCount": 13
       }
     }
   },

@@ -1,6 +1,7 @@
 /**
- * Sova's Bags — Pixélomancien Complete 566-Unit Animated Roster
- * Aggregates every unique HD animated character from Dungeon Maker (386), Dungeon Squad (111), and Dungeon Within (69).
+ * Sova's Bags — Pixélomancien Complete 440-Unit Animated Roster + 126 Swappable Skins
+ * Aggregates every unique HD animated character from Dungeon Maker (279), Dungeon Squad (92), and Dungeon Within (69).
+ * All 126 Dark Lord & Dungeon Squad alternate costumes are attached as swappable wardrobe skins on their 23 base characters.
  */
 
 const MODULE_ID = "sovas-bags";
@@ -11,9 +12,817 @@ export const BANNER_META = {
   within:   { key: "within",   label: "Dungeon Within",     icon: "🌌", desc: "Les 69 unités complètes de Dungeon Within (Bêtes, Élémentaires, Morts-Vivants, Héros)" },
   heroes:   { key: "heroes",   label: "Héros & Déesses",    icon: "👑", desc: "Tous les Héros, Déesses, Paladins, Ninjas & Archanges" },
   corrupt:  { key: "corrupt",  label: "Corrompus & Lords",  icon: "💀", desc: "Dark Lords, Héros Corrompus (FH / Corrupt) & Secrets" },
-  skins:    { key: "skins",    label: "Méka, Neo & Skins",  icon: "🤖", desc: "Variantes Méka, Neo, Medic, Mariées & Formes Dark Lords" },
-  all:      { key: "all",      label: "Universelle (TOUT)", icon: "🌀", desc: "Les 566 personnages animés des 3 jeux réunis !" }
+  all:      { key: "all",      label: "Universelle (TOUT)", icon: "🌀", desc: "Les 440 personnages uniques animés des 3 jeux réunis !" }
 };
+
+const RAW_SKINS_BY_SLUG = {
+  "diablo-ecarlate": [
+    {
+      "id": "base",
+      "label": "Forme de Base",
+      "slug": "diablo-ecarlate"
+    },
+    {
+      "id": "ds-wedding-mon-008",
+      "label": "Mariée Royale",
+      "slug": "ds-wedding-mon-008"
+    },
+    {
+      "id": "ds-season-0-mon-008",
+      "label": "Saison Spéciale",
+      "slug": "ds-season-0-mon-008"
+    }
+  ],
+  "dm-mon-0001": [
+    {
+      "id": "base",
+      "label": "Forme de Base",
+      "slug": "dm-mon-0001"
+    },
+    {
+      "id": "dm-mon-1001",
+      "label": "Éveillée",
+      "slug": "dm-mon-1001"
+    },
+    {
+      "id": "dm-mon-2001",
+      "label": "Transcendée",
+      "slug": "dm-mon-2001"
+    },
+    {
+      "id": "dm-mon-1201",
+      "label": "Séraphique",
+      "slug": "dm-mon-1201"
+    },
+    {
+      "id": "dm-mon-5001",
+      "label": "Impériale",
+      "slug": "dm-mon-5001"
+    },
+    {
+      "id": "dm-mon-1101",
+      "label": "Mariée",
+      "slug": "dm-mon-1101"
+    },
+    {
+      "id": "dm-mon-1401",
+      "label": "Maid de Combat",
+      "slug": "dm-mon-1401"
+    },
+    {
+      "id": "dm-mon-3001",
+      "label": "Hanbok Royal",
+      "slug": "dm-mon-3001"
+    },
+    {
+      "id": "dm-mon-4001",
+      "label": "Kimono Pourpre",
+      "slug": "dm-mon-4001"
+    },
+    {
+      "id": "dm-mon-6001",
+      "label": "Estivale",
+      "slug": "dm-mon-6001"
+    },
+    {
+      "id": "dm-mon-7001",
+      "label": "Halloween",
+      "slug": "dm-mon-7001"
+    },
+    {
+      "id": "dm-mon-8001",
+      "label": "Hivernale",
+      "slug": "dm-mon-8001"
+    },
+    {
+      "id": "dm-mon-9001",
+      "label": "Chibi 8-Bit",
+      "slug": "dm-mon-9001"
+    }
+  ],
+  "dm-mon-0002": [
+    {
+      "id": "base",
+      "label": "Forme de Base",
+      "slug": "dm-mon-0002"
+    },
+    {
+      "id": "dm-mon-1002",
+      "label": "Éveillée",
+      "slug": "dm-mon-1002"
+    },
+    {
+      "id": "dm-mon-2002",
+      "label": "Transcendée",
+      "slug": "dm-mon-2002"
+    },
+    {
+      "id": "dm-mon-1302",
+      "label": "Démoniaque",
+      "slug": "dm-mon-1302"
+    },
+    {
+      "id": "dm-mon-5002",
+      "label": "Impériale",
+      "slug": "dm-mon-5002"
+    },
+    {
+      "id": "dm-mon-1102",
+      "label": "Mariée",
+      "slug": "dm-mon-1102"
+    },
+    {
+      "id": "dm-mon-1402",
+      "label": "Maid de Combat",
+      "slug": "dm-mon-1402"
+    },
+    {
+      "id": "dm-mon-3002",
+      "label": "Hanbok Royal",
+      "slug": "dm-mon-3002"
+    },
+    {
+      "id": "dm-mon-4002",
+      "label": "Kimono Pourpre",
+      "slug": "dm-mon-4002"
+    },
+    {
+      "id": "dm-mon-6002",
+      "label": "Estivale",
+      "slug": "dm-mon-6002"
+    },
+    {
+      "id": "dm-mon-7002",
+      "label": "Halloween",
+      "slug": "dm-mon-7002"
+    },
+    {
+      "id": "dm-mon-8002",
+      "label": "Hivernale",
+      "slug": "dm-mon-8002"
+    },
+    {
+      "id": "dm-mon-9002",
+      "label": "Chibi 8-Bit",
+      "slug": "dm-mon-9002"
+    }
+  ],
+  "dm-mon-0003": [
+    {
+      "id": "base",
+      "label": "Forme de Base",
+      "slug": "dm-mon-0003"
+    },
+    {
+      "id": "dm-mon-1003",
+      "label": "Éveillée",
+      "slug": "dm-mon-1003"
+    },
+    {
+      "id": "dm-mon-2003",
+      "label": "Transcendée",
+      "slug": "dm-mon-2003"
+    },
+    {
+      "id": "dm-mon-1203",
+      "label": "Séraphique",
+      "slug": "dm-mon-1203"
+    },
+    {
+      "id": "dm-mon-5003",
+      "label": "Impériale",
+      "slug": "dm-mon-5003"
+    },
+    {
+      "id": "dm-mon-1103",
+      "label": "Mariée",
+      "slug": "dm-mon-1103"
+    },
+    {
+      "id": "dm-mon-1403",
+      "label": "Maid de Combat",
+      "slug": "dm-mon-1403"
+    },
+    {
+      "id": "dm-mon-3003",
+      "label": "Hanbok Royal",
+      "slug": "dm-mon-3003"
+    },
+    {
+      "id": "dm-mon-4003",
+      "label": "Kimono Pourpre",
+      "slug": "dm-mon-4003"
+    },
+    {
+      "id": "dm-mon-6003",
+      "label": "Estivale",
+      "slug": "dm-mon-6003"
+    },
+    {
+      "id": "dm-mon-7003",
+      "label": "Halloween",
+      "slug": "dm-mon-7003"
+    },
+    {
+      "id": "dm-mon-8003",
+      "label": "Hivernale",
+      "slug": "dm-mon-8003"
+    },
+    {
+      "id": "dm-mon-9003",
+      "label": "Chibi 8-Bit",
+      "slug": "dm-mon-9003"
+    }
+  ],
+  "dm-mon-0004": [
+    {
+      "id": "base",
+      "label": "Forme de Base",
+      "slug": "dm-mon-0004"
+    },
+    {
+      "id": "dm-mon-1004",
+      "label": "Éveillée",
+      "slug": "dm-mon-1004"
+    },
+    {
+      "id": "dm-mon-2004",
+      "label": "Transcendée",
+      "slug": "dm-mon-2004"
+    },
+    {
+      "id": "dm-mon-1304",
+      "label": "Démoniaque",
+      "slug": "dm-mon-1304"
+    },
+    {
+      "id": "dm-mon-5004",
+      "label": "Impériale",
+      "slug": "dm-mon-5004"
+    },
+    {
+      "id": "dm-mon-1104",
+      "label": "Mariée",
+      "slug": "dm-mon-1104"
+    },
+    {
+      "id": "dm-mon-1404",
+      "label": "Maid de Combat",
+      "slug": "dm-mon-1404"
+    },
+    {
+      "id": "dm-mon-3004",
+      "label": "Hanbok Royal",
+      "slug": "dm-mon-3004"
+    },
+    {
+      "id": "dm-mon-4004",
+      "label": "Kimono Pourpre",
+      "slug": "dm-mon-4004"
+    },
+    {
+      "id": "dm-mon-6004",
+      "label": "Estivale",
+      "slug": "dm-mon-6004"
+    },
+    {
+      "id": "dm-mon-7004",
+      "label": "Halloween",
+      "slug": "dm-mon-7004"
+    },
+    {
+      "id": "dm-mon-8004",
+      "label": "Hivernale",
+      "slug": "dm-mon-8004"
+    },
+    {
+      "id": "dm-mon-9004",
+      "label": "Chibi 8-Bit",
+      "slug": "dm-mon-9004"
+    }
+  ],
+  "dm-mon-0005": [
+    {
+      "id": "base",
+      "label": "Forme de Base",
+      "slug": "dm-mon-0005"
+    },
+    {
+      "id": "dm-mon-1005",
+      "label": "Éveillée",
+      "slug": "dm-mon-1005"
+    },
+    {
+      "id": "dm-mon-2005",
+      "label": "Transcendée",
+      "slug": "dm-mon-2005"
+    },
+    {
+      "id": "dm-mon-1205",
+      "label": "Séraphique",
+      "slug": "dm-mon-1205"
+    },
+    {
+      "id": "dm-mon-5005",
+      "label": "Impériale",
+      "slug": "dm-mon-5005"
+    },
+    {
+      "id": "dm-mon-1105",
+      "label": "Mariée",
+      "slug": "dm-mon-1105"
+    },
+    {
+      "id": "dm-mon-1405",
+      "label": "Maid de Combat",
+      "slug": "dm-mon-1405"
+    },
+    {
+      "id": "dm-mon-3005",
+      "label": "Hanbok Royal",
+      "slug": "dm-mon-3005"
+    },
+    {
+      "id": "dm-mon-4005",
+      "label": "Kimono Pourpre",
+      "slug": "dm-mon-4005"
+    },
+    {
+      "id": "dm-mon-6005",
+      "label": "Estivale",
+      "slug": "dm-mon-6005"
+    },
+    {
+      "id": "dm-mon-7005",
+      "label": "Halloween",
+      "slug": "dm-mon-7005"
+    },
+    {
+      "id": "dm-mon-8005",
+      "label": "Hivernale",
+      "slug": "dm-mon-8005"
+    },
+    {
+      "id": "dm-mon-9005",
+      "label": "Chibi 8-Bit",
+      "slug": "dm-mon-9005"
+    }
+  ],
+  "dm-mon-0006": [
+    {
+      "id": "base",
+      "label": "Forme de Base",
+      "slug": "dm-mon-0006"
+    },
+    {
+      "id": "dm-mon-1006",
+      "label": "Éveillée",
+      "slug": "dm-mon-1006"
+    },
+    {
+      "id": "dm-mon-2006",
+      "label": "Transcendée",
+      "slug": "dm-mon-2006"
+    },
+    {
+      "id": "dm-mon-1306",
+      "label": "Démoniaque",
+      "slug": "dm-mon-1306"
+    },
+    {
+      "id": "dm-mon-5006",
+      "label": "Impériale",
+      "slug": "dm-mon-5006"
+    },
+    {
+      "id": "dm-mon-1106",
+      "label": "Mariée",
+      "slug": "dm-mon-1106"
+    },
+    {
+      "id": "dm-mon-1406",
+      "label": "Maid de Combat",
+      "slug": "dm-mon-1406"
+    },
+    {
+      "id": "dm-mon-3006",
+      "label": "Hanbok Royal",
+      "slug": "dm-mon-3006"
+    },
+    {
+      "id": "dm-mon-4006",
+      "label": "Kimono Pourpre",
+      "slug": "dm-mon-4006"
+    },
+    {
+      "id": "dm-mon-6006",
+      "label": "Estivale",
+      "slug": "dm-mon-6006"
+    },
+    {
+      "id": "dm-mon-7006",
+      "label": "Halloween",
+      "slug": "dm-mon-7006"
+    },
+    {
+      "id": "dm-mon-8006",
+      "label": "Hivernale",
+      "slug": "dm-mon-8006"
+    },
+    {
+      "id": "dm-mon-9006",
+      "label": "Chibi 8-Bit",
+      "slug": "dm-mon-9006"
+    }
+  ],
+  "dm-mon-0007": [
+    {
+      "id": "base",
+      "label": "Forme de Base",
+      "slug": "dm-mon-0007"
+    },
+    {
+      "id": "dm-mon-1007",
+      "label": "Éveillée",
+      "slug": "dm-mon-1007"
+    },
+    {
+      "id": "dm-mon-2007",
+      "label": "Transcendée",
+      "slug": "dm-mon-2007"
+    },
+    {
+      "id": "dm-mon-1207",
+      "label": "Séraphique",
+      "slug": "dm-mon-1207"
+    },
+    {
+      "id": "dm-mon-5007",
+      "label": "Impériale",
+      "slug": "dm-mon-5007"
+    },
+    {
+      "id": "dm-mon-1107",
+      "label": "Mariée",
+      "slug": "dm-mon-1107"
+    },
+    {
+      "id": "dm-mon-1407",
+      "label": "Maid de Combat",
+      "slug": "dm-mon-1407"
+    },
+    {
+      "id": "dm-mon-3007",
+      "label": "Hanbok Royal",
+      "slug": "dm-mon-3007"
+    },
+    {
+      "id": "dm-mon-4007",
+      "label": "Kimono Pourpre",
+      "slug": "dm-mon-4007"
+    },
+    {
+      "id": "dm-mon-6007",
+      "label": "Estivale",
+      "slug": "dm-mon-6007"
+    },
+    {
+      "id": "dm-mon-7007",
+      "label": "Halloween",
+      "slug": "dm-mon-7007"
+    },
+    {
+      "id": "dm-mon-8007",
+      "label": "Hivernale",
+      "slug": "dm-mon-8007"
+    },
+    {
+      "id": "dm-mon-9007",
+      "label": "Chibi 8-Bit",
+      "slug": "dm-mon-9007"
+    }
+  ],
+  "dm-mon-0008": [
+    {
+      "id": "base",
+      "label": "Forme de Base",
+      "slug": "dm-mon-0008"
+    },
+    {
+      "id": "dm-mon-1008",
+      "label": "Éveillée",
+      "slug": "dm-mon-1008"
+    },
+    {
+      "id": "dm-mon-2008",
+      "label": "Transcendée",
+      "slug": "dm-mon-2008"
+    },
+    {
+      "id": "dm-mon-1308",
+      "label": "Démoniaque",
+      "slug": "dm-mon-1308"
+    },
+    {
+      "id": "dm-mon-5008",
+      "label": "Impériale",
+      "slug": "dm-mon-5008"
+    },
+    {
+      "id": "dm-mon-1108",
+      "label": "Mariée",
+      "slug": "dm-mon-1108"
+    },
+    {
+      "id": "dm-mon-1408",
+      "label": "Maid de Combat",
+      "slug": "dm-mon-1408"
+    },
+    {
+      "id": "dm-mon-3008",
+      "label": "Hanbok Royal",
+      "slug": "dm-mon-3008"
+    },
+    {
+      "id": "dm-mon-4008",
+      "label": "Kimono Pourpre",
+      "slug": "dm-mon-4008"
+    },
+    {
+      "id": "dm-mon-6008",
+      "label": "Estivale",
+      "slug": "dm-mon-6008"
+    },
+    {
+      "id": "dm-mon-7008",
+      "label": "Halloween",
+      "slug": "dm-mon-7008"
+    },
+    {
+      "id": "dm-mon-8008",
+      "label": "Hivernale",
+      "slug": "dm-mon-8008"
+    },
+    {
+      "id": "dm-mon-9008",
+      "label": "Chibi 8-Bit",
+      "slug": "dm-mon-9008"
+    }
+  ],
+  "dm-mon-0009": [
+    {
+      "id": "base",
+      "label": "Forme de Base",
+      "slug": "dm-mon-0009"
+    },
+    {
+      "id": "dm-mon-1009",
+      "label": "Éveillée",
+      "slug": "dm-mon-1009"
+    },
+    {
+      "id": "dm-mon-2009",
+      "label": "Transcendée",
+      "slug": "dm-mon-2009"
+    },
+    {
+      "id": "dm-mon-1209",
+      "label": "Séraphique",
+      "slug": "dm-mon-1209"
+    },
+    {
+      "id": "dm-mon-1309",
+      "label": "Démoniaque",
+      "slug": "dm-mon-1309"
+    },
+    {
+      "id": "dm-mon-1109",
+      "label": "Mariée",
+      "slug": "dm-mon-1109"
+    },
+    {
+      "id": "dm-mon-1409",
+      "label": "Maid de Combat",
+      "slug": "dm-mon-1409"
+    },
+    {
+      "id": "dm-mon-9009",
+      "label": "Chibi 8-Bit",
+      "slug": "dm-mon-9009"
+    }
+  ],
+  "dm-mon-0010": [
+    {
+      "id": "base",
+      "label": "Forme de Base",
+      "slug": "dm-mon-0010"
+    },
+    {
+      "id": "dm-mon-1010",
+      "label": "Éveillée",
+      "slug": "dm-mon-1010"
+    },
+    {
+      "id": "dm-mon-2010",
+      "label": "Transcendée",
+      "slug": "dm-mon-2010"
+    },
+    {
+      "id": "dm-mon-1410",
+      "label": "Maid de Combat",
+      "slug": "dm-mon-1410"
+    },
+    {
+      "id": "dm-mon-9010",
+      "label": "Chibi 8-Bit",
+      "slug": "dm-mon-9010"
+    }
+  ],
+  "ds-mon-001": [
+    {
+      "id": "base",
+      "label": "Forme de Base",
+      "slug": "ds-mon-001"
+    },
+    {
+      "id": "ds-wedding-mon-001",
+      "label": "Mariée Royale",
+      "slug": "ds-wedding-mon-001"
+    },
+    {
+      "id": "cerbere-meka",
+      "label": "Méka Cyber",
+      "slug": "cerbere-meka"
+    }
+  ],
+  "ds-mon-002": [
+    {
+      "id": "base",
+      "label": "Forme de Base",
+      "slug": "ds-mon-002"
+    },
+    {
+      "id": "ds-beta-mon-002",
+      "label": "Prototype",
+      "slug": "ds-beta-mon-002"
+    },
+    {
+      "id": "ds-season-1-mon-002",
+      "label": "Saison Spéciale",
+      "slug": "ds-season-1-mon-002"
+    }
+  ],
+  "ds-mon-004": [
+    {
+      "id": "base",
+      "label": "Forme de Base",
+      "slug": "ds-mon-004"
+    },
+    {
+      "id": "ds-meka-mon-004",
+      "label": "Méka Cyber",
+      "slug": "ds-meka-mon-004"
+    },
+    {
+      "id": "ds-season-2-mon-004",
+      "label": "Saison Spéciale",
+      "slug": "ds-season-2-mon-004"
+    }
+  ],
+  "ds-mon-005": [
+    {
+      "id": "base",
+      "label": "Forme de Base",
+      "slug": "ds-mon-005"
+    },
+    {
+      "id": "ds-neo-mon-005",
+      "label": "Néo-Cyberpunk",
+      "slug": "ds-neo-mon-005"
+    }
+  ],
+  "ds-mon-006": [
+    {
+      "id": "base",
+      "label": "Forme de Base",
+      "slug": "ds-mon-006"
+    },
+    {
+      "id": "ds-neo-mon-006",
+      "label": "Néo-Cyberpunk",
+      "slug": "ds-neo-mon-006"
+    }
+  ],
+  "ds-mon-007": [
+    {
+      "id": "base",
+      "label": "Forme de Base",
+      "slug": "ds-mon-007"
+    },
+    {
+      "id": "ds-wedding-mon-007",
+      "label": "Mariée Royale",
+      "slug": "ds-wedding-mon-007"
+    }
+  ],
+  "ds-mon-009": [
+    {
+      "id": "base",
+      "label": "Forme de Base",
+      "slug": "ds-mon-009"
+    },
+    {
+      "id": "ds-neo-mon-009",
+      "label": "Néo-Cyberpunk",
+      "slug": "ds-neo-mon-009"
+    },
+    {
+      "id": "ds-season-3-mon-009",
+      "label": "Saison Spéciale",
+      "slug": "ds-season-3-mon-009"
+    }
+  ],
+  "ds-mon-010": [
+    {
+      "id": "base",
+      "label": "Forme de Base",
+      "slug": "ds-mon-010"
+    },
+    {
+      "id": "ds-uniform-mon-010",
+      "label": "Commandante",
+      "slug": "ds-uniform-mon-010"
+    }
+  ],
+  "ds-mon-013": [
+    {
+      "id": "base",
+      "label": "Forme de Base",
+      "slug": "ds-mon-013"
+    },
+    {
+      "id": "ds-medic-mon-013",
+      "label": "Infirmière de Combat",
+      "slug": "ds-medic-mon-013"
+    }
+  ],
+  "faucheuse-stellaire": [
+    {
+      "id": "base",
+      "label": "Forme de Base",
+      "slug": "faucheuse-stellaire"
+    },
+    {
+      "id": "ds-medic-mon-011",
+      "label": "Infirmière de Combat",
+      "slug": "ds-medic-mon-011"
+    }
+  ],
+  "kitsune-neuf-queues": [
+    {
+      "id": "base",
+      "label": "Forme de Base",
+      "slug": "kitsune-neuf-queues"
+    },
+    {
+      "id": "ds-medic-mon-012",
+      "label": "Infirmière de Combat",
+      "slug": "ds-medic-mon-012"
+    }
+  ],
+  "kraken-abyssal": [
+    {
+      "id": "base",
+      "label": "Forme de Base",
+      "slug": "kraken-abyssal"
+    },
+    {
+      "id": "ds-uniform-mon-003",
+      "label": "Commandante",
+      "slug": "ds-uniform-mon-003"
+    },
+    {
+      "id": "ds-meka-mon-003",
+      "label": "Méka Cyber",
+      "slug": "ds-meka-mon-003"
+    }
+  ]
+};
+
+export const PIXEL_SKINS_BY_SLUG = Object.fromEntries(
+  Object.entries(RAW_SKINS_BY_SLUG).map(([baseSlug, list]) => [
+    baseSlug,
+    list.map((sk) => ({
+      ...sk,
+      portrait: `modules/${MODULE_ID}/assets/pixelmancer/${sk.slug}.webp`,
+      tokenAnim: `modules/${MODULE_ID}/assets/pixelmancer/${sk.slug}.webm`
+    }))
+  ])
+);
+
+export function getSkinsForSlug(slug) {
+  return PIXEL_SKINS_BY_SLUG[slug] || [];
+}
 
 export const PIXEL_MONSTER_CATALOG = [
   {
@@ -171,18 +980,6 @@ export const PIXEL_MONSTER_CATALOG = [
     "cr": 5,
     "role": "Colosse Incandescent",
     "size": 1
-  },
-  {
-    "id": "sovapixMob000020",
-    "slug": "cerbere-meka",
-    "name": "Cerbère Méka",
-    "game": "ds",
-    "banner": "skins",
-    "rarity": "legendary",
-    "tier": 4,
-    "cr": 9,
-    "role": "Juggernaut Cyber-Démon",
-    "size": 2
   },
   {
     "id": "sovapixMob000021",
@@ -3497,234 +4294,6 @@ export const PIXEL_MONSTER_CATALOG = [
     "size": 2
   },
   {
-    "id": "sovapixMob000311",
-    "slug": "dm-mon-1001",
-    "name": "Lilith (Éveillée)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "legendary",
-    "tier": 4,
-    "cr": 9,
-    "role": "Souveraine Charmeuse",
-    "size": 2
-  },
-  {
-    "id": "sovapixMob000312",
-    "slug": "dm-mon-1002",
-    "name": "Elizabeth (Éveillée)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "legendary",
-    "tier": 4,
-    "cr": 9,
-    "role": "Seigneur de Sang",
-    "size": 2
-  },
-  {
-    "id": "sovapixMob000313",
-    "slug": "dm-mon-1003",
-    "name": "Rebecca (Éveillée)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "legendary",
-    "tier": 4,
-    "cr": 9,
-    "role": "Nécromancien",
-    "size": 2
-  },
-  {
-    "id": "sovapixMob000314",
-    "slug": "dm-mon-1004",
-    "name": "Emma (Éveillée)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "legendary",
-    "tier": 4,
-    "cr": 9,
-    "role": "Combattant Brutal",
-    "size": 2
-  },
-  {
-    "id": "sovapixMob000315",
-    "slug": "dm-mon-1005",
-    "name": "Tania (Éveillée)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "legendary",
-    "tier": 4,
-    "cr": 9,
-    "role": "Pyromancien",
-    "size": 2
-  },
-  {
-    "id": "sovapixMob000316",
-    "slug": "dm-mon-1006",
-    "name": "Floria (Éveillée)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "legendary",
-    "tier": 4,
-    "cr": 9,
-    "role": "Gardien Sylvestre",
-    "size": 2
-  },
-  {
-    "id": "sovapixMob000317",
-    "slug": "dm-mon-1007",
-    "name": "Marielle (Éveillée)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "legendary",
-    "tier": 4,
-    "cr": 9,
-    "role": "Cryomancien",
-    "size": 2
-  },
-  {
-    "id": "sovapixMob000318",
-    "slug": "dm-mon-1008",
-    "name": "Irea (Éveillée)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "legendary",
-    "tier": 4,
-    "cr": 9,
-    "role": "Mage Arcanique",
-    "size": 2
-  },
-  {
-    "id": "sovapixMob000319",
-    "slug": "dm-mon-1009",
-    "name": "Viper (Éveillée)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "legendary",
-    "tier": 4,
-    "cr": 9,
-    "role": "Maître du Venin",
-    "size": 2
-  },
-  {
-    "id": "sovapixMob000320",
-    "slug": "dm-mon-1010",
-    "name": "Metronome (Éveillée)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "legendary",
-    "tier": 4,
-    "cr": 9,
-    "role": "Maître des Ombres",
-    "size": 2
-  },
-  {
-    "id": "sovapixMob000326",
-    "slug": "dm-mon-1101",
-    "name": "Lilith (Mariée)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "epic",
-    "tier": 3,
-    "cr": 5,
-    "role": "Souveraine Charmeuse",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000327",
-    "slug": "dm-mon-1102",
-    "name": "Elizabeth (Mariée)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "epic",
-    "tier": 3,
-    "cr": 5,
-    "role": "Seigneur de Sang",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000328",
-    "slug": "dm-mon-1103",
-    "name": "Rebecca (Mariée)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "epic",
-    "tier": 3,
-    "cr": 5,
-    "role": "Nécromancien",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000329",
-    "slug": "dm-mon-1104",
-    "name": "Emma (Mariée)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "epic",
-    "tier": 3,
-    "cr": 5,
-    "role": "Combattant Brutal",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000330",
-    "slug": "dm-mon-1105",
-    "name": "Tania (Mariée)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "epic",
-    "tier": 3,
-    "cr": 5,
-    "role": "Pyromancien",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000331",
-    "slug": "dm-mon-1106",
-    "name": "Floria (Mariée)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "epic",
-    "tier": 3,
-    "cr": 5,
-    "role": "Gardien Sylvestre",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000332",
-    "slug": "dm-mon-1107",
-    "name": "Marielle (Mariée)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "epic",
-    "tier": 3,
-    "cr": 5,
-    "role": "Cryomancien",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000333",
-    "slug": "dm-mon-1108",
-    "name": "Irea (Mariée)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "epic",
-    "tier": 3,
-    "cr": 5,
-    "role": "Mage Arcanique",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000334",
-    "slug": "dm-mon-1109",
-    "name": "Viper (Mariée)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "epic",
-    "tier": 3,
-    "cr": 5,
-    "role": "Maître du Venin",
-    "size": 1
-  },
-  {
     "id": "sovapixMob000336",
     "slug": "dm-mon-112",
     "name": "Harpie",
@@ -3734,246 +4303,6 @@ export const PIXEL_MONSTER_CATALOG = [
     "tier": 1,
     "cr": 0.5,
     "role": "Assassin / Ninja",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000343",
-    "slug": "dm-mon-1201",
-    "name": "Lilith (Séraphique)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "legendary",
-    "tier": 4,
-    "cr": 9,
-    "role": "Souveraine Charmeuse",
-    "size": 2
-  },
-  {
-    "id": "sovapixMob000344",
-    "slug": "dm-mon-1203",
-    "name": "Rebecca (Séraphique)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "legendary",
-    "tier": 4,
-    "cr": 9,
-    "role": "Nécromancien",
-    "size": 2
-  },
-  {
-    "id": "sovapixMob000345",
-    "slug": "dm-mon-1205",
-    "name": "Tania (Séraphique)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "legendary",
-    "tier": 4,
-    "cr": 9,
-    "role": "Pyromancien",
-    "size": 2
-  },
-  {
-    "id": "sovapixMob000346",
-    "slug": "dm-mon-1207",
-    "name": "Marielle (Séraphique)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "legendary",
-    "tier": 4,
-    "cr": 9,
-    "role": "Cryomancien",
-    "size": 2
-  },
-  {
-    "id": "sovapixMob000347",
-    "slug": "dm-mon-1209",
-    "name": "Viper (Séraphique)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "legendary",
-    "tier": 4,
-    "cr": 9,
-    "role": "Maître du Venin",
-    "size": 2
-  },
-  {
-    "id": "sovapixMob000355",
-    "slug": "dm-mon-1302",
-    "name": "Elizabeth (Démoniaque)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "legendary",
-    "tier": 4,
-    "cr": 9,
-    "role": "Seigneur de Sang",
-    "size": 2
-  },
-  {
-    "id": "sovapixMob000356",
-    "slug": "dm-mon-1304",
-    "name": "Emma (Démoniaque)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "legendary",
-    "tier": 4,
-    "cr": 9,
-    "role": "Combattant Brutal",
-    "size": 2
-  },
-  {
-    "id": "sovapixMob000357",
-    "slug": "dm-mon-1306",
-    "name": "Floria (Démoniaque)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "legendary",
-    "tier": 4,
-    "cr": 9,
-    "role": "Gardien Sylvestre",
-    "size": 2
-  },
-  {
-    "id": "sovapixMob000358",
-    "slug": "dm-mon-1308",
-    "name": "Irea (Démoniaque)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "legendary",
-    "tier": 4,
-    "cr": 9,
-    "role": "Mage Arcanique",
-    "size": 2
-  },
-  {
-    "id": "sovapixMob000359",
-    "slug": "dm-mon-1309",
-    "name": "Viper (Démoniaque)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "legendary",
-    "tier": 4,
-    "cr": 9,
-    "role": "Maître du Venin",
-    "size": 2
-  },
-  {
-    "id": "sovapixMob000365",
-    "slug": "dm-mon-1401",
-    "name": "Lilith (Maid de Combat)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
-    "role": "Souveraine Charmeuse",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000366",
-    "slug": "dm-mon-1402",
-    "name": "Elizabeth (Maid de Combat)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
-    "role": "Seigneur de Sang",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000367",
-    "slug": "dm-mon-1403",
-    "name": "Rebecca (Maid de Combat)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
-    "role": "Nécromancien",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000368",
-    "slug": "dm-mon-1404",
-    "name": "Emma (Maid de Combat)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
-    "role": "Combattant Brutal",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000369",
-    "slug": "dm-mon-1405",
-    "name": "Tania (Maid de Combat)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
-    "role": "Pyromancien",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000370",
-    "slug": "dm-mon-1406",
-    "name": "Floria (Maid de Combat)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
-    "role": "Gardien Sylvestre",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000371",
-    "slug": "dm-mon-1407",
-    "name": "Marielle (Maid de Combat)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
-    "role": "Cryomancien",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000372",
-    "slug": "dm-mon-1408",
-    "name": "Irea (Maid de Combat)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
-    "role": "Mage Arcanique",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000373",
-    "slug": "dm-mon-1409",
-    "name": "Viper (Maid de Combat)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
-    "role": "Maître du Venin",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000375",
-    "slug": "dm-mon-1410",
-    "name": "Metronome (Maid de Combat)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
-    "role": "Maître des Ombres",
     "size": 1
   },
   {
@@ -4229,822 +4558,6 @@ export const PIXEL_MONSTER_CATALOG = [
     "size": 2
   },
   {
-    "id": "sovapixMob000402",
-    "slug": "dm-mon-2001",
-    "name": "Lilith (Transcendée)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "legendary",
-    "tier": 4,
-    "cr": 9,
-    "role": "Souveraine Charmeuse",
-    "size": 2
-  },
-  {
-    "id": "sovapixMob000403",
-    "slug": "dm-mon-2002",
-    "name": "Elizabeth (Transcendée)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "legendary",
-    "tier": 4,
-    "cr": 9,
-    "role": "Seigneur de Sang",
-    "size": 2
-  },
-  {
-    "id": "sovapixMob000404",
-    "slug": "dm-mon-2003",
-    "name": "Rebecca (Transcendée)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "legendary",
-    "tier": 4,
-    "cr": 9,
-    "role": "Nécromancien",
-    "size": 2
-  },
-  {
-    "id": "sovapixMob000405",
-    "slug": "dm-mon-2004",
-    "name": "Emma (Transcendée)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "legendary",
-    "tier": 4,
-    "cr": 9,
-    "role": "Combattant Brutal",
-    "size": 2
-  },
-  {
-    "id": "sovapixMob000406",
-    "slug": "dm-mon-2005",
-    "name": "Tania (Transcendée)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "legendary",
-    "tier": 4,
-    "cr": 9,
-    "role": "Pyromancien",
-    "size": 2
-  },
-  {
-    "id": "sovapixMob000407",
-    "slug": "dm-mon-2006",
-    "name": "Floria (Transcendée)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "legendary",
-    "tier": 4,
-    "cr": 9,
-    "role": "Gardien Sylvestre",
-    "size": 2
-  },
-  {
-    "id": "sovapixMob000408",
-    "slug": "dm-mon-2007",
-    "name": "Marielle (Transcendée)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "legendary",
-    "tier": 4,
-    "cr": 9,
-    "role": "Cryomancien",
-    "size": 2
-  },
-  {
-    "id": "sovapixMob000409",
-    "slug": "dm-mon-2008",
-    "name": "Irea (Transcendée)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "legendary",
-    "tier": 4,
-    "cr": 9,
-    "role": "Mage Arcanique",
-    "size": 2
-  },
-  {
-    "id": "sovapixMob000410",
-    "slug": "dm-mon-2009",
-    "name": "Viper (Transcendée)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "legendary",
-    "tier": 4,
-    "cr": 9,
-    "role": "Maître du Venin",
-    "size": 2
-  },
-  {
-    "id": "sovapixMob000411",
-    "slug": "dm-mon-2010",
-    "name": "Metronome (Transcendée)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "legendary",
-    "tier": 4,
-    "cr": 9,
-    "role": "Maître des Ombres",
-    "size": 2
-  },
-  {
-    "id": "sovapixMob000412",
-    "slug": "dm-mon-3001",
-    "name": "Lilith (Hanbok Royal)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
-    "role": "Souveraine Charmeuse",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000413",
-    "slug": "dm-mon-3002",
-    "name": "Elizabeth (Hanbok Royal)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
-    "role": "Seigneur de Sang",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000414",
-    "slug": "dm-mon-3003",
-    "name": "Rebecca (Hanbok Royal)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
-    "role": "Nécromancien",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000415",
-    "slug": "dm-mon-3004",
-    "name": "Emma (Hanbok Royal)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
-    "role": "Combattant Brutal",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000416",
-    "slug": "dm-mon-3005",
-    "name": "Tania (Hanbok Royal)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
-    "role": "Pyromancien",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000417",
-    "slug": "dm-mon-3006",
-    "name": "Floria (Hanbok Royal)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
-    "role": "Gardien Sylvestre",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000418",
-    "slug": "dm-mon-3007",
-    "name": "Marielle (Hanbok Royal)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
-    "role": "Cryomancien",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000419",
-    "slug": "dm-mon-3008",
-    "name": "Irea (Hanbok Royal)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
-    "role": "Mage Arcanique",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000420",
-    "slug": "dm-mon-4001",
-    "name": "Lilith (Kimono Pourpre)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
-    "role": "Souveraine Charmeuse",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000421",
-    "slug": "dm-mon-4002",
-    "name": "Elizabeth (Kimono Pourpre)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
-    "role": "Seigneur de Sang",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000422",
-    "slug": "dm-mon-4003",
-    "name": "Rebecca (Kimono Pourpre)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
-    "role": "Nécromancien",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000423",
-    "slug": "dm-mon-4004",
-    "name": "Emma (Kimono Pourpre)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
-    "role": "Combattant Brutal",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000424",
-    "slug": "dm-mon-4005",
-    "name": "Tania (Kimono Pourpre)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
-    "role": "Pyromancien",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000425",
-    "slug": "dm-mon-4006",
-    "name": "Floria (Kimono Pourpre)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
-    "role": "Gardien Sylvestre",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000426",
-    "slug": "dm-mon-4007",
-    "name": "Marielle (Kimono Pourpre)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
-    "role": "Cryomancien",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000427",
-    "slug": "dm-mon-4008",
-    "name": "Irea (Kimono Pourpre)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
-    "role": "Mage Arcanique",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000428",
-    "slug": "dm-mon-5001",
-    "name": "Lilith (Impériale)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "epic",
-    "tier": 3,
-    "cr": 5,
-    "role": "Souveraine Charmeuse",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000429",
-    "slug": "dm-mon-5002",
-    "name": "Elizabeth (Impériale)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "epic",
-    "tier": 3,
-    "cr": 5,
-    "role": "Seigneur de Sang",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000430",
-    "slug": "dm-mon-5003",
-    "name": "Rebecca (Impériale)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "epic",
-    "tier": 3,
-    "cr": 5,
-    "role": "Nécromancien",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000431",
-    "slug": "dm-mon-5004",
-    "name": "Emma (Impériale)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "epic",
-    "tier": 3,
-    "cr": 5,
-    "role": "Combattant Brutal",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000432",
-    "slug": "dm-mon-5005",
-    "name": "Tania (Impériale)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "epic",
-    "tier": 3,
-    "cr": 5,
-    "role": "Pyromancien",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000433",
-    "slug": "dm-mon-5006",
-    "name": "Floria (Impériale)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "epic",
-    "tier": 3,
-    "cr": 5,
-    "role": "Gardien Sylvestre",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000434",
-    "slug": "dm-mon-5007",
-    "name": "Marielle (Impériale)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "epic",
-    "tier": 3,
-    "cr": 5,
-    "role": "Cryomancien",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000435",
-    "slug": "dm-mon-5008",
-    "name": "Irea (Impériale)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "epic",
-    "tier": 3,
-    "cr": 5,
-    "role": "Mage Arcanique",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000436",
-    "slug": "dm-mon-6001",
-    "name": "Lilith (Estivale)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
-    "role": "Souveraine Charmeuse",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000437",
-    "slug": "dm-mon-6002",
-    "name": "Elizabeth (Estivale)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
-    "role": "Seigneur de Sang",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000438",
-    "slug": "dm-mon-6003",
-    "name": "Rebecca (Estivale)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
-    "role": "Nécromancien",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000439",
-    "slug": "dm-mon-6004",
-    "name": "Emma (Estivale)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
-    "role": "Combattant Brutal",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000440",
-    "slug": "dm-mon-6005",
-    "name": "Tania (Estivale)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
-    "role": "Pyromancien",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000441",
-    "slug": "dm-mon-6006",
-    "name": "Floria (Estivale)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
-    "role": "Gardien Sylvestre",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000442",
-    "slug": "dm-mon-6007",
-    "name": "Marielle (Estivale)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
-    "role": "Cryomancien",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000443",
-    "slug": "dm-mon-6008",
-    "name": "Irea (Estivale)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
-    "role": "Mage Arcanique",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000444",
-    "slug": "dm-mon-7001",
-    "name": "Lilith (Halloween)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "epic",
-    "tier": 3,
-    "cr": 5,
-    "role": "Souveraine Charmeuse",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000445",
-    "slug": "dm-mon-7002",
-    "name": "Elizabeth (Halloween)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "epic",
-    "tier": 3,
-    "cr": 5,
-    "role": "Seigneur de Sang",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000446",
-    "slug": "dm-mon-7003",
-    "name": "Rebecca (Halloween)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "epic",
-    "tier": 3,
-    "cr": 5,
-    "role": "Nécromancien",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000447",
-    "slug": "dm-mon-7004",
-    "name": "Emma (Halloween)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "epic",
-    "tier": 3,
-    "cr": 5,
-    "role": "Combattant Brutal",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000448",
-    "slug": "dm-mon-7005",
-    "name": "Tania (Halloween)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "epic",
-    "tier": 3,
-    "cr": 5,
-    "role": "Pyromancien",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000449",
-    "slug": "dm-mon-7006",
-    "name": "Floria (Halloween)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "epic",
-    "tier": 3,
-    "cr": 5,
-    "role": "Gardien Sylvestre",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000450",
-    "slug": "dm-mon-7007",
-    "name": "Marielle (Halloween)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "epic",
-    "tier": 3,
-    "cr": 5,
-    "role": "Cryomancien",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000451",
-    "slug": "dm-mon-7008",
-    "name": "Irea (Halloween)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "epic",
-    "tier": 3,
-    "cr": 5,
-    "role": "Mage Arcanique",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000452",
-    "slug": "dm-mon-8001",
-    "name": "Lilith (Hivernale)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "epic",
-    "tier": 3,
-    "cr": 5,
-    "role": "Souveraine Charmeuse",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000453",
-    "slug": "dm-mon-8002",
-    "name": "Elizabeth (Hivernale)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "epic",
-    "tier": 3,
-    "cr": 5,
-    "role": "Seigneur de Sang",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000454",
-    "slug": "dm-mon-8003",
-    "name": "Rebecca (Hivernale)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "epic",
-    "tier": 3,
-    "cr": 5,
-    "role": "Nécromancien",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000455",
-    "slug": "dm-mon-8004",
-    "name": "Emma (Hivernale)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "epic",
-    "tier": 3,
-    "cr": 5,
-    "role": "Combattant Brutal",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000456",
-    "slug": "dm-mon-8005",
-    "name": "Tania (Hivernale)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "epic",
-    "tier": 3,
-    "cr": 5,
-    "role": "Pyromancien",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000457",
-    "slug": "dm-mon-8006",
-    "name": "Floria (Hivernale)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "epic",
-    "tier": 3,
-    "cr": 5,
-    "role": "Gardien Sylvestre",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000458",
-    "slug": "dm-mon-8007",
-    "name": "Marielle (Hivernale)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "epic",
-    "tier": 3,
-    "cr": 5,
-    "role": "Cryomancien",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000459",
-    "slug": "dm-mon-8008",
-    "name": "Irea (Hivernale)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "epic",
-    "tier": 3,
-    "cr": 5,
-    "role": "Mage Arcanique",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000460",
-    "slug": "dm-mon-9001",
-    "name": "Lilith (Chibi 8-Bit)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "common",
-    "tier": 1,
-    "cr": 0.5,
-    "role": "Souveraine Charmeuse",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000461",
-    "slug": "dm-mon-9002",
-    "name": "Elizabeth (Chibi 8-Bit)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "common",
-    "tier": 1,
-    "cr": 0.5,
-    "role": "Seigneur de Sang",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000462",
-    "slug": "dm-mon-9003",
-    "name": "Rebecca (Chibi 8-Bit)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "common",
-    "tier": 1,
-    "cr": 0.5,
-    "role": "Nécromancien",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000463",
-    "slug": "dm-mon-9004",
-    "name": "Emma (Chibi 8-Bit)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "common",
-    "tier": 1,
-    "cr": 0.5,
-    "role": "Combattant Brutal",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000464",
-    "slug": "dm-mon-9005",
-    "name": "Tania (Chibi 8-Bit)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "common",
-    "tier": 1,
-    "cr": 0.5,
-    "role": "Pyromancien",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000465",
-    "slug": "dm-mon-9006",
-    "name": "Floria (Chibi 8-Bit)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "common",
-    "tier": 1,
-    "cr": 0.5,
-    "role": "Gardien Sylvestre",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000466",
-    "slug": "dm-mon-9007",
-    "name": "Marielle (Chibi 8-Bit)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "common",
-    "tier": 1,
-    "cr": 0.5,
-    "role": "Cryomancien",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000467",
-    "slug": "dm-mon-9008",
-    "name": "Irea (Chibi 8-Bit)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "common",
-    "tier": 1,
-    "cr": 0.5,
-    "role": "Mage Arcanique",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000468",
-    "slug": "dm-mon-9009",
-    "name": "Viper (Chibi 8-Bit)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "common",
-    "tier": 1,
-    "cr": 0.5,
-    "role": "Maître du Venin",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000469",
-    "slug": "dm-mon-9010",
-    "name": "Metronome (Chibi 8-Bit)",
-    "game": "dm",
-    "banner": "skins",
-    "rarity": "common",
-    "tier": 1,
-    "cr": 0.5,
-    "role": "Maître des Ombres",
-    "size": 1
-  },
-  {
     "id": "sovapixMob000470",
     "slug": "dm-story-001",
     "name": "Assassine des Glaces (Éclipse)",
@@ -5062,18 +4575,6 @@ export const PIXEL_MONSTER_CATALOG = [
     "name": "Chroniqueuse des Abysses",
     "game": "dm",
     "banner": "corrupt",
-    "rarity": "epic",
-    "tier": 3,
-    "cr": 5,
-    "role": "Mage Arcanique",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000472",
-    "slug": "ds-beta-mon-002",
-    "name": "Titan — Prototype",
-    "game": "ds",
-    "banner": "skins",
     "rarity": "epic",
     "tier": 3,
     "cr": 5,
@@ -5885,66 +5386,6 @@ export const PIXEL_MONSTER_CATALOG = [
     "size": 2
   },
   {
-    "id": "sovapixMob000540",
-    "slug": "ds-medic-mon-011",
-    "name": "Faucheuse DS — Infirmière de Combat",
-    "game": "ds",
-    "banner": "skins",
-    "rarity": "epic",
-    "tier": 3,
-    "cr": 5,
-    "role": "Assassin / Ninja",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000541",
-    "slug": "ds-medic-mon-012",
-    "name": "Kitsune DS — Infirmière de Combat",
-    "game": "ds",
-    "banner": "skins",
-    "rarity": "epic",
-    "tier": 3,
-    "cr": 5,
-    "role": "Pyromancien",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000542",
-    "slug": "ds-medic-mon-013",
-    "name": "Méduse — Infirmière de Combat",
-    "game": "ds",
-    "banner": "skins",
-    "rarity": "epic",
-    "tier": 3,
-    "cr": 5,
-    "role": "Maître des Ombres",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000543",
-    "slug": "ds-meka-mon-003",
-    "name": "Kraken — Méka Cyber",
-    "game": "ds",
-    "banner": "skins",
-    "rarity": "legendary",
-    "tier": 4,
-    "cr": 9,
-    "role": "Cryomancien",
-    "size": 2
-  },
-  {
-    "id": "sovapixMob000544",
-    "slug": "ds-meka-mon-004",
-    "name": "Jormungand — Méka Cyber",
-    "game": "ds",
-    "banner": "skins",
-    "rarity": "legendary",
-    "tier": 4,
-    "cr": 9,
-    "role": "Maître du Venin",
-    "size": 2
-  },
-  {
     "id": "sovapixMob000545",
     "slug": "ds-mon-001",
     "name": "Cerbère (Squad)",
@@ -6050,150 +5491,6 @@ export const PIXEL_MONSTER_CATALOG = [
     "tier": 4,
     "cr": 9,
     "role": "Maître des Ombres",
-    "size": 2
-  },
-  {
-    "id": "sovapixMob000554",
-    "slug": "ds-neo-mon-005",
-    "name": "Chimère — Néo-Cyberpunk",
-    "game": "ds",
-    "banner": "skins",
-    "rarity": "legendary",
-    "tier": 4,
-    "cr": 9,
-    "role": "Maître des Ombres",
-    "size": 2
-  },
-  {
-    "id": "sovapixMob000555",
-    "slug": "ds-neo-mon-006",
-    "name": "Stheno — Néo-Cyberpunk",
-    "game": "ds",
-    "banner": "skins",
-    "rarity": "legendary",
-    "tier": 4,
-    "cr": 9,
-    "role": "Maître du Venin",
-    "size": 2
-  },
-  {
-    "id": "sovapixMob000556",
-    "slug": "ds-neo-mon-009",
-    "name": "Pégase — Néo-Cyberpunk",
-    "game": "ds",
-    "banner": "skins",
-    "rarity": "legendary",
-    "tier": 4,
-    "cr": 9,
-    "role": "Assassin / Ninja",
-    "size": 2
-  },
-  {
-    "id": "sovapixMob000557",
-    "slug": "ds-season-0-mon-008",
-    "name": "Diablo — Saison Spéciale",
-    "game": "ds",
-    "banner": "skins",
-    "rarity": "epic",
-    "tier": 3,
-    "cr": 5,
-    "role": "Pyromancien",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000558",
-    "slug": "ds-season-1-mon-002",
-    "name": "Titan — Saison Spéciale",
-    "game": "ds",
-    "banner": "skins",
-    "rarity": "epic",
-    "tier": 3,
-    "cr": 5,
-    "role": "Mage Arcanique",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000559",
-    "slug": "ds-season-2-mon-004",
-    "name": "Jormungand — Saison Spéciale",
-    "game": "ds",
-    "banner": "skins",
-    "rarity": "epic",
-    "tier": 3,
-    "cr": 5,
-    "role": "Maître du Venin",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000560",
-    "slug": "ds-season-3-mon-009",
-    "name": "Pégase — Saison Spéciale",
-    "game": "ds",
-    "banner": "skins",
-    "rarity": "epic",
-    "tier": 3,
-    "cr": 5,
-    "role": "Assassin / Ninja",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000561",
-    "slug": "ds-uniform-mon-003",
-    "name": "Kraken — Commandante",
-    "game": "ds",
-    "banner": "skins",
-    "rarity": "epic",
-    "tier": 3,
-    "cr": 5,
-    "role": "Cryomancien",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000562",
-    "slug": "ds-uniform-mon-010",
-    "name": "Chien des Enfers DS — Commandante",
-    "game": "ds",
-    "banner": "skins",
-    "rarity": "epic",
-    "tier": 3,
-    "cr": 5,
-    "role": "Pyromancien",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000563",
-    "slug": "ds-wedding-mon-001",
-    "name": "Cerbère — Mariée Royale",
-    "game": "ds",
-    "banner": "skins",
-    "rarity": "legendary",
-    "tier": 4,
-    "cr": 9,
-    "role": "Combattant Brutal",
-    "size": 2
-  },
-  {
-    "id": "sovapixMob000564",
-    "slug": "ds-wedding-mon-007",
-    "name": "Baphomet — Mariée Royale",
-    "game": "ds",
-    "banner": "skins",
-    "rarity": "legendary",
-    "tier": 4,
-    "cr": 9,
-    "role": "Combattant Brutal",
-    "size": 2
-  },
-  {
-    "id": "sovapixMob000565",
-    "slug": "ds-wedding-mon-008",
-    "name": "Diablo — Mariée Royale",
-    "game": "ds",
-    "banner": "skins",
-    "rarity": "legendary",
-    "tier": 4,
-    "cr": 9,
-    "role": "Pyromancien",
     "size": 2
   },
   {
@@ -6812,7 +6109,8 @@ export const PIXEL_MONSTER_CATALOG = [
   ...m,
   uuid: `Compendium.${ACTOR_PACK_ID}.Actor.${m.id}`,
   portrait: `modules/${MODULE_ID}/assets/pixelmancer/${m.slug}.webp`,
-  tokenAnim: `modules/${MODULE_ID}/assets/pixelmancer/${m.slug}.webm`
+  tokenAnim: `modules/${MODULE_ID}/assets/pixelmancer/${m.slug}.webm`,
+  skins: PIXEL_SKINS_BY_SLUG[m.slug] || []
 }));
 
 export function matchesBanner(unit, bannerKey) {

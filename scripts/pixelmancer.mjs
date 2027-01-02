@@ -2,7 +2,8 @@
  * Sova's Bags — Pixélomancien (5.5 / Gacha, Fusion & Glitch) Automation Engine
  *
  * Features:
- * - 617 animated pixel-art summons (.webm tokens + crisp .webp portraits) across 6 Gacha Banners (Dungeon Maker + Dungeon Squad + Dungeon Within)
+ * - 440 animated pixel-art summons (.webm tokens + crisp .webp portraits) + 126 swappable character skins across 5 Gacha Banners (Dungeon Maker + Dungeon Squad + Dungeon Within)
+ * - Interactive On-Sheet Skin Wardrobe Picker (switch portrait .webp & animated .webm token live in 1 click)
  * - Gacha Summoning (1d100) with Pity Counters (Rare/4, Epic/6, Legendary/10 or /7) + Multi-Tirage ×3
  * - Automatic scaling by Pixélomancien level, INT modifier, Star Rank (★1 → ★4), and Glitch stacks via ActiveEffect v2
  * - Duplicate Fusion, Same-Rarity Sacrifice Star Evolution (★1 → ★4), & Tier Transmutation (2× Tier N → Tier N+1)
@@ -11,16 +12,16 @@
  */
 
 import { playPixelmancerVfx } from "./pixelmancer-vfx.mjs";
-import { BANNER_META, PIXEL_MONSTER_CATALOG, matchesBanner } from "./pixelmancer-catalog.mjs";
+import { BANNER_META, PIXEL_MONSTER_CATALOG, PIXEL_SKINS_BY_SLUG, getSkinsForSlug, matchesBanner } from "./pixelmancer-catalog.mjs";
 
-export { BANNER_META, PIXEL_MONSTER_CATALOG, matchesBanner };
+export { BANNER_META, PIXEL_MONSTER_CATALOG, PIXEL_SKINS_BY_SLUG, getSkinsForSlug, matchesBanner };
 
 const MODULE_ID = "sovas-bags";
 const SOCKET_NAME = `module.${MODULE_ID}`;
 const STATE_FLAG = "pixelmancerState";
 const SUMMON_FLAG = "pixelSummon";
 const SUMMON_FOLDER_NAME = "Invocations Pixélomancien";
-const VALID_BANNERS = ["monsters", "within", "heroes", "corrupt", "skins", "all"];
+const VALID_BANNERS = ["monsters", "within", "heroes", "corrupt", "all"];
 
 const ICON_TERMINAL = "icons/commodities/tech/electronics-tech-interface-crystal-yellow.webp";
 const ICON_FUSION = "icons/commodities/tech/tube-chamber-lightning.webp";
@@ -35,6 +36,98 @@ export const RARITY_META = {
 };
 
 const CATALOG_BY_SLUG = new Map(PIXEL_MONSTER_CATALOG.map((m) => [m.slug, m]));
+
+export function resolveActorPixelSlug(actor, tokenDoc = null) {
+  const tok = tokenDoc || actor?.token || null;
+  const fromTok = tok?.getFlag?.(MODULE_ID, SUMMON_FLAG)?.slug;
+  if (fromTok) return fromTok;
+  const fromPm = actor?.getFlag?.(MODULE_ID, "pixelmancer")?.slug;
+  if (fromPm) return fromPm;
+  const fromBase = actor?.getFlag?.(MODULE_ID, "pixelBaseSlug");
+  if (fromBase) return fromBase;
+  const ident = String(actor?.system?.identifier || "");
+  if (ident.startsWith("pixel-")) return ident.slice(6);
+  return null;
+}
+
+export function resolveSkinObject(slug, skinId = "base") {
+  const skins = getSkinsForSlug(slug);
+  if (!skins.length) {
+    const mon = CATALOG_BY_SLUG.get(slug);
+    return mon ? { id: "base", label: "Forme de Base", slug: mon.slug, portrait: mon.portrait, tokenAnim: mon.tokenAnim } : null;
+  }
+  return skins.find((s) => s.id === skinId) || skins[0];
+}
+
+export function resolveActiveSkinId(actor, tokenDoc = null, slug = null) {
+  const resolvedSlug = slug || resolveActorPixelSlug(actor, tokenDoc);
+  const skins = getSkinsForSlug(resolvedSlug);
+  if (!skins.length) return "base";
+  const tok = tokenDoc || actor?.token || null;
+  const explicit = tok?.getFlag?.(MODULE_ID, SUMMON_FLAG)?.skinId
+    || actor?.getFlag?.(MODULE_ID, "pixelSkinId")
+    || actor?.getFlag?.(MODULE_ID, "pixelmancer")?.skinId;
+  if (explicit && skins.some((s) => s.id === explicit)) return explicit;
+  const curImg = String(actor?.img || "");
+  const curTok = String(tok?.texture?.src || actor?.prototypeToken?.texture?.src || "");
+  const matched = skins.find((s) => curImg.endsWith(`/${s.slug}.webp`) || curTok.endsWith(`/${s.slug}.webm`));
+  return matched ? matched.id : "base";
+}
+
+export async function applyPixelSkin(actor, skinId, { tokenDoc = null, playVfx = true } = {}) {
+  const tok = tokenDoc || actor?.token || null;
+  const slug = resolveActorPixelSlug(actor, tok);
+  if (!slug) return { ok: false, error: "Aucun personnage pixelisé détecté." };
+  const skin = resolveSkinObject(slug, skinId);
+  if (!skin) return { ok: false, error: "Skin introuvable." };
+
+  if (actor?.pack && !tok) {
+    ui.notifications?.info("Sova's Bags | Mode Aperçu (Compendium) — Invoque ou importe ce personnage pour équiper le skin en jeu.");
+    return { ok: false, readOnly: true };
+  }
+
+  let res = null;
+  if (tok) {
+    res = await executeGmOp("applySkin", {
+      tokenId: tok.id,
+      actorUuid: actor?.uuid || null,
+      slug,
+      skinId: skin.id
+    });
+  } else if (actor) {
+    if (actor.isOwner || game.user?.isGM) {
+      await actor.update({
+        img: skin.portrait,
+        "prototypeToken.texture.src": skin.tokenAnim,
+        [`flags.${MODULE_ID}.pixelSkinId`]: skin.id,
+        [`flags.${MODULE_ID}.pixelmancer.skinId`]: skin.id
+      });
+      res = { ok: true };
+    } else {
+      res = await executeGmOp("applySkin", {
+        actorUuid: actor.uuid,
+        slug,
+        skinId: skin.id
+      });
+    }
+  }
+
+  if (res?.ok) {
+    if (playVfx && tok?.object) {
+      const mon = CATALOG_BY_SLUG.get(slug);
+      playPixelmancerVfx(tok.object, "swap-matrix", {
+        title: `🎨 SKIN — ${skin.label}`,
+        subtitle: mon?.name || actor?.name || "",
+        portrait: skin.portrait,
+        rarity: mon?.rarity || "epic"
+      });
+    }
+    for (const app of openTerminals.values()) {
+      if (app?.rendered) app.render({ force: true });
+    }
+  }
+  return res || { ok: false };
+}
 
 const GLITCH_STABLE_POOL = [
   {
@@ -590,6 +683,8 @@ async function handleGmOp(op, payload) {
     const star = Math.clamp(Number(payload.star) || 1, 1, 4);
     const glitches = Array.isArray(payload.glitches) ? payload.glitches : [];
     const baseActor = await ensureBaseSummonActor(mon, payload.requesterId || game.user.id);
+    const desiredSkinId = payload.skinId || baseActor.getFlag?.(MODULE_ID, "pixelSkinId") || "base";
+    const skinObj = resolveSkinObject(mon.slug, desiredSkinId) || { id: "base", portrait: mon.portrait, tokenAnim: mon.tokenAnim };
     const baseMaxHp = Number(baseActor.system?.attributes?.hp?.max) || 24;
     const scaledHp = computeScaledHp(baseMaxHp, ownerActor, star);
     const prof = computeStarProfile(star);
@@ -605,7 +700,7 @@ async function handleGmOp(op, payload) {
       y: pos.y,
       disposition: desiredDisp,
       lockRotation: true,
-      "texture.src": mon.tokenAnim,
+      "texture.src": skinObj.tokenAnim,
       "texture.scaleX": prof.scale,
       "texture.scaleY": prof.scale,
       "texture.tint": prof.tint,
@@ -614,6 +709,7 @@ async function handleGmOp(op, payload) {
           [SUMMON_FLAG]: {
             ownerUuid: ownerActor.uuid,
             slug: mon.slug,
+            skinId: skinObj.id,
             rarity: mon.rarity,
             tier: mon.tier,
             star,
@@ -629,6 +725,9 @@ async function handleGmOp(op, payload) {
     if (createdTok?.actor) {
       await createdTok.actor.update({
         name: dispName,
+        img: skinObj.portrait,
+        "prototypeToken.texture.src": skinObj.tokenAnim,
+        [`flags.${MODULE_ID}.pixelSkinId`]: skinObj.id,
         "system.attributes.hp.max": scaledHp,
         "system.attributes.hp.value": scaledHp
       });
@@ -730,6 +829,44 @@ async function handleGmOp(op, payload) {
       { _id: tokB.id, x: ax, y: ay }
     ]);
     return { ok: true };
+  }
+
+  if (op === "applySkin") {
+    const skinObj = resolveSkinObject(payload.slug, payload.skinId);
+    if (!skinObj) return { ok: false, error: "Skin introuvable." };
+
+    if (payload.tokenId) {
+      const tokDoc = canvas.scene.tokens.get(payload.tokenId);
+      if (!tokDoc) return { ok: false, error: "Token introuvable sur la scène." };
+      const tokUpd = { "texture.src": skinObj.tokenAnim };
+      const meta = tokDoc.getFlag(MODULE_ID, SUMMON_FLAG);
+      if (meta) {
+        tokUpd[`flags.${MODULE_ID}.${SUMMON_FLAG}.skinId`] = skinObj.id;
+      }
+      await tokDoc.update(tokUpd);
+      if (tokDoc.actor) {
+        await tokDoc.actor.update({
+          img: skinObj.portrait,
+          "prototypeToken.texture.src": skinObj.tokenAnim,
+          [`flags.${MODULE_ID}.pixelSkinId`]: skinObj.id,
+          [`flags.${MODULE_ID}.pixelmancer.skinId`]: skinObj.id
+        });
+      }
+      return { ok: true, skinId: skinObj.id };
+    }
+
+    if (payload.actorUuid) {
+      const targetActor = await fromUuid(payload.actorUuid).catch(() => null);
+      if (!targetActor || targetActor.pack) return { ok: false };
+      await targetActor.update({
+        img: skinObj.portrait,
+        "prototypeToken.texture.src": skinObj.tokenAnim,
+        [`flags.${MODULE_ID}.pixelSkinId`]: skinObj.id,
+        [`flags.${MODULE_ID}.pixelmancer.skinId`]: skinObj.id
+      });
+      return { ok: true, skinId: skinObj.id };
+    }
+    return { ok: false };
   }
 
   return { ok: false };
@@ -1327,6 +1464,7 @@ export class SovaPixelTerminalApp extends BaseApp {
     this.dexSeenOnly = false;
     this.dexSize = "m"; // "s" | "m" | "l" | "xl"
     this.dexZoomSlug = null;
+    this.dexZoomSkinId = null;
     this.tchaoSet = new Set();
     this._dexScrollTop = 0;
   }
@@ -1498,10 +1636,14 @@ export class SovaPixelTerminalApp extends BaseApp {
 
           const maxStar = (sub === "fusion-architect" && lvl >= 15) ? 4 : 3;
           const canSacrificeStar = lvl >= 2 && star < maxStar && state.reserve.some((r) => CATALOG_BY_SLUG.get(r.slug)?.rarity === mon.rarity);
+          const skinList = getSkinsForSlug(mon.slug);
+          const curSkinId = resolveActiveSkinId(tok.actor, tok, mon.slug);
+          const curSkin = resolveSkinObject(mon.slug, curSkinId) || mon;
+          const hasSkins = skinList.length > 1;
 
           return `
             <div class="sova-pix-unit-card is-${mon.rarity}">
-              <img class="sova-pix-unit-img" src="${esc(mon.portrait)}" alt="" />
+              <img class="sova-pix-unit-img" src="${esc(curSkin.portrait || mon.portrait)}" alt="" />
               <div class="sova-pix-unit-body">
                 <div class="sova-pix-unit-head">
                   <strong style="color:${rm.color};">${starString(star)} ${esc(mon.name)}</strong>
@@ -1509,10 +1651,12 @@ export class SovaPixelTerminalApp extends BaseApp {
                 </div>
                 <div class="sova-pix-unit-meta">
                   <span>${esc(rm.label)} · ${esc(mon.role)}</span>
+                  ${hasSkins && curSkinId !== "base" ? `<span class="sova-pix-pill is-skin">🎨 ${esc(curSkin.label)}</span>` : ""}
                   ${glitches.length ? `<span class="sova-pix-pill is-glitch">⚡ Glitchs ×${glitches.length} (BSOD ≤ ${crashRisk})</span>` : ""}
                 </div>
                 ${glitchNames.length ? `<div class="sova-pix-glitch-tags">${glitchNames.map((n) => `<span>${esc(n)}</span>`).join("")}</div>` : ""}
                 <div class="sova-pix-unit-actions">
+                  ${hasSkins ? `<button type="button" class="sova-card-btn is-skin-btn" data-pixel-ui="openSkin" data-token-id="${esc(tok.id)}" title="Changer de Skin (${skinList.length} disponibles)"><i class="fa-solid fa-palette"></i> Skin</button>` : ""}
                   <button type="button" class="sova-card-btn" data-pixel-ui="glitch" data-token-id="${esc(tok.id)}" ${canGlitch ? "" : "disabled"}>
                     <i class="fa-solid fa-bolt"></i> Glitch (1P)
                   </button>
@@ -1601,11 +1745,12 @@ export class SovaPixelTerminalApp extends BaseApp {
             const mon = CATALOG_BY_SLUG.get(r.slug);
             if (!mon) return "";
             const rm = RARITY_META[mon.rarity];
+            const resSkin = resolveSkinObject(mon.slug, r.skinId || "base");
             return `
               <div class="sova-pix-res-row is-${mon.rarity}">
-                <img src="${esc(mon.portrait)}" alt="" />
+                <img src="${esc(resSkin?.portrait || mon.portrait)}" alt="" />
                 <div class="sova-pix-res-info">
-                  <strong style="color:${rm.color};">${starString(r.star || 1)} ${esc(mon.name)}</strong>
+                  <strong style="color:${rm.color};">${starString(r.star || 1)} ${esc(mon.name)}${r.skinId && r.skinId !== "base" && resSkin ? ` <small>(${esc(resSkin.label)})</small>` : ""}</strong>
                   <span>${esc(rm.label)} · ${esc(mon.role)}</span>
                 </div>
                 <div class="sova-pix-res-btns">
@@ -1709,6 +1854,7 @@ export class SovaPixelTerminalApp extends BaseApp {
           const seen = state.dex.includes(m.slug);
           const isTchao = this.tchaoSet.has(m.slug);
           const gameTag = { dm: "DM", ds: "DS", dw: "DW" }[m.game] || "";
+          const altSkinCount = Math.max(0, (m.skins?.length || 0) - 1);
           const gmBtns = isGM
             ? `
               <div class="sova-pix-card-tools">
@@ -1720,7 +1866,7 @@ export class SovaPixelTerminalApp extends BaseApp {
           return `
             <div class="sova-pix-dex-card is-${rar} ${seen ? "is-seen" : ""} ${isTchao ? "is-tchao" : ""}" data-pixel-zoom="${esc(m.slug)}">
               ${gmBtns}
-              <span class="sova-pix-game-badge">${gameTag}</span>
+              <span class="sova-pix-game-badge">${gameTag}${altSkinCount > 0 ? ` · 🎨${altSkinCount}` : ""}</span>
               <div class="sova-pix-sprite-stage">
                 <img src="${esc(m.portrait)}" alt="${esc(m.name)}" loading="lazy" />
               </div>
@@ -1744,17 +1890,31 @@ export class SovaPixelTerminalApp extends BaseApp {
           const zIdx = dexPool.findIndex((x) => x.slug === zm.slug);
           const zTchao = this.tchaoSet.has(zm.slug);
           const gameFull = { dm: "Dungeon Maker", ds: "Dungeon Squad", dw: "Dungeon Within" }[zm.game] || "Pixel";
+          const zSkins = getSkinsForSlug(zm.slug);
+          const activeZSkin = zSkins.find((s) => s.id === this.dexZoomSkinId) || zSkins[0] || { id: "base", label: "Forme de Base", portrait: zm.portrait, tokenAnim: zm.tokenAnim };
+          const skinChipsHtml = zSkins.length > 1
+            ? `
+              <div class="sova-pix-zoom-skins">
+                <div class="sova-pix-zoom-skins-lbl">🎨 Skins disponibles (${zSkins.length}) — clique pour prévisualiser :</div>
+                <div class="sova-pix-zoom-skin-chips">
+                  ${zSkins.map((sk) => `
+                    <button type="button" class="sova-pix-skin-chip ${activeZSkin.id === sk.id ? "is-active" : ""}" data-pixel-zoom-skin="${esc(sk.id)}">${esc(sk.label)}</button>
+                  `).join("")}
+                </div>
+              </div>
+            `
+            : "";
           zoomModalHtml = `
             <div class="sova-pix-zoom-backdrop" data-pixel-zoom-close>
               <div class="sova-pix-zoom-modal is-${zm.rarity}">
                 <button type="button" class="sova-pix-zoom-close" data-pixel-zoom-close title="Fermer (Échap)">✕</button>
                 <div class="sova-pix-zoom-stage">
                   <button type="button" class="sova-pix-zoom-nav is-prev" data-pixel-zoom-step="-1" title="Précédent">◀</button>
-                  <video class="sova-pix-zoom-video" src="${esc(zm.tokenAnim)}" poster="${esc(zm.portrait)}" autoplay loop muted playsinline></video>
+                  <video class="sova-pix-zoom-video" src="${esc(activeZSkin.tokenAnim)}" poster="${esc(activeZSkin.portrait)}" autoplay loop muted playsinline></video>
                   <button type="button" class="sova-pix-zoom-nav is-next" data-pixel-zoom-step="1" title="Suivant">▶</button>
                 </div>
                 <div class="sova-pix-zoom-info">
-                  <div class="sova-pix-zoom-title" style="color:${zrm.color};">${esc(zm.name)}</div>
+                  <div class="sova-pix-zoom-title" style="color:${zrm.color};">${esc(zm.name)}${activeZSkin.id !== "base" ? ` <small>— ${esc(activeZSkin.label)}</small>` : ""}</div>
                   <div class="sova-pix-zoom-meta">
                     <span class="sova-pix-pill">${esc(zrm.label)}</span>
                     <span class="sova-pix-pill">${esc(zm.role)}</span>
@@ -1762,10 +1922,11 @@ export class SovaPixelTerminalApp extends BaseApp {
                     <span class="sova-pix-pill">${esc(gameFull)}</span>
                     ${zIdx >= 0 ? `<span class="sova-pix-pill">${zIdx + 1} / ${dexPool.length}</span>` : ""}
                   </div>
+                  ${skinChipsHtml}
                   <div class="sova-pix-zoom-slug">slug : <code>${esc(zm.slug)}</code></div>
                   <div class="sova-pix-zoom-actions">
                     <button type="button" class="sova-card-btn" data-pixel-open-sheet="${esc(zm.uuid)}"><i class="fa-solid fa-file-lines"></i> Ouvrir Fiche</button>
-                    ${isGM ? `<button type="button" class="sova-card-btn" data-pixel-ui="gmSpawn" data-slug="${esc(zm.slug)}"><i class="fa-solid fa-bolt"></i> Invoquer (MJ)</button>` : ""}
+                    ${isGM ? `<button type="button" class="sova-card-btn" data-pixel-ui="gmSpawn" data-slug="${esc(zm.slug)}" data-skin-id="${esc(activeZSkin.id)}"><i class="fa-solid fa-bolt"></i> Invoquer (MJ)</button>` : ""}
                     ${isGM ? `<button type="button" class="sova-card-btn ${zTchao ? "is-danger" : ""}" data-pixel-tchao-toggle="${esc(zm.slug)}"><i class="fa-solid fa-ban"></i> ${zTchao ? "✓ Marqué Tchao (annuler)" : "Marquer Tchao"}</button>` : ""}
                   </div>
                 </div>
@@ -1845,6 +2006,16 @@ export class SovaPixelTerminalApp extends BaseApp {
       card.addEventListener("click", (ev) => {
         if (ev.target.closest("button")) return;
         this.dexZoomSlug = card.dataset.pixelZoom;
+        this.dexZoomSkinId = "base";
+        this.render({ force: true });
+      });
+    });
+
+    // Switch previewed skin inside zoom lightbox
+    root.querySelectorAll("[data-pixel-zoom-skin]").forEach((btn) => {
+      btn.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        this.dexZoomSkinId = btn.dataset.pixelZoomSkin;
         this.render({ force: true });
       });
     });
@@ -1855,6 +2026,7 @@ export class SovaPixelTerminalApp extends BaseApp {
         if (ev.currentTarget.classList.contains("sova-pix-zoom-backdrop") && ev.target !== ev.currentTarget) return;
         ev.stopPropagation();
         this.dexZoomSlug = null;
+        this.dexZoomSkinId = null;
         this.render({ force: true });
       });
     });
@@ -1869,6 +2041,7 @@ export class SovaPixelTerminalApp extends BaseApp {
         const step = Number(btn.dataset.pixelZoomStep) || 1;
         const nextIdx = (cur + step + pool.length) % pool.length;
         this.dexZoomSlug = pool[nextIdx].slug;
+        this.dexZoomSkinId = "base";
         this.render({ force: true });
       });
     });
@@ -1977,8 +2150,11 @@ export class SovaPixelTerminalApp extends BaseApp {
             await executeTierTransmutation(this.actor, btn.dataset.rarity);
           } else if (act === "evolveSacrifice") {
             await this._handleSacrificeEvolution(btn.dataset.tokenId);
+          } else if (act === "openSkin") {
+            const tokDoc = canvas?.scene?.tokens?.get(btn.dataset.tokenId);
+            if (tokDoc) openPixelSkinPicker(tokDoc.actor, { tokenDoc: tokDoc });
           } else if (act === "gmSpawn") {
-            await this._handleGmSpawn(btn.dataset.slug);
+            await this._handleGmSpawn(btn.dataset.slug, btn.dataset.skinId || null);
           }
         } finally {
           setTimeout(() => this.render({ force: true }), 180);
@@ -2033,7 +2209,7 @@ export class SovaPixelTerminalApp extends BaseApp {
     });
   }
 
-  async _handleGmSpawn(slug) {
+  async _handleGmSpawn(slug, skinId = null) {
     if (!game.user?.isGM) return;
     const mon = CATALOG_BY_SLUG.get(slug);
     if (!mon) return;
@@ -2042,11 +2218,12 @@ export class SovaPixelTerminalApp extends BaseApp {
       state.dex.push(mon.slug);
       await savePixelState(this.actor, state);
     }
-    await executeGmOp("spawn", { ownerUuid: this.actor.uuid, slug: mon.slug, star: 1, glitches: [] });
+    const skinObj = resolveSkinObject(mon.slug, skinId || "base") || mon;
+    await executeGmOp("spawn", { ownerUuid: this.actor.uuid, slug: mon.slug, star: 1, glitches: [], skinId: skinId || null });
     playPixelmancerVfx(this.actor.getActiveTokens?.(true, true)?.[0] || null, `gacha-${mon.rarity}`, {
       title: `⚡ INVOCATION MJ — ${mon.name}`,
-      subtitle: `${RARITY_META[mon.rarity].label} · ${mon.role}`,
-      portrait: mon.portrait,
+      subtitle: `${RARITY_META[mon.rarity].label} · ${mon.role}${skinId && skinId !== "base" ? ` · ${skinObj.label}` : ""}`,
+      portrait: skinObj.portrait || mon.portrait,
       rarity: mon.rarity
     });
   }
@@ -2082,9 +2259,9 @@ export class SovaPixelTerminalApp extends BaseApp {
     state.cloneUsed = true;
     const limit = getActiveSummonLimit(this.actor);
     if (getActivePixelTokens(this.actor).length < limit) {
-      await executeGmOp("spawn", { ownerUuid: this.actor.uuid, slug: meta.slug, star: meta.star || 1, glitches: [] });
+      await executeGmOp("spawn", { ownerUuid: this.actor.uuid, slug: meta.slug, star: meta.star || 1, glitches: [], skinId: meta.skinId || null });
     } else {
-      state.reserve.push({ uid: foundry.utils.randomID(), slug: meta.slug, star: meta.star || 1, glitches: [] });
+      state.reserve.push({ uid: foundry.utils.randomID(), slug: meta.slug, star: meta.star || 1, glitches: [], skinId: meta.skinId || "base" });
     }
     await savePixelState(this.actor, state);
     const mon = CATALOG_BY_SLUG.get(meta.slug);
@@ -2110,7 +2287,8 @@ export class SovaPixelTerminalApp extends BaseApp {
       uid: foundry.utils.randomID(),
       slug: meta.slug,
       star: Number(meta.star) || 1,
-      glitches: Array.isArray(meta.glitches) ? [...meta.glitches] : []
+      glitches: Array.isArray(meta.glitches) ? [...meta.glitches] : [],
+      skinId: meta.skinId || "base"
     });
     await savePixelState(this.actor, state);
     await executeGmOp("deleteTokens", { ownerUuid: this.actor.uuid, tokenIds: [tokenId] });
@@ -2142,14 +2320,16 @@ export class SovaPixelTerminalApp extends BaseApp {
       ownerUuid: this.actor.uuid,
       slug: entry.slug,
       star: entry.star || 1,
-      glitches: entry.glitches || []
+      glitches: entry.glitches || [],
+      skinId: entry.skinId || null
     });
     const mon = CATALOG_BY_SLUG.get(entry.slug);
     if (mon) {
+      const skinObj = resolveSkinObject(mon.slug, entry.skinId || "base") || mon;
       playPixelmancerVfx(this.actor.getActiveTokens?.(true, true)?.[0] || null, `gacha-${mon.rarity}`, {
         title: `⚡ DÉPLOIEMENT — ${starString(entry.star || 1)} ${mon.name}`,
         subtitle: "Déployé depuis la Réserve Pixel-Dex !",
-        portrait: mon.portrait,
+        portrait: skinObj.portrait || mon.portrait,
         rarity: mon.rarity
       });
     }
@@ -2164,6 +2344,157 @@ export class SovaPixelTerminalApp extends BaseApp {
     await adjustPixels(this.actor, 1);
     ui.notifications?.info("Monstre recyclé depuis la Réserve (+1 Pixel).");
   }
+}
+
+// =========================================================================
+// ON-SHEET SKIN WARDROBE PICKER (Foundry v14 ApplicationV2)
+// =========================================================================
+export class SovaPixelSkinPickerApp extends BaseApp {
+  constructor(actor, { tokenDoc = null } = {}) {
+    super();
+    this.actor = actor;
+    this.tokenDoc = tokenDoc || actor?.token || null;
+    this.slug = resolveActorPixelSlug(actor, this.tokenDoc);
+    this.previewSkinId = resolveActiveSkinId(actor, this.tokenDoc, this.slug);
+  }
+
+  static DEFAULT_OPTIONS = {
+    id: "sovas-bags-pixel-skin-picker",
+    tag: "div",
+    classes: ["sova-pixel-skin-app"],
+    window: {
+      title: "Garde-Robe de Skins",
+      icon: "fa-solid fa-palette",
+      resizable: true
+    },
+    position: {
+      width: 680,
+      height: "auto"
+    }
+  };
+
+  get title() {
+    const mon = CATALOG_BY_SLUG.get(this.slug);
+    return `🎨 Skins — ${this.actor?.name || mon?.name || "Invocation"}`;
+  }
+
+  async _renderHTML() {
+    const root = document.createElement("div");
+    root.className = "sova-pix-skin-root";
+    this._populate(root);
+    return root;
+  }
+
+  _replaceHTML(result, content) {
+    content.replaceChildren(result);
+  }
+
+  _populate(root) {
+    const esc = foundry.utils.escapeHTML;
+    const skins = getSkinsForSlug(this.slug);
+    const mon = CATALOG_BY_SLUG.get(this.slug);
+    const equippedId = resolveActiveSkinId(this.actor, this.tokenDoc, this.slug);
+    const previewSkin = skins.find((s) => s.id === this.previewSkinId) || skins.find((s) => s.id === equippedId) || skins[0];
+    const isCompendium = Boolean(this.actor?.pack && !this.tokenDoc);
+    const rm = RARITY_META[mon?.rarity || "legendary"];
+
+    if (!skins.length || !previewSkin) {
+      root.innerHTML = `<p class="sova-pix-empty">Aucun skin alternatif disponible pour ce personnage.</p>`;
+      return;
+    }
+
+    const cardsHtml = skins.map((sk) => {
+      const isEq = sk.id === equippedId;
+      const isPrev = sk.id === previewSkin.id;
+      return `
+        <button type="button" class="sova-pix-skin-card ${isEq ? "is-equipped" : ""} ${isPrev ? "is-preview" : ""}" data-skin-pick="${esc(sk.id)}" title="${isCompendium ? "Prévisualiser" : "Cliquer pour équiper ce skin"}">
+          ${isEq ? `<span class="sova-pix-skin-eq-badge">✓ Équipé</span>` : ""}
+          <div class="sova-pix-skin-thumb-stage">
+            <img src="${esc(sk.portrait)}" alt="${esc(sk.label)}" loading="lazy" />
+          </div>
+          <span class="sova-pix-skin-label">${esc(sk.label)}</span>
+        </button>
+      `;
+    }).join("");
+
+    root.innerHTML = `
+      <div class="sova-pix-skin-hero is-${mon?.rarity || "legendary"}">
+        <div class="sova-pix-skin-video-box">
+          <video class="sova-pix-skin-video" src="${esc(previewSkin.tokenAnim)}" poster="${esc(previewSkin.portrait)}" autoplay loop muted playsinline></video>
+        </div>
+        <div class="sova-pix-skin-hero-info">
+          <div class="sova-pix-skin-char" style="color:${rm.color};">${esc(mon?.name || this.actor?.name || "")}</div>
+          <div class="sova-pix-skin-cur-name">${esc(previewSkin.label)}</div>
+          <div class="sova-pix-skin-badges">
+            <span class="sova-pix-pill">${skins.length} apparences</span>
+            ${previewSkin.id === equippedId ? `<span class="sova-pix-pill is-field">✓ Actuellement équipé</span>` : `<span class="sova-pix-pill is-reserve">Aperçu</span>`}
+          </div>
+          ${isCompendium
+            ? `<p class="sova-pix-skin-note"><i class="fa-solid fa-lock"></i> Mode Aperçu (Compendium). Invoque ce personnage ou importe-le dans ton monde pour changer son skin en 1 clic !</p>`
+            : `<p class="sova-pix-skin-note"><i class="fa-solid fa-wand-magic-sparkles"></i> Clique sur n'importe quel skin ci-dessous pour changer instantanément le <strong>portrait</strong> et le <strong>token animé</strong> !</p>`
+          }
+        </div>
+      </div>
+      <div class="sova-pix-skin-grid">${cardsHtml}</div>
+    `;
+
+    root.querySelectorAll("[data-skin-pick]").forEach((btn) => {
+      const skId = btn.dataset.skinPick;
+      btn.addEventListener("mouseenter", () => {
+        const sk = skins.find((s) => s.id === skId);
+        if (!sk) return;
+        const vid = root.querySelector(".sova-pix-skin-video");
+        const lbl = root.querySelector(".sova-pix-skin-cur-name");
+        if (vid && vid.getAttribute("src") !== sk.tokenAnim) {
+          vid.setAttribute("poster", sk.portrait);
+          vid.setAttribute("src", sk.tokenAnim);
+          vid.play?.().catch(() => {});
+        }
+        if (lbl) lbl.textContent = sk.label;
+      });
+      btn.addEventListener("click", async (ev) => {
+        ev.preventDefault();
+        this.previewSkinId = skId;
+        if (isCompendium) {
+          this.render({ force: true });
+          return;
+        }
+        btn.disabled = true;
+        try {
+          await applyPixelSkin(this.actor, skId, { tokenDoc: this.tokenDoc });
+          this.render({ force: true });
+        } finally {
+          btn.disabled = false;
+        }
+      });
+    });
+  }
+}
+
+const openSkinPickers = new Map();
+
+export function openPixelSkinPicker(actor, { tokenDoc = null } = {}) {
+  const tok = tokenDoc || actor?.token || null;
+  const resolvedActor = actor || tok?.actor || null;
+  const slug = resolveActorPixelSlug(resolvedActor, tok);
+  const skins = getSkinsForSlug(slug);
+  if (!skins.length) {
+    ui.notifications?.info("Sova's Bags | Ce personnage n'a pas de skins alternatifs.");
+    return null;
+  }
+  const key = tok?.id || resolvedActor?.uuid || slug;
+  const existing = openSkinPickers.get(key);
+  if (existing && existing.rendered) {
+    existing.actor = resolvedActor;
+    existing.tokenDoc = tok;
+    existing.render({ force: true });
+    existing.bringToFront?.();
+    return existing;
+  }
+  const app = new SovaPixelSkinPickerApp(resolvedActor, { tokenDoc: tok });
+  openSkinPickers.set(key, app);
+  app.render({ force: true });
+  return app;
 }
 
 const openTerminals = new Map();
@@ -2248,30 +2579,80 @@ export function registerPixelmancerAutomation() {
   });
 
   // 4. Inject quick "Terminal Pixel" button on Pixélomancien character sheet headers
+  //    AND inject "🎨 Skins" button on NPC Actor sheets that have a Skin Wardrobe!
   const injectSheetBtn = (app, html) => {
     const actor = app?.actor ?? app?.document;
-    if (!actor || actor.type !== "character" || !isPixelmancer(actor)) return;
+    if (!actor) return;
     const root = html instanceof HTMLElement ? html : html?.[0];
     if (!root) return;
     const header = root.querySelector(".window-header, header.sheet-header");
-    if (!header || header.querySelector(".sova-pix-header-btn")) return;
 
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "header-control sova-pix-header-btn";
-    btn.title = "Ouvrir le Terminal Pixélomancien";
-    btn.innerHTML = `<i class="fa-solid fa-gamepad"></i> <span>Pixel</span>`;
-    btn.addEventListener("click", (ev) => {
-      ev.preventDefault();
-      ev.stopPropagation();
-      openPixelTerminal(actor);
-    });
-    const closeBtn = header.querySelector('[data-action="close"], .close');
-    if (closeBtn) header.insertBefore(btn, closeBtn);
-    else header.appendChild(btn);
+    // 4a. Pixélomancien PC sheet -> Terminal button
+    if (actor.type === "character" && isPixelmancer(actor)) {
+      if (header && !header.querySelector(".sova-pix-header-btn")) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "header-control sova-pix-header-btn";
+        btn.title = "Ouvrir le Terminal Pixélomancien";
+        btn.innerHTML = `<i class="fa-solid fa-gamepad"></i> <span>Pixel</span>`;
+        btn.addEventListener("click", (ev) => {
+          ev.preventDefault();
+          ev.stopPropagation();
+          openPixelTerminal(actor);
+        });
+        const closeBtn = header.querySelector('[data-action="close"], .close');
+        if (closeBtn) header.insertBefore(btn, closeBtn);
+        else header.appendChild(btn);
+      }
+      return;
+    }
+
+    // 4b. Pixel Summon / NPC sheet with swappable skins -> Header button + Portrait Pill
+    const tokDoc = app?.token || actor.token || null;
+    const slug = resolveActorPixelSlug(actor, tokDoc);
+    const skins = getSkinsForSlug(slug);
+    if (skins.length > 1) {
+      const altCount = skins.length - 1;
+      if (header && !header.querySelector(".sova-pix-skin-header-btn")) {
+        const hBtn = document.createElement("button");
+        hBtn.type = "button";
+        hBtn.className = "header-control sova-pix-skin-header-btn";
+        hBtn.title = `Changer de Skin (${skins.length} apparences)`;
+        hBtn.innerHTML = `<i class="fa-solid fa-palette"></i> <span>Skins (${altCount})</span>`;
+        hBtn.addEventListener("click", (ev) => {
+          ev.preventDefault();
+          ev.stopPropagation();
+          openPixelSkinPicker(actor, { tokenDoc: tokDoc });
+        });
+        const closeBtn = header.querySelector('[data-action="close"], .close');
+        if (closeBtn) header.insertBefore(hBtn, closeBtn);
+        else header.appendChild(hBtn);
+      }
+
+      // Also place a sleek floating "🎨 Skins" pill on the portrait container for instant discovery
+      const portraitBox = root.querySelector(".portrait, .sheet-header .profile, .sidebar .portrait, .card .portrait");
+      if (portraitBox && !portraitBox.querySelector(".sova-pix-portrait-skin-btn")) {
+        if (getComputedStyle(portraitBox).position === "static") {
+          portraitBox.style.position = "relative";
+        }
+        const pBtn = document.createElement("button");
+        pBtn.type = "button";
+        pBtn.className = "sova-pix-portrait-skin-btn";
+        pBtn.title = `Ouvrir la Garde-Robe de Skins (${skins.length} apparences)`;
+        pBtn.innerHTML = `<i class="fa-solid fa-palette"></i> Skins (${skins.length})`;
+        pBtn.addEventListener("click", (ev) => {
+          ev.preventDefault();
+          ev.stopPropagation();
+          openPixelSkinPicker(actor, { tokenDoc: tokDoc });
+        });
+        portraitBox.appendChild(pBtn);
+      }
+    }
   };
   Hooks.on("renderActorSheetV2", injectSheetBtn);
   Hooks.on("renderCharacterActorSheet", injectSheetBtn);
+  Hooks.on("renderNPCActorSheet", injectSheetBtn);
+  Hooks.on("renderActorSheet", injectSheetBtn);
 
   // 5. Auto-refresh open Terminals when scene tokens change
   const refreshTerminals = () => {
@@ -2281,4 +2662,9 @@ export function registerPixelmancerAutomation() {
   };
   Hooks.on("createToken", refreshTerminals);
   Hooks.on("deleteToken", refreshTerminals);
+  Hooks.on("updateToken", (tokDoc, changes) => {
+    if (changes?.texture?.src || changes?.flags?.[MODULE_ID]) {
+      refreshTerminals();
+    }
+  });
 }

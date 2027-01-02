@@ -578,7 +578,9 @@
         "tier": 3,
         "role": "Maître du Venin",
         "portrait": "modules/sovas-bags/assets/pixelmancer/ds-mon-006.webp",
-        "tokenAnim": "modules/sovas-bags/assets/pixelmancer/ds-mon-006.webm"
+        "tokenAnim": "modules/sovas-bags/assets/pixelmancer/ds-mon-006.webm",
+        "skinId": "base",
+        "skinCount": 2
       }
     }
   },

@@ -576,7 +576,9 @@
         "tier": 4,
         "role": "Seigneur des Profondeurs",
         "portrait": "modules/sovas-bags/assets/pixelmancer/kraken-abyssal.webp",
-        "tokenAnim": "modules/sovas-bags/assets/pixelmancer/kraken-abyssal.webm"
+        "tokenAnim": "modules/sovas-bags/assets/pixelmancer/kraken-abyssal.webm",
+        "skinId": "base",
+        "skinCount": 3
       }
     }
   },

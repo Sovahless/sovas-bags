@@ -575,7 +575,9 @@
         "tier": 4,
         "role": "Combattant Brutal",
         "portrait": "modules/sovas-bags/assets/pixelmancer/ds-mon-001.webp",
-        "tokenAnim": "modules/sovas-bags/assets/pixelmancer/ds-mon-001.webm"
+        "tokenAnim": "modules/sovas-bags/assets/pixelmancer/ds-mon-001.webm",
+        "skinId": "base",
+        "skinCount": 3
       }
     }
   },

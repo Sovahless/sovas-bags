@@ -577,7 +577,9 @@
         "tier": 4,
         "role": "Nécromancien",
         "portrait": "modules/sovas-bags/assets/pixelmancer/dm-mon-0003.webp",
-        "tokenAnim": "modules/sovas-bags/assets/pixelmancer/dm-mon-0003.webm"
+        "tokenAnim": "modules/sovas-bags/assets/pixelmancer/dm-mon-0003.webm",
+        "skinId": "base",
+        "skinCount": 13
       }
     }
   },
