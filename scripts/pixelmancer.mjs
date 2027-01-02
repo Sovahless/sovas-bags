@@ -2,7 +2,7 @@
  * Sova's Bags — Pixélomancien (5.5 / Gacha, Fusion & Glitch) Automation Engine
  *
  * Features:
- * - 24 animated pixel-art monsters (.webm tokens + crisp .webp portraits) across 4 rarity tiers
+ * - 40 animated pixel-art monsters (.webm tokens + crisp .webp portraits) across 4 rarity tiers (10 per tier)
  * - Gacha Summoning (1d100) with Pity Counters (Rare/4, Epic/6, Legendary/10 or /7) + Multi-Tirage ×3
  * - Automatic scaling by Pixélomancien level, INT modifier, Star Rank (★1 → ★4), and Glitch stacks via ActiveEffect v2
  * - Duplicate Fusion (★1+★1 → ★2, ★2+★2 → ★3, ★3+★3 → ★4) & Tier Transmutation (2× Tier N → Tier N+1)
@@ -32,34 +32,50 @@ export const RARITY_META = {
 };
 
 export const PIXEL_MONSTER_CATALOG = [
-  // Tier 1 — Commun (CR 0.5)
+  // Tier 1 — Commun (CR 0.5) [10]
   { id: "sovapixMob000001", slug: "slime-vert", name: "Slime Vert 8-Bit", rarity: "common", tier: 1, cr: 0.5, role: "Tank Gluant", size: 1 },
   { id: "sovapixMob000002", slug: "gobelin-pixel", name: "Gobelin Pixélisé", rarity: "common", tier: 1, cr: 0.5, role: "Escarmoucheur", size: 1 },
   { id: "sovapixMob000003", slug: "guerrier-squelette", name: "Guerrier Squelette", rarity: "common", tier: 1, cr: 0.5, role: "Soldat Bouclier", size: 1 },
   { id: "sovapixMob000004", slug: "diablotin-glitch", name: "Diablotin Glitch", rarity: "common", tier: 1, cr: 0.5, role: "Artilleur Volant", size: 1 },
   { id: "sovapixMob000005", slug: "feu-follet-arcanique", name: "Feu Follet Arcanique", rarity: "common", tier: 1, cr: 0.5, role: "Soutien & Soin", size: 1 },
   { id: "sovapixMob000006", slug: "chien-des-enfers", name: "Chien des Enfers", rarity: "common", tier: 1, cr: 0.5, role: "Chasseur Rapide", size: 1 },
-  // Tier 2 — Rare (CR 2)
+  { id: "sovapixMob000025", slug: "esprit-des-flammes", name: "Esprit des Flammes", rarity: "common", tier: 1, cr: 0.5, role: "Pyromancienne", size: 1 },
+  { id: "sovapixMob000026", slug: "esprit-des-vents", name: "Esprit des Vents", rarity: "common", tier: 1, cr: 0.5, role: "Soutien Véloce", size: 1 },
+  { id: "sovapixMob000027", slug: "squelette-epeiste", name: "Squelette Épéiste", rarity: "common", tier: 1, cr: 0.5, role: "Duelliste Osseux", size: 1 },
+  { id: "sovapixMob000028", slug: "ecureuil-rodeur", name: "Écureuil Rôdeur", rarity: "common", tier: 1, cr: 0.5, role: "Éclaireur Agile", size: 1 },
+  // Tier 2 — Rare (CR 2) [10]
   { id: "sovapixMob000007", slug: "roi-slime", name: "Roi Slime", rarity: "rare", tier: 2, cr: 2, role: "Tank Couronné", size: 2 },
   { id: "sovapixMob000008", slug: "mimique-affamee", name: "Mimique Affamée", rarity: "rare", tier: 2, cr: 2, role: "Piégeur & Contrôle", size: 1 },
   { id: "sovapixMob000009", slug: "golem-de-cristal", name: "Golem de Cristal", rarity: "rare", tier: 2, cr: 2, role: "Forteresse de Glace", size: 1 },
   { id: "sovapixMob000010", slug: "minotaure-pixel", name: "Minotaure Pixel", rarity: "rare", tier: 2, cr: 2, role: "Bruiser Chargeur", size: 2 },
   { id: "sovapixMob000011", slug: "loup-garou-ombre", name: "Loup-Garou d'Ombre", rarity: "rare", tier: 2, cr: 2, role: "Assassin Sauvage", size: 1 },
   { id: "sovapixMob000012", slug: "golem-de-lave", name: "Golem de Lave", rarity: "rare", tier: 2, cr: 2, role: "Tank Explosif", size: 2 },
-  // Tier 3 — Épique (CR 5)
+  { id: "sovapixMob000029", slug: "dullahan-cyan", name: "Dullahan Cyan", rarity: "rare", tier: 2, cr: 2, role: "Chevalier Sans Tête", size: 1 },
+  { id: "sovapixMob000030", slug: "destrier-spectral", name: "Destrier Spectral", rarity: "rare", tier: 2, cr: 2, role: "Cavalier Fantôme", size: 2 },
+  { id: "sovapixMob000031", slug: "lame-de-magma", name: "Lame de Magma", rarity: "rare", tier: 2, cr: 2, role: "Épéiste Volcanique", size: 1 },
+  { id: "sovapixMob000032", slug: "banshee-fantome", name: "Banshee Fantôme", rarity: "rare", tier: 2, cr: 2, role: "Mage Psychique", size: 1 },
+  // Tier 3 — Épique (CR 5) [10]
   { id: "sovapixMob000013", slug: "chevalier-noir", name: "Chevalier Noir", rarity: "epic", tier: 3, cr: 5, role: "Paladin Corrompu", size: 1 },
   { id: "sovapixMob000014", slug: "phenix-16bit", name: "Phénix 16-Bit", rarity: "epic", tier: 3, cr: 5, role: "Mage Feu & Renaissance", size: 1 },
   { id: "sovapixMob000015", slug: "faucheuse-spectrale", name: "Faucheuse Spectrale", rarity: "epic", tier: 3, cr: 5, role: "Exécuteur Fantôme", size: 1 },
   { id: "sovapixMob000016", slug: "arachne-du-neant", name: "Arachné du Néant", rarity: "epic", tier: 3, cr: 5, role: "Contrôle & Venin", size: 1 },
   { id: "sovapixMob000017", slug: "seraphin-solaire", name: "Séraphin Solaire", rarity: "epic", tier: 3, cr: 5, role: "Céleste Offensif & Soin", size: 1 },
   { id: "sovapixMob000018", slug: "reine-des-glaces", name: "Reine des Glaces", rarity: "epic", tier: 3, cr: 5, role: "Mage Cryo AoE", size: 1 },
-  // Tier 4 — Légendaire (CR 9)
+  { id: "sovapixMob000033", slug: "minotaure-abyssal", name: "Minotaure Abyssal", rarity: "epic", tier: 3, cr: 5, role: "Colosse Givrant", size: 2 },
+  { id: "sovapixMob000034", slug: "chevaliere-licorne", name: "Chevalière Licorne", rarity: "epic", tier: 3, cr: 5, role: "Lancière Céleste", size: 1 },
+  { id: "sovapixMob000035", slug: "liche-necromancienne", name: "Liche Nécromancienne", rarity: "epic", tier: 3, cr: 5, role: "Archimage Nécrotique", size: 1 },
+  { id: "sovapixMob000036", slug: "titan-de-magma", name: "Titan de Magma", rarity: "epic", tier: 3, cr: 5, role: "Colosse Incandescent", size: 2 },
+  // Tier 4 — Légendaire (CR 9) [10]
   { id: "sovapixMob000019", slug: "dragon-dore", name: "Dragon Doré", rarity: "legendary", tier: 4, cr: 9, role: "Boss Draconique", size: 2 },
   { id: "sovapixMob000020", slug: "cerbere-meka", name: "Cerbère Méka", rarity: "legendary", tier: 4, cr: 9, role: "Juggernaut Cyber-Démon", size: 2 },
   { id: "sovapixMob000021", slug: "kraken-abyssal", name: "Kraken Abyssal", rarity: "legendary", tier: 4, cr: 9, role: "Seigneur des Profondeurs", size: 2 },
   { id: "sovapixMob000022", slug: "kitsune-neuf-queues", name: "Kitsune Neuf-Queues", rarity: "legendary", tier: 4, cr: 9, role: "Archimage & Support", size: 1 },
   { id: "sovapixMob000023", slug: "diablo-ecarlate", name: "Diablo Écarlate", rarity: "legendary", tier: 4, cr: 9, role: "Seigneur Démoniaque", size: 2 },
-  { id: "sovapixMob000024", slug: "faucheuse-stellaire", name: "Faucheuse Stellaire", rarity: "legendary", tier: 4, cr: 9, role: "Avatar de la Fin", size: 1 }
+  { id: "sovapixMob000024", slug: "faucheuse-stellaire", name: "Faucheuse Stellaire", rarity: "legendary", tier: 4, cr: 9, role: "Avatar de la Fin", size: 1 },
+  { id: "sovapixMob000037", slug: "seigneur-squelette", name: "Seigneur Squelette", rarity: "legendary", tier: 4, cr: 9, role: "Roi des Os Colossal", size: 2 },
+  { id: "sovapixMob000038", slug: "reine-de-sang", name: "Reine de Sang Vampire", rarity: "legendary", tier: 4, cr: 9, role: "Souveraine Écarlate", size: 1 },
+  { id: "sovapixMob000039", slug: "archonte-astrale", name: "Archonte Astrale", rarity: "legendary", tier: 4, cr: 9, role: "Chronomancienne Cosmique", size: 1 },
+  { id: "sovapixMob000040", slug: "ange-de-la-mort", name: "Ange de la Mort", rarity: "legendary", tier: 4, cr: 9, role: "Séraphin Spectral", size: 2 }
 ].map((m) => ({
   ...m,
   uuid: `Compendium.${ACTOR_PACK_ID}.Actor.${m.id}`,
@@ -1418,7 +1434,7 @@ export class SovaPixelTerminalApp extends BaseApp {
         <button type="button" class="sova-pix-tab ${this.activeTab === "gacha" ? "is-active" : ""}" data-pixel-tab="gacha">🎰 Gacha</button>
         <button type="button" class="sova-pix-tab ${this.activeTab === "field" ? "is-active" : ""}" data-pixel-tab="field">⚔️ Terrain (${activeTokens.length})</button>
         <button type="button" class="sova-pix-tab ${this.activeTab === "fusion" ? "is-active" : ""}" data-pixel-tab="fusion">🧬 Fusion &amp; Réserve (${state.reserve.length})</button>
-        <button type="button" class="sova-pix-tab ${this.activeTab === "dex" ? "is-active" : ""}" data-pixel-tab="dex">📖 Pixel-Dex (${state.dex.length}/24)</button>
+        <button type="button" class="sova-pix-tab ${this.activeTab === "dex" ? "is-active" : ""}" data-pixel-tab="dex">📖 Pixel-Dex (${state.dex.length}/${PIXEL_MONSTER_CATALOG.length})</button>
       </nav>
     `;
 
