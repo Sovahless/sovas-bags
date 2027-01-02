@@ -1,0 +1,252 @@
+{
+  "_id": "sovamobTreant001",
+  "name": "Tréant Corrompu",
+  "type": "npc",
+  "img": "icons/magic/nature/tree-animated-strike.webp",
+  "folder": "sovaFolderMob001",
+  "system": {
+    "identifier": "treant-corrompu",
+    "currency": { "pp": 0, "gp": 0, "ep": 0, "sp": 0, "cp": 0 },
+    "abilities": {
+      "str": { "value": 23, "proficient": 1, "max": null, "bonuses": { "check": "", "save": "" }, "check": { "roll": { "min": null, "max": null, "mode": 0 } }, "save": { "roll": { "min": null, "max": null, "mode": 0 } } },
+      "dex": { "value": 8, "proficient": 0, "max": null, "bonuses": { "check": "", "save": "" }, "check": { "roll": { "min": null, "max": null, "mode": 0 } }, "save": { "roll": { "min": null, "max": null, "mode": 0 } } },
+      "con": { "value": 20, "proficient": 1, "max": null, "bonuses": { "check": "", "save": "" }, "check": { "roll": { "min": null, "max": null, "mode": 0 } }, "save": { "roll": { "min": null, "max": null, "mode": 0 } } },
+      "int": { "value": 12, "proficient": 0, "max": null, "bonuses": { "check": "", "save": "" }, "check": { "roll": { "min": null, "max": null, "mode": 0 } }, "save": { "roll": { "min": null, "max": null, "mode": 0 } } },
+      "wis": { "value": 16, "proficient": 1, "max": null, "bonuses": { "check": "", "save": "" }, "check": { "roll": { "min": null, "max": null, "mode": 0 } }, "save": { "roll": { "min": null, "max": null, "mode": 0 } } },
+      "cha": { "value": 12, "proficient": 0, "max": null, "bonuses": { "check": "", "save": "" }, "check": { "roll": { "min": null, "max": null, "mode": 0 } }, "save": { "roll": { "min": null, "max": null, "mode": 0 } } }
+    },
+    "bonuses": {
+      "mwak": { "attack": "", "damage": "" },
+      "rwak": { "attack": "", "damage": "" },
+      "msak": { "attack": "", "damage": "" },
+      "rsak": { "attack": "", "damage": "" },
+      "abilities": { "check": "", "save": "", "skill": "" },
+      "spell": { "dc": "" }
+    },
+    "skills": {
+      "ath": { "ability": "str", "value": 1 },
+      "prc": { "ability": "wis", "value": 1 }
+    },
+    "attributes": {
+      "init": { "ability": "", "roll": { "min": null, "max": null, "mode": 0 }, "bonus": "" },
+      "movement": { "burrow": null, "climb": null, "fly": null, "swim": null, "walk": 30, "units": "ft", "hover": false },
+      "senses": { "darkvision": 60, "blindsight": null, "tremorsense": 60, "truesight": null, "units": "ft", "special": "" },
+      "spellcasting": "wis",
+      "exhaustion": 0,
+      "concentration": { "ability": "", "roll": { "min": null, "max": null, "mode": 0 }, "bonuses": { "save": "" }, "limit": 1 },
+      "ac": { "flat": 18, "calc": "natural" },
+      "hd": { "spent": 0 },
+      "hp": { "value": 230, "max": 230, "temp": null, "tempmax": null, "formula": "20d12 + 100" },
+      "death": { "roll": { "min": null, "max": null, "mode": 0 }, "success": 0, "failure": 0, "bonuses": { "save": "" } },
+      "spell": { "level": 0 },
+      "loyalty": { "value": null },
+      "price": { "value": null, "denomination": "gp" }
+    },
+    "details": {
+      "biography": {
+        "value": "<p><strong>Boss — Tréant Corrompu (CR 13).</strong> Un colossal arbre vivant rongé par la sève corrompue et hérissé d'épines acérées. À chaque tour, il enchaîne ses 3 compétences : une frappe siphonnante, une ruée dévastatrice et l'invocation d'un Arbrisseau.</p>",
+        "public": ""
+      },
+      "alignment": "Chaotic Evil",
+      "ideal": "",
+      "bond": "",
+      "flaw": "",
+      "race": null,
+      "type": { "value": "plant", "custom": "Boss Tréant Corrompu" },
+      "cr": 13,
+      "habitat": { "value": [{ "type": "forest" }], "custom": "" },
+      "treasure": { "value": [] }
+    },
+    "resources": {
+      "legact": { "max": 0, "spent": 0 },
+      "legres": { "max": 3, "spent": 0 },
+      "lair": { "value": false, "initiative": null, "inside": false }
+    },
+    "source": { "revision": 1, "rules": "2024", "book": "Sova's Bags", "license": "CC-BY-4.0" },
+    "traits": {
+      "size": "huge",
+      "di": { "bypasses": [], "value": [], "custom": "" },
+      "dr": { "bypasses": [], "value": ["bludgeoning", "piercing", "necrotic"], "custom": "" },
+      "dv": { "bypasses": [], "value": [], "custom": "" },
+      "dm": { "amount": {}, "bypasses": [] },
+      "ci": { "value": ["charmed", "frightened", "poisoned"], "custom": "" },
+      "languages": {
+        "value": ["common", "sylvan"],
+        "custom": "",
+        "communication": { "telepathy": { "value": null, "units": "ft" } }
+      },
+      "important": true
+    }
+  },
+  "prototypeToken": {
+    "name": "Tréant Corrompu",
+    "displayName": 20,
+    "actorLink": false,
+    "appendNumber": false,
+    "prependAdjective": false,
+    "width": 3,
+    "height": 3,
+    "texture": { "src": "icons/magic/nature/tree-animated-strike.webp", "anchorX": 0.5, "anchorY": 0.5, "fit": "contain", "scaleX": 1, "scaleY": 1, "tint": "#ffffff", "alphaThreshold": 0.75 },
+    "lockRotation": false,
+    "rotation": 0,
+    "alpha": 1,
+    "disposition": -1,
+    "displayBars": 40,
+    "bar1": { "attribute": "attributes.hp" },
+    "bar2": { "attribute": null }
+  },
+  "items": [
+    {
+      "_id": "sovaTreLegRes001",
+      "name": "Résistance Légendaire (3/Jour)",
+      "type": "feat",
+      "img": "icons/magic/nature/root-vine-barrier-wall-brown.webp",
+      "system": {
+        "description": { "value": "<p>Si le Tréant Corrompu rate un jet de sauvegarde, il peut choisir de le réussir à la place (3 fois par jour).</p>", "chat": "" },
+        "type": { "value": "monster", "subtype": "" },
+        "uses": { "spent": 0, "max": "3", "recovery": [{ "period": "lr", "type": "recoverAll" }] },
+        "activities": {}
+      },
+      "effects": [],
+      "flags": {}
+    },
+    {
+      "_id": "sovaTreThorns001",
+      "name": "Écorce d'Épines (Thorns)",
+      "type": "feat",
+      "img": "icons/magic/nature/root-vine-entwined-thorns.webp",
+      "system": {
+        "description": { "value": "<p>Toute créature qui touche le Tréant Corrompu avec une attaque au corps à corps subit immédiatement <strong><code>1d10</code> dégâts perforants</strong>.</p>", "chat": "" },
+        "type": { "value": "monster", "subtype": "" },
+        "activities": {
+          "sovaActTreThrn01": {
+            "_id": "sovaActTreThrn01",
+            "type": "damage",
+            "name": "Renvoi d'Épines",
+            "activation": { "type": "special", "value": 1, "condition": "Quand touché au CaC" },
+            "range": { "units": "ft", "value": "5", "override": false },
+            "target": { "affects": { "type": "creature", "count": "1" }, "override": false },
+            "damage": {
+              "parts": [
+                { "number": 1, "denomination": 10, "bonus": "", "types": ["piercing"], "custom": { "enabled": false, "formula": "" }, "scaling": { "mode": "", "number": 1, "formula": "" } }
+              ]
+            }
+          }
+        }
+      },
+      "effects": [],
+      "flags": {}
+    },
+    {
+      "_id": "sovaTreCycle0001",
+      "name": "Fureur du Boss (3 Compétences par Tour)",
+      "type": "feat",
+      "img": "icons/magic/nature/tree-animated-strike.webp",
+      "system": {
+        "description": { "value": "<p>À chacun de ses tours, le Tréant Corrompu utilise ses <strong>3 compétences</strong> : <strong>Frappe Siphon</strong>, <strong>Ruée Racinaire</strong> et <strong>Éclosion d'Arbrisseau</strong>.</p>", "chat": "" },
+        "type": { "value": "monster", "subtype": "" },
+        "activities": {}
+      },
+      "effects": [],
+      "flags": {}
+    },
+    {
+      "_id": "sovaTreSiphon001",
+      "name": "Frappe Siphon",
+      "type": "weapon",
+      "img": "icons/magic/nature/root-vine-thorns-poison-green.webp",
+      "system": {
+        "description": { "value": "<p><em>Attaque d'arme au corps à corps :</em> +11 au toucher, allonge 10 ft, une cible. <em>Touché :</em> 22 (<code>3d10 + 6</code>) dégâts contondants, et le Tréant Corrompu se <strong>soigne à hauteur de 75% des dégâts infligés</strong>.</p><p><strong>Auto-mutilation :</strong> S'il n'y a aucune cible à portée au corps à corps, le Tréant s'inflige ces dégâts à lui-même <strong>sans recevoir aucun soin</strong>.</p>", "chat": "" },
+        "equipped": true,
+        "proficient": 1,
+        "type": { "value": "natural", "baseItem": "" },
+        "range": { "value": null, "long": null, "units": "ft", "reach": 10 },
+        "damage": { "base": { "number": 3, "denomination": 10, "bonus": "", "types": ["bludgeoning"] } },
+        "activities": {
+          "sovaActTreSiph01": {
+            "_id": "sovaActTreSiph01",
+            "type": "attack",
+            "name": "Frappe Siphon",
+            "activation": { "type": "action", "value": 1, "condition": "" },
+            "range": { "units": "ft", "value": "10", "override": false },
+            "target": { "affects": { "type": "creature", "count": "1" }, "override": false },
+            "attack": {
+              "ability": "str",
+              "bonus": "",
+              "critical": { "threshold": null },
+              "flat": false,
+              "type": { "value": "melee", "classification": "weapon" }
+            },
+            "damage": { "critical": { "bonus": "" }, "includeBase": true, "parts": [] }
+          }
+        }
+      },
+      "effects": [],
+      "flags": {}
+    },
+    {
+      "_id": "sovaTreRush00001",
+      "name": "Ruée Racinaire",
+      "type": "feat",
+      "img": "icons/magic/air/air-burst-spiral-large-teal-green.webp",
+      "system": {
+        "description": { "value": "<p>Le Tréant Corrompu fonce sur <strong>20 ft sans provoquer d'attaques d'opportunité</strong>. Chaque créature sur sa trajectoire doit réussir un <strong>jet de sauvegarde de Constitution DD 18</strong> ou subir <strong>18 (<code>4d8</code>) dégâts de force</strong> et être <strong>Entravée (Restrained)</strong> par ses racines (JdS CON DD 18 à la fin de chacun de ses tours pour se libérer). En cas de réussite, la créature subit la moitié des dégâts et n'est pas entravée.</p>", "chat": "" },
+        "type": { "value": "monster", "subtype": "" },
+        "activities": {
+          "sovaActTreRush01": {
+            "_id": "sovaActTreRush01",
+            "type": "save",
+            "name": "Ruée Racinaire (20 ft)",
+            "activation": { "type": "action", "value": 1, "condition": "" },
+            "range": { "units": "self", "override": false },
+            "target": {
+              "template": { "type": "line", "size": "20", "width": "15", "units": "ft", "contiguous": false },
+              "affects": { "type": "creature", "count": "" },
+              "override": false
+            },
+            "save": { "ability": ["con"], "dc": { "calculation": "con", "formula": "" } },
+            "damage": {
+              "onSave": "half",
+              "parts": [
+                { "number": 4, "denomination": 8, "bonus": "", "types": ["force"], "custom": { "enabled": false, "formula": "" }, "scaling": { "mode": "", "number": 1, "formula": "" } }
+              ]
+            }
+          }
+        }
+      },
+      "effects": [],
+      "flags": {}
+    },
+    {
+      "_id": "sovaTreSummon001",
+      "name": "Éclosion d'Arbrisseau",
+      "type": "feat",
+      "img": "icons/magic/nature/tree-animated-stump-mushrooms-teal.webp",
+      "system": {
+        "description": { "value": "<p>Le Tréant Corrompu plante ses racines dans le sol et fait apparaître <strong>1 Arbrisseau (CR 4)</strong> dans un espace inoccupé à 15 ft. L'Arbrisseau agit immédiatement après le tour du Tréant.</p>", "chat": "" },
+        "type": { "value": "monster", "subtype": "" },
+        "activities": {
+          "sovaActTreSum001": {
+            "_id": "sovaActTreSum001",
+            "type": "utility",
+            "name": "Invoquer un Arbrisseau",
+            "activation": { "type": "action", "value": 1, "condition": "" },
+            "range": { "units": "ft", "value": "15", "override": false }
+          }
+        }
+      },
+      "effects": [],
+      "flags": {}
+    }
+  ],
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.2",
+    "createdTime": 1771452714187,
+    "modifiedTime": 1771452714187,
+    "lastModifiedBy": "sovasbagsbuilder"
+  }
+}

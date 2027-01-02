@@ -1,0 +1,231 @@
+{
+  "_id": "sovamobSphinx001",
+  "name": "Sphinx Sylvestre",
+  "type": "npc",
+  "img": "icons/magic/nature/tree-animated-squint.webp",
+  "folder": "sovaFolderMob001",
+  "system": {
+    "identifier": "sphinx-sylvestre",
+    "currency": { "pp": 0, "gp": 0, "ep": 0, "sp": 0, "cp": 0 },
+    "abilities": {
+      "str": { "value": 16, "proficient": 0, "max": null, "bonuses": { "check": "", "save": "" }, "check": { "roll": { "min": null, "max": null, "mode": 0 } }, "save": { "roll": { "min": null, "max": null, "mode": 0 } } },
+      "dex": { "value": 10, "proficient": 0, "max": null, "bonuses": { "check": "", "save": "" }, "check": { "roll": { "min": null, "max": null, "mode": 0 } }, "save": { "roll": { "min": null, "max": null, "mode": 0 } } },
+      "con": { "value": 18, "proficient": 0, "max": null, "bonuses": { "check": "", "save": "" }, "check": { "roll": { "min": null, "max": null, "mode": 0 } }, "save": { "roll": { "min": null, "max": null, "mode": 0 } } },
+      "int": { "value": 20, "proficient": 1, "max": null, "bonuses": { "check": "", "save": "" }, "check": { "roll": { "min": null, "max": null, "mode": 0 } }, "save": { "roll": { "min": null, "max": null, "mode": 0 } } },
+      "wis": { "value": 18, "proficient": 1, "max": null, "bonuses": { "check": "", "save": "" }, "check": { "roll": { "min": null, "max": null, "mode": 0 } }, "save": { "roll": { "min": null, "max": null, "mode": 0 } } },
+      "cha": { "value": 16, "proficient": 0, "max": null, "bonuses": { "check": "", "save": "" }, "check": { "roll": { "min": null, "max": null, "mode": 0 } }, "save": { "roll": { "min": null, "max": null, "mode": 0 } } }
+    },
+    "bonuses": {
+      "mwak": { "attack": "", "damage": "" },
+      "rwak": { "attack": "", "damage": "" },
+      "msak": { "attack": "", "damage": "" },
+      "rsak": { "attack": "", "damage": "" },
+      "abilities": { "check": "", "save": "", "skill": "" },
+      "spell": { "dc": "" }
+    },
+    "skills": {
+      "arc": { "ability": "int", "value": 1 },
+      "nat": { "ability": "int", "value": 1 },
+      "ins": { "ability": "wis", "value": 1 },
+      "prc": { "ability": "wis", "value": 1 }
+    },
+    "attributes": {
+      "init": { "ability": "", "roll": { "min": null, "max": null, "mode": 0 }, "bonus": "" },
+      "movement": { "burrow": null, "climb": null, "fly": null, "swim": null, "walk": 30, "units": "ft", "hover": false },
+      "senses": { "darkvision": 60, "blindsight": null, "tremorsense": 30, "truesight": null, "units": "ft", "special": "" },
+      "spellcasting": "int",
+      "exhaustion": 0,
+      "concentration": { "ability": "", "roll": { "min": null, "max": null, "mode": 0 }, "bonuses": { "save": "" }, "limit": 1 },
+      "ac": { "flat": 16, "calc": "natural" },
+      "hd": { "spent": 0 },
+      "hp": { "value": 168, "max": 168, "temp": null, "tempmax": null, "formula": "16d12 + 64" },
+      "death": { "roll": { "min": null, "max": null, "mode": 0 }, "success": 0, "failure": 0, "bonuses": { "save": "" } },
+      "spell": { "level": 0 },
+      "loyalty": { "value": null },
+      "price": { "value": null, "denomination": "gp" }
+    },
+    "details": {
+      "biography": {
+        "value": "<p>Un immense buisson ancien de taille <strong>Gigantesque (Huge)</strong> doué d'une conscience psionique insondable. Ses branches murmurent des paradoxes philosophiques qui fracturent l'esprit, et il fait éclore des baies arcaniques imprévisibles qu'il dévore pour déchaîner la Magie Sauvage.</p>",
+        "public": ""
+      },
+      "alignment": "True Neutral",
+      "ideal": "",
+      "bond": "",
+      "flaw": "",
+      "race": null,
+      "type": { "value": "plant", "custom": "Sphinx Sylvestre" },
+      "cr": 10,
+      "habitat": { "value": [{ "type": "forest" }], "custom": "" },
+      "treasure": { "value": [] }
+    },
+    "resources": {
+      "legact": { "max": 1, "spent": 0 },
+      "legres": { "max": 1, "spent": 0 },
+      "lair": { "value": false, "initiative": null, "inside": false }
+    },
+    "source": { "revision": 1, "rules": "2024", "book": "Sova's Bags", "license": "CC-BY-4.0" },
+    "traits": {
+      "size": "huge",
+      "di": { "bypasses": [], "value": [], "custom": "" },
+      "dr": { "bypasses": [], "value": ["psychic"], "custom": "" },
+      "dv": { "bypasses": [], "value": [], "custom": "" },
+      "dm": { "amount": {}, "bypasses": [] },
+      "ci": { "value": ["charmed", "frightened"], "custom": "" },
+      "languages": {
+        "value": ["common", "sylvan"],
+        "custom": "",
+        "communication": { "telepathy": { "value": 60, "units": "ft" } }
+      },
+      "important": true
+    }
+  },
+  "prototypeToken": {
+    "name": "Sphinx Sylvestre",
+    "displayName": 20,
+    "actorLink": false,
+    "appendNumber": false,
+    "prependAdjective": false,
+    "width": 3,
+    "height": 3,
+    "texture": { "src": "icons/magic/nature/tree-animated-squint.webp", "anchorX": 0.5, "anchorY": 0.5, "fit": "contain", "scaleX": 1, "scaleY": 1, "tint": "#ffffff", "alphaThreshold": 0.75 },
+    "lockRotation": false,
+    "rotation": 0,
+    "alpha": 1,
+    "disposition": -1,
+    "displayBars": 40,
+    "bar1": { "attribute": "attributes.hp" },
+    "bar2": { "attribute": null }
+  },
+  "items": [
+    {
+      "_id": "sovaSphLegRes001",
+      "name": "Résistance Légendaire (1/Jour)",
+      "type": "feat",
+      "img": "icons/consumables/plants/leaf-elm-tree-grlowing-green.webp",
+      "system": {
+        "description": { "value": "<p>Si le Sphinx Sylvestre rate un jet de sauvegarde, il peut choisir de le réussir à la place (1 fois par jour).</p>", "chat": "" },
+        "type": { "value": "monster", "subtype": "" },
+        "uses": { "spent": 0, "max": "1", "recovery": [{ "period": "lr", "type": "recoverAll" }] },
+        "activities": {}
+      },
+      "effects": [],
+      "flags": {}
+    },
+    {
+      "_id": "sovaSphMultiA001",
+      "name": "Attaques Multiples",
+      "type": "feat",
+      "img": "icons/magic/perception/eye-tendrils-web-purple.webp",
+      "system": {
+        "description": { "value": "<p>Le Sphinx Sylvestre effectue <strong>2 actions d'attaque</strong> : il lance deux fois <em>Tir Psionique</em>, ou remplace l'une des deux attaques par <em>Questionnement Fondamental</em> (si disponible).</p>", "chat": "" },
+        "type": { "value": "monster", "subtype": "" },
+        "activities": {}
+      },
+      "effects": [],
+      "flags": {}
+    },
+    {
+      "_id": "sovaSphPsiSht001",
+      "name": "Tir Psionique",
+      "type": "weapon",
+      "img": "icons/commodities/biological/eye-purple.webp",
+      "system": {
+        "description": { "value": "<p><em>Attaque de sort à distance :</em> +9 au toucher, portée 60 ft, une cible. <em>Touché :</em> 18 (<code>3d8 + 5</code>) dégâts psychiques.</p>", "chat": "" },
+        "equipped": true,
+        "proficient": 1,
+        "type": { "value": "natural", "baseItem": "" },
+        "range": { "value": 60, "long": null, "units": "ft", "reach": null },
+        "damage": { "base": { "number": 3, "denomination": 8, "bonus": "", "types": ["psychic"] } },
+        "activities": {
+          "sovaActSphPsi001": {
+            "_id": "sovaActSphPsi001",
+            "type": "attack",
+            "name": "Tir Psionique",
+            "activation": { "type": "action", "value": 1, "condition": "" },
+            "range": { "units": "ft", "value": "60", "override": false },
+            "target": { "affects": { "type": "creature", "count": "1" }, "override": false },
+            "attack": {
+              "ability": "int",
+              "bonus": "",
+              "critical": { "threshold": null },
+              "flat": false,
+              "type": { "value": "ranged", "classification": "spell" }
+            },
+            "damage": { "critical": { "bonus": "" }, "includeBase": true, "parts": [] }
+          }
+        }
+      },
+      "effects": [],
+      "flags": {}
+    },
+    {
+      "_id": "sovaSphQuest0001",
+      "name": "Questionnement Fondamental",
+      "type": "feat",
+      "img": "icons/magic/perception/eye-tendrils-web-purple.webp",
+      "system": {
+        "description": { "value": "<p>Le Sphinx Sylvestre pose une énigme existentielle dans un rayon de <strong>30 ft</strong> autour de lui. Toute créature qui l'entend doit réussir un <strong>jet de sauvegarde d'Intelligence DD 17</strong> ou subir <strong>27 (<code>6d8</code>) dégâts psychiques</strong> et être <strong>Étourdie</strong> jusqu'à la fin de son prochain tour. En cas de réussite, elle ne subit que la moitié des dégâts et n'est pas étourdie.</p>", "chat": "" },
+        "type": { "value": "monster", "subtype": "" },
+        "uses": { "spent": 0, "max": "1", "recovery": [{ "period": "recharge", "formula": "5", "type": "recoverAll" }] },
+        "activities": {
+          "sovaActSphQst001": {
+            "_id": "sovaActSphQst001",
+            "type": "save",
+            "name": "Questionnement Fondamental",
+            "activation": { "type": "action", "value": 1, "condition": "" },
+            "consumption": { "targets": [{ "type": "itemUses", "value": "1", "target": "" }] },
+            "range": { "units": "self", "override": false },
+            "target": {
+              "template": { "type": "radius", "size": "30", "units": "ft", "contiguous": false },
+              "affects": { "type": "creature", "count": "" },
+              "override": false
+            },
+            "save": { "ability": ["int"], "dc": { "calculation": "int", "formula": "" } },
+            "damage": {
+              "onSave": "half",
+              "parts": [
+                { "number": 6, "denomination": 8, "bonus": "", "types": ["psychic"], "custom": { "enabled": false, "formula": "" }, "scaling": { "mode": "", "number": 1, "formula": "" } }
+              ]
+            }
+          }
+        }
+      },
+      "effects": [],
+      "flags": {}
+    },
+    {
+      "_id": "sovaSphBerry0001",
+      "name": "Baies de Magie Sauvage (Action Légendaire)",
+      "type": "feat",
+      "img": "icons/consumables/fruit/berry-bunch-red-green.webp",
+      "system": {
+        "description": { "value": "<p><strong>Action Légendaire (Coût : 1) :</strong> Le Sphinx Sylvestre fait instantanément mûrir des baies arcaniques lumineuses sur ses branches et les avale pour déclencher un effet aléatoire de <strong>Wild Magic (Magie Sauvage)</strong>.</p>", "chat": "" },
+        "type": { "value": "monster", "subtype": "" },
+        "activities": {
+          "sovaActSphBry001": {
+            "_id": "sovaActSphBry001",
+            "type": "utility",
+            "name": "Manger des Baies de Wild Magic",
+            "activation": { "type": "legendary", "value": 1, "condition": "" },
+            "consumption": { "targets": [{ "type": "attribute", "target": "resources.legact.spent", "value": "1" }] },
+            "range": { "units": "self", "override": false },
+            "roll": { "name": "Jet de Wild Magic", "formula": "1d100" }
+          }
+        }
+      },
+      "effects": [],
+      "flags": {}
+    }
+  ],
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.2",
+    "createdTime": 1771452714187,
+    "modifiedTime": 1771452714187,
+    "lastModifiedBy": "sovasbagsbuilder"
+  }
+}
