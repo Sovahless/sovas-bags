@@ -53,78 +53,6 @@ export const PIXEL_MONSTER_CATALOG = [
     "size": 1
   },
   {
-    "id": "sovapixMob000007",
-    "slug": "roi-slime",
-    "name": "Roi Slime",
-    "game": "dm",
-    "banner": "monsters",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
-    "role": "Tank Couronné",
-    "size": 2
-  },
-  {
-    "id": "sovapixMob000008",
-    "slug": "mimique-affamee",
-    "name": "Mimique Affamée",
-    "game": "dm",
-    "banner": "monsters",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
-    "role": "Piégeur & Contrôle",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000009",
-    "slug": "golem-de-cristal",
-    "name": "Golem de Cristal",
-    "game": "dm",
-    "banner": "monsters",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
-    "role": "Forteresse de Glace",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000010",
-    "slug": "minotaure-pixel",
-    "name": "Minotaure Pixel",
-    "game": "dm",
-    "banner": "monsters",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
-    "role": "Bruiser Chargeur",
-    "size": 2
-  },
-  {
-    "id": "sovapixMob000011",
-    "slug": "loup-garou-ombre",
-    "name": "Loup-Garou d'Ombre",
-    "game": "dm",
-    "banner": "monsters",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
-    "role": "Assassin Sauvage",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000012",
-    "slug": "golem-de-lave",
-    "name": "Golem de Lave",
-    "game": "dm",
-    "banner": "monsters",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
-    "role": "Tank Explosif",
-    "size": 2
-  },
-  {
     "id": "sovapixMob000029",
     "slug": "dullahan-cyan",
     "name": "Dullahan Cyan",
@@ -135,18 +63,6 @@ export const PIXEL_MONSTER_CATALOG = [
     "cr": 2,
     "role": "Chevalier Sans Tête",
     "size": 1
-  },
-  {
-    "id": "sovapixMob000030",
-    "slug": "destrier-spectral",
-    "name": "Destrier Spectral",
-    "game": "dw",
-    "banner": "monsters",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
-    "role": "Cavalier Fantôme",
-    "size": 2
   },
   {
     "id": "sovapixMob000031",
@@ -3773,66 +3689,6 @@ export const PIXEL_MONSTER_CATALOG = [
     "size": 1
   },
   {
-    "id": "sovapixMob000321",
-    "slug": "dm-mon-102",
-    "name": "Slime Sombre",
-    "game": "dm",
-    "banner": "monsters",
-    "rarity": "common",
-    "tier": 1,
-    "cr": 0.5,
-    "role": "Maître du Venin",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000322",
-    "slug": "dm-mon-106",
-    "name": "Squelette",
-    "game": "dm",
-    "banner": "monsters",
-    "rarity": "common",
-    "tier": 1,
-    "cr": 0.5,
-    "role": "Combattant Brutal",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000323",
-    "slug": "dm-mon-108",
-    "name": "Zombie",
-    "game": "dm",
-    "banner": "monsters",
-    "rarity": "common",
-    "tier": 1,
-    "cr": 0.5,
-    "role": "Tank Cuirassé",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000324",
-    "slug": "dm-mon-109",
-    "name": "Momie",
-    "game": "dm",
-    "banner": "monsters",
-    "rarity": "common",
-    "tier": 1,
-    "cr": 0.5,
-    "role": "Nécromancien",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000325",
-    "slug": "dm-mon-110",
-    "name": "Salamandre",
-    "game": "dm",
-    "banner": "monsters",
-    "rarity": "common",
-    "tier": 1,
-    "cr": 0.5,
-    "role": "Combattant Brutal",
-    "size": 1
-  },
-  {
     "id": "sovapixMob000326",
     "slug": "dm-mon-1101",
     "name": "Lilith (Mariée)",
@@ -3941,18 +3797,6 @@ export const PIXEL_MONSTER_CATALOG = [
     "size": 1
   },
   {
-    "id": "sovapixMob000335",
-    "slug": "dm-mon-111",
-    "name": "Homme-Lézard",
-    "game": "dm",
-    "banner": "monsters",
-    "rarity": "common",
-    "tier": 1,
-    "cr": 0.5,
-    "role": "Combattant Brutal",
-    "size": 1
-  },
-  {
     "id": "sovapixMob000336",
     "slug": "dm-mon-112",
     "name": "Harpie",
@@ -3962,78 +3806,6 @@ export const PIXEL_MONSTER_CATALOG = [
     "tier": 1,
     "cr": 0.5,
     "role": "Assassin / Ninja",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000337",
-    "slug": "dm-mon-113",
-    "name": "Orc",
-    "game": "dm",
-    "banner": "monsters",
-    "rarity": "common",
-    "tier": 1,
-    "cr": 0.5,
-    "role": "Combattant Brutal",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000338",
-    "slug": "dm-mon-114",
-    "name": "Haut-Orc",
-    "game": "dm",
-    "banner": "monsters",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
-    "role": "Combattant Brutal",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000339",
-    "slug": "dm-mon-116",
-    "name": "Cerbère",
-    "game": "dm",
-    "banner": "monsters",
-    "rarity": "common",
-    "tier": 1,
-    "cr": 0.5,
-    "role": "Assassin / Ninja",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000340",
-    "slug": "dm-mon-117",
-    "name": "Gargouille",
-    "game": "dm",
-    "banner": "monsters",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
-    "role": "Tank Cuirassé",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000341",
-    "slug": "dm-mon-118",
-    "name": "Loup Sanguinaire",
-    "game": "dm",
-    "banner": "monsters",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
-    "role": "Cryomancien",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000342",
-    "slug": "dm-mon-120",
-    "name": "Golem d'Or",
-    "game": "dm",
-    "banner": "monsters",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
-    "role": "Tank Cuirassé",
     "size": 1
   },
   {
@@ -4097,42 +3869,6 @@ export const PIXEL_MONSTER_CATALOG = [
     "size": 1
   },
   {
-    "id": "sovapixMob000348",
-    "slug": "dm-mon-122",
-    "name": "Chauve-Souris Géante",
-    "game": "dm",
-    "banner": "monsters",
-    "rarity": "common",
-    "tier": 1,
-    "cr": 0.5,
-    "role": "Assassin / Ninja",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000349",
-    "slug": "dm-mon-123",
-    "name": "Sahuagin",
-    "game": "dm",
-    "banner": "monsters",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
-    "role": "Combattant Brutal",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000350",
-    "slug": "dm-mon-124",
-    "name": "Cauchemar",
-    "game": "dm",
-    "banner": "monsters",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
-    "role": "Pyromancien",
-    "size": 1
-  },
-  {
     "id": "sovapixMob000351",
     "slug": "dm-mon-126",
     "name": "Roi Minotaure",
@@ -4142,42 +3878,6 @@ export const PIXEL_MONSTER_CATALOG = [
     "tier": 3,
     "cr": 5,
     "role": "Combattant Brutal",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000352",
-    "slug": "dm-mon-127",
-    "name": "Ogre",
-    "game": "dm",
-    "banner": "monsters",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
-    "role": "Tank Cuirassé",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000353",
-    "slug": "dm-mon-128",
-    "name": "Cyclope",
-    "game": "dm",
-    "banner": "monsters",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
-    "role": "Tank Cuirassé",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000354",
-    "slug": "dm-mon-129",
-    "name": "Liche",
-    "game": "dm",
-    "banner": "monsters",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
-    "role": "Nécromancien",
     "size": 1
   },
   {
@@ -4241,18 +3941,6 @@ export const PIXEL_MONSTER_CATALOG = [
     "size": 1
   },
   {
-    "id": "sovapixMob000360",
-    "slug": "dm-mon-131",
-    "name": "Tréant",
-    "game": "dm",
-    "banner": "monsters",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
-    "role": "Tank Cuirassé",
-    "size": 1
-  },
-  {
     "id": "sovapixMob000361",
     "slug": "dm-mon-136",
     "name": "Diablotin Infernal",
@@ -4262,30 +3950,6 @@ export const PIXEL_MONSTER_CATALOG = [
     "tier": 3,
     "cr": 5,
     "role": "Pyromancien",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000362",
-    "slug": "dm-mon-137",
-    "name": "Loup de Feu",
-    "game": "dm",
-    "banner": "monsters",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
-    "role": "Pyromancien",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000363",
-    "slug": "dm-mon-139",
-    "name": "Molosse d'Os",
-    "game": "dm",
-    "banner": "monsters",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
-    "role": "Nécromancien",
     "size": 1
   },
   {
@@ -4433,18 +4097,6 @@ export const PIXEL_MONSTER_CATALOG = [
     "size": 1
   },
   {
-    "id": "sovapixMob000376",
-    "slug": "dm-mon-142",
-    "name": "Zélote Gobelin",
-    "game": "dm",
-    "banner": "monsters",
-    "rarity": "common",
-    "tier": 1,
-    "cr": 0.5,
-    "role": "Mage Arcanique",
-    "size": 1
-  },
-  {
     "id": "sovapixMob000377",
     "slug": "dm-mon-143",
     "name": "Druide",
@@ -4454,18 +4106,6 @@ export const PIXEL_MONSTER_CATALOG = [
     "tier": 2,
     "cr": 2,
     "role": "Gardien Sylvestre",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000378",
-    "slug": "dm-mon-144",
-    "name": "Abeille Guerrière",
-    "game": "dm",
-    "banner": "monsters",
-    "rarity": "common",
-    "tier": 1,
-    "cr": 0.5,
-    "role": "Maître du Venin",
     "size": 1
   },
   {
@@ -7202,18 +6842,6 @@ export const PIXEL_MONSTER_CATALOG = [
     "tier": 1,
     "cr": 0.5,
     "role": "Combattant Brutal",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000607",
-    "slug": "dw-udd103",
-    "name": "Mage Squelette",
-    "game": "dw",
-    "banner": "monsters",
-    "rarity": "common",
-    "tier": 1,
-    "cr": 0.5,
-    "role": "Nécromancien",
     "size": 1
   },
   {
