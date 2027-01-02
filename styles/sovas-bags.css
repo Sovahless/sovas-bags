@@ -1317,6 +1317,47 @@
     gap: 6px;
   }
 
+  .sova-pix-banner-picker,
+  .sova-pix-dex-filters {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+
+  .sova-pix-banner-choice {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 7px 6px;
+    border-radius: 7px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(0, 0, 0, 0.25);
+    cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease, transform 0.12s ease;
+  }
+
+  .sova-pix-banner-choice:hover {
+    background: rgba(250, 204, 21, 0.12);
+    border-color: rgba(250, 204, 21, 0.5);
+  }
+
+  .sova-pix-banner-choice.is-selected {
+    background: linear-gradient(135deg, rgba(250, 204, 21, 0.24), rgba(168, 85, 247, 0.24));
+    border-color: rgba(250, 204, 21, 0.9);
+    box-shadow: 0 0 12px rgba(250, 204, 21, 0.25);
+  }
+
+  .sova-pix-bc-title {
+    font-size: 11.5px;
+    font-weight: 800;
+  }
+
+  .sova-pix-bc-count {
+    font-size: 10px;
+    opacity: 0.82;
+  }
+
   .sova-pix-rate {
     flex: 1 1 110px;
     text-align: center;
