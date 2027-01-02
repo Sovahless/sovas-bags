@@ -1658,6 +1658,7 @@
   }
 
   .sova-pix-dex-card {
+    position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -1666,6 +1667,48 @@
     border-radius: 6px;
     background: rgba(0, 0, 0, 0.28);
     border: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .sova-pix-dex-searchbar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .sova-pix-dex-search {
+    flex: 1 1 auto;
+    padding: 5px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+  }
+
+  .sova-pix-dex-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11.5px;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .sova-pix-gm-spawn {
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    border-radius: 4px;
+    border: 1px solid rgba(250, 204, 21, 0.65);
+    background: rgba(15, 23, 42, 0.85);
+    color: #facc15;
+    font-size: 11px;
+    cursor: pointer;
+    line-height: 1;
+  }
+
+  .sova-pix-gm-spawn:hover {
+    background: rgba(250, 204, 21, 0.28);
   }
 
   .sova-pix-dex-card.is-common { border-color: rgba(74, 222, 128, 0.4); }

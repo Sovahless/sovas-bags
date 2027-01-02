@@ -2,22 +2,25 @@
  * Sova's Bags — Pixélomancien (5.5 / Gacha, Fusion & Glitch) Automation Engine
  *
  * Features:
- * - 60 animated pixel-art summons (.webm tokens + crisp .webp portraits) across 2 Gacha Banners (40 Monsters + 20 Heroes/Goddesses/Paladins/Ninjas)
+ * - 617 animated pixel-art summons (.webm tokens + crisp .webp portraits) across 6 Gacha Banners (Dungeon Maker + Dungeon Squad + Dungeon Within)
  * - Gacha Summoning (1d100) with Pity Counters (Rare/4, Epic/6, Legendary/10 or /7) + Multi-Tirage ×3
  * - Automatic scaling by Pixélomancien level, INT modifier, Star Rank (★1 → ★4), and Glitch stacks via ActiveEffect v2
- * - Duplicate Fusion (★1+★1 → ★2, ★2+★2 → ★3, ★3+★3 → ★4) & Tier Transmutation (2× Tier N → Tier N+1)
+ * - Duplicate Fusion, Same-Rarity Sacrifice Star Evolution (★1 → ★4), & Tier Transmutation (2× Tier N → Tier N+1)
  * - Stackable Glitch Mutations (1d20) with God-Rolls, Corruptions, and explosive 15 ft BSOD crashes (+2 Pixels refund)
- * - Matrix Swap (token coordinate swap), Controlled BSOD Detonation, Reserve Pixel-Dex, and GM Socket Relay for players
+ * - Matrix Swap (token coordinate swap), Controlled BSOD Detonation, Searchable 617-unit Pixel-Dex, and GM Socket Relay for players
  */
 
 import { playPixelmancerVfx } from "./pixelmancer-vfx.mjs";
+import { BANNER_META, PIXEL_MONSTER_CATALOG, matchesBanner } from "./pixelmancer-catalog.mjs";
+
+export { BANNER_META, PIXEL_MONSTER_CATALOG, matchesBanner };
 
 const MODULE_ID = "sovas-bags";
 const SOCKET_NAME = `module.${MODULE_ID}`;
-const ACTOR_PACK_ID = `${MODULE_ID}.sovas-bags-actors`;
 const STATE_FLAG = "pixelmancerState";
 const SUMMON_FLAG = "pixelSummon";
 const SUMMON_FOLDER_NAME = "Invocations Pixélomancien";
+const VALID_BANNERS = ["monsters", "within", "heroes", "corrupt", "skins", "all"];
 
 const ICON_TERMINAL = "icons/commodities/tech/electronics-tech-interface-crystal-yellow.webp";
 const ICON_FUSION = "icons/commodities/tech/tube-chamber-lightning.webp";
@@ -30,91 +33,6 @@ export const RARITY_META = {
   epic: { key: "epic", tier: 3, label: "Épique", short: "SR", color: "#c084fc", next: "legendary" },
   legendary: { key: "legendary", tier: 4, label: "Légendaire", short: "SSR", color: "#facc15", next: null }
 };
-
-export const BANNER_META = {
-  monsters: { key: "monsters", label: "Bannière Monstres", icon: "🐉", desc: "40 Monstres (Slimes, Golems, Dragon Doré, Ange de la Mort…)" },
-  heroes: { key: "heroes", label: "Bannière Héroïque", icon: "👑", desc: "20 Déesses, Paladins, Ninjas, Samouraï & Archanges" },
-  all: { key: "all", label: "Bannière Mixte", icon: "🌀", desc: "Les 60 invocations réunies" }
-};
-
-export const PIXEL_MONSTER_CATALOG = [
-  // Tier 1 — Commun (CR 0.5) [10]
-  { id: "sovapixMob000001", slug: "slime-vert", name: "Slime Vert 8-Bit", rarity: "common", tier: 1, cr: 0.5, role: "Tank Gluant", size: 1 },
-  { id: "sovapixMob000002", slug: "gobelin-pixel", name: "Gobelin Pixélisé", rarity: "common", tier: 1, cr: 0.5, role: "Escarmoucheur", size: 1 },
-  { id: "sovapixMob000003", slug: "guerrier-squelette", name: "Guerrier Squelette", rarity: "common", tier: 1, cr: 0.5, role: "Soldat Bouclier", size: 1 },
-  { id: "sovapixMob000004", slug: "diablotin-glitch", name: "Diablotin Glitch", rarity: "common", tier: 1, cr: 0.5, role: "Artilleur Volant", size: 1 },
-  { id: "sovapixMob000005", slug: "feu-follet-arcanique", name: "Feu Follet Arcanique", rarity: "common", tier: 1, cr: 0.5, role: "Soutien & Soin", size: 1 },
-  { id: "sovapixMob000006", slug: "chien-des-enfers", name: "Chien des Enfers", rarity: "common", tier: 1, cr: 0.5, role: "Chasseur Rapide", size: 1 },
-  { id: "sovapixMob000025", slug: "esprit-des-flammes", name: "Esprit des Flammes", rarity: "common", tier: 1, cr: 0.5, role: "Pyromancienne", size: 1 },
-  { id: "sovapixMob000026", slug: "esprit-des-vents", name: "Esprit des Vents", rarity: "common", tier: 1, cr: 0.5, role: "Soutien Véloce", size: 1 },
-  { id: "sovapixMob000027", slug: "squelette-epeiste", name: "Squelette Épéiste", rarity: "common", tier: 1, cr: 0.5, role: "Duelliste Osseux", size: 1 },
-  { id: "sovapixMob000028", slug: "ecureuil-rodeur", name: "Écureuil Rôdeur", rarity: "common", tier: 1, cr: 0.5, role: "Éclaireur Agile", size: 1 },
-  // Tier 2 — Rare (CR 2) [10]
-  { id: "sovapixMob000007", slug: "roi-slime", name: "Roi Slime", rarity: "rare", tier: 2, cr: 2, role: "Tank Couronné", size: 2 },
-  { id: "sovapixMob000008", slug: "mimique-affamee", name: "Mimique Affamée", rarity: "rare", tier: 2, cr: 2, role: "Piégeur & Contrôle", size: 1 },
-  { id: "sovapixMob000009", slug: "golem-de-cristal", name: "Golem de Cristal", rarity: "rare", tier: 2, cr: 2, role: "Forteresse de Glace", size: 1 },
-  { id: "sovapixMob000010", slug: "minotaure-pixel", name: "Minotaure Pixel", rarity: "rare", tier: 2, cr: 2, role: "Bruiser Chargeur", size: 2 },
-  { id: "sovapixMob000011", slug: "loup-garou-ombre", name: "Loup-Garou d'Ombre", rarity: "rare", tier: 2, cr: 2, role: "Assassin Sauvage", size: 1 },
-  { id: "sovapixMob000012", slug: "golem-de-lave", name: "Golem de Lave", rarity: "rare", tier: 2, cr: 2, role: "Tank Explosif", size: 2 },
-  { id: "sovapixMob000029", slug: "dullahan-cyan", name: "Dullahan Cyan", rarity: "rare", tier: 2, cr: 2, role: "Chevalier Sans Tête", size: 1 },
-  { id: "sovapixMob000030", slug: "destrier-spectral", name: "Destrier Spectral", rarity: "rare", tier: 2, cr: 2, role: "Cavalier Fantôme", size: 2 },
-  { id: "sovapixMob000031", slug: "lame-de-magma", name: "Lame de Magma", rarity: "rare", tier: 2, cr: 2, role: "Épéiste Volcanique", size: 1 },
-  { id: "sovapixMob000032", slug: "banshee-fantome", name: "Banshee Fantôme", rarity: "rare", tier: 2, cr: 2, role: "Mage Psychique", size: 1 },
-  // Tier 3 — Épique (CR 5) [10]
-  { id: "sovapixMob000013", slug: "chevalier-noir", name: "Chevalier Noir", rarity: "epic", tier: 3, cr: 5, role: "Paladin Corrompu", size: 1 },
-  { id: "sovapixMob000014", slug: "phenix-16bit", name: "Phénix 16-Bit", rarity: "epic", tier: 3, cr: 5, role: "Mage Feu & Renaissance", size: 1 },
-  { id: "sovapixMob000015", slug: "faucheuse-spectrale", name: "Faucheuse Spectrale", rarity: "epic", tier: 3, cr: 5, role: "Exécuteur Fantôme", size: 1 },
-  { id: "sovapixMob000016", slug: "arachne-du-neant", name: "Arachné du Néant", rarity: "epic", tier: 3, cr: 5, role: "Contrôle & Venin", size: 1 },
-  { id: "sovapixMob000017", slug: "seraphin-solaire", name: "Séraphin Solaire", rarity: "epic", tier: 3, cr: 5, role: "Céleste Offensif & Soin", size: 1 },
-  { id: "sovapixMob000018", slug: "reine-des-glaces", name: "Reine des Glaces", rarity: "epic", tier: 3, cr: 5, role: "Mage Cryo AoE", size: 1 },
-  { id: "sovapixMob000033", slug: "minotaure-abyssal", name: "Minotaure Abyssal", rarity: "epic", tier: 3, cr: 5, role: "Colosse Givrant", size: 2 },
-  { id: "sovapixMob000034", slug: "chevaliere-licorne", name: "Chevalière Licorne", rarity: "epic", tier: 3, cr: 5, role: "Lancière Céleste", size: 1 },
-  { id: "sovapixMob000035", slug: "liche-necromancienne", name: "Liche Nécromancienne", rarity: "epic", tier: 3, cr: 5, role: "Archimage Nécrotique", size: 1 },
-  { id: "sovapixMob000036", slug: "titan-de-magma", name: "Titan de Magma", rarity: "epic", tier: 3, cr: 5, role: "Colosse Incandescent", size: 2 },
-  // Tier 4 — Légendaire (CR 9) [10]
-  { id: "sovapixMob000019", slug: "dragon-dore", name: "Dragon Doré", rarity: "legendary", tier: 4, cr: 9, role: "Boss Draconique", size: 2 },
-  { id: "sovapixMob000020", slug: "cerbere-meka", name: "Cerbère Méka", rarity: "legendary", tier: 4, cr: 9, role: "Juggernaut Cyber-Démon", size: 2 },
-  { id: "sovapixMob000021", slug: "kraken-abyssal", name: "Kraken Abyssal", rarity: "legendary", tier: 4, cr: 9, role: "Seigneur des Profondeurs", size: 2 },
-  { id: "sovapixMob000022", slug: "kitsune-neuf-queues", name: "Kitsune Neuf-Queues", rarity: "legendary", tier: 4, cr: 9, role: "Archimage & Support", size: 1 },
-  { id: "sovapixMob000023", slug: "diablo-ecarlate", name: "Diablo Écarlate", rarity: "legendary", tier: 4, cr: 9, role: "Seigneur Démoniaque", size: 2 },
-  { id: "sovapixMob000024", slug: "faucheuse-stellaire", name: "Faucheuse Stellaire", rarity: "legendary", tier: 4, cr: 9, role: "Avatar de la Fin", size: 1 },
-  { id: "sovapixMob000037", slug: "seigneur-squelette", name: "Seigneur Squelette", rarity: "legendary", tier: 4, cr: 9, role: "Roi des Os Colossal", size: 2 },
-  { id: "sovapixMob000038", slug: "reine-de-sang", name: "Reine de Sang Vampire", rarity: "legendary", tier: 4, cr: 9, role: "Souveraine Écarlate", size: 1 },
-  { id: "sovapixMob000039", slug: "archonte-astrale", name: "Archonte Astrale", rarity: "legendary", tier: 4, cr: 9, role: "Chronomancienne Cosmique", size: 1 },
-  { id: "sovapixMob000040", slug: "ange-de-la-mort", name: "Ange de la Mort", rarity: "legendary", tier: 4, cr: 9, role: "Séraphin Spectral", size: 2 },
-
-  // ==================== BANNIÈRE HÉROÏQUE — 20 HÉROS, DÉESSES, PALADINS & NINJAS ====================
-  // Tier 1 — Commun (CR 0.5) [5]
-  { id: "sovapixMob000041", slug: "kunoichi-8bit", name: "Kunoichi 8-Bit", banner: "heroes", rarity: "common", tier: 1, cr: 0.5, role: "Ninja Agile", size: 1 },
-  { id: "sovapixMob000042", slug: "neko-ninja", name: "Neko Ninja", banner: "heroes", rarity: "common", tier: 1, cr: 0.5, role: "Assassin Félin", size: 1 },
-  { id: "sovapixMob000043", slug: "sorciere-lapine", name: "Sorcière Lapine", banner: "heroes", rarity: "common", tier: 1, cr: 0.5, role: "Apprentie Mage", size: 1 },
-  { id: "sovapixMob000044", slug: "archere-sylvestre", name: "Archère Sylvestre", banner: "heroes", rarity: "common", tier: 1, cr: 0.5, role: "Tireuse d'Élite", size: 1 },
-  { id: "sovapixMob000045", slug: "clerc-croisee", name: "Clerc Croisée", banner: "heroes", rarity: "common", tier: 1, cr: 0.5, role: "Soigneuse Sacrée", size: 1 },
-  // Tier 2 — Rare (CR 2) [5]
-  { id: "sovapixMob000046", slug: "samourai-ecarlate", name: "Samouraï Écarlate", banner: "heroes", rarity: "rare", tier: 2, cr: 2, role: "Maître Katana", size: 1 },
-  { id: "sovapixMob000047", slug: "miko-onmyoji", name: "Miko Onmyoji", banner: "heroes", rarity: "rare", tier: 2, cr: 2, role: "Exorciste de Feu", size: 1 },
-  { id: "sovapixMob000048", slug: "paladin-dargent", name: "Paladin d'Argent", banner: "heroes", rarity: "rare", tier: 2, cr: 2, role: "Gardienne Sacrée", size: 1 },
-  { id: "sovapixMob000049", slug: "assassin-du-desert", name: "Assassin du Désert", banner: "heroes", rarity: "rare", tier: 2, cr: 2, role: "Ombre Furtive", size: 1 },
-  { id: "sovapixMob000050", slug: "hallebardiere-sombre", name: "Hallebardière Sombre", banner: "heroes", rarity: "rare", tier: 2, cr: 2, role: "Paladin Déchue", size: 1 },
-  // Tier 3 — Épique (CR 5) [5]
-  { id: "sovapixMob000051", slug: "ninja-lame-azur", name: "Ninja Lame d'Azur", banner: "heroes", rarity: "epic", tier: 3, cr: 5, role: "Maître Shinobi", size: 1 },
-  { id: "sovapixMob000052", slug: "paladin-marteau-foudre", name: "Paladin Marteau-Foudre", banner: "heroes", rarity: "epic", tier: 3, cr: 5, role: "Templière d'Orage", size: 1 },
-  { id: "sovapixMob000053", slug: "paladin-dechu-azur", name: "Paladin Déchu Azur", banner: "heroes", rarity: "epic", tier: 3, cr: 5, role: "Chevalier Corrompu", size: 1 },
-  { id: "sovapixMob000054", slug: "archimage-tempete", name: "Archimage Tempête", banner: "heroes", rarity: "epic", tier: 3, cr: 5, role: "Grande Sorcière", size: 1 },
-  { id: "sovapixMob000055", slug: "archange-epeiste", name: "Archange Épéiste", banner: "heroes", rarity: "epic", tier: 3, cr: 5, role: "Valkyrie Céleste", size: 1 },
-  // Tier 4 — Légendaire (CR 9) [5]
-  { id: "sovapixMob000056", slug: "deesse-solaire", name: "Déesse Solaire", banner: "heroes", rarity: "legendary", tier: 4, cr: 9, role: "Divinité Radiante", size: 2 },
-  { id: "sovapixMob000057", slug: "archange-seraphique", name: "Archange Séraphique", banner: "heroes", rarity: "legendary", tier: 4, cr: 9, role: "Souveraine aux 6 Épées", size: 2 },
-  { id: "sovapixMob000058", slug: "deesse-de-la-guerre", name: "Déesse de la Guerre", banner: "heroes", rarity: "legendary", tier: 4, cr: 9, role: "Impératrice d'Or & Pourpre", size: 2 },
-  { id: "sovapixMob000059", slug: "deesse-prisme", name: "Déesse Prisme Cosmique", banner: "heroes", rarity: "legendary", tier: 4, cr: 9, role: "Avatar Astral", size: 1 },
-  { id: "sovapixMob000060", slug: "archange-corrompue", name: "Archange Corrompue", banner: "heroes", rarity: "legendary", tier: 4, cr: 9, role: "Déesse Déchue du Néant", size: 2 }
-].map((m) => ({
-  banner: "monsters",
-  ...m,
-  uuid: `Compendium.${ACTOR_PACK_ID}.Actor.${m.id}`,
-  portrait: `modules/${MODULE_ID}/assets/pixelmancer/${m.slug}.webp`,
-  tokenAnim: `modules/${MODULE_ID}/assets/pixelmancer/${m.slug}.webm`
-}));
 
 const CATALOG_BY_SLUG = new Map(PIXEL_MONSTER_CATALOG.map((m) => [m.slug, m]));
 
@@ -282,7 +200,7 @@ export function getPixelState(actor) {
     },
     reserve: Array.isArray(raw.reserve) ? foundry.utils.deepClone(raw.reserve) : [],
     dex: Array.isArray(raw.dex) ? [...raw.dex] : [],
-    banner: ["monsters", "heroes", "all"].includes(raw.banner) ? raw.banner : "all",
+    banner: VALID_BANNERS.includes(raw.banner) ? raw.banner : "all",
     adminActive: Boolean(raw.adminActive),
     guaranteedLegUsed: Boolean(raw.guaranteedLegUsed),
     rerollUsed: Boolean(raw.rerollUsed),
@@ -825,7 +743,7 @@ export async function executeGachaPull(actor, { count = 1, forceLegendary = fals
   const lvl = Math.max(1, getPixelmancerLevel(actor));
   const sub = getPixelmancerSubclass(actor);
   const state = getPixelState(actor);
-  const activeBanner = ["monsters", "heroes", "all"].includes(banner) ? banner : state.banner;
+  const activeBanner = VALID_BANNERS.includes(banner) ? banner : state.banner;
   const bannerInfo = BANNER_META[activeBanner] || BANNER_META.all;
 
   if (count > 1 && lvl < 5) {
@@ -868,7 +786,7 @@ export async function executeGachaPull(actor, { count = 1, forceLegendary = fals
       minRarity
     });
 
-    const pool = PIXEL_MONSTER_CATALOG.filter((m) => m.rarity === pull.rarity && (activeBanner === "all" || m.banner === activeBanner));
+    const pool = PIXEL_MONSTER_CATALOG.filter((m) => m.rarity === pull.rarity && matchesBanner(m, activeBanner));
     const mon = randomPick(pool.length ? pool : PIXEL_MONSTER_CATALOG.filter((m) => m.rarity === pull.rarity));
     if (!state.dex.includes(mon.slug)) state.dex.push(mon.slug);
     if (order.indexOf(pull.rarity) > order.indexOf(bestRarity)) bestRarity = pull.rarity;
@@ -1131,7 +1049,7 @@ export async function executeTierTransmutation(actor, sourceRarity) {
   }
 
   const activeBanner = state.banner || "all";
-  const nextPool = PIXEL_MONSTER_CATALOG.filter((m) => m.rarity === nextRarity && (activeBanner === "all" || m.banner === activeBanner));
+  const nextPool = PIXEL_MONSTER_CATALOG.filter((m) => m.rarity === nextRarity && matchesBanner(m, activeBanner));
   const newMon = randomPick(nextPool.length ? nextPool : PIXEL_MONSTER_CATALOG.filter((m) => m.rarity === nextRarity));
   if (!state.dex.includes(newMon.slug)) state.dex.push(newMon.slug);
 
@@ -1404,6 +1322,8 @@ export class SovaPixelTerminalApp extends BaseApp {
     this.actor = actor;
     this.activeTab = options.tab || "gacha";
     this.dexFilter = "all";
+    this.dexSearch = "";
+    this.dexSeenOnly = false;
   }
 
   static DEFAULT_OPTIONS = {
@@ -1485,9 +1405,9 @@ export class SovaPixelTerminalApp extends BaseApp {
       const canAdmin = lvl >= 20;
       const activeBanner = state.banner || "all";
 
-      const bannerButtons = ["monsters", "heroes", "all"].map((bk) => {
+      const bannerButtons = VALID_BANNERS.map((bk) => {
         const bm = BANNER_META[bk];
-        const countIn = bk === "all" ? PIXEL_MONSTER_CATALOG.length : PIXEL_MONSTER_CATALOG.filter((m) => m.banner === bk).length;
+        const countIn = PIXEL_MONSTER_CATALOG.filter((m) => matchesBanner(m, bk)).length;
         return `
           <button type="button" class="sova-pix-banner-choice ${activeBanner === bk ? "is-selected" : ""}" data-pixel-banner="${bk}" title="${esc(bm.desc)}">
             <span class="sova-pix-bc-title">${bm.icon} ${esc(bm.label)}</span>
@@ -1571,6 +1491,9 @@ export class SovaPixelTerminalApp extends BaseApp {
           const crashRisk = Math.min(12, 1 + glitches.length);
           const glitchNames = glitches.map((id) => ALL_GLITCH_MAP.get(id)?.name || id);
 
+          const maxStar = (sub === "fusion-architect" && lvl >= 15) ? 4 : 3;
+          const canSacrificeStar = lvl >= 2 && star < maxStar && state.reserve.some((r) => CATALOG_BY_SLUG.get(r.slug)?.rarity === mon.rarity);
+
           return `
             <div class="sova-pix-unit-card is-${mon.rarity}">
               <img class="sova-pix-unit-img" src="${esc(mon.portrait)}" alt="" />
@@ -1588,6 +1511,7 @@ export class SovaPixelTerminalApp extends BaseApp {
                   <button type="button" class="sova-card-btn" data-pixel-ui="glitch" data-token-id="${esc(tok.id)}" ${canGlitch ? "" : "disabled"}>
                     <i class="fa-solid fa-bolt"></i> Glitch (1P)
                   </button>
+                  ${canSacrificeStar ? `<button type="button" class="sova-card-btn" data-pixel-ui="evolveSacrifice" data-token-id="${esc(tok.id)}" title="Sacrifie 1 unité ${esc(rm.label)} de ta Réserve pour monter à ${starString(star + 1)}"><i class="fa-solid fa-star"></i> +1★ (${esc(rm.short)})</button>` : ""}
                   ${canDetonate ? `<button type="button" class="sova-card-btn is-danger" data-pixel-ui="bsod" data-token-id="${esc(tok.id)}"><i class="fa-solid fa-bomb"></i> BSOD</button>` : ""}
                   ${canSwap ? `<button type="button" class="sova-card-btn" data-pixel-ui="swap" data-token-id="${esc(tok.id)}"><i class="fa-solid fa-repeat"></i> Swap (1P)</button>` : ""}
                   ${canClone && star <= 2 ? `<button type="button" class="sova-card-btn" data-pixel-ui="clone" data-token-id="${esc(tok.id)}"><i class="fa-solid fa-clone"></i> Cloner (2P)</button>` : ""}
@@ -1710,24 +1634,42 @@ export class SovaPixelTerminalApp extends BaseApp {
 
     // === TAB 4: PIXEL-DEX ===
     if (this.activeTab === "dex") {
-      const dexPool = this.dexFilter === "all"
-        ? PIXEL_MONSTER_CATALOG
-        : PIXEL_MONSTER_CATALOG.filter((m) => m.banner === this.dexFilter);
+      const q = (this.dexSearch || "").trim().toLowerCase();
+      const dexPool = PIXEL_MONSTER_CATALOG.filter((m) => {
+        if (!matchesBanner(m, this.dexFilter)) return false;
+        if (this.dexSeenOnly && !state.dex.includes(m.slug)) return false;
+        if (q && !m.name.toLowerCase().includes(q) && !m.role.toLowerCase().includes(q) && !m.slug.toLowerCase().includes(q)) return false;
+        return true;
+      });
       const filterBar = `
+        <div class="sova-pix-dex-searchbar">
+          <input type="search" class="sova-pix-dex-search" data-pixel-dexsearch placeholder="🔍 Rechercher parmi ${PIXEL_MONSTER_CATALOG.length} personnages (nom, rôle…)" value="${esc(this.dexSearch || "")}" />
+          <label class="sova-pix-dex-toggle">
+            <input type="checkbox" data-pixel-dexseen ${this.dexSeenOnly ? "checked" : ""} /> Découverts (${state.dex.length})
+          </label>
+        </div>
         <div class="sova-pix-dex-filters">
-          <button type="button" class="sova-pix-tab ${this.dexFilter === "all" ? "is-active" : ""}" data-pixel-dexfilter="all">🌀 Tous (${PIXEL_MONSTER_CATALOG.length})</button>
-          <button type="button" class="sova-pix-tab ${this.dexFilter === "monsters" ? "is-active" : ""}" data-pixel-dexfilter="monsters">🐉 Monstres (${PIXEL_MONSTER_CATALOG.filter((m) => m.banner === "monsters").length})</button>
-          <button type="button" class="sova-pix-tab ${this.dexFilter === "heroes" ? "is-active" : ""}" data-pixel-dexfilter="heroes">👑 Héros &amp; Déesses (${PIXEL_MONSTER_CATALOG.filter((m) => m.banner === "heroes").length})</button>
+          ${VALID_BANNERS.map((bk) => {
+            const bm = BANNER_META[bk];
+            const cnt = PIXEL_MONSTER_CATALOG.filter((m) => matchesBanner(m, bk)).length;
+            return `<button type="button" class="sova-pix-tab ${this.dexFilter === bk ? "is-active" : ""}" data-pixel-dexfilter="${bk}">${bm.icon} ${esc(bm.label.split(" ")[0])} (${cnt})</button>`;
+          }).join("")}
         </div>
       `;
+      const isGM = Boolean(game.user?.isGM);
       const groups = ["common", "rare", "epic", "legendary"].map((rar) => {
         const rm = RARITY_META[rar];
         const list = dexPool.filter((m) => m.rarity === rar);
+        if (!list.length) return "";
         const cards = list.map((m) => {
           const seen = state.dex.includes(m.slug);
+          const gmBtn = isGM
+            ? `<button type="button" class="sova-pix-gm-spawn" data-pixel-ui="gmSpawn" data-slug="${esc(m.slug)}" title="MJ : Invoquer directement sur la scène">⚡</button>`
+            : "";
           return `
             <div class="sova-pix-dex-card is-${rar} ${seen ? "is-seen" : "is-unseen"}">
-              <img src="${esc(m.portrait)}" alt="" />
+              ${gmBtn}
+              <img src="${esc(m.portrait)}" alt="" loading="lazy" />
               <div class="sova-pix-dex-name">${esc(m.name)}</div>
               <div class="sova-pix-dex-role">${esc(m.role)} · FP ${m.cr}</div>
             </div>
@@ -1738,7 +1680,7 @@ export class SovaPixelTerminalApp extends BaseApp {
           <div class="sova-pix-dex-grid">${cards}</div>
         `;
       }).join("");
-      bodyHtml = `<div class="sova-pix-panel sova-pix-dex-wrap">${filterBar}${groups}</div>`;
+      bodyHtml = `<div class="sova-pix-panel sova-pix-dex-wrap">${filterBar}${groups || `<p class="sova-pix-empty">Aucun personnage ne correspond à cette recherche.</p>`}</div>`;
     }
 
     root.innerHTML = `${headerHtml}${bodyHtml}`;
@@ -1756,7 +1698,7 @@ export class SovaPixelTerminalApp extends BaseApp {
     root.querySelectorAll("[data-pixel-banner]").forEach((btn) => {
       btn.addEventListener("click", async () => {
         const nextBanner = btn.dataset.pixelBanner;
-        if (!["monsters", "heroes", "all"].includes(nextBanner)) return;
+        if (!VALID_BANNERS.includes(nextBanner)) return;
         const st = getPixelState(this.actor);
         st.banner = nextBanner;
         await savePixelState(this.actor, st);
@@ -1770,6 +1712,29 @@ export class SovaPixelTerminalApp extends BaseApp {
         this.render({ force: true });
       });
     });
+
+    const searchInput = root.querySelector("[data-pixel-dexsearch]");
+    if (searchInput) {
+      searchInput.addEventListener("input", () => {
+        this.dexSearch = searchInput.value;
+        this.render({ force: true });
+        setTimeout(() => {
+          const el = this.element?.querySelector("[data-pixel-dexsearch]");
+          if (el) {
+            el.focus();
+            el.setSelectionRange(el.value.length, el.value.length);
+          }
+        }, 0);
+      });
+    }
+
+    const seenCb = root.querySelector("[data-pixel-dexseen]");
+    if (seenCb) {
+      seenCb.addEventListener("change", () => {
+        this.dexSeenOnly = Boolean(seenCb.checked);
+        this.render({ force: true });
+      });
+    }
 
     root.querySelectorAll("[data-pixel-ui]").forEach((btn) => {
       btn.addEventListener("click", async (ev) => {
@@ -1805,11 +1770,79 @@ export class SovaPixelTerminalApp extends BaseApp {
             await executeDuplicateFusion(this.actor, btn.dataset.slug, Number(btn.dataset.star) || 1);
           } else if (act === "transmute") {
             await executeTierTransmutation(this.actor, btn.dataset.rarity);
+          } else if (act === "evolveSacrifice") {
+            await this._handleSacrificeEvolution(btn.dataset.tokenId);
+          } else if (act === "gmSpawn") {
+            await this._handleGmSpawn(btn.dataset.slug);
           }
         } finally {
           setTimeout(() => this.render({ force: true }), 180);
         }
       });
+    });
+  }
+
+  async _handleSacrificeEvolution(tokenId) {
+    const tokDoc = canvas?.scene?.tokens?.get(tokenId);
+    if (!tokDoc) return;
+    const meta = tokDoc.getFlag(MODULE_ID, SUMMON_FLAG) || {};
+    const mon = CATALOG_BY_SLUG.get(meta.slug);
+    if (!mon) return;
+    const lvl = Math.max(1, getPixelmancerLevel(this.actor));
+    const sub = getPixelmancerSubclass(this.actor);
+    const maxStar = (sub === "fusion-architect" && lvl >= 15) ? 4 : 3;
+    const curStar = Number(meta.star) || 1;
+    if (curStar >= maxStar) return;
+
+    const pixelCost = (sub === "fusion-architect" && lvl >= 3) ? 0 : 1;
+    const res = getPixelsResource(this.actor);
+    if (res.feat && res.value < pixelCost) {
+      ui.notifications?.warn("Sova's Bags | Il faut 1 Pixel pour l'Évolution par Sacrifice.");
+      return;
+    }
+
+    const state = getPixelState(this.actor);
+    const sac = state.reserve.find((r) => CATALOG_BY_SLUG.get(r.slug)?.rarity === mon.rarity);
+    if (!sac) {
+      ui.notifications?.warn(`Sova's Bags | Aucune unité ${RARITY_META[mon.rarity].label} disponible en Réserve à sacrifier.`);
+      return;
+    }
+    const sacMon = CATALOG_BY_SLUG.get(sac.slug);
+    if (pixelCost > 0) await adjustPixels(this.actor, -pixelCost);
+    state.reserve = state.reserve.filter((r) => r.uid !== sac.uid);
+    await savePixelState(this.actor, state);
+
+    const nextStar = curStar + 1;
+    await executeGmOp("syncToken", {
+      ownerUuid: this.actor.uuid,
+      tokenId: tokDoc.id,
+      star: nextStar,
+      fullHeal: true
+    });
+
+    playPixelmancerVfx(tokDoc.object, "fusion-upgrade", {
+      title: `🌟 ÉVOLUTION — ${starString(nextStar)} ${mon.name}`,
+      subtitle: `Sacrifice de ${sacMon?.name || sac.slug} → ${starString(nextStar)} !`,
+      portrait: mon.portrait,
+      rarity: nextStar >= 3 ? "legendary" : "epic"
+    });
+  }
+
+  async _handleGmSpawn(slug) {
+    if (!game.user?.isGM) return;
+    const mon = CATALOG_BY_SLUG.get(slug);
+    if (!mon) return;
+    const state = getPixelState(this.actor);
+    if (!state.dex.includes(mon.slug)) {
+      state.dex.push(mon.slug);
+      await savePixelState(this.actor, state);
+    }
+    await executeGmOp("spawn", { ownerUuid: this.actor.uuid, slug: mon.slug, star: 1, glitches: [] });
+    playPixelmancerVfx(this.actor.getActiveTokens?.(true, true)?.[0] || null, `gacha-${mon.rarity}`, {
+      title: `⚡ INVOCATION MJ — ${mon.name}`,
+      subtitle: `${RARITY_META[mon.rarity].label} · ${mon.role}`,
+      portrait: mon.portrait,
+      rarity: mon.rarity
     });
   }
 
