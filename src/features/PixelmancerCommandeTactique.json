@@ -1,0 +1,112 @@
+{
+  "_id": "sovapixCmdTac001",
+  "name": "Commande Tactique",
+  "type": "feat",
+  "img": "icons/commodities/tech/battery-arcane-crystal-cube.webp",
+  "system": {
+    "description": {
+      "value": "<p>Par une <strong>Action Bonus</strong>, vous transmettez une commande simultanée à tous vos monstres pixelisés actifs à 60 ft : chacun peut se déplacer et effectuer son Action (attaque ou capacité spéciale) à son tour, immédiatement après le vôtre.</p><p>Si vous ne donnez aucune commande, vos monstres pixelisés se déplacent pour rester près de vous et prennent l'action <strong>Esquiver</strong> (ils peuvent toutefois effectuer des attaques d'opportunité).</p>",
+      "chat": ""
+    },
+    "identifier": "commande-tactique",
+    "source": {
+      "custom": "Sova's Bags",
+      "rules": "2024",
+      "book": "Sova's Bags",
+      "page": "",
+      "license": "CC-BY-4.0",
+      "revision": 1
+    },
+    "type": {
+      "value": "class",
+      "subtype": ""
+    },
+    "uses": {
+      "spent": 0,
+      "max": "",
+      "recovery": []
+    },
+    "prerequisites": {
+      "level": 1,
+      "repeatable": false,
+      "items": []
+    },
+    "properties": [],
+    "requirements": "Pixélomancien 1",
+    "activities": {
+      "sovaActPixCmd001": {
+        "_id": "sovaActPixCmd001",
+        "type": "utility",
+        "name": "Ordonner aux Monstres Pixelisés",
+        "sort": 0,
+        "activation": {
+          "type": "bonus",
+          "value": 1,
+          "override": false,
+          "condition": ""
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false
+          },
+          "spellSlot": false,
+          "targets": []
+        },
+        "description": {
+          "chatFlavor": "Ordonne à tous vos monstres pixelisés d'agir à leur tour."
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "range": {
+          "units": "self",
+          "override": false,
+          "special": ""
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": ""
+          },
+          "affects": {
+            "choice": false,
+            "type": "self",
+            "count": "",
+            "special": ""
+          },
+          "override": false,
+          "prompt": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false,
+          "name": "",
+          "formula": ""
+        },
+        "img": ""
+      }
+    },
+    "enchant": {},
+    "advancement": {},
+    "crewed": false
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.2",
+    "createdTime": 1771500000000,
+    "modifiedTime": 1771500000000,
+    "lastModifiedBy": "sovasbagsbuilder"
+  }
+}

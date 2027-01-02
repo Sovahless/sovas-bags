@@ -1,0 +1,61 @@
+{
+  "_id": "sovapixMemoire01",
+  "name": "Mémoire Pixelisée",
+  "type": "feat",
+  "img": "icons/commodities/tech/battery-arcane-crystal-green.webp",
+  "system": {
+    "description": {
+      "value": "<p>Vous puisez dans une réserve de mémoire arcanique appelée <strong>Pixels (RAM)</strong> pour matérialiser, fusionner et surcharger des monstres pixelisés issus de la Matrice.</p><ul><li><strong>Réserve de Pixels :</strong> Votre maximum de Pixels évolue selon votre niveau de classe (<code>4</code> au niv. 1, jusqu'à <code>15</code> au niv. 19). Vous récupérez <strong>tous vos Pixels</strong> après un <strong>Repos Long</strong>, et la moitié (arrondie à l'inférieur, minimum <code>2</code>) après un <strong>Repos Court</strong>.</li><li><strong>Limite de Terrain :</strong> Vous pouvez maintenir simultanément jusqu'à <strong>2 monstres pixelisés</strong> actifs (<code>3</code> au niv. 5, <code>4</code> au niv. 11, <code>5</code> au niv. 17).</li><li><strong>Synchronisation Arcanique :</strong> Tous vos monstres pixelisés agissent immédiatement après vous à l'Initiative, évoluent automatiquement avec votre niveau et votre modificateur d'Intelligence (PV bonus, toucher et DD synchronisés), et disparaissent si vous tombez inconscient ou après 1 heure.</li></ul>",
+      "chat": ""
+    },
+    "identifier": "memoire-pixelisee",
+    "source": {
+      "custom": "Sova's Bags",
+      "rules": "2024",
+      "book": "Sova's Bags",
+      "page": "",
+      "license": "CC-BY-4.0",
+      "revision": 1
+    },
+    "type": {
+      "value": "class",
+      "subtype": ""
+    },
+    "uses": {
+      "spent": 0,
+      "max": "@scale.pixelmancer.pixels",
+      "recovery": [
+        {
+          "period": "lr",
+          "type": "recoverAll"
+        },
+        {
+          "period": "sr",
+          "type": "formula",
+          "formula": "max(2, floor(@scale.pixelmancer.pixels / 2))"
+        }
+      ]
+    },
+    "prerequisites": {
+      "level": 1,
+      "repeatable": false,
+      "items": []
+    },
+    "properties": [],
+    "requirements": "Pixélomancien 1",
+    "activities": {},
+    "enchant": {},
+    "advancement": {},
+    "crewed": false
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.2",
+    "createdTime": 1771500000000,
+    "modifiedTime": 1771500000000,
+    "lastModifiedBy": "sovasbagsbuilder"
+  }
+}

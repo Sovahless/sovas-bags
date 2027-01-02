@@ -1,0 +1,51 @@
+{
+  "_id": "sovapixCompil001",
+  "name": "Compilation Instantanée",
+  "type": "feat",
+  "img": "icons/commodities/treasure/brooch-lightning-gold.webp",
+  "system": {
+    "description": {
+      "value": "<p>Le premier <strong>Tirage Simple</strong> ou la première <strong>Synthèse &amp; Fusion</strong> que vous effectuez à chaque combat coûte <strong>0 Pixel</strong>. De plus, chaque fois qu'un tirage produit un monstre <em>Commun</em>, le système génère automatiquement un <strong>doublon bonus gratuit</strong> dans votre Réserve pour accélérer vos fusions !</p>",
+      "chat": ""
+    },
+    "identifier": "compilation-instantanee",
+    "source": {
+      "custom": "Sova's Bags",
+      "rules": "2024",
+      "book": "Sova's Bags",
+      "page": "",
+      "license": "CC-BY-4.0",
+      "revision": 1
+    },
+    "type": {
+      "value": "class",
+      "subtype": ""
+    },
+    "uses": {
+      "spent": 0,
+      "max": "",
+      "recovery": []
+    },
+    "prerequisites": {
+      "level": 18,
+      "repeatable": false,
+      "items": []
+    },
+    "properties": [],
+    "requirements": "Pixélomancien 18",
+    "activities": {},
+    "enchant": {},
+    "advancement": {},
+    "crewed": false
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.2",
+    "createdTime": 1771500000000,
+    "modifiedTime": 1771500000000,
+    "lastModifiedBy": "sovasbagsbuilder"
+  }
+}

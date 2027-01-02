@@ -62,6 +62,20 @@ import {
   registerChaosforgerAutomation,
   registerChaosforgerSettings
 } from "./chaosforger.mjs";
+import {
+  PIXEL_MONSTER_CATALOG,
+  attachPixelmancerChatListeners,
+  computeGachaRates,
+  executeAdminMode,
+  executeDuplicateFusion,
+  executeGachaPull,
+  executeGlitchInjection,
+  executeTierTransmutation,
+  getActivePixelTokens,
+  getPixelState,
+  openPixelTerminal,
+  registerPixelmancerAutomation
+} from "./pixelmancer.mjs";
 
 const MODULE_ID = "sovas-bags";
 
@@ -408,6 +422,7 @@ Hooks.once("init", () => {
     attachHexbladeChatListeners(el);
     attachOathbreakerChatListeners(el);
     attachTrickWeaponChatListeners(el);
+    attachPixelmancerChatListeners(el);
     decorateFumbleChatMessage(message, el);
   });
 });
@@ -426,6 +441,7 @@ Hooks.once("ready", () => {
   registerSpellPicker();
   registerFeatPicker();
   registerChaosforgerAutomation();
+  registerPixelmancerAutomation();
   const mod = game.modules.get(MODULE_ID);
   if (mod) {
     mod.api = {
@@ -459,7 +475,17 @@ Hooks.once("ready", () => {
       executeHotForge,
       executeVaalCorruption,
       getItemChaosData,
-      computeChaosRisk
+      computeChaosRisk,
+      PIXEL_MONSTER_CATALOG,
+      openPixelTerminal,
+      executeGachaPull,
+      executeDuplicateFusion,
+      executeTierTransmutation,
+      executeGlitchInjection,
+      executeAdminMode,
+      getActivePixelTokens,
+      getPixelState,
+      computeGachaRates
     };
   }
 });

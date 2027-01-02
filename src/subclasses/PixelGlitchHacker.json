@@ -1,0 +1,33 @@
+{
+  "_id": "sovasubPixGltch1",
+  "name": "Voie du Hacker de Glitch",
+  "type": "subclass",
+  "img": "icons/magic/air/wind-vortex-swirl-blue-purple.webp",
+  "system": {
+    "description": {
+      "value": "<p>Les <strong>Hackers de Glitch</strong> exploitent les failles critiques de la réalité : ils empilent des mutations illégales sur leurs monstres jusqu'à les faire exploser en <em>Blue Screen of Death</em> dévastateurs au cœur des rangs ennemis.</p><ul><li><strong>Niv. 3 — Exploit de Mémoire :</strong> Vos monstres actifs gagnent un bonus aux dégâts égal à <strong>+2 par stack de Glitch</strong>. De plus, vos explosions <strong>BSOD</strong> épargnent automatiquement vos alliés et infligent <strong>+2d8</strong> dégâts de force supplémentaires.</li><li><strong>Niv. 7 — Détonation Contrôlée :</strong> Par une <strong>Action Bonus</strong>, déclenchez volontairement un BSOD sur l'un de vos monstres actifs (rayon 15 ft, <code>3d8 + mod. INT + 1d8 par Glitch</code> dégâts de force, JdS DEX, rembourse +2 Pixels).</li><li><strong>Niv. 10 — Code Auto-Réparateur :</strong> Tout monstre portant au moins 1 Glitch régénère <code>mod. INT</code> PV au début de son tour et a l'<strong>Avantage</strong> aux jets de sauvegarde contre les sorts.</li><li><strong>Niv. 15 — Root Access :</strong> Vos jets d'<em>Injection de Glitch</em> deviennent des <strong>God-Rolls</strong> sur <strong>18–20</strong> (au lieu de 20 uniquement) et votre limite de terrain augmente de <strong>+1</strong> !</li></ul>",
+      "chat": ""
+    },
+    "identifier": "glitch-hacker",
+    "classIdentifier": "pixelmancer",
+    "source": {
+      "custom": "Sova's Bags",
+      "rules": "2024",
+      "book": "Sova's Bags",
+      "page": "",
+      "license": "CC-BY-4.0",
+      "revision": 1
+    },
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.2",
+    "createdTime": 1771500000000,
+    "modifiedTime": 1771500000000,
+    "lastModifiedBy": "sovasbagsbuilder"
+  }
+}

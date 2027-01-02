@@ -1,0 +1,51 @@
+{
+  "_id": "sovapixPersis001",
+  "name": "Mémoire Persistante",
+  "type": "feat",
+  "img": "icons/commodities/treasure/crystal-ball-blue-purple.webp",
+  "system": {
+    "description": {
+      "value": "<p>Votre Réserve Pixel-Dex peut désormais conserver jusqu'à <strong>8 monstres</strong> entre vos combats (y compris leurs rangs d'étoile ★). De plus, lorsque vous lancez l'Initiative, vous pouvez déployer gratuitement <strong>1 monstre</strong> de votre Réserve dans un espace inoccupé à 30 ft sans dépenser d'Action ni de Pixel.</p>",
+      "chat": ""
+    },
+    "identifier": "memoire-persistante",
+    "source": {
+      "custom": "Sova's Bags",
+      "rules": "2024",
+      "book": "Sova's Bags",
+      "page": "",
+      "license": "CC-BY-4.0",
+      "revision": 1
+    },
+    "type": {
+      "value": "class",
+      "subtype": ""
+    },
+    "uses": {
+      "spent": 0,
+      "max": "",
+      "recovery": []
+    },
+    "prerequisites": {
+      "level": 14,
+      "repeatable": false,
+      "items": []
+    },
+    "properties": [],
+    "requirements": "Pixélomancien 14",
+    "activities": {},
+    "enchant": {},
+    "advancement": {},
+    "crewed": false
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.2",
+    "createdTime": 1771500000000,
+    "modifiedTime": 1771500000000,
+    "lastModifiedBy": "sovasbagsbuilder"
+  }
+}

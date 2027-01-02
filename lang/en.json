@@ -132,6 +132,10 @@
     "Chaosforger": {
       "EscalatingRiskName": "Chaosforger — Escalating Risk (Instability)",
       "EscalatingRiskHint": "When enabled, each point of Instability stacked on an item increases its Vaal Brick chance (+5% on d100) and widens the Hot-Forge explosion threshold without ever capping affixes."
+    },
+    "Pixelmancer": {
+      "Name": "Pixelmancer",
+      "TerminalTitle": "Pixelmancer Terminal — Gacha, Fusion & Glitch"
     }
   }
 }

@@ -1,0 +1,51 @@
+{
+  "_id": "sovapixBandeP001",
+  "name": "Surcharge de Bande Passante",
+  "type": "feat",
+  "img": "icons/magic/light/beams-explosion-blue.webp",
+  "system": {
+    "description": {
+      "value": "<p>Votre bande passante arcanique sature vos créations : les attaques de tous vos monstres pixelisés comptent comme <strong>magiques</strong> et infligent un bonus de dégâts de force ou de foudre égal à votre <strong>Dé de Glitch</strong> (<code>1d10</code> au niv. 11, <code>1d12</code> au niv. 17) une fois par tour sur leur première touche. Votre limite de terrain passe à <strong>4 monstres actifs</strong>.</p>",
+      "chat": ""
+    },
+    "identifier": "surcharge-bande-passante",
+    "source": {
+      "custom": "Sova's Bags",
+      "rules": "2024",
+      "book": "Sova's Bags",
+      "page": "",
+      "license": "CC-BY-4.0",
+      "revision": 1
+    },
+    "type": {
+      "value": "class",
+      "subtype": ""
+    },
+    "uses": {
+      "spent": 0,
+      "max": "",
+      "recovery": []
+    },
+    "prerequisites": {
+      "level": 11,
+      "repeatable": false,
+      "items": []
+    },
+    "properties": [],
+    "requirements": "Pixélomancien 11",
+    "activities": {},
+    "enchant": {},
+    "advancement": {},
+    "crewed": false
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.2",
+    "createdTime": 1771500000000,
+    "modifiedTime": 1771500000000,
+    "lastModifiedBy": "sovasbagsbuilder"
+  }
+}

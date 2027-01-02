@@ -1,0 +1,112 @@
+{
+  "_id": "sovapixMultiT001",
+  "name": "Multi-Tirage (×3) & Tier Épique",
+  "type": "feat",
+  "img": "icons/magic/movement/portal-vortex-orange.webp",
+  "system": {
+    "description": {
+      "value": "<p>Votre Terminal passe en architecture <strong>16-Bit</strong> :</p><ul><li><strong>Tier Épique débloqué :</strong> Vos Tirages Gacha peuvent désormais invoquer les 6 monstres <strong>Épiques</strong> (Chevalier Noir, Phénix 16-Bit, Faucheuse Spectrale, Arachné du Néant, Séraphin Solaire, Reine des Glaces) avec garantie Pitié tous les 6 tirages !</li><li><strong>Multi-Tirage ×3 :</strong> Par une <strong>Action</strong> et pour <strong>3 Pixels</strong>, effectuez <strong>3 Tirages Gacha simultanés</strong> (avec au moins 1 Rare+ garanti sur le lot). Les monstres dépassant votre limite de terrain sont placés en Réserve prêts à fusionner !</li><li><strong>Limite de Terrain :</strong> Passe à <strong>3 monstres actifs</strong>.</li></ul>",
+      "chat": ""
+    },
+    "identifier": "multi-tirage",
+    "source": {
+      "custom": "Sova's Bags",
+      "rules": "2024",
+      "book": "Sova's Bags",
+      "page": "",
+      "license": "CC-BY-4.0",
+      "revision": 1
+    },
+    "type": {
+      "value": "class",
+      "subtype": ""
+    },
+    "uses": {
+      "spent": 0,
+      "max": "",
+      "recovery": []
+    },
+    "prerequisites": {
+      "level": 5,
+      "repeatable": false,
+      "items": []
+    },
+    "properties": [],
+    "requirements": "Pixélomancien 5",
+    "activities": {
+      "sovaActPixMlt001": {
+        "_id": "sovaActPixMlt001",
+        "type": "utility",
+        "name": "Lancer un Multi-Tirage ×3",
+        "sort": 0,
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": false,
+          "condition": ""
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false
+          },
+          "spellSlot": false,
+          "targets": []
+        },
+        "description": {
+          "chatFlavor": "3 Tirages Gacha d'un coup (3 Pixels) avec Rare+ garanti."
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "range": {
+          "units": "self",
+          "override": false,
+          "special": ""
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": ""
+          },
+          "affects": {
+            "choice": false,
+            "type": "self",
+            "count": "",
+            "special": ""
+          },
+          "override": false,
+          "prompt": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false,
+          "name": "",
+          "formula": ""
+        },
+        "img": ""
+      }
+    },
+    "enchant": {},
+    "advancement": {},
+    "crewed": false
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.2",
+    "createdTime": 1771500000000,
+    "modifiedTime": 1771500000000,
+    "lastModifiedBy": "sovasbagsbuilder"
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "_id": "sovapixGlitch001",
+  "name": "Injection de Glitch",
+  "type": "feat",
+  "img": "icons/magic/air/wind-vortex-swirl-blue-purple.webp",
+  "system": {
+    "description": {
+      "value": "<p>Par une <strong>Action Bonus</strong> et au prix de <strong>1 Pixel</strong>, vous injectez un patch instable dans le code d'un de vos monstres pixelisés actifs. Lancez <strong>1d20</strong> (chaque stack de Glitch déjà présent augmente le risque de crash de +1) :</p><ul><li><strong>20 naturel (GOD-ROLL) :</strong> Applique <strong>2 Mutations Positives</strong> simultanément, soigne entièrement le monstre et n'ajoute aucune Instabilité !</li><li><strong>6–19 (Mutation Stable) :</strong> Ajoute une mutation cumulable (<em>Turbo 60 FPS</em> +15 ft vitesse, <em>Hitbox Brisée</em> +2 CA, <em>Overdamage</em> +1d6 foudre, <em>Vampirisme Bit</em>, <em>Critique 19–20</em>, ou <em>Bouclier Voxel</em> +10 PV temp).</li><li><strong>2–5 (Corruption Instable) :</strong> Ajoute un boost extrême (+2d6 dégâts ou +3 CA) assorti d'un malus sale (-10 ft vitesse ou instabilité accrue).</li><li><strong>1 naturel ou Seuil de Crash (BSOD !) :</strong> Le monstre <strong>plante et explose</strong> dans un rayon de <strong>15 ft</strong> (<code>2d8 + mod. INT</code> dégâts de force, JdS DEX), disparaît de la scène et vous rembourse <strong>+2 Pixels</strong> !</li></ul>",
+      "chat": ""
+    },
+    "identifier": "injection-glitch",
+    "source": {
+      "custom": "Sova's Bags",
+      "rules": "2024",
+      "book": "Sova's Bags",
+      "page": "",
+      "license": "CC-BY-4.0",
+      "revision": 1
+    },
+    "type": {
+      "value": "class",
+      "subtype": ""
+    },
+    "uses": {
+      "spent": 0,
+      "max": "",
+      "recovery": []
+    },
+    "prerequisites": {
+      "level": 2,
+      "repeatable": false,
+      "items": []
+    },
+    "properties": [],
+    "requirements": "Pixélomancien 2",
+    "activities": {
+      "sovaActPixGlt001": {
+        "_id": "sovaActPixGlt001",
+        "type": "utility",
+        "name": "Injecter un Glitch",
+        "sort": 0,
+        "activation": {
+          "type": "bonus",
+          "value": 1,
+          "override": false,
+          "condition": ""
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false
+          },
+          "spellSlot": false,
+          "targets": []
+        },
+        "description": {
+          "chatFlavor": "Overclock un monstre pixelisé actif (1 Pixel) — attention au BSOD !"
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "range": {
+          "units": "self",
+          "override": false,
+          "special": ""
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": ""
+          },
+          "affects": {
+            "choice": false,
+            "type": "self",
+            "count": "",
+            "special": ""
+          },
+          "override": false,
+          "prompt": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false,
+          "name": "",
+          "formula": ""
+        },
+        "img": ""
+      }
+    },
+    "enchant": {},
+    "advancement": {},
+    "crewed": false
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.2",
+    "createdTime": 1771500000000,
+    "modifiedTime": 1771500000000,
+    "lastModifiedBy": "sovasbagsbuilder"
+  }
+}

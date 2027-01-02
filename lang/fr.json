@@ -132,6 +132,10 @@
     "Chaosforger": {
       "EscalatingRiskName": "Chaosforger — Escalier de risque (Instabilité)",
       "EscalatingRiskHint": "Si activé, chaque point d'Instabilité empilé sur un objet augmente sa probabilité de Brick (+5% sur d100) et élargit le seuil d'explosion à la Forge à Chaud (sans jamais bloquer le nombre d'affixes)."
+    },
+    "Pixelmancer": {
+      "Name": "Pixélomancien",
+      "TerminalTitle": "Terminal Pixélomancien — Gacha, Fusion & Glitch"
     }
   }
 }

@@ -1,0 +1,51 @@
+{
+  "_id": "sovapixRecycl001",
+  "name": "Recyclage de Mémoire",
+  "type": "feat",
+  "img": "icons/commodities/currency/coin-inset-lightning-green.webp",
+  "system": {
+    "description": {
+      "value": "<p>Rien ne se perd dans votre matrice : chaque fois qu'un de vos monstres pixelisés est réduit à 0 PV, explose en BSOD ou est désinvoqué volontairement, vous récupérez immédiatement <strong>1 Pixel</strong> (ou <strong>2 Pixels</strong> s'il était Épique ou Légendaire), et un autre de vos monstres actifs à 30 ft récupère <code>1d8 + mod. INT</code> PV.</p>",
+      "chat": ""
+    },
+    "identifier": "recyclage-memoire",
+    "source": {
+      "custom": "Sova's Bags",
+      "rules": "2024",
+      "book": "Sova's Bags",
+      "page": "",
+      "license": "CC-BY-4.0",
+      "revision": 1
+    },
+    "type": {
+      "value": "class",
+      "subtype": ""
+    },
+    "uses": {
+      "spent": 0,
+      "max": "",
+      "recovery": []
+    },
+    "prerequisites": {
+      "level": 6,
+      "repeatable": false,
+      "items": []
+    },
+    "properties": [],
+    "requirements": "Pixélomancien 6",
+    "activities": {},
+    "enchant": {},
+    "advancement": {},
+    "crewed": false
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.2",
+    "createdTime": 1771500000000,
+    "modifiedTime": 1771500000000,
+    "lastModifiedBy": "sovasbagsbuilder"
+  }
+}

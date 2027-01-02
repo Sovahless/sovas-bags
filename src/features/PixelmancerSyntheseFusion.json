@@ -1,0 +1,112 @@
+{
+  "_id": "sovapixFusion001",
+  "name": "Synthèse & Fusion",
+  "type": "feat",
+  "img": "icons/commodities/tech/tube-chamber-lightning.webp",
+  "system": {
+    "description": {
+      "value": "<p>Par une <strong>Action Bonus</strong> et au prix de <strong>1 Pixel</strong>, vous fusionnez deux de vos monstres pixelisés (sur le terrain ou dans votre Réserve Pixel-Dex) :</p><ul><li><strong>Fusion de Doublons (★1 → ★2 → ★3) :</strong> Fusionnez deux monstres identiques pour faire évoluer le survivant au rang d'étoile supérieur :<ul><li><strong>★★ (Rang 2) :</strong> +40% PV max, +2 CA, +2 au toucher et aux dégâts, +1 dé de dégâts, échelle du token agrandie.</li><li><strong>★★★ (Rang 3) :</strong> +90% PV max, +3 CA, +4 au toucher et aux dégâts, +2 dés de dégâts, Critique élargi 19–20, Aura Dorée !</li></ul></li><li><strong>Transmutation de Tier :</strong> Sacrifiez 2 monstres de même rareté pour synthétiser un monstre aléatoire du <strong>Tier supérieur</strong> (Commun → Rare dès le niv. 2, Rare → Épique dès le niv. 3, Épique → Légendaire dès le niv. 7).</li></ul>",
+      "chat": ""
+    },
+    "identifier": "synthese-fusion",
+    "source": {
+      "custom": "Sova's Bags",
+      "rules": "2024",
+      "book": "Sova's Bags",
+      "page": "",
+      "license": "CC-BY-4.0",
+      "revision": 1
+    },
+    "type": {
+      "value": "class",
+      "subtype": ""
+    },
+    "uses": {
+      "spent": 0,
+      "max": "",
+      "recovery": []
+    },
+    "prerequisites": {
+      "level": 2,
+      "repeatable": false,
+      "items": []
+    },
+    "properties": [],
+    "requirements": "Pixélomancien 2",
+    "activities": {
+      "sovaActPixFus001": {
+        "_id": "sovaActPixFus001",
+        "type": "utility",
+        "name": "Ouvrir l'Atelier de Fusion",
+        "sort": 0,
+        "activation": {
+          "type": "bonus",
+          "value": 1,
+          "override": false,
+          "condition": ""
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false
+          },
+          "spellSlot": false,
+          "targets": []
+        },
+        "description": {
+          "chatFlavor": "Fusionne des doublons (★2/★3) ou transmute vers un Tier supérieur."
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "range": {
+          "units": "self",
+          "override": false,
+          "special": ""
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": ""
+          },
+          "affects": {
+            "choice": false,
+            "type": "self",
+            "count": "",
+            "special": ""
+          },
+          "override": false,
+          "prompt": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false,
+          "name": "",
+          "formula": ""
+        },
+        "img": ""
+      }
+    },
+    "enchant": {},
+    "advancement": {},
+    "crewed": false
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.2",
+    "createdTime": 1771500000000,
+    "modifiedTime": 1771500000000,
+    "lastModifiedBy": "sovasbagsbuilder"
+  }
+}

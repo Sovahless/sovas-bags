@@ -1,0 +1,123 @@
+{
+  "_id": "sovapixAdminM001",
+  "name": "Mode Administrateur (64-Bit)",
+  "type": "feat",
+  "img": "icons/commodities/treasure/crown-blue-gold.webp",
+  "system": {
+    "description": {
+      "value": "<p><strong>Action (1/Repos Long) — Privilèges Root absolus !</strong> Pendant <strong>1 minute</strong>, vous brisez toutes les limites de la Matrice Pixelisée :</p><ul><li>Votre limite de terrain augmente de <strong>+2 monstres actifs</strong>.</li><li>Tous vos monstres pixelisés actuellement déployés gagnent immédiatement <strong>+1 Étoile (★)</strong> (jusqu'à ★4 !) et récupèrent <strong>50% de leurs PV max</strong>.</li><li>Tous vos Tirages Gacha pendant la durée garantissent au minimum un monstre <strong>Épique ou Légendaire</strong> et ne coûtent que 1 Pixel !</li></ul>",
+      "chat": ""
+    },
+    "identifier": "mode-administrateur",
+    "source": {
+      "custom": "Sova's Bags",
+      "rules": "2024",
+      "book": "Sova's Bags",
+      "page": "",
+      "license": "CC-BY-4.0",
+      "revision": 1
+    },
+    "type": {
+      "value": "class",
+      "subtype": ""
+    },
+    "uses": {
+      "spent": 0,
+      "max": "1",
+      "recovery": [
+        {
+          "period": "lr",
+          "type": "recoverAll"
+        }
+      ]
+    },
+    "prerequisites": {
+      "level": 20,
+      "repeatable": false,
+      "items": []
+    },
+    "properties": [],
+    "requirements": "Pixélomancien 20",
+    "activities": {
+      "sovaActPixAdm001": {
+        "_id": "sovaActPixAdm001",
+        "type": "utility",
+        "name": "Activer le Mode Administrateur",
+        "sort": 0,
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": false,
+          "condition": ""
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false
+          },
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": ""
+            }
+          ]
+        },
+        "description": {
+          "chatFlavor": "Root Access 64-Bit : +1★ sur tous vos monstres, +2 limite terrain, Gacha Épique+ garanti !"
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "range": {
+          "units": "self",
+          "override": false,
+          "special": ""
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": ""
+          },
+          "affects": {
+            "choice": false,
+            "type": "self",
+            "count": "",
+            "special": ""
+          },
+          "override": false,
+          "prompt": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false,
+          "name": "",
+          "formula": ""
+        },
+        "img": ""
+      }
+    },
+    "enchant": {},
+    "advancement": {},
+    "crewed": false
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.2",
+    "createdTime": 1771500000000,
+    "modifiedTime": 1771500000000,
+    "lastModifiedBy": "sovasbagsbuilder"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "_id": "sovasubPixFusn01",
+  "name": "Voie de l'Architecte de Fusion",
+  "type": "subclass",
+  "img": "icons/commodities/tech/tube-chamber-lightning.webp",
+  "system": {
+    "description": {
+      "value": "<p>Inspirés des maîtres de donjons légendaires, les <strong>Architectes de Fusion</strong> transforment de modestes invocations en chimères ★★★ titanesques capables de tenir tête à des dragons.</p><ul><li><strong>Niv. 3 — Fusion Économique :</strong> Une fois par tour, votre <strong>Synthèse &amp; Fusion</strong> coûte <strong>0 Pixel</strong>. Vous débloquez la Transmutation vers <em>Épique</em> dès le niv. 3 (et <em>Légendaire</em> dès le niv. 6). Vos monstres <strong>★★ et ★★★</strong> gagnent la Résistance aux dégâts contondants, perforants et tranchants non-magiques.</li><li><strong>Niv. 7 — Héritage de Matrice :</strong> Tout monstre issu d'une Fusion gagne <strong>+2 CA</strong> et <strong>+1d8 dégâts de force</strong> sur sa première attaque par tour.</li><li><strong>Niv. 10 — Réplication (1/Repos Court) :</strong> Par une Action et pour 2 Pixels, dupliquez exactement l'un de vos monstres ★1 ou ★2 actifs sur le terrain (prêt à combattre ou à être fusionné !).</li><li><strong>Niv. 15 — Synthèse Ultime (★★★★) :</strong> Fusionner un monstre <strong>★★★</strong> avec un autre monstre du même nom (ou un Légendaire) forge un <strong>Boss ★★★★</strong> : PV max doublés, +4 CA, critique élargi <strong>18–20</strong> et aura chromatique !</li></ul>",
+      "chat": ""
+    },
+    "identifier": "fusion-architect",
+    "classIdentifier": "pixelmancer",
+    "source": {
+      "custom": "Sova's Bags",
+      "rules": "2024",
+      "book": "Sova's Bags",
+      "page": "",
+      "license": "CC-BY-4.0",
+      "revision": 1
+    },
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.2",
+    "createdTime": 1771500000000,
+    "modifiedTime": 1771500000000,
+    "lastModifiedBy": "sovasbagsbuilder"
+  }
+}

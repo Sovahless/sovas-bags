@@ -1,0 +1,51 @@
+{
+  "_id": "sovapixLegend001",
+  "name": "Bannière Légendaire",
+  "type": "feat",
+  "img": "icons/commodities/currency/coin-embossed-star-gold.webp",
+  "system": {
+    "description": {
+      "value": "<p>Votre Terminal accède au noyau <strong>32-Bit</strong> et débloque les 6 invocations <strong>Légendaires</strong> dans vos Tirages Gacha : <em>Dragon Doré</em>, <em>Cerbère Méka</em>, <em>Kraken Abyssal</em>, <em>Kitsune Neuf-Queues</em>, <em>Diablo Écarlate</em> et <em>Faucheuse Stellaire</em>.</p><p>De plus, votre <strong>Compteur de Pitié Légendaire</strong> garantit un tirage Légendaire au plus tard au 10e tirage (7e pour la Voie du Parieur Gacha).</p>",
+      "chat": ""
+    },
+    "identifier": "banniere-legendaire",
+    "source": {
+      "custom": "Sova's Bags",
+      "rules": "2024",
+      "book": "Sova's Bags",
+      "page": "",
+      "license": "CC-BY-4.0",
+      "revision": 1
+    },
+    "type": {
+      "value": "class",
+      "subtype": ""
+    },
+    "uses": {
+      "spent": 0,
+      "max": "",
+      "recovery": []
+    },
+    "prerequisites": {
+      "level": 9,
+      "repeatable": false,
+      "items": []
+    },
+    "properties": [],
+    "requirements": "Pixélomancien 9",
+    "activities": {},
+    "enchant": {},
+    "advancement": {},
+    "crewed": false
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.2",
+    "createdTime": 1771500000000,
+    "modifiedTime": 1771500000000,
+    "lastModifiedBy": "sovasbagsbuilder"
+  }
+}

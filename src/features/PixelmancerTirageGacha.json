@@ -1,0 +1,112 @@
+{
+  "_id": "sovapixTirage001",
+  "name": "Tirage Gacha",
+  "type": "feat",
+  "img": "icons/commodities/tech/electronics-tech-interface-crystal-yellow.webp",
+  "system": {
+    "description": {
+      "value": "<p>Par une <strong>Action</strong>, vous dépensez <strong>1 Pixel</strong> pour lancer un <strong>Tirage Gacha</strong> (<code>1d100</code>) sur votre Terminal Pixélomancien et invoquer un monstre pixelisé aléatoire dans un espace inoccupé à 30 ft.</p><ul><li><strong>Raretés disponibles :</strong> <em>Commun</em> &amp; <em>Rare</em> dès le niv. 1, <em>Épique</em> dès le niv. 5, <em>Légendaire</em> dès le niv. 9 (les raretés supérieures sont aussi accessibles plus tôt via <strong>Synthèse &amp; Fusion</strong> !).</li><li><strong>Système de Pitié :</strong> Chaque tirage sans jackpot charge votre jauge de Pitié — un <strong>Rare+</strong> est garanti tous les 4 tirages, un <strong>Épique+</strong> tous les 6 tirages (niv. 5+), et un <strong>Légendaire</strong> garanti au 10e tirage (niv. 9+) !</li><li><strong>Débordement en Réserve :</strong> Si votre limite de terrain est atteinte, le monstre tiré est automatiquement sauvegardé dans votre <strong>Réserve Pixel-Dex</strong> prêt à être déployé ou fusionné.</li></ul><p><em>Automation Sova's Bags :</em> Utiliser cette aptitude ouvre le <strong>Terminal Pixélomancien</strong> (Gacha, Terrain, Fusion, Glitchs et Pixel-Dex) avec invocation directe de tokens animés sur la scène.</p>",
+      "chat": ""
+    },
+    "identifier": "tirage-gacha",
+    "source": {
+      "custom": "Sova's Bags",
+      "rules": "2024",
+      "book": "Sova's Bags",
+      "page": "",
+      "license": "CC-BY-4.0",
+      "revision": 1
+    },
+    "type": {
+      "value": "class",
+      "subtype": ""
+    },
+    "uses": {
+      "spent": 0,
+      "max": "",
+      "recovery": []
+    },
+    "prerequisites": {
+      "level": 1,
+      "repeatable": false,
+      "items": []
+    },
+    "properties": [],
+    "requirements": "Pixélomancien 1",
+    "activities": {
+      "sovaActPixGch001": {
+        "_id": "sovaActPixGch001",
+        "type": "utility",
+        "name": "Ouvrir le Terminal Gacha",
+        "sort": 0,
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": false,
+          "condition": ""
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false
+          },
+          "spellSlot": false,
+          "targets": []
+        },
+        "description": {
+          "chatFlavor": "Ouvre le Terminal Pixélomancien pour lancer un Tirage Gacha (1 Pixel)."
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "range": {
+          "units": "self",
+          "override": false,
+          "special": ""
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": ""
+          },
+          "affects": {
+            "choice": false,
+            "type": "self",
+            "count": "",
+            "special": ""
+          },
+          "override": false,
+          "prompt": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false,
+          "name": "",
+          "formula": ""
+        },
+        "img": ""
+      }
+    },
+    "enchant": {},
+    "advancement": {},
+    "crewed": false
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.2",
+    "createdTime": 1771500000000,
+    "modifiedTime": 1771500000000,
+    "lastModifiedBy": "sovasbagsbuilder"
+  }
+}

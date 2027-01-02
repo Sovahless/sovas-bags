@@ -1,0 +1,112 @@
+{
+  "_id": "sovapixSwapMt001",
+  "name": "Swap de Matrice",
+  "type": "feat",
+  "img": "icons/magic/water/barrier-ice-water-cube.webp",
+  "system": {
+    "description": {
+      "value": "<p><strong>Réaction (1 Pixel) :</strong> Lorsque vous ou un allié visible à 30 ft êtes ciblés par une attaque ou pris dans une zone d'effet, vous échangez instantanément les coordonnées de cette créature avec l'un de vos monstres pixelisés à 60 ft. Le monstre devient la nouvelle cible et gagne la <strong>Résistance</strong> aux dégâts de cette attaque.</p>",
+      "chat": ""
+    },
+    "identifier": "swap-matrice",
+    "source": {
+      "custom": "Sova's Bags",
+      "rules": "2024",
+      "book": "Sova's Bags",
+      "page": "",
+      "license": "CC-BY-4.0",
+      "revision": 1
+    },
+    "type": {
+      "value": "class",
+      "subtype": ""
+    },
+    "uses": {
+      "spent": 0,
+      "max": "",
+      "recovery": []
+    },
+    "prerequisites": {
+      "level": 13,
+      "repeatable": false,
+      "items": []
+    },
+    "properties": [],
+    "requirements": "Pixélomancien 13",
+    "activities": {
+      "sovaActPixSwp001": {
+        "_id": "sovaActPixSwp001",
+        "type": "utility",
+        "name": "Swap de Matrice (Réaction)",
+        "sort": 0,
+        "activation": {
+          "type": "reaction",
+          "value": 1,
+          "override": false,
+          "condition": ""
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false
+          },
+          "spellSlot": false,
+          "targets": []
+        },
+        "description": {
+          "chatFlavor": "Échange votre position avec celle d'un monstre pixelisé actif (1 Pixel)."
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "range": {
+          "units": "self",
+          "override": false,
+          "special": ""
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": ""
+          },
+          "affects": {
+            "choice": false,
+            "type": "self",
+            "count": "",
+            "special": ""
+          },
+          "override": false,
+          "prompt": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false,
+          "name": "",
+          "formula": ""
+        },
+        "img": ""
+      }
+    },
+    "enchant": {},
+    "advancement": {},
+    "crewed": false
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.2",
+    "createdTime": 1771500000000,
+    "modifiedTime": 1771500000000,
+    "lastModifiedBy": "sovasbagsbuilder"
+  }
+}

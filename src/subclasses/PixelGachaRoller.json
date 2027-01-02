@@ -1,0 +1,33 @@
+{
+  "_id": "sovasubPixGacha1",
+  "name": "Voie du Parieur Gacha",
+  "type": "subclass",
+  "img": "icons/commodities/currency/coin-embossed-star-gold.webp",
+  "system": {
+    "description": {
+      "value": "<p>Les <strong>Parieurs Gacha</strong> plient les lois des probabilités pour faire pleuvoir les tirages dorés. Là où d'autres accumulent les Slimes, ils alignent les Jackpots Épiques et Légendaires en plein chaos.</p><ul><li><strong>Niv. 3 — Taux Boosté :</strong> Ajoutez <strong>+15</strong> à tous vos jets de rareté <code>1d100</code>. Votre <strong>Pitié Légendaire</strong> passe de 10 à <strong>7 tirages</strong>, et vous pouvez relancer gratuitement 1 tirage par Repos Court.</li><li><strong>Niv. 7 — Tirage de Survie :</strong> Une fois par Repos Court, lorsqu'un de vos monstres meurt ou explose en BSOD, vous pouvez effectuer immédiatement un <strong>Tirage Simple gratuit (0 Pixel)</strong> en Réaction.</li><li><strong>Niv. 10 — Double Jackpot :</strong> Chaque fois qu'un Tirage Gacha vous offre un monstre <em>Épique</em> ou <em>Légendaire</em>, vous récupérez instantanément <strong>2 Pixels</strong> (ou recevez un doublon Commun bonus en Réserve).</li><li><strong>Niv. 15 — Bannière Garantie (1/Repos Long) :</strong> Depuis le Terminal, forcez un Tirage Gacha à invoquer directement un monstre <strong>Légendaire garanti</strong> pour seulement 1 Pixel !</li></ul>",
+      "chat": ""
+    },
+    "identifier": "gacha-roller",
+    "classIdentifier": "pixelmancer",
+    "source": {
+      "custom": "Sova's Bags",
+      "rules": "2024",
+      "book": "Sova's Bags",
+      "page": "",
+      "license": "CC-BY-4.0",
+      "revision": 1
+    },
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.2",
+    "createdTime": 1771500000000,
+    "modifiedTime": 1771500000000,
+    "lastModifiedBy": "sovasbagsbuilder"
+  }
+}
