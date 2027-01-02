@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000283",
-  "name": "Seigneur de Braise",
+  "name": "Ignis",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-mon-037.webp",
   "folder": "sovaFolderPix001",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Seigneur de Braise",
+    "name": "Ignis",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

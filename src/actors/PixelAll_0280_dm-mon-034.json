@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000280",
-  "name": "Dragonne Écarlate",
+  "name": "Vouivre Rouge",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-mon-034.webp",
   "folder": "sovaFolderPix001",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Dragonne Écarlate",
+    "name": "Vouivre Rouge",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

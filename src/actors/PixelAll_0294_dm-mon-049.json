@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000294",
-  "name": "Berserker de Givre",
+  "name": "Croc-Blanc Éveillée",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-mon-049.webp",
   "folder": "sovaFolderPix001",
@@ -337,7 +337,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Berserker de Givre",
+    "name": "Croc-Blanc Éveillée",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

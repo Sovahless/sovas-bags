@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000378",
-  "name": "Guêpe Guerrière",
+  "name": "Abeille Guerrière",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-mon-144.webp",
   "folder": "sovaFolderPix001",
@@ -340,7 +340,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Guêpe Guerrière",
+    "name": "Abeille Guerrière",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

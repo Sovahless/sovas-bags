@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000165",
-  "name": "Chevalière Rose",
+  "name": "Chevalière",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-hero-014.webp",
   "folder": "sovaFolderPix002",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Chevalière Rose",
+    "name": "Chevalière",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

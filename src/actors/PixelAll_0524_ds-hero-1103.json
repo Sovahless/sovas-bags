@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000524",
-  "name": "Prêtresse Bastet",
+  "name": "Sphinx",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/ds-hero-1103.webp",
   "folder": "sovaFolderPix002",
@@ -337,7 +337,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Prêtresse Bastet",
+    "name": "Sphinx",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

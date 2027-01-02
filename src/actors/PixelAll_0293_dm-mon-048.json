@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000293",
-  "name": "Fée Papillon",
+  "name": "Fée Éveillée",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-mon-048.webp",
   "folder": "sovaFolderPix001",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Fée Papillon",
+    "name": "Fée Éveillée",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

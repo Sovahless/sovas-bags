@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000579",
-  "name": "Impératrice Sphinx",
+  "name": "Ugallu",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dw-bst603.webp",
   "folder": "sovaFolderPix001",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Impératrice Sphinx",
+    "name": "Ugallu",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

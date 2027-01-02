@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000396",
-  "name": "Faucheuse du Néant",
+  "name": "Seigneur de l'Ombre Corrompu",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-mon-163.webp",
   "folder": "sovaFolderPix001",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Faucheuse du Néant",
+    "name": "Seigneur de l'Ombre Corrompu",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

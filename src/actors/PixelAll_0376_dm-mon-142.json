@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000376",
-  "name": "Gobelin Chaman",
+  "name": "Zélote Gobelin",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-mon-142.webp",
   "folder": "sovaFolderPix001",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Gobelin Chaman",
+    "name": "Zélote Gobelin",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000086",
-  "name": "Héros #25 (Corrompue)",
+  "name": "Miko Onmyoji Corrompue",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-fh-025.webp",
   "folder": "sovaFolderPix003",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Héros #25 (Corrompue)",
+    "name": "Miko Onmyoji Corrompue",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

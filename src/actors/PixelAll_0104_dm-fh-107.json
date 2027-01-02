@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000104",
-  "name": "Voleuse Furtive (Déchue Élite)",
+  "name": "Assassine Élite Corrompue",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-fh-107.webp",
   "folder": "sovaFolderPix003",
@@ -337,7 +337,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Voleuse Furtive (Déchue Élite)",
+    "name": "Assassine Élite Corrompue",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

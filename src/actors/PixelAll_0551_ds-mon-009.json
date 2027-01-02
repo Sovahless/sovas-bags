@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000551",
-  "name": "Pégase (Squad)",
+  "name": "Pégase Sombre (Squad)",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/ds-mon-009.webp",
   "folder": "sovaFolderPix001",
@@ -337,7 +337,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Pégase (Squad)",
+    "name": "Pégase Sombre (Squad)",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000601",
-  "name": "Prêtresse Pharaonne",
+  "name": "Prêtresse Solaire (DW)",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dw-hero104.webp",
   "folder": "sovaFolderPix002",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Prêtresse Pharaonne",
+    "name": "Prêtresse Solaire (DW)",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

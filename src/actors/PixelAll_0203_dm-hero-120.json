@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000203",
-  "name": "Artilleuse Gatling (Vétéran)",
+  "name": "Artilleuse Lourde",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-hero-120.webp",
   "folder": "sovaFolderPix002",
@@ -337,7 +337,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Artilleuse Gatling (Vétéran)",
+    "name": "Artilleuse Lourde",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

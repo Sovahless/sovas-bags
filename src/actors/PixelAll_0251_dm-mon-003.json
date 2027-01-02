@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000251",
-  "name": "Gobeline Lame",
+  "name": "Gobeline",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-mon-003.webp",
   "folder": "sovaFolderPix001",
@@ -337,7 +337,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Gobeline Lame",
+    "name": "Gobeline",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

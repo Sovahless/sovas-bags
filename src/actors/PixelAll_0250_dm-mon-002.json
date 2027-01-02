@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000250",
-  "name": "Guerrière Fléau",
+  "name": "Orque Fille",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-mon-002.webp",
   "folder": "sovaFolderPix001",
@@ -337,7 +337,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Guerrière Fléau",
+    "name": "Orque Fille",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

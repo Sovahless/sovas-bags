@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000589",
-  "name": "Archimage Améthyste",
+  "name": "Cauchemar (DW)",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dw-elm402.webp",
   "folder": "sovaFolderPix001",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Archimage Améthyste",
+    "name": "Cauchemar (DW)",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

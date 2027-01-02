@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000338",
-  "name": "Chef de Guerre Orc",
+  "name": "Haut-Orc",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-mon-114.webp",
   "folder": "sovaFolderPix001",
@@ -337,7 +337,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Chef de Guerre Orc",
+    "name": "Haut-Orc",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

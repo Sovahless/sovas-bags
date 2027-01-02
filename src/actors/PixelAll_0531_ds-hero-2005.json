@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000531",
-  "name": "Berserker Boréale",
+  "name": "Vierge de Guerre",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/ds-hero-2005.webp",
   "folder": "sovaFolderPix002",
@@ -337,7 +337,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Berserker Boréale",
+    "name": "Vierge de Guerre",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

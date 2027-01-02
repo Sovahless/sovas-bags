@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000394",
-  "name": "Phénix Solaire Suprême",
+  "name": "Grand Élémentaire de Feu",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-mon-161.webp",
   "folder": "sovaFolderPix001",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Phénix Solaire Suprême",
+    "name": "Grand Élémentaire de Feu",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

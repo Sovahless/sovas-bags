@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000476",
-  "name": "Nonne Guérisseuse Corrompue",
+  "name": "Prêtresse Corrompue (DS)",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/ds-corrupt-0004.webp",
   "folder": "sovaFolderPix003",
@@ -340,7 +340,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Nonne Guérisseuse Corrompue",
+    "name": "Prêtresse Corrompue (DS)",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

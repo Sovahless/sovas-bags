@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000598",
-  "name": "Gladiatrice du Désert",
+  "name": "Épéiste Solaire",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dw-hero101.webp",
   "folder": "sovaFolderPix002",
@@ -337,7 +337,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Gladiatrice du Désert",
+    "name": "Épéiste Solaire",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000269",
-  "name": "Gargouille Ailée",
+  "name": "Gargouille Fille (DM)",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-mon-021.webp",
   "folder": "sovaFolderPix001",
@@ -340,7 +340,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Gargouille Ailée",
+    "name": "Gargouille Fille (DM)",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

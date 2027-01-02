@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000286",
-  "name": "Fumeuse d'Ombre",
+  "name": "Moissonneuse d'Âmes",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-mon-040.webp",
   "folder": "sovaFolderPix001",
@@ -340,7 +340,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Fumeuse d'Ombre",
+    "name": "Moissonneuse d'Âmes",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

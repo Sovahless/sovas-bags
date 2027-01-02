@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000297",
-  "name": "Grande Faucheuse",
+  "name": "Baphomet Éveillée",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-mon-052.webp",
   "folder": "sovaFolderPix001",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Grande Faucheuse",
+    "name": "Baphomet Éveillée",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

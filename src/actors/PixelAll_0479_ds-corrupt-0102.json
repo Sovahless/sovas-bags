@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000479",
-  "name": "Prêtresse d'Or Corrompue",
+  "name": "Luna (Prêtresse) Corrompue",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/ds-corrupt-0102.webp",
   "folder": "sovaFolderPix003",
@@ -340,7 +340,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Prêtresse d'Or Corrompue",
+    "name": "Luna (Prêtresse) Corrompue",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

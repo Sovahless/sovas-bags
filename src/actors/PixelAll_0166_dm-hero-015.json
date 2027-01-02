@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000166",
-  "name": "Porte-Étendard",
+  "name": "Garde Royale",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-hero-015.webp",
   "folder": "sovaFolderPix002",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Porte-Étendard",
+    "name": "Garde Royale",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

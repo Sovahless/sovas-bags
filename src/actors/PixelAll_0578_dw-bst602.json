@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000578",
-  "name": "Pharaonne Solaire",
+  "name": "Gorgone",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dw-bst602.webp",
   "folder": "sovaFolderPix001",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Pharaonne Solaire",
+    "name": "Gorgone",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000486",
-  "name": "Moine Bandée Corrompue",
+  "name": "Momie Corrompue",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/ds-corrupt-1006.webp",
   "folder": "sovaFolderPix003",
@@ -337,7 +337,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Moine Bandée Corrompue",
+    "name": "Momie Corrompue",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

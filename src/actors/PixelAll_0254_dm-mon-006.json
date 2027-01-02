@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000254",
-  "name": "Diablotine Rouge",
+  "name": "Diablotine",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-mon-006.webp",
   "folder": "sovaFolderPix001",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Diablotine Rouge",
+    "name": "Diablotine",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

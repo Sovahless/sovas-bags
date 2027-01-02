@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000389",
-  "name": "Esprit Pixel de Feu",
+  "name": "Élémentaire de Feu Corrompu",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-mon-156.webp",
   "folder": "sovaFolderPix001",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Esprit Pixel de Feu",
+    "name": "Élémentaire de Feu Corrompu",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000566",
-  "name": "Souveraine Chimère Dorée",
+  "name": "Rhéa (Souveraine Bête)",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dw-bst001.webp",
   "folder": "sovaFolderPix001",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Souveraine Chimère Dorée",
+    "name": "Rhéa (Souveraine Bête)",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

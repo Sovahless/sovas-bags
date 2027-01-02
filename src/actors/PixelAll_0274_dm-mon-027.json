@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000274",
-  "name": "Valkyrie Phénix",
+  "name": "Suparna",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-mon-027.webp",
   "folder": "sovaFolderPix001",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Valkyrie Phénix",
+    "name": "Suparna",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000523",
-  "name": "Gardienne Horus",
+  "name": "Horus",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/ds-hero-1102.webp",
   "folder": "sovaFolderPix002",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Gardienne Horus",
+    "name": "Horus",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

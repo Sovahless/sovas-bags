@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000492",
-  "name": "Pyromancienne Nordique Corrompue",
+  "name": "Prêtresse Infernale Corrompue",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/ds-corrupt-2002.webp",
   "folder": "sovaFolderPix003",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Pyromancienne Nordique Corrompue",
+    "name": "Prêtresse Infernale Corrompue",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

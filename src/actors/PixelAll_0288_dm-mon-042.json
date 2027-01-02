@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000288",
-  "name": "Gardienne des Bois",
+  "name": "Druide Ancien",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-mon-042.webp",
   "folder": "sovaFolderPix001",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Gardienne des Bois",
+    "name": "Druide Ancien",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

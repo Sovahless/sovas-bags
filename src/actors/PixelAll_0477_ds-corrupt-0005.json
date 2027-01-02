@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000477",
-  "name": "Maid Guerrière Corrompue",
+  "name": "Maid Villageoise Corrompue (DS)",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/ds-corrupt-0005.webp",
   "folder": "sovaFolderPix003",
@@ -337,7 +337,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Maid Guerrière Corrompue",
+    "name": "Maid Villageoise Corrompue (DS)",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

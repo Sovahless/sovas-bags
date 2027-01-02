@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000109",
-  "name": "Barde Voyageuse (Déchue Élite)",
+  "name": "Barde Élite Corrompue",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-fh-112.webp",
   "folder": "sovaFolderPix003",
@@ -340,7 +340,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Barde Voyageuse (Déchue Élite)",
+    "name": "Barde Élite Corrompue",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

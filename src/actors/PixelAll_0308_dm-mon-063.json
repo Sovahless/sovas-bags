@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000308",
-  "name": "Mekha-Dragon",
+  "name": "Fille Dimensionnelle Éveillée",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-mon-063.webp",
   "folder": "sovaFolderPix001",
@@ -340,7 +340,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Mekha-Dragon",
+    "name": "Fille Dimensionnelle Éveillée",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

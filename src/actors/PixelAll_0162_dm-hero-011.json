@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000162",
-  "name": "Maid Aventurière",
+  "name": "Maid Villageoise",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-hero-011.webp",
   "folder": "sovaFolderPix002",
@@ -337,7 +337,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Maid Aventurière",
+    "name": "Maid Villageoise",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

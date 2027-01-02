@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000296",
-  "name": "Séraphin Sylvestre",
+  "name": "Séphiroth Éveillée",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-mon-051.webp",
   "folder": "sovaFolderPix001",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Séraphin Sylvestre",
+    "name": "Séphiroth Éveillée",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

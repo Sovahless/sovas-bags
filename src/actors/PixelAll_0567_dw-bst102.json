@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000567",
-  "name": "Sirène Blanche",
+  "name": "Selkie",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dw-bst102.webp",
   "folder": "sovaFolderPix001",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Sirène Blanche",
+    "name": "Selkie",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

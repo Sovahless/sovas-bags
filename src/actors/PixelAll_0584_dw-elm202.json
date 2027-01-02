@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000584",
-  "name": "Fée Épéiste",
+  "name": "Fée Violoniste",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dw-elm202.webp",
   "folder": "sovaFolderPix001",
@@ -107,7 +107,7 @@
         }
       },
       "wis": {
-        "value": 17,
+        "value": 14,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -130,7 +130,7 @@
         }
       },
       "cha": {
-        "value": 13,
+        "value": 17,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -207,7 +207,7 @@
         "units": "ft",
         "special": ""
       },
-      "spellcasting": "wis",
+      "spellcasting": "cha",
       "exhaustion": 0,
       "concentration": {
         "ability": "",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Fée Épéiste",
+    "name": "Fée Violoniste",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,
@@ -390,12 +390,12 @@
     },
     {
       "_id": "spxI000584020000",
-      "name": "Fouet de Ronces",
+      "name": "Archet Enchanté",
       "type": "weapon",
       "img": "icons/commodities/biological/tentacle-thorned-green.webp",
       "system": {
         "description": {
-          "value": "<p><em>Attaque (à distance 40 ft) :</em> <code>2d6</code> dégâts (acid).</p>",
+          "value": "<p><em>Attaque de sort à distance (60 ft) :</em> <code>2d6</code> dégâts psychiques d'une note dissonante.</p>",
           "chat": ""
         },
         "equipped": true,
@@ -416,7 +416,7 @@
             "denomination": 6,
             "bonus": "",
             "types": [
-              "acid"
+              "psychic"
             ]
           }
         },
@@ -424,7 +424,7 @@
           "spxA000584020000": {
             "_id": "spxA000584020000",
             "type": "attack",
-            "name": "Fouet de Ronces",
+            "name": "Archet Enchanté",
             "activation": {
               "type": "action",
               "value": 1,
@@ -443,7 +443,7 @@
               "override": false
             },
             "attack": {
-              "ability": "wis",
+              "ability": "cha",
               "bonus": "",
               "critical": {
                 "threshold": null
@@ -469,12 +469,12 @@
     },
     {
       "_id": "spxI000584030000",
-      "name": "Floraison Sauvage (Recharge 5–6)",
+      "name": "Sonate Envoûtante (Recharge 5–6)",
       "type": "feat",
       "img": "icons/commodities/biological/tentacle-thorned-green.webp",
       "system": {
         "description": {
-          "value": "<p>Zone de <strong>15 ft</strong> de rayon : JdS STR ou <code>3d6</code> dégâts (bludgeoning), moitié en cas de réussite.</p>",
+          "value": "<p>Zone de <strong>15 ft</strong> : JdS SAG ou <code>3d6</code> dégâts psychiques et <strong>Charmé</strong> jusqu'au tour suivant (moitié si réussi).</p>",
           "chat": ""
         },
         "type": {
@@ -496,7 +496,7 @@
           "spxA000584030000": {
             "_id": "spxA000584030000",
             "type": "save",
-            "name": "Floraison Sauvage",
+            "name": "Sonate Envoûtante",
             "activation": {
               "type": "action",
               "value": 1,
@@ -530,10 +530,10 @@
             },
             "save": {
               "ability": [
-                "str"
+                "wis"
               ],
               "dc": {
-                "calculation": "wis",
+                "calculation": "cha",
                 "formula": ""
               }
             },
@@ -545,7 +545,7 @@
                   "denomination": 6,
                   "bonus": "",
                   "types": [
-                    "bludgeoning"
+                    "psychic"
                   ],
                   "custom": {
                     "enabled": false,
@@ -575,7 +575,7 @@
         "banner": "monsters",
         "rarity": "rare",
         "tier": 2,
-        "role": "Gardien Sylvestre",
+        "role": "Fée Musicienne",
         "portrait": "modules/sovas-bags/assets/pixelmancer/dw-elm202.webp",
         "tokenAnim": "modules/sovas-bags/assets/pixelmancer/dw-elm202.webm"
       }

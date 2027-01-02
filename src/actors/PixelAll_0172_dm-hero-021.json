@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000172",
-  "name": "Grand Nécromancien",
+  "name": "Mage Vaudou",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-hero-021.webp",
   "folder": "sovaFolderPix002",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Grand Nécromancien",
+    "name": "Mage Vaudou",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

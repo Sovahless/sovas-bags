@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000502",
-  "name": "Paladin Croisé Royal Corrompue",
+  "name": "Capitaine Chevalière Corrompue (DS)",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/ds-corrupt-3004.webp",
   "folder": "sovaFolderPix003",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Paladin Croisé Royal Corrompue",
+    "name": "Capitaine Chevalière Corrompue (DS)",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

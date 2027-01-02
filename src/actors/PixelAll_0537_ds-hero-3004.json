@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000537",
-  "name": "Paladin Croisé Royal",
+  "name": "Capitaine Chevalière (DS)",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/ds-hero-3004.webp",
   "folder": "sovaFolderPix002",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Paladin Croisé Royal",
+    "name": "Capitaine Chevalière (DS)",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000577",
-  "name": "Impératrice Pégase",
+  "name": "Pégase",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dw-bst601.webp",
   "folder": "sovaFolderPix001",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Impératrice Pégase",
+    "name": "Pégase",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

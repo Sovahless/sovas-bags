@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000592",
-  "name": "Valkyrie des Tempêtes",
+  "name": "Élémentaire de Vent Majeur",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dw-elm502.webp",
   "folder": "sovaFolderPix001",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Valkyrie des Tempêtes",
+    "name": "Élémentaire de Vent Majeur",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

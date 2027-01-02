@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000120",
-  "name": "Chevalier Dragon Rouge (Déchue Élite)",
+  "name": "Asura Corrompue",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-fh-123.webp",
   "folder": "sovaFolderPix003",
@@ -337,7 +337,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Chevalier Dragon Rouge (Déchue Élite)",
+    "name": "Asura Corrompue",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

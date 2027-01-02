@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000253",
-  "name": "Fée des Roses",
+  "name": "Nymphe des Roses",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-mon-005.webp",
   "folder": "sovaFolderPix001",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Fée des Roses",
+    "name": "Nymphe des Roses",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000322",
-  "name": "Squelette Combattant",
+  "name": "Squelette",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-mon-106.webp",
   "folder": "sovaFolderPix001",
@@ -337,7 +337,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Squelette Combattant",
+    "name": "Squelette",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

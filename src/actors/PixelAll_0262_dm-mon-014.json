@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000262",
-  "name": "Harpie Phénix",
+  "name": "Phénix Fille",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-mon-014.webp",
   "folder": "sovaFolderPix001",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Harpie Phénix",
+    "name": "Phénix Fille",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

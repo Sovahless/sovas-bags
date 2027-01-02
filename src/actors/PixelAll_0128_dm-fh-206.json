@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000128",
-  "name": "Guerrière Hache (Hérétique Suprême)",
+  "name": "Guerrière Barbare Corrompue",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-fh-206.webp",
   "folder": "sovaFolderPix003",
@@ -337,7 +337,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Guerrière Hache (Hérétique Suprême)",
+    "name": "Guerrière Barbare Corrompue",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

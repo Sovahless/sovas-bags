@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000474",
-  "name": "Sorcière Pourpre Corrompue",
+  "name": "Magicienne Corrompue (DS)",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/ds-corrupt-0002.webp",
   "folder": "sovaFolderPix003",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Sorcière Pourpre Corrompue",
+    "name": "Magicienne Corrompue (DS)",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

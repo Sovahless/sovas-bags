@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000610",
-  "name": "Goule Griffue",
+  "name": "Blême",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dw-udd301.webp",
   "folder": "sovaFolderPix001",
@@ -337,7 +337,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Goule Griffue",
+    "name": "Blême",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

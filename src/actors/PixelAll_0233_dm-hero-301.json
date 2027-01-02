@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000233",
-  "name": "Sorcière Novice (DM)",
+  "name": "Water Goddess",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-hero-301.webp",
   "folder": "sovaFolderPix002",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Sorcière Novice (DM)",
+    "name": "Water Goddess",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

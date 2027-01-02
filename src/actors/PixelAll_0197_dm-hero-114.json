@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000197",
-  "name": "Chevalière Rose (Vétéran)",
+  "name": "Chevalière Élite",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-hero-114.webp",
   "folder": "sovaFolderPix002",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Chevalière Rose (Vétéran)",
+    "name": "Chevalière Élite",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

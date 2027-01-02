@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000351",
-  "name": "Minotaure Démoniaque",
+  "name": "Roi Minotaure",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-mon-126.webp",
   "folder": "sovaFolderPix001",
@@ -337,7 +337,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Minotaure Démoniaque",
+    "name": "Roi Minotaure",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

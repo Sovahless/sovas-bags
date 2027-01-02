@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000097",
-  "name": "Tailleur Fantôme (Corrompue)",
+  "name": "Fantôme aux Ciseaux Corrompue",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-fh-036.webp",
   "folder": "sovaFolderPix003",
@@ -337,7 +337,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Tailleur Fantôme (Corrompue)",
+    "name": "Fantôme aux Ciseaux Corrompue",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

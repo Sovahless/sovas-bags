@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000204",
-  "name": "Grand Nécromancien (Vétéran)",
+  "name": "Nécromancien",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-hero-121.webp",
   "folder": "sovaFolderPix002",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Grand Nécromancien (Vétéran)",
+    "name": "Nécromancien",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

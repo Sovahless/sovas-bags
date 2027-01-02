@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000337",
-  "name": "Orc Maraudeur",
+  "name": "Orc",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-mon-113.webp",
   "folder": "sovaFolderPix001",
@@ -337,7 +337,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Orc Maraudeur",
+    "name": "Orc",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

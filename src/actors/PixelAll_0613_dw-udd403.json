@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000613",
-  "name": "Faucheuse Cyan",
+  "name": "Rôdeuse de la Mort",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dw-udd403.webp",
   "folder": "sovaFolderPix001",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Faucheuse Cyan",
+    "name": "Rôdeuse de la Mort",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

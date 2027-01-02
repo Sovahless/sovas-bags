@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000595",
-  "name": "Louve Berserker",
+  "name": "Apprentie Épéiste",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dw-hero001.webp",
   "folder": "sovaFolderPix002",
@@ -337,7 +337,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Louve Berserker",
+    "name": "Apprentie Épéiste",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

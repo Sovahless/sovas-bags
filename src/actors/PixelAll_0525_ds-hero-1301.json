@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000525",
-  "name": "Reine Cobra d'Ombre",
+  "name": "Acolyte de la Joie",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/ds-hero-1301.webp",
   "folder": "sovaFolderPix002",
@@ -340,7 +340,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Reine Cobra d'Ombre",
+    "name": "Acolyte de la Joie",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

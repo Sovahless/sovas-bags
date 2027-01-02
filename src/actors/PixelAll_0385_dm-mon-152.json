@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000385",
-  "name": "Feu Follet Solaire",
+  "name": "Graine de Lumière",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-mon-152.webp",
   "folder": "sovaFolderPix001",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Feu Follet Solaire",
+    "name": "Graine de Lumière",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000534",
-  "name": "Séraphin aux Lames d'Or",
+  "name": "Acolyte de la Paix",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/ds-hero-2301.webp",
   "folder": "sovaFolderPix002",
@@ -340,7 +340,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Séraphin aux Lames d'Or",
+    "name": "Acolyte de la Paix",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

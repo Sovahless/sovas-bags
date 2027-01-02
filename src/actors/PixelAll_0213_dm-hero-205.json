@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000213",
-  "name": "Hallebardière (Championne)",
+  "name": "Lancière",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-hero-205.webp",
   "folder": "sovaFolderPix002",
@@ -337,7 +337,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Hallebardière (Championne)",
+    "name": "Lancière",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

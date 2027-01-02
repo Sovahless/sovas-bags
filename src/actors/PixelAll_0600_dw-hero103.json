@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000600",
-  "name": "Lancière Nomade",
+  "name": "Traqueuse",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dw-hero103.webp",
   "folder": "sovaFolderPix002",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Lancière Nomade",
+    "name": "Traqueuse",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

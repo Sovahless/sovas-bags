@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000495",
-  "name": "Berserker Boréale Corrompue",
+  "name": "Vierge de Guerre Corrompue",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/ds-corrupt-2005.webp",
   "folder": "sovaFolderPix003",
@@ -337,7 +337,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Berserker Boréale Corrompue",
+    "name": "Vierge de Guerre Corrompue",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

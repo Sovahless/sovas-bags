@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000594",
-  "name": "Impératrice Phénix",
+  "name": "Phénix",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dw-elm603.webp",
   "folder": "sovaFolderPix001",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Impératrice Phénix",
+    "name": "Phénix",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

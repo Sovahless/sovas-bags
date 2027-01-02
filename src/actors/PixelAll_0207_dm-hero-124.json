@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000207",
-  "name": "Ronin Shinobi (Vétéran)",
+  "name": "Miko de l'Oracle",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-hero-124.webp",
   "folder": "sovaFolderPix002",
@@ -337,7 +337,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Ronin Shinobi (Vétéran)",
+    "name": "Miko de l'Oracle",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

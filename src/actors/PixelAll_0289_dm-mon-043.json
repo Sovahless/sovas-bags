@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000289",
-  "name": "Cyber-Valkyrie",
+  "name": "Fille Dimensionnelle",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-mon-043.webp",
   "folder": "sovaFolderPix001",
@@ -337,7 +337,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Cyber-Valkyrie",
+    "name": "Fille Dimensionnelle",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

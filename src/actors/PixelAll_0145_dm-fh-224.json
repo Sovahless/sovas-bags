@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000145",
-  "name": "Ronin Shinobi (Hérétique Suprême)",
+  "name": "Empress Corrompue",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-fh-224.webp",
   "folder": "sovaFolderPix003",
@@ -337,7 +337,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Ronin Shinobi (Hérétique Suprême)",
+    "name": "Empress Corrompue",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

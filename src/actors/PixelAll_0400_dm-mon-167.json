@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000400",
-  "name": "Archonte d'Or Corrompu",
+  "name": "Seigneur de la Lumière Corrompu",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-mon-167.webp",
   "folder": "sovaFolderPix001",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Archonte d'Or Corrompu",
+    "name": "Seigneur de la Lumière Corrompu",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

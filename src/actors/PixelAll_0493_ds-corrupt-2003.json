@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000493",
-  "name": "Viking Doubles-Haches Corrompue",
+  "name": "Viking Corrompue",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/ds-corrupt-2003.webp",
   "folder": "sovaFolderPix003",
@@ -337,7 +337,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Viking Doubles-Haches Corrompue",
+    "name": "Viking Corrompue",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

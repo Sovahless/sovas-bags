@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000119",
-  "name": "Héros #22 (Déchue Élite)",
+  "name": "Séraphin Corrompue",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-fh-122.webp",
   "folder": "sovaFolderPix003",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Héros #22 (Déchue Élite)",
+    "name": "Séraphin Corrompue",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

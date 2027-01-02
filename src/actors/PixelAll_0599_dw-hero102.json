@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000599",
-  "name": "Danseuse Chakram",
+  "name": "Danseuse (DW)",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dw-hero102.webp",
   "folder": "sovaFolderPix002",
@@ -337,7 +337,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Danseuse Chakram",
+    "name": "Danseuse (DW)",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

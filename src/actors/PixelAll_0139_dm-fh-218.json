@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000139",
-  "name": "Golfeuse Arcanique (Hérétique Suprême)",
+  "name": "Coo-King Corrompue",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-fh-218.webp",
   "folder": "sovaFolderPix003",
@@ -337,7 +337,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Golfeuse Arcanique (Hérétique Suprême)",
+    "name": "Coo-King Corrompue",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

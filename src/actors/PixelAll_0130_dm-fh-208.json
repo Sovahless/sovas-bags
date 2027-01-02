@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000130",
-  "name": "Druidesse Verte (Hérétique Suprême)",
+  "name": "Vagabonde Corrompue",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-fh-208.webp",
   "folder": "sovaFolderPix003",
@@ -38,7 +38,7 @@
         }
       },
       "dex": {
-        "value": 14,
+        "value": 19,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -107,7 +107,7 @@
         }
       },
       "wis": {
-        "value": 19,
+        "value": 12,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -195,7 +195,7 @@
         "climb": null,
         "fly": null,
         "swim": null,
-        "walk": 30,
+        "walk": 40,
         "units": "ft",
         "hover": false
       },
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Druidesse Verte (Hérétique Suprême)",
+    "name": "Vagabonde Corrompue",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,
@@ -390,12 +390,12 @@
     },
     {
       "_id": "spxI000130020000",
-      "name": "Fouet de Ronces",
+      "name": "Kunai & Dague Furtive",
       "type": "weapon",
-      "img": "icons/commodities/biological/tentacle-thorned-green.webp",
+      "img": "icons/commodities/claws/claw-blue-grey.webp",
       "system": {
         "description": {
-          "value": "<p><em>Attaque (à distance 40 ft) :</em> <code>2d8</code> dégâts (acid).</p>",
+          "value": "<p><em>Attaque d'arme (mêlée 5 ft ou jet 40 ft) :</em> frappe furtive perforante.</p>",
           "chat": ""
         },
         "equipped": true,
@@ -416,7 +416,7 @@
             "denomination": 8,
             "bonus": "",
             "types": [
-              "acid"
+              "piercing"
             ]
           }
         },
@@ -424,7 +424,7 @@
           "spxA000130020000": {
             "_id": "spxA000130020000",
             "type": "attack",
-            "name": "Fouet de Ronces",
+            "name": "Kunai & Dague Furtive",
             "activation": {
               "type": "action",
               "value": 1,
@@ -443,15 +443,15 @@
               "override": false
             },
             "attack": {
-              "ability": "wis",
+              "ability": "dex",
               "bonus": "",
               "critical": {
                 "threshold": null
               },
               "flat": false,
               "type": {
-                "value": "ranged",
-                "classification": "spell"
+                "value": "melee",
+                "classification": "weapon"
               }
             },
             "damage": {
@@ -469,12 +469,12 @@
     },
     {
       "_id": "spxI000130030000",
-      "name": "Floraison Sauvage (Recharge 5–6)",
+      "name": "Nuage de Fumée & Kunais (Recharge 5–6)",
       "type": "feat",
-      "img": "icons/commodities/biological/tentacle-thorned-green.webp",
+      "img": "icons/magic/air/wind-vortex-swirl-blue-purple.webp",
       "system": {
         "description": {
-          "value": "<p>Zone de <strong>20 ft</strong> de rayon : JdS STR ou <code>5d8</code> dégâts (bludgeoning), moitié en cas de réussite.</p>",
+          "value": "<p>Zone de <strong>15 ft</strong> : JdS DEX ou dégâts perforants et aveuglement bref.</p>",
           "chat": ""
         },
         "type": {
@@ -496,7 +496,7 @@
           "spxA000130030000": {
             "_id": "spxA000130030000",
             "type": "save",
-            "name": "Floraison Sauvage",
+            "name": "Nuage de Fumée & Kunais",
             "activation": {
               "type": "action",
               "value": 1,
@@ -530,10 +530,10 @@
             },
             "save": {
               "ability": [
-                "str"
+                "dex"
               ],
               "dc": {
-                "calculation": "wis",
+                "calculation": "dex",
                 "formula": ""
               }
             },
@@ -545,7 +545,7 @@
                   "denomination": 8,
                   "bonus": "",
                   "types": [
-                    "bludgeoning"
+                    "piercing"
                   ],
                   "custom": {
                     "enabled": false,
@@ -575,7 +575,7 @@
         "banner": "corrupt",
         "rarity": "epic",
         "tier": 3,
-        "role": "Gardien Sylvestre",
+        "role": "Ninja Voleuse",
         "portrait": "modules/sovas-bags/assets/pixelmancer/dm-fh-208.webp",
         "tokenAnim": "modules/sovas-bags/assets/pixelmancer/dm-fh-208.webm"
       }

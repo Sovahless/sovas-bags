@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000292",
-  "name": "Cléopâtre Solaire",
+  "name": "Cléopâtre Éveillée",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-mon-046.webp",
   "folder": "sovaFolderPix001",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Cléopâtre Solaire",
+    "name": "Cléopâtre Éveillée",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

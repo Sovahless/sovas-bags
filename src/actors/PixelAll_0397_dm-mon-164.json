@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000397",
-  "name": "Seigneur Tréant",
+  "name": "Seigneur de la Nature Corrompu",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-mon-164.webp",
   "folder": "sovaFolderPix001",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Seigneur Tréant",
+    "name": "Seigneur de la Nature Corrompu",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

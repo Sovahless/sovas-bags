@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000138",
-  "name": "Chérubin Ailé (Hérétique Suprême)",
+  "name": "Archangel Corrompue",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-fh-217.webp",
   "folder": "sovaFolderPix003",
@@ -340,7 +340,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Chérubin Ailé (Hérétique Suprême)",
+    "name": "Archangel Corrompue",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000530",
-  "name": "Chevalière Hallebarde",
+  "name": "Seigneur de Guerre",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/ds-hero-2004.webp",
   "folder": "sovaFolderPix002",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Chevalière Hallebarde",
+    "name": "Seigneur de Guerre",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

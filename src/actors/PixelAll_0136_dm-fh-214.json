@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000136",
-  "name": "Chevalière Rose (Hérétique Suprême)",
+  "name": "Magic Swordsman Corrompue",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-fh-214.webp",
   "folder": "sovaFolderPix003",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Chevalière Rose (Hérétique Suprême)",
+    "name": "Magic Swordsman Corrompue",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

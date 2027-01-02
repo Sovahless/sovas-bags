@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000388",
-  "name": "Esprit Pixel de Givre",
+  "name": "Élémentaire d'Eau Corrompu",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-mon-155.webp",
   "folder": "sovaFolderPix001",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Esprit Pixel de Givre",
+    "name": "Élémentaire d'Eau Corrompu",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000615",
-  "name": "Dame Arachné de Sang",
+  "name": "Seigneur Vampire",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dw-udd601.webp",
   "folder": "sovaFolderPix001",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Dame Arachné de Sang",
+    "name": "Seigneur Vampire",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

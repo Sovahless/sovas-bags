@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000362",
-  "name": "Renard de Feu",
+  "name": "Loup de Feu",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-mon-137.webp",
   "folder": "sovaFolderPix001",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Renard de Feu",
+    "name": "Loup de Feu",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

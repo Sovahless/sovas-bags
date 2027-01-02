@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000265",
-  "name": "Lamia Émeraude",
+  "name": "Naga Fille",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-mon-017.webp",
   "folder": "sovaFolderPix001",
@@ -340,7 +340,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Lamia Émeraude",
+    "name": "Naga Fille",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

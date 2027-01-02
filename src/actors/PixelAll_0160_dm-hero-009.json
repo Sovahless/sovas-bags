@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000160",
-  "name": "Fermière Vaillante",
+  "name": "Fermière",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-hero-009.webp",
   "folder": "sovaFolderPix002",
@@ -337,7 +337,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Fermière Vaillante",
+    "name": "Fermière",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

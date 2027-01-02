@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000070",
-  "name": "Fermière Vaillante (Corrompue)",
+  "name": "Fermière Corrompue",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-fh-009.webp",
   "folder": "sovaFolderPix003",
@@ -337,7 +337,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Fermière Vaillante (Corrompue)",
+    "name": "Fermière Corrompue",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000349",
-  "name": "Requin-Guerrier",
+  "name": "Sahuagin",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-mon-123.webp",
   "folder": "sovaFolderPix001",
@@ -337,7 +337,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Requin-Guerrier",
+    "name": "Sahuagin",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

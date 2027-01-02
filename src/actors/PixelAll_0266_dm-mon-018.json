@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000266",
-  "name": "Spectre Faucheur",
+  "name": "Faucheuse Fille",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-mon-018.webp",
   "folder": "sovaFolderPix001",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Spectre Faucheur",
+    "name": "Faucheuse Fille",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

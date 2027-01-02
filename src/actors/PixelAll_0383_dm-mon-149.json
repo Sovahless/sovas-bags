@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000383",
-  "name": "Feu Follet Sylvestre",
+  "name": "Graine de Nature",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-mon-149.webp",
   "folder": "sovaFolderPix001",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Feu Follet Sylvestre",
+    "name": "Graine de Nature",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

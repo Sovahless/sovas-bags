@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000142",
-  "name": "Grand Nécromancien (Hérétique Suprême)",
+  "name": "Witch of Death Corrompue",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-fh-221.webp",
   "folder": "sovaFolderPix003",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Grand Nécromancien (Hérétique Suprême)",
+    "name": "Witch of Death Corrompue",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

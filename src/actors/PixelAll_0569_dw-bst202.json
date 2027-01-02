@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000569",
-  "name": "Tigresse Bagarreuse",
+  "name": "Tigresse",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dw-bst202.webp",
   "folder": "sovaFolderPix001",
@@ -337,7 +337,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Tigresse Bagarreuse",
+    "name": "Tigresse",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

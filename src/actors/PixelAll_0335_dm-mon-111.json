@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000335",
-  "name": "Homme-Lézard Vert",
+  "name": "Homme-Lézard",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-mon-111.webp",
   "folder": "sovaFolderPix001",
@@ -337,7 +337,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Homme-Lézard Vert",
+    "name": "Homme-Lézard",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

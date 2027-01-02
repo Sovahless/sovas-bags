@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000101",
-  "name": "Épéiste Novice (Déchue Élite)",
+  "name": "Épéiste Élite Corrompue",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-fh-104.webp",
   "folder": "sovaFolderPix003",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Épéiste Novice (Déchue Élite)",
+    "name": "Épéiste Élite Corrompue",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

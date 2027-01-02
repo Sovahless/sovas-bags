@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000304",
-  "name": "Archère Spectrale",
+  "name": "Miko Dragon Éveillée",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-mon-059.webp",
   "folder": "sovaFolderPix001",
@@ -337,7 +337,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Archère Spectrale",
+    "name": "Miko Dragon Éveillée",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000572",
-  "name": "Valkyrie Griffon",
+  "name": "Griffon",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dw-bst402.webp",
   "folder": "sovaFolderPix001",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Valkyrie Griffon",
+    "name": "Griffon",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000147",
-  "name": "Sorcière Novice (Déchue)",
+  "name": "Water Goddess Corrompue",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-fh-301.webp",
   "folder": "sovaFolderPix003",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Sorcière Novice (Déchue)",
+    "name": "Water Goddess Corrompue",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

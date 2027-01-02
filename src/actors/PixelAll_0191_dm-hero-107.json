@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000191",
-  "name": "Voleuse Furtive (Vétéran)",
+  "name": "Assassine Élite",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-hero-107.webp",
   "folder": "sovaFolderPix002",
@@ -337,7 +337,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Voleuse Furtive (Vétéran)",
+    "name": "Assassine Élite",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

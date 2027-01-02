@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000568",
-  "name": "Harpie Rosée",
+  "name": "Harpie (DW)",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dw-bst201.webp",
   "folder": "sovaFolderPix001",
@@ -337,7 +337,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Harpie Rosée",
+    "name": "Harpie (DW)",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

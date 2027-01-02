@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000073",
-  "name": "Barde Voyageuse (Corrompue)",
+  "name": "Barde Corrompue",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-fh-012.webp",
   "folder": "sovaFolderPix003",
@@ -340,7 +340,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Barde Voyageuse (Corrompue)",
+    "name": "Barde Corrompue",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000307",
-  "name": "Reine des Ronces",
+  "name": "Druide Ancien Éveillée",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-mon-062.webp",
   "folder": "sovaFolderPix001",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Reine des Ronces",
+    "name": "Druide Ancien Éveillée",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000500",
-  "name": "Papesse Solaire Corrompue",
+  "name": "Haute Prêtresse Corrompue",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/ds-corrupt-3002.webp",
   "folder": "sovaFolderPix003",
@@ -340,7 +340,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Papesse Solaire Corrompue",
+    "name": "Haute Prêtresse Corrompue",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

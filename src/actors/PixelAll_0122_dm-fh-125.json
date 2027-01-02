@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000122",
-  "name": "Héros #25 (Déchue Élite)",
+  "name": "Inquisitrice Corrompue",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-fh-125.webp",
   "folder": "sovaFolderPix003",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Héros #25 (Déchue Élite)",
+    "name": "Inquisitrice Corrompue",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

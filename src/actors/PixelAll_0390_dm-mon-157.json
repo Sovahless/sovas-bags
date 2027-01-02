@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000390",
-  "name": "Esprit Pixel de Terre",
+  "name": "Élémentaire de Lumière Corrompu",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-mon-157.webp",
   "folder": "sovaFolderPix001",
@@ -340,7 +340,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Esprit Pixel de Terre",
+    "name": "Élémentaire de Lumière Corrompu",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

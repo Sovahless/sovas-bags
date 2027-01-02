@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000115",
-  "name": "Golfeuse Arcanique (Déchue Élite)",
+  "name": "Grand Chef Corrompue",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-fh-118.webp",
   "folder": "sovaFolderPix003",
@@ -337,7 +337,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Golfeuse Arcanique (Déchue Élite)",
+    "name": "Grand Chef Corrompue",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

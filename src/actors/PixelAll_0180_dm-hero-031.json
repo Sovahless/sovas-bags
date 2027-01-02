@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000180",
-  "name": "Invocatrice Draconique",
+  "name": "Invocatrice de Givre",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-hero-031.webp",
   "folder": "sovaFolderPix002",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Invocatrice Draconique",
+    "name": "Invocatrice de Givre",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

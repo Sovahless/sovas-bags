@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000157",
-  "name": "Guerrière Hache",
+  "name": "Berserker",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-hero-006.webp",
   "folder": "sovaFolderPix002",
@@ -337,7 +337,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Guerrière Hache",
+    "name": "Berserker",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

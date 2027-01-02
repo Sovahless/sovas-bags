@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000149",
-  "name": "Archère des Bois (Déchue)",
+  "name": "Nature Goddess Corrompue",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-fh-303.webp",
   "folder": "sovaFolderPix003",
@@ -337,7 +337,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Archère des Bois (Déchue)",
+    "name": "Nature Goddess Corrompue",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

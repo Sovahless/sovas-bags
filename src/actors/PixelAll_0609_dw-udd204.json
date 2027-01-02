@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000609",
-  "name": "Majordome Vampire",
+  "name": "Rejeton Vampire",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dw-udd204.webp",
   "folder": "sovaFolderPix001",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Majordome Vampire",
+    "name": "Rejeton Vampire",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

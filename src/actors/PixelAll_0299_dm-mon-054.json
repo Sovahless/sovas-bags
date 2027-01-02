@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000299",
-  "name": "Dragonne de Lave",
+  "name": "Vouivre Rouge Éveillée",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-mon-054.webp",
   "folder": "sovaFolderPix001",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Dragonne de Lave",
+    "name": "Vouivre Rouge Éveillée",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

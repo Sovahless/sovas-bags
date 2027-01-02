@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000134",
-  "name": "Barde Voyageuse (Hérétique Suprême)",
+  "name": "Snake Tamer Corrompue",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-fh-212.webp",
   "folder": "sovaFolderPix003",
@@ -340,7 +340,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Barde Voyageuse (Hérétique Suprême)",
+    "name": "Snake Tamer Corrompue",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

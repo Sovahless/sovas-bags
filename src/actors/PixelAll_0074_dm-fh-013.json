@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000074",
-  "name": "Moine Martiale (Corrompue)",
+  "name": "Moine Martiale Corrompue",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-fh-013.webp",
   "folder": "sovaFolderPix003",
@@ -337,7 +337,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Moine Martiale (Corrompue)",
+    "name": "Moine Martiale Corrompue",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

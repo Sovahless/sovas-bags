@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000483",
-  "name": "Prêtresse Ankh Corrompue",
+  "name": "Prêtresse Solaire Corrompue",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/ds-corrupt-1003.webp",
   "folder": "sovaFolderPix003",
@@ -340,7 +340,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Prêtresse Ankh Corrompue",
+    "name": "Prêtresse Solaire Corrompue",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

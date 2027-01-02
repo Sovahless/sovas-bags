@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000125",
-  "name": "Archère des Bois (Hérétique Suprême)",
+  "name": "Pirate Corrompue",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-fh-203.webp",
   "folder": "sovaFolderPix003",
@@ -337,7 +337,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Archère des Bois (Hérétique Suprême)",
+    "name": "Pirate Corrompue",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

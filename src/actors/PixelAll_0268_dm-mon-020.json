@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000268",
-  "name": "Démonette Ailée",
+  "name": "Gargouille Fille",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-mon-020.webp",
   "folder": "sovaFolderPix001",
@@ -340,7 +340,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Démonette Ailée",
+    "name": "Gargouille Fille",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

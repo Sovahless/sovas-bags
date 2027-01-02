@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000532",
-  "name": "Tueuse d'Épée Géante",
+  "name": "Berserker (DS)",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/ds-hero-2006.webp",
   "folder": "sovaFolderPix002",
@@ -337,7 +337,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Tueuse d'Épée Géante",
+    "name": "Berserker (DS)",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

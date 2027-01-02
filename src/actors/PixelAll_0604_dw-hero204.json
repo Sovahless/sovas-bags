@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000604",
-  "name": "Corsaire à l'Ancre",
+  "name": "Chasseuse de Monstres",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dw-hero204.webp",
   "folder": "sovaFolderPix002",
@@ -340,7 +340,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Corsaire à l'Ancre",
+    "name": "Chasseuse de Monstres",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

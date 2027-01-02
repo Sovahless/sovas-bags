@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000491",
-  "name": "Mage des Glaces Corrompue",
+  "name": "Mage de Givre Corrompue",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/ds-corrupt-2001.webp",
   "folder": "sovaFolderPix003",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Mage des Glaces Corrompue",
+    "name": "Mage de Givre Corrompue",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

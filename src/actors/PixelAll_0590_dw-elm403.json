@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000590",
-  "name": "Souveraine des Nuages",
+  "name": "Chevalier Bourgeon",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dw-elm403.webp",
   "folder": "sovaFolderPix001",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Souveraine des Nuages",
+    "name": "Chevalier Bourgeon",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

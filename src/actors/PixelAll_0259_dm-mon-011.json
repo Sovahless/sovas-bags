@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000259",
-  "name": "Lame des Flots",
+  "name": "Femme-Lézard",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-mon-011.webp",
   "folder": "sovaFolderPix001",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Lame des Flots",
+    "name": "Femme-Lézard",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

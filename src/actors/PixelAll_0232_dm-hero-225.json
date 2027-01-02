@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000232",
-  "name": "Héros #25 (Championne)",
+  "name": "Godspeaker",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-hero-225.webp",
   "folder": "sovaFolderPix002",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Héros #25 (Championne)",
+    "name": "Godspeaker",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

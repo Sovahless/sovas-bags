@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000571",
-  "name": "Lamia Dorée",
+  "name": "Lamia",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dw-bst302.webp",
   "folder": "sovaFolderPix001",
@@ -340,7 +340,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Lamia Dorée",
+    "name": "Lamia",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000573",
-  "name": "Manticore Ailée",
+  "name": "Manticore",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dw-bst403.webp",
   "folder": "sovaFolderPix001",
@@ -337,7 +337,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Manticore Ailée",
+    "name": "Manticore",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

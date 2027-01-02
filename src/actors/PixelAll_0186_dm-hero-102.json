@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000186",
-  "name": "Sœur Clerc (Vétéran)",
+  "name": "Prêtresse Élite",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-hero-102.webp",
   "folder": "sovaFolderPix002",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Sœur Clerc (Vétéran)",
+    "name": "Prêtresse Élite",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

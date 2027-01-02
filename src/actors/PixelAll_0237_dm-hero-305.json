@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000237",
-  "name": "Hallebardière (DM)",
+  "name": "Light Goddess",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-hero-305.webp",
   "folder": "sovaFolderPix002",
@@ -337,7 +337,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Hallebardière (DM)",
+    "name": "Light Goddess",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

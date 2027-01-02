@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000163",
-  "name": "Barde Voyageuse",
+  "name": "Barde",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-hero-012.webp",
   "folder": "sovaFolderPix002",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Barde Voyageuse",
+    "name": "Barde",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

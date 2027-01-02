@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000200",
-  "name": "Chérubin Ailé (Vétéran)",
+  "name": "Ange Élite",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-hero-117.webp",
   "folder": "sovaFolderPix002",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Chérubin Ailé (Vétéran)",
+    "name": "Ange Élite",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

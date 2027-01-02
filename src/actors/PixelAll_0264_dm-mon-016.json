@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000264",
-  "name": "Salamandre Ardente",
+  "name": "Ifrit Fille",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-mon-016.webp",
   "folder": "sovaFolderPix001",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Salamandre Ardente",
+    "name": "Ifrit Fille",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

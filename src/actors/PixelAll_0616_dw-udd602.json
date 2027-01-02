@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000616",
-  "name": "Léviathan d'Os & Ombre",
+  "name": "Rampant Nocturne",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dw-udd602.webp",
   "folder": "sovaFolderPix001",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Léviathan d'Os & Ombre",
+    "name": "Rampant Nocturne",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

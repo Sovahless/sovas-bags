@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000062",
-  "name": "Sorcière Novice (Corrompue)",
+  "name": "Magicienne Corrompue",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-fh-001.webp",
   "folder": "sovaFolderPix003",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Sorcière Novice (Corrompue)",
+    "name": "Magicienne Corrompue",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

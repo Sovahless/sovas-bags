@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000512",
-  "name": "Prêtresse d'Or",
+  "name": "Luna (Prêtresse)",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/ds-hero-0102.webp",
   "folder": "sovaFolderPix002",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Prêtresse d'Or",
+    "name": "Luna (Prêtresse)",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

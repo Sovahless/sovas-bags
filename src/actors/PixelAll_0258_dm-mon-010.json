@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000258",
-  "name": "Slime Fille Azur",
+  "name": "Slime Fille",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-mon-010.webp",
   "folder": "sovaFolderPix001",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Slime Fille Azur",
+    "name": "Slime Fille",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

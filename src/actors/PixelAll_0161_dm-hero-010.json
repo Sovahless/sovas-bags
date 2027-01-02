@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000161",
-  "name": "Éclaireuse",
+  "name": "Aventurière",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-hero-010.webp",
   "folder": "sovaFolderPix002",
@@ -337,7 +337,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Éclaireuse",
+    "name": "Aventurière",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

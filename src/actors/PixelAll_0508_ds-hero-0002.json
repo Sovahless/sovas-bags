@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000508",
-  "name": "Sorcière Pourpre",
+  "name": "Magicienne (DS)",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/ds-hero-0002.webp",
   "folder": "sovaFolderPix002",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Sorcière Pourpre",
+    "name": "Magicienne (DS)",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000339",
-  "name": "Molosse d'Ombre",
+  "name": "Cerbère",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-mon-116.webp",
   "folder": "sovaFolderPix001",
@@ -337,7 +337,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Molosse d'Ombre",
+    "name": "Cerbère",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

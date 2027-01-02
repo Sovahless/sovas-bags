@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000360",
-  "name": "Tréant Ancien",
+  "name": "Tréant",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-mon-131.webp",
   "folder": "sovaFolderPix001",
@@ -340,7 +340,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Tréant Ancien",
+    "name": "Tréant",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

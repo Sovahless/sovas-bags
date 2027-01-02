@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000257",
-  "name": "Lancière Foreuse",
+  "name": "Cauchemar Fille",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-mon-009.webp",
   "folder": "sovaFolderPix001",
@@ -337,7 +337,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Lancière Foreuse",
+    "name": "Cauchemar Fille",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

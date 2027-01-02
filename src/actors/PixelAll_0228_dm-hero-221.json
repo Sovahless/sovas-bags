@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000228",
-  "name": "Grand Nécromancien (Championne)",
+  "name": "Witch of Death",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-hero-221.webp",
   "folder": "sovaFolderPix002",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Grand Nécromancien (Championne)",
+    "name": "Witch of Death",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

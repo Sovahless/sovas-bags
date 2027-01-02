@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000475",
-  "name": "Héroïne #0003 Corrompue",
+  "name": "Archère Corrompue (DS)",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/ds-corrupt-0003.webp",
   "folder": "sovaFolderPix003",
@@ -340,7 +340,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Héroïne #0003 Corrompue",
+    "name": "Archère Corrompue (DS)",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

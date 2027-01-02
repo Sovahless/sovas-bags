@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000539",
-  "name": "Championne d'Or Suprême",
+  "name": "Apôtre Vaillante",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/ds-hero-3301.webp",
   "folder": "sovaFolderPix002",
@@ -340,7 +340,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Championne d'Or Suprême",
+    "name": "Apôtre Vaillante",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

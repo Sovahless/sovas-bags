@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000588",
-  "name": "Chevalière Rose Bleue",
+  "name": "Élémentaire du Chagrin",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dw-elm401.webp",
   "folder": "sovaFolderPix001",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Chevalière Rose Bleue",
+    "name": "Élémentaire du Chagrin",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

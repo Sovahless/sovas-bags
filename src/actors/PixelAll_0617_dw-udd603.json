@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000617",
-  "name": "Faucheuse Suprême Cyan",
+  "name": "Chevalier de la Mort (DW)",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dw-udd603.webp",
   "folder": "sovaFolderPix001",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Faucheuse Suprême Cyan",
+    "name": "Chevalier de la Mort (DW)",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000614",
-  "name": "Impératrice Liche",
+  "name": "Liche (DW)",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dw-udd503.webp",
   "folder": "sovaFolderPix001",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Impératrice Liche",
+    "name": "Liche (DW)",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000173",
-  "name": "Chevalier Dragon Rouge",
+  "name": "Tueuse de Dragons",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-hero-023.webp",
   "folder": "sovaFolderPix002",
@@ -337,7 +337,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Chevalier Dragon Rouge",
+    "name": "Tueuse de Dragons",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

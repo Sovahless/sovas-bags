@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000141",
-  "name": "Artilleuse Gatling (Hérétique Suprême)",
+  "name": "Tactical Weapon Corrompue",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-fh-220.webp",
   "folder": "sovaFolderPix003",
@@ -337,7 +337,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Artilleuse Gatling (Hérétique Suprême)",
+    "name": "Tactical Weapon Corrompue",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000498",
-  "name": "Runomancienne d'Or Corrompue",
+  "name": "Loki Corrompue",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/ds-corrupt-2102.webp",
   "folder": "sovaFolderPix003",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Runomancienne d'Or Corrompue",
+    "name": "Loki Corrompue",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

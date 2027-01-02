@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000106",
-  "name": "Fermière Vaillante (Déchue Élite)",
+  "name": "Fermière Élite Corrompue",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-fh-109.webp",
   "folder": "sovaFolderPix003",
@@ -337,7 +337,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Fermière Vaillante (Déchue Élite)",
+    "name": "Fermière Élite Corrompue",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000100",
-  "name": "Archère des Bois (Déchue Élite)",
+  "name": "Archère Élite Corrompue",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-fh-103.webp",
   "folder": "sovaFolderPix003",
@@ -337,7 +337,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Archère des Bois (Déchue Élite)",
+    "name": "Archère Élite Corrompue",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

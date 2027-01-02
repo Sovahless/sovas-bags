@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000520",
-  "name": "Lancière des Sables",
+  "name": "Vagabonde du Désert",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/ds-hero-1004.webp",
   "folder": "sovaFolderPix002",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Lancière des Sables",
+    "name": "Vagabonde du Désert",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

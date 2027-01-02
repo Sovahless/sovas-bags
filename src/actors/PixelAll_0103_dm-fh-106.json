@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000103",
-  "name": "Guerrière Hache (Déchue Élite)",
+  "name": "Berserker Élite Corrompue",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-fh-106.webp",
   "folder": "sovaFolderPix003",
@@ -337,7 +337,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Guerrière Hache (Déchue Élite)",
+    "name": "Berserker Élite Corrompue",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

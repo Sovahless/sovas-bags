@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000382",
-  "name": "Feu Follet du Néant",
+  "name": "Graine des Ténèbres",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-mon-148.webp",
   "folder": "sovaFolderPix001",
@@ -340,7 +340,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Feu Follet du Néant",
+    "name": "Graine des Ténèbres",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

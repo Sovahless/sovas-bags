@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000354",
-  "name": "Mage Squelette",
+  "name": "Liche",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-mon-129.webp",
   "folder": "sovaFolderPix001",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Mage Squelette",
+    "name": "Liche",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

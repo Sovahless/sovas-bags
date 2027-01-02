@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000580",
-  "name": "Déesse Dryade Florale",
+  "name": "Aura (Déesse Élémentaire)",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dw-elm001.webp",
   "folder": "sovaFolderPix001",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Déesse Dryade Florale",
+    "name": "Aura (Déesse Élémentaire)",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

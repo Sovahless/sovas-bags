@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000487",
-  "name": "Anubis Sceptre Corrompue",
+  "name": "Anubis Corrompue",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/ds-corrupt-1101.webp",
   "folder": "sovaFolderPix003",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Anubis Sceptre Corrompue",
+    "name": "Anubis Corrompue",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

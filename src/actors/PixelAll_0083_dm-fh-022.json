@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000083",
-  "name": "Héros #22 (Corrompue)",
+  "name": "Valkyrie Corrompue",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-fh-022.webp",
   "folder": "sovaFolderPix003",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Héros #22 (Corrompue)",
+    "name": "Valkyrie Corrompue",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

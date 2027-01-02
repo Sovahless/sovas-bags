@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000080",
-  "name": "Alchimiste (Corrompue)",
+  "name": "Alchimiste Corrompue",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-fh-019.webp",
   "folder": "sovaFolderPix003",
@@ -340,7 +340,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Alchimiste (Corrompue)",
+    "name": "Alchimiste Corrompue",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

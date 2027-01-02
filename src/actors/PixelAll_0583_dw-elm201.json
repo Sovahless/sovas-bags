@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000583",
-  "name": "Esprit du Crépuscule",
+  "name": "Élémentaire des Rêves",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dw-elm201.webp",
   "folder": "sovaFolderPix001",
@@ -340,7 +340,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Esprit du Crépuscule",
+    "name": "Élémentaire des Rêves",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

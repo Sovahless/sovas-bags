@@ -751,7 +751,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000062",
     "slug": "dm-fh-001",
-    "name": "Sorcière Novice (Corrompue)",
+    "name": "Magicienne Corrompue",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "common",
@@ -763,7 +763,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000063",
     "slug": "dm-fh-002",
-    "name": "Sœur Clerc (Corrompue)",
+    "name": "Prêtresse Corrompue",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "common",
@@ -775,7 +775,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000064",
     "slug": "dm-fh-003",
-    "name": "Archère des Bois (Corrompue)",
+    "name": "Archère Corrompue",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "common",
@@ -787,7 +787,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000065",
     "slug": "dm-fh-004",
-    "name": "Épéiste Novice (Corrompue)",
+    "name": "Épéiste Corrompue",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "common",
@@ -799,7 +799,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000066",
     "slug": "dm-fh-005",
-    "name": "Hallebardière (Corrompue)",
+    "name": "Garde Hallebardière Corrompue",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "common",
@@ -811,7 +811,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000067",
     "slug": "dm-fh-006",
-    "name": "Guerrière Hache (Corrompue)",
+    "name": "Berserker Corrompue",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "common",
@@ -823,7 +823,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000068",
     "slug": "dm-fh-007",
-    "name": "Voleuse Furtive (Corrompue)",
+    "name": "Assassine Corrompue",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "common",
@@ -835,19 +835,19 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000069",
     "slug": "dm-fh-008",
-    "name": "Druidesse Verte (Corrompue)",
+    "name": "Ninja Voleuse Corrompue",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "common",
     "tier": 1,
     "cr": 0.5,
-    "role": "Gardien Sylvestre",
+    "role": "Ninja Voleuse",
     "size": 1
   },
   {
     "id": "sovapixMob000070",
     "slug": "dm-fh-009",
-    "name": "Fermière Vaillante (Corrompue)",
+    "name": "Fermière Corrompue",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "common",
@@ -859,7 +859,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000071",
     "slug": "dm-fh-010",
-    "name": "Éclaireuse (Corrompue)",
+    "name": "Aventurière Corrompue",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "common",
@@ -871,7 +871,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000072",
     "slug": "dm-fh-011",
-    "name": "Maid Aventurière (Corrompue)",
+    "name": "Maid Villageoise Corrompue",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "common",
@@ -883,7 +883,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000073",
     "slug": "dm-fh-012",
-    "name": "Barde Voyageuse (Corrompue)",
+    "name": "Barde Corrompue",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "common",
@@ -895,7 +895,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000074",
     "slug": "dm-fh-013",
-    "name": "Moine Martiale (Corrompue)",
+    "name": "Moine Martiale Corrompue",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "rare",
@@ -907,7 +907,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000075",
     "slug": "dm-fh-014",
-    "name": "Chevalière Rose (Corrompue)",
+    "name": "Chevalière Corrompue",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "rare",
@@ -919,7 +919,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000076",
     "slug": "dm-fh-015",
-    "name": "Porte-Étendard (Corrompue)",
+    "name": "Garde Royale Corrompue",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "rare",
@@ -931,7 +931,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000077",
     "slug": "dm-fh-016",
-    "name": "Valkyrie d'Or (Corrompue)",
+    "name": "Paladin Corrompue",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "rare",
@@ -943,7 +943,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000078",
     "slug": "dm-fh-017",
-    "name": "Chérubin Ailé (Corrompue)",
+    "name": "Ange Corrompue",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "rare",
@@ -955,7 +955,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000079",
     "slug": "dm-fh-018",
-    "name": "Golfeuse Arcanique (Corrompue)",
+    "name": "Cuisinière Corrompue",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "rare",
@@ -967,7 +967,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000080",
     "slug": "dm-fh-019",
-    "name": "Alchimiste (Corrompue)",
+    "name": "Alchimiste Corrompue",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "rare",
@@ -979,7 +979,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000081",
     "slug": "dm-fh-020",
-    "name": "Artilleuse Gatling (Corrompue)",
+    "name": "Artilleuse Corrompue",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "rare",
@@ -991,7 +991,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000082",
     "slug": "dm-fh-021",
-    "name": "Grand Nécromancien (Corrompue)",
+    "name": "Mage Vaudou Corrompue",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "rare",
@@ -1003,7 +1003,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000083",
     "slug": "dm-fh-022",
-    "name": "Héros #22 (Corrompue)",
+    "name": "Valkyrie Corrompue",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "rare",
@@ -1015,7 +1015,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000084",
     "slug": "dm-fh-023",
-    "name": "Chevalier Dragon Rouge (Corrompue)",
+    "name": "Tueuse de Dragons Corrompue",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "rare",
@@ -1027,7 +1027,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000085",
     "slug": "dm-fh-024",
-    "name": "Ronin Shinobi (Corrompue)",
+    "name": "Artiste Martiale Corrompue",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "rare",
@@ -1039,7 +1039,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000086",
     "slug": "dm-fh-025",
-    "name": "Héros #25 (Corrompue)",
+    "name": "Miko Onmyoji Corrompue",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "rare",
@@ -1051,7 +1051,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000087",
     "slug": "dm-fh-026",
-    "name": "Inquisitrice Bleue (Corrompue)",
+    "name": "Exécutrice Corrompue",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "rare",
@@ -1063,7 +1063,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000088",
     "slug": "dm-fh-027",
-    "name": "Championne Royale (Corrompue)",
+    "name": "Sorcier Vaudou Corrompue",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "rare",
@@ -1075,7 +1075,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000089",
     "slug": "dm-fh-028",
-    "name": "Magicienne Prisme (Corrompue)",
+    "name": "Jardinière Arcanique Corrompue",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "rare",
@@ -1087,7 +1087,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000090",
     "slug": "dm-fh-029",
-    "name": "Berserker de Lave (Corrompue)",
+    "name": "Artilleuse Explosive Corrompue",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "rare",
@@ -1099,7 +1099,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000091",
     "slug": "dm-fh-030",
-    "name": "Déesse des Éclairs (Corrompue)",
+    "name": "Invocatrice de Foudre Corrompue",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "rare",
@@ -1111,7 +1111,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000092",
     "slug": "dm-fh-031",
-    "name": "Invocatrice Draconique (Corrompue)",
+    "name": "Invocatrice de Givre Corrompue",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "rare",
@@ -1123,7 +1123,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000093",
     "slug": "dm-fh-032",
-    "name": "Maître des Poings Verts (Corrompue)",
+    "name": "Combattante Pinky Corrompue",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "rare",
@@ -1135,7 +1135,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000094",
     "slug": "dm-fh-033",
-    "name": "Chasseresse d'Ombre (Corrompue)",
+    "name": "Athlète d'Ombre Corrompue",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "rare",
@@ -1147,7 +1147,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000095",
     "slug": "dm-fh-034",
-    "name": "Héros #34 (Corrompue)",
+    "name": "Samouraï Écarlate Corrompue",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "rare",
@@ -1159,7 +1159,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000096",
     "slug": "dm-fh-035",
-    "name": "Ninja Étoile-Jumelle (Corrompue)",
+    "name": "Ninja Lapine Stellaire Corrompue",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "rare",
@@ -1171,7 +1171,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000097",
     "slug": "dm-fh-036",
-    "name": "Tailleur Fantôme (Corrompue)",
+    "name": "Fantôme aux Ciseaux Corrompue",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "rare",
@@ -1183,7 +1183,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000098",
     "slug": "dm-fh-101",
-    "name": "Sorcière Novice (Déchue Élite)",
+    "name": "Magicienne Élite Corrompue",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "rare",
@@ -1195,7 +1195,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000099",
     "slug": "dm-fh-102",
-    "name": "Sœur Clerc (Déchue Élite)",
+    "name": "Prêtresse Élite Corrompue",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "rare",
@@ -1207,7 +1207,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000100",
     "slug": "dm-fh-103",
-    "name": "Archère des Bois (Déchue Élite)",
+    "name": "Archère Élite Corrompue",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "rare",
@@ -1219,7 +1219,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000101",
     "slug": "dm-fh-104",
-    "name": "Épéiste Novice (Déchue Élite)",
+    "name": "Épéiste Élite Corrompue",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "rare",
@@ -1231,7 +1231,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000102",
     "slug": "dm-fh-105",
-    "name": "Hallebardière (Déchue Élite)",
+    "name": "Garde Hallebardière Élite Corrompue",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "rare",
@@ -1243,7 +1243,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000103",
     "slug": "dm-fh-106",
-    "name": "Guerrière Hache (Déchue Élite)",
+    "name": "Berserker Élite Corrompue",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "rare",
@@ -1255,7 +1255,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000104",
     "slug": "dm-fh-107",
-    "name": "Voleuse Furtive (Déchue Élite)",
+    "name": "Assassine Élite Corrompue",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "rare",
@@ -1267,19 +1267,19 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000105",
     "slug": "dm-fh-108",
-    "name": "Druidesse Verte (Déchue Élite)",
+    "name": "Ninja Voleuse Élite Corrompue",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "rare",
     "tier": 2,
     "cr": 2,
-    "role": "Gardien Sylvestre",
+    "role": "Ninja Voleuse",
     "size": 1
   },
   {
     "id": "sovapixMob000106",
     "slug": "dm-fh-109",
-    "name": "Fermière Vaillante (Déchue Élite)",
+    "name": "Fermière Élite Corrompue",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "rare",
@@ -1291,7 +1291,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000107",
     "slug": "dm-fh-110",
-    "name": "Éclaireuse (Déchue Élite)",
+    "name": "Aventurière Élite Corrompue",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "rare",
@@ -1303,7 +1303,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000108",
     "slug": "dm-fh-111",
-    "name": "Maid Aventurière (Déchue Élite)",
+    "name": "Maid Villageoise Élite Corrompue",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "rare",
@@ -1315,7 +1315,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000109",
     "slug": "dm-fh-112",
-    "name": "Barde Voyageuse (Déchue Élite)",
+    "name": "Barde Élite Corrompue",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "rare",
@@ -1327,7 +1327,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000110",
     "slug": "dm-fh-113",
-    "name": "Moine Martiale (Déchue Élite)",
+    "name": "Moine Martiale Élite Corrompue",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "rare",
@@ -1339,7 +1339,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000111",
     "slug": "dm-fh-114",
-    "name": "Chevalière Rose (Déchue Élite)",
+    "name": "Chevalière Élite Corrompue",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "rare",
@@ -1351,7 +1351,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000112",
     "slug": "dm-fh-115",
-    "name": "Porte-Étendard (Déchue Élite)",
+    "name": "Garde Royale Élite Corrompue",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "rare",
@@ -1363,7 +1363,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000113",
     "slug": "dm-fh-116",
-    "name": "Valkyrie d'Or (Déchue Élite)",
+    "name": "Paladin Élite Corrompue",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "epic",
@@ -1375,7 +1375,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000114",
     "slug": "dm-fh-117",
-    "name": "Chérubin Ailé (Déchue Élite)",
+    "name": "Ange Élite Corrompue",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "epic",
@@ -1387,7 +1387,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000115",
     "slug": "dm-fh-118",
-    "name": "Golfeuse Arcanique (Déchue Élite)",
+    "name": "Grand Chef Corrompue",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "epic",
@@ -1399,7 +1399,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000116",
     "slug": "dm-fh-119",
-    "name": "Alchimiste (Déchue Élite)",
+    "name": "Élémentaliste Corrompue",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "epic",
@@ -1411,7 +1411,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000117",
     "slug": "dm-fh-120",
-    "name": "Artilleuse Gatling (Déchue Élite)",
+    "name": "Artilleuse Lourde Corrompue",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "epic",
@@ -1423,7 +1423,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000118",
     "slug": "dm-fh-121",
-    "name": "Grand Nécromancien (Déchue Élite)",
+    "name": "Nécromancien Corrompue",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "epic",
@@ -1435,7 +1435,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000119",
     "slug": "dm-fh-122",
-    "name": "Héros #22 (Déchue Élite)",
+    "name": "Séraphin Corrompue",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "epic",
@@ -1447,7 +1447,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000120",
     "slug": "dm-fh-123",
-    "name": "Chevalier Dragon Rouge (Déchue Élite)",
+    "name": "Asura Corrompue",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "epic",
@@ -1459,7 +1459,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000121",
     "slug": "dm-fh-124",
-    "name": "Ronin Shinobi (Déchue Élite)",
+    "name": "Miko de l'Oracle Corrompue",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "epic",
@@ -1471,7 +1471,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000122",
     "slug": "dm-fh-125",
-    "name": "Héros #25 (Déchue Élite)",
+    "name": "Inquisitrice Corrompue",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "epic",
@@ -1483,7 +1483,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000123",
     "slug": "dm-fh-201",
-    "name": "Sorcière Novice (Hérétique Suprême)",
+    "name": "Savant du Mana Corrompue",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "epic",
@@ -1495,7 +1495,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000124",
     "slug": "dm-fh-202",
-    "name": "Sœur Clerc (Hérétique Suprême)",
+    "name": "Mère Révérende Corrompue",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "epic",
@@ -1507,7 +1507,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000125",
     "slug": "dm-fh-203",
-    "name": "Archère des Bois (Hérétique Suprême)",
+    "name": "Pirate Corrompue",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "epic",
@@ -1519,7 +1519,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000126",
     "slug": "dm-fh-204",
-    "name": "Épéiste Novice (Hérétique Suprême)",
+    "name": "Capitaine Chevalière Corrompue",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "epic",
@@ -1531,7 +1531,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000127",
     "slug": "dm-fh-205",
-    "name": "Hallebardière (Hérétique Suprême)",
+    "name": "Lancière Corrompue",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "epic",
@@ -1543,7 +1543,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000128",
     "slug": "dm-fh-206",
-    "name": "Guerrière Hache (Hérétique Suprême)",
+    "name": "Guerrière Barbare Corrompue",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "epic",
@@ -1555,7 +1555,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000129",
     "slug": "dm-fh-207",
-    "name": "Voleuse Furtive (Hérétique Suprême)",
+    "name": "Régicide Corrompue",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "epic",
@@ -1567,19 +1567,19 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000130",
     "slug": "dm-fh-208",
-    "name": "Druidesse Verte (Hérétique Suprême)",
+    "name": "Vagabonde Corrompue",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "epic",
     "tier": 3,
     "cr": 5,
-    "role": "Gardien Sylvestre",
+    "role": "Ninja Voleuse",
     "size": 1
   },
   {
     "id": "sovapixMob000131",
     "slug": "dm-fh-209",
-    "name": "Fermière Vaillante (Hérétique Suprême)",
+    "name": "Forgeronne Corrompue",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "epic",
@@ -1591,7 +1591,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000132",
     "slug": "dm-fh-210",
-    "name": "Éclaireuse (Hérétique Suprême)",
+    "name": "Chasseresse Inuit Corrompue",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "epic",
@@ -1603,7 +1603,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000133",
     "slug": "dm-fh-211",
-    "name": "Maid Aventurière (Hérétique Suprême)",
+    "name": "Maid Corrompue",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "epic",
@@ -1615,7 +1615,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000134",
     "slug": "dm-fh-212",
-    "name": "Barde Voyageuse (Hérétique Suprême)",
+    "name": "Snake Tamer Corrompue",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "epic",
@@ -1627,7 +1627,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000135",
     "slug": "dm-fh-213",
-    "name": "Moine Martiale (Hérétique Suprême)",
+    "name": "Danseuse Corrompue",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "epic",
@@ -1639,7 +1639,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000136",
     "slug": "dm-fh-214",
-    "name": "Chevalière Rose (Hérétique Suprême)",
+    "name": "Magic Swordsman Corrompue",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "epic",
@@ -1651,7 +1651,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000137",
     "slug": "dm-fh-216",
-    "name": "Valkyrie d'Or (Hérétique Suprême)",
+    "name": "Higher Paladin Corrompue",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "legendary",
@@ -1663,7 +1663,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000138",
     "slug": "dm-fh-217",
-    "name": "Chérubin Ailé (Hérétique Suprême)",
+    "name": "Archangel Corrompue",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "legendary",
@@ -1675,7 +1675,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000139",
     "slug": "dm-fh-218",
-    "name": "Golfeuse Arcanique (Hérétique Suprême)",
+    "name": "Coo-King Corrompue",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "legendary",
@@ -1687,7 +1687,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000140",
     "slug": "dm-fh-219",
-    "name": "Alchimiste (Hérétique Suprême)",
+    "name": "Jeweler Corrompue",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "legendary",
@@ -1699,7 +1699,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000141",
     "slug": "dm-fh-220",
-    "name": "Artilleuse Gatling (Hérétique Suprême)",
+    "name": "Tactical Weapon Corrompue",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "legendary",
@@ -1711,7 +1711,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000142",
     "slug": "dm-fh-221",
-    "name": "Grand Nécromancien (Hérétique Suprême)",
+    "name": "Witch of Death Corrompue",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "legendary",
@@ -1723,7 +1723,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000143",
     "slug": "dm-fh-222",
-    "name": "Héros #22 (Hérétique Suprême)",
+    "name": "Athena Corrompue",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "legendary",
@@ -1735,7 +1735,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000144",
     "slug": "dm-fh-223",
-    "name": "Chevalier Dragon Rouge (Hérétique Suprême)",
+    "name": "Little Dragon Corrompue",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "legendary",
@@ -1747,7 +1747,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000145",
     "slug": "dm-fh-224",
-    "name": "Ronin Shinobi (Hérétique Suprême)",
+    "name": "Empress Corrompue",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "legendary",
@@ -1759,7 +1759,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000146",
     "slug": "dm-fh-225",
-    "name": "Héros #25 (Hérétique Suprême)",
+    "name": "Godspeaker Corrompue",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "legendary",
@@ -1771,7 +1771,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000147",
     "slug": "dm-fh-301",
-    "name": "Sorcière Novice (Déchue)",
+    "name": "Water Goddess Corrompue",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "rare",
@@ -1783,7 +1783,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000148",
     "slug": "dm-fh-302",
-    "name": "Sœur Clerc (Déchue)",
+    "name": "Fire Goddess Corrompue",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "rare",
@@ -1795,7 +1795,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000149",
     "slug": "dm-fh-303",
-    "name": "Archère des Bois (Déchue)",
+    "name": "Nature Goddess Corrompue",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "rare",
@@ -1807,7 +1807,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000150",
     "slug": "dm-fh-304",
-    "name": "Épéiste Novice (Déchue)",
+    "name": "Darkness Goddess Corrompue",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "rare",
@@ -1819,7 +1819,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000151",
     "slug": "dm-fh-305",
-    "name": "Hallebardière (Déchue)",
+    "name": "Light Goddess Corrompue",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "rare",
@@ -1831,7 +1831,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000152",
     "slug": "dm-hero-001",
-    "name": "Sorcière Novice",
+    "name": "Magicienne",
     "game": "dm",
     "banner": "heroes",
     "rarity": "common",
@@ -1843,7 +1843,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000153",
     "slug": "dm-hero-002",
-    "name": "Sœur Clerc",
+    "name": "Prêtresse",
     "game": "dm",
     "banner": "heroes",
     "rarity": "common",
@@ -1855,7 +1855,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000154",
     "slug": "dm-hero-003",
-    "name": "Archère des Bois",
+    "name": "Archère",
     "game": "dm",
     "banner": "heroes",
     "rarity": "common",
@@ -1867,7 +1867,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000155",
     "slug": "dm-hero-004",
-    "name": "Épéiste Novice",
+    "name": "Épéiste",
     "game": "dm",
     "banner": "heroes",
     "rarity": "common",
@@ -1879,7 +1879,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000156",
     "slug": "dm-hero-005",
-    "name": "Hallebardière",
+    "name": "Garde Hallebardière",
     "game": "dm",
     "banner": "heroes",
     "rarity": "common",
@@ -1891,7 +1891,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000157",
     "slug": "dm-hero-006",
-    "name": "Guerrière Hache",
+    "name": "Berserker",
     "game": "dm",
     "banner": "heroes",
     "rarity": "common",
@@ -1903,7 +1903,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000158",
     "slug": "dm-hero-007",
-    "name": "Voleuse Furtive",
+    "name": "Assassine",
     "game": "dm",
     "banner": "heroes",
     "rarity": "common",
@@ -1915,19 +1915,19 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000159",
     "slug": "dm-hero-008",
-    "name": "Druidesse Verte",
+    "name": "Ninja Voleuse",
     "game": "dm",
     "banner": "heroes",
     "rarity": "common",
     "tier": 1,
     "cr": 0.5,
-    "role": "Gardien Sylvestre",
+    "role": "Ninja Voleuse",
     "size": 1
   },
   {
     "id": "sovapixMob000160",
     "slug": "dm-hero-009",
-    "name": "Fermière Vaillante",
+    "name": "Fermière",
     "game": "dm",
     "banner": "heroes",
     "rarity": "common",
@@ -1939,7 +1939,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000161",
     "slug": "dm-hero-010",
-    "name": "Éclaireuse",
+    "name": "Aventurière",
     "game": "dm",
     "banner": "heroes",
     "rarity": "common",
@@ -1951,7 +1951,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000162",
     "slug": "dm-hero-011",
-    "name": "Maid Aventurière",
+    "name": "Maid Villageoise",
     "game": "dm",
     "banner": "heroes",
     "rarity": "common",
@@ -1963,7 +1963,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000163",
     "slug": "dm-hero-012",
-    "name": "Barde Voyageuse",
+    "name": "Barde",
     "game": "dm",
     "banner": "heroes",
     "rarity": "common",
@@ -1987,7 +1987,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000165",
     "slug": "dm-hero-014",
-    "name": "Chevalière Rose",
+    "name": "Chevalière",
     "game": "dm",
     "banner": "heroes",
     "rarity": "common",
@@ -1999,7 +1999,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000166",
     "slug": "dm-hero-015",
-    "name": "Porte-Étendard",
+    "name": "Garde Royale",
     "game": "dm",
     "banner": "heroes",
     "rarity": "common",
@@ -2011,7 +2011,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000167",
     "slug": "dm-hero-016",
-    "name": "Valkyrie d'Or",
+    "name": "Paladin",
     "game": "dm",
     "banner": "heroes",
     "rarity": "common",
@@ -2023,7 +2023,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000168",
     "slug": "dm-hero-017",
-    "name": "Chérubin Ailé",
+    "name": "Ange",
     "game": "dm",
     "banner": "heroes",
     "rarity": "rare",
@@ -2035,7 +2035,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000169",
     "slug": "dm-hero-018",
-    "name": "Golfeuse Arcanique",
+    "name": "Cuisinière",
     "game": "dm",
     "banner": "heroes",
     "rarity": "rare",
@@ -2059,7 +2059,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000171",
     "slug": "dm-hero-020",
-    "name": "Artilleuse Gatling",
+    "name": "Artilleuse",
     "game": "dm",
     "banner": "heroes",
     "rarity": "rare",
@@ -2071,7 +2071,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000172",
     "slug": "dm-hero-021",
-    "name": "Grand Nécromancien",
+    "name": "Mage Vaudou",
     "game": "dm",
     "banner": "heroes",
     "rarity": "rare",
@@ -2083,7 +2083,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000173",
     "slug": "dm-hero-023",
-    "name": "Chevalier Dragon Rouge",
+    "name": "Tueuse de Dragons",
     "game": "dm",
     "banner": "heroes",
     "rarity": "rare",
@@ -2095,7 +2095,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000174",
     "slug": "dm-hero-024",
-    "name": "Ronin Shinobi",
+    "name": "Artiste Martiale",
     "game": "dm",
     "banner": "heroes",
     "rarity": "rare",
@@ -2107,7 +2107,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000175",
     "slug": "dm-hero-026",
-    "name": "Inquisitrice Bleue",
+    "name": "Exécutrice",
     "game": "dm",
     "banner": "heroes",
     "rarity": "rare",
@@ -2119,7 +2119,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000176",
     "slug": "dm-hero-027",
-    "name": "Championne Royale",
+    "name": "Sorcier Vaudou",
     "game": "dm",
     "banner": "heroes",
     "rarity": "rare",
@@ -2131,7 +2131,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000177",
     "slug": "dm-hero-028",
-    "name": "Magicienne Prisme",
+    "name": "Jardinière Arcanique",
     "game": "dm",
     "banner": "heroes",
     "rarity": "rare",
@@ -2143,7 +2143,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000178",
     "slug": "dm-hero-029",
-    "name": "Berserker de Lave",
+    "name": "Artilleuse Explosive",
     "game": "dm",
     "banner": "heroes",
     "rarity": "rare",
@@ -2155,7 +2155,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000179",
     "slug": "dm-hero-030",
-    "name": "Déesse des Éclairs",
+    "name": "Invocatrice de Foudre",
     "game": "dm",
     "banner": "heroes",
     "rarity": "legendary",
@@ -2167,7 +2167,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000180",
     "slug": "dm-hero-031",
-    "name": "Invocatrice Draconique",
+    "name": "Invocatrice de Givre",
     "game": "dm",
     "banner": "heroes",
     "rarity": "rare",
@@ -2179,7 +2179,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000181",
     "slug": "dm-hero-032",
-    "name": "Maître des Poings Verts",
+    "name": "Combattante Pinky",
     "game": "dm",
     "banner": "heroes",
     "rarity": "rare",
@@ -2191,7 +2191,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000182",
     "slug": "dm-hero-033",
-    "name": "Chasseresse d'Ombre",
+    "name": "Athlète d'Ombre",
     "game": "dm",
     "banner": "heroes",
     "rarity": "rare",
@@ -2203,7 +2203,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000183",
     "slug": "dm-hero-035",
-    "name": "Ninja Étoile-Jumelle",
+    "name": "Ninja Lapine Stellaire",
     "game": "dm",
     "banner": "heroes",
     "rarity": "rare",
@@ -2215,7 +2215,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000184",
     "slug": "dm-hero-036",
-    "name": "Tailleur Fantôme",
+    "name": "Fantôme aux Ciseaux",
     "game": "dm",
     "banner": "heroes",
     "rarity": "rare",
@@ -2227,7 +2227,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000185",
     "slug": "dm-hero-101",
-    "name": "Sorcière Novice (Vétéran)",
+    "name": "Magicienne Élite",
     "game": "dm",
     "banner": "heroes",
     "rarity": "rare",
@@ -2239,7 +2239,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000186",
     "slug": "dm-hero-102",
-    "name": "Sœur Clerc (Vétéran)",
+    "name": "Prêtresse Élite",
     "game": "dm",
     "banner": "heroes",
     "rarity": "rare",
@@ -2251,7 +2251,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000187",
     "slug": "dm-hero-103",
-    "name": "Archère des Bois (Vétéran)",
+    "name": "Archère Élite",
     "game": "dm",
     "banner": "heroes",
     "rarity": "rare",
@@ -2263,7 +2263,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000188",
     "slug": "dm-hero-104",
-    "name": "Épéiste Novice (Vétéran)",
+    "name": "Épéiste Élite",
     "game": "dm",
     "banner": "heroes",
     "rarity": "rare",
@@ -2275,7 +2275,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000189",
     "slug": "dm-hero-105",
-    "name": "Hallebardière (Vétéran)",
+    "name": "Garde Hallebardière Élite",
     "game": "dm",
     "banner": "heroes",
     "rarity": "rare",
@@ -2287,7 +2287,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000190",
     "slug": "dm-hero-106",
-    "name": "Guerrière Hache (Vétéran)",
+    "name": "Berserker Élite",
     "game": "dm",
     "banner": "heroes",
     "rarity": "rare",
@@ -2299,7 +2299,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000191",
     "slug": "dm-hero-107",
-    "name": "Voleuse Furtive (Vétéran)",
+    "name": "Assassine Élite",
     "game": "dm",
     "banner": "heroes",
     "rarity": "rare",
@@ -2311,7 +2311,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000192",
     "slug": "dm-hero-109",
-    "name": "Fermière Vaillante (Vétéran)",
+    "name": "Fermière Élite",
     "game": "dm",
     "banner": "heroes",
     "rarity": "rare",
@@ -2323,7 +2323,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000193",
     "slug": "dm-hero-110",
-    "name": "Éclaireuse (Vétéran)",
+    "name": "Aventurière Élite",
     "game": "dm",
     "banner": "heroes",
     "rarity": "rare",
@@ -2335,7 +2335,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000194",
     "slug": "dm-hero-111",
-    "name": "Maid Aventurière (Vétéran)",
+    "name": "Maid Villageoise Élite",
     "game": "dm",
     "banner": "heroes",
     "rarity": "rare",
@@ -2347,7 +2347,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000195",
     "slug": "dm-hero-112",
-    "name": "Barde Voyageuse (Vétéran)",
+    "name": "Barde Élite",
     "game": "dm",
     "banner": "heroes",
     "rarity": "rare",
@@ -2359,7 +2359,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000196",
     "slug": "dm-hero-113",
-    "name": "Moine Martiale (Vétéran)",
+    "name": "Moine Martiale Élite",
     "game": "dm",
     "banner": "heroes",
     "rarity": "rare",
@@ -2371,7 +2371,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000197",
     "slug": "dm-hero-114",
-    "name": "Chevalière Rose (Vétéran)",
+    "name": "Chevalière Élite",
     "game": "dm",
     "banner": "heroes",
     "rarity": "rare",
@@ -2383,7 +2383,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000198",
     "slug": "dm-hero-115",
-    "name": "Porte-Étendard (Vétéran)",
+    "name": "Garde Royale Élite",
     "game": "dm",
     "banner": "heroes",
     "rarity": "rare",
@@ -2395,7 +2395,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000199",
     "slug": "dm-hero-116",
-    "name": "Valkyrie d'Or (Vétéran)",
+    "name": "Paladin Élite",
     "game": "dm",
     "banner": "heroes",
     "rarity": "rare",
@@ -2407,7 +2407,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000200",
     "slug": "dm-hero-117",
-    "name": "Chérubin Ailé (Vétéran)",
+    "name": "Ange Élite",
     "game": "dm",
     "banner": "heroes",
     "rarity": "rare",
@@ -2419,7 +2419,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000201",
     "slug": "dm-hero-118",
-    "name": "Golfeuse Arcanique (Vétéran)",
+    "name": "Grand Chef",
     "game": "dm",
     "banner": "heroes",
     "rarity": "rare",
@@ -2431,7 +2431,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000202",
     "slug": "dm-hero-119",
-    "name": "Alchimiste (Vétéran)",
+    "name": "Élémentaliste",
     "game": "dm",
     "banner": "heroes",
     "rarity": "epic",
@@ -2443,7 +2443,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000203",
     "slug": "dm-hero-120",
-    "name": "Artilleuse Gatling (Vétéran)",
+    "name": "Artilleuse Lourde",
     "game": "dm",
     "banner": "heroes",
     "rarity": "epic",
@@ -2455,7 +2455,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000204",
     "slug": "dm-hero-121",
-    "name": "Grand Nécromancien (Vétéran)",
+    "name": "Nécromancien",
     "game": "dm",
     "banner": "heroes",
     "rarity": "epic",
@@ -2467,7 +2467,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000205",
     "slug": "dm-hero-122",
-    "name": "Héros #22 (Vétéran)",
+    "name": "Séraphin",
     "game": "dm",
     "banner": "heroes",
     "rarity": "epic",
@@ -2479,7 +2479,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000206",
     "slug": "dm-hero-123",
-    "name": "Chevalier Dragon Rouge (Vétéran)",
+    "name": "Asura",
     "game": "dm",
     "banner": "heroes",
     "rarity": "epic",
@@ -2491,7 +2491,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000207",
     "slug": "dm-hero-124",
-    "name": "Ronin Shinobi (Vétéran)",
+    "name": "Miko de l'Oracle",
     "game": "dm",
     "banner": "heroes",
     "rarity": "epic",
@@ -2503,7 +2503,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000208",
     "slug": "dm-hero-125",
-    "name": "Héros #25 (Vétéran)",
+    "name": "Inquisitrice",
     "game": "dm",
     "banner": "heroes",
     "rarity": "epic",
@@ -2515,7 +2515,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000209",
     "slug": "dm-hero-201",
-    "name": "Sorcière Novice (Championne)",
+    "name": "Savant du Mana",
     "game": "dm",
     "banner": "heroes",
     "rarity": "epic",
@@ -2527,7 +2527,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000210",
     "slug": "dm-hero-202",
-    "name": "Sœur Clerc (Championne)",
+    "name": "Mère Révérende",
     "game": "dm",
     "banner": "heroes",
     "rarity": "epic",
@@ -2539,7 +2539,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000211",
     "slug": "dm-hero-203",
-    "name": "Archère des Bois (Championne)",
+    "name": "Pirate",
     "game": "dm",
     "banner": "heroes",
     "rarity": "epic",
@@ -2551,7 +2551,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000212",
     "slug": "dm-hero-204",
-    "name": "Épéiste Novice (Championne)",
+    "name": "Capitaine Chevalière",
     "game": "dm",
     "banner": "heroes",
     "rarity": "epic",
@@ -2563,7 +2563,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000213",
     "slug": "dm-hero-205",
-    "name": "Hallebardière (Championne)",
+    "name": "Lancière",
     "game": "dm",
     "banner": "heroes",
     "rarity": "epic",
@@ -2575,7 +2575,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000214",
     "slug": "dm-hero-206",
-    "name": "Guerrière Hache (Championne)",
+    "name": "Guerrière Barbare",
     "game": "dm",
     "banner": "heroes",
     "rarity": "epic",
@@ -2587,7 +2587,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000215",
     "slug": "dm-hero-207",
-    "name": "Voleuse Furtive (Championne)",
+    "name": "Régicide",
     "game": "dm",
     "banner": "heroes",
     "rarity": "epic",
@@ -2599,19 +2599,19 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000216",
     "slug": "dm-hero-208",
-    "name": "Druidesse Verte (Championne)",
+    "name": "Vagabonde",
     "game": "dm",
     "banner": "heroes",
     "rarity": "epic",
     "tier": 3,
     "cr": 5,
-    "role": "Gardien Sylvestre",
+    "role": "Ninja Voleuse",
     "size": 1
   },
   {
     "id": "sovapixMob000217",
     "slug": "dm-hero-209",
-    "name": "Fermière Vaillante (Championne)",
+    "name": "Forgeronne",
     "game": "dm",
     "banner": "heroes",
     "rarity": "epic",
@@ -2623,7 +2623,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000218",
     "slug": "dm-hero-210",
-    "name": "Éclaireuse (Championne)",
+    "name": "Chasseresse Inuit",
     "game": "dm",
     "banner": "heroes",
     "rarity": "epic",
@@ -2635,7 +2635,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000219",
     "slug": "dm-hero-211",
-    "name": "Maid Aventurière (Championne)",
+    "name": "Maid",
     "game": "dm",
     "banner": "heroes",
     "rarity": "epic",
@@ -2647,7 +2647,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000220",
     "slug": "dm-hero-212",
-    "name": "Barde Voyageuse (Championne)",
+    "name": "Snake Tamer",
     "game": "dm",
     "banner": "heroes",
     "rarity": "epic",
@@ -2659,7 +2659,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000221",
     "slug": "dm-hero-213",
-    "name": "Moine Martiale (Championne)",
+    "name": "Danseuse",
     "game": "dm",
     "banner": "heroes",
     "rarity": "epic",
@@ -2671,7 +2671,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000222",
     "slug": "dm-hero-214",
-    "name": "Chevalière Rose (Championne)",
+    "name": "Magic Swordsman",
     "game": "dm",
     "banner": "heroes",
     "rarity": "epic",
@@ -2683,7 +2683,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000223",
     "slug": "dm-hero-216",
-    "name": "Valkyrie d'Or (Championne)",
+    "name": "Higher Paladin",
     "game": "dm",
     "banner": "heroes",
     "rarity": "epic",
@@ -2695,7 +2695,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000224",
     "slug": "dm-hero-217",
-    "name": "Chérubin Ailé (Championne)",
+    "name": "Archangel",
     "game": "dm",
     "banner": "heroes",
     "rarity": "epic",
@@ -2707,7 +2707,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000225",
     "slug": "dm-hero-218",
-    "name": "Golfeuse Arcanique (Championne)",
+    "name": "Coo-King",
     "game": "dm",
     "banner": "heroes",
     "rarity": "epic",
@@ -2719,7 +2719,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000226",
     "slug": "dm-hero-219",
-    "name": "Alchimiste (Championne)",
+    "name": "Jeweler",
     "game": "dm",
     "banner": "heroes",
     "rarity": "legendary",
@@ -2731,7 +2731,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000227",
     "slug": "dm-hero-220",
-    "name": "Artilleuse Gatling (Championne)",
+    "name": "Tactical Weapon",
     "game": "dm",
     "banner": "heroes",
     "rarity": "legendary",
@@ -2743,7 +2743,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000228",
     "slug": "dm-hero-221",
-    "name": "Grand Nécromancien (Championne)",
+    "name": "Witch of Death",
     "game": "dm",
     "banner": "heroes",
     "rarity": "legendary",
@@ -2755,7 +2755,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000229",
     "slug": "dm-hero-222",
-    "name": "Héros #22 (Championne)",
+    "name": "Athena",
     "game": "dm",
     "banner": "heroes",
     "rarity": "legendary",
@@ -2767,7 +2767,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000230",
     "slug": "dm-hero-223",
-    "name": "Chevalier Dragon Rouge (Championne)",
+    "name": "Little Dragon",
     "game": "dm",
     "banner": "heroes",
     "rarity": "legendary",
@@ -2779,7 +2779,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000231",
     "slug": "dm-hero-224",
-    "name": "Ronin Shinobi (Championne)",
+    "name": "Empress",
     "game": "dm",
     "banner": "heroes",
     "rarity": "legendary",
@@ -2791,7 +2791,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000232",
     "slug": "dm-hero-225",
-    "name": "Héros #25 (Championne)",
+    "name": "Godspeaker",
     "game": "dm",
     "banner": "heroes",
     "rarity": "legendary",
@@ -2803,7 +2803,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000233",
     "slug": "dm-hero-301",
-    "name": "Sorcière Novice (DM)",
+    "name": "Water Goddess",
     "game": "dm",
     "banner": "heroes",
     "rarity": "rare",
@@ -2815,7 +2815,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000234",
     "slug": "dm-hero-302",
-    "name": "Sœur Clerc (DM)",
+    "name": "Fire Goddess",
     "game": "dm",
     "banner": "heroes",
     "rarity": "rare",
@@ -2827,7 +2827,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000235",
     "slug": "dm-hero-303",
-    "name": "Archère des Bois (DM)",
+    "name": "Nature Goddess",
     "game": "dm",
     "banner": "heroes",
     "rarity": "rare",
@@ -2839,7 +2839,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000236",
     "slug": "dm-hero-304",
-    "name": "Épéiste Novice (DM)",
+    "name": "Darkness Goddess",
     "game": "dm",
     "banner": "heroes",
     "rarity": "rare",
@@ -2851,7 +2851,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000237",
     "slug": "dm-hero-305",
-    "name": "Hallebardière (DM)",
+    "name": "Light Goddess",
     "game": "dm",
     "banner": "heroes",
     "rarity": "rare",
@@ -2983,7 +2983,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000248",
     "slug": "dm-mon-001",
-    "name": "Baphomet Écarlate",
+    "name": "Minotaure Fille",
     "game": "dm",
     "banner": "monsters",
     "rarity": "rare",
@@ -3007,7 +3007,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000250",
     "slug": "dm-mon-002",
-    "name": "Guerrière Fléau",
+    "name": "Orque Fille",
     "game": "dm",
     "banner": "monsters",
     "rarity": "common",
@@ -3019,7 +3019,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000251",
     "slug": "dm-mon-003",
-    "name": "Gobeline Lame",
+    "name": "Gobeline",
     "game": "dm",
     "banner": "monsters",
     "rarity": "common",
@@ -3031,7 +3031,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000252",
     "slug": "dm-mon-004",
-    "name": "Dryade Liane",
+    "name": "Fille Tréant",
     "game": "dm",
     "banner": "monsters",
     "rarity": "common",
@@ -3043,7 +3043,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000253",
     "slug": "dm-mon-005",
-    "name": "Fée des Roses",
+    "name": "Nymphe des Roses",
     "game": "dm",
     "banner": "monsters",
     "rarity": "common",
@@ -3055,7 +3055,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000254",
     "slug": "dm-mon-006",
-    "name": "Diablotine Rouge",
+    "name": "Diablotine",
     "game": "dm",
     "banner": "monsters",
     "rarity": "common",
@@ -3067,7 +3067,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000255",
     "slug": "dm-mon-007",
-    "name": "Chasseresse Renarde",
+    "name": "Chienne des Enfers",
     "game": "dm",
     "banner": "monsters",
     "rarity": "common",
@@ -3079,7 +3079,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000256",
     "slug": "dm-mon-008",
-    "name": "Épéiste Salamandre",
+    "name": "Salamandre Fille",
     "game": "dm",
     "banner": "monsters",
     "rarity": "rare",
@@ -3091,7 +3091,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000257",
     "slug": "dm-mon-009",
-    "name": "Lancière Foreuse",
+    "name": "Cauchemar Fille",
     "game": "dm",
     "banner": "monsters",
     "rarity": "rare",
@@ -3103,7 +3103,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000258",
     "slug": "dm-mon-010",
-    "name": "Slime Fille Azur",
+    "name": "Slime Fille",
     "game": "dm",
     "banner": "monsters",
     "rarity": "common",
@@ -3115,7 +3115,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000259",
     "slug": "dm-mon-011",
-    "name": "Lame des Flots",
+    "name": "Femme-Lézard",
     "game": "dm",
     "banner": "monsters",
     "rarity": "rare",
@@ -3127,7 +3127,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000260",
     "slug": "dm-mon-012",
-    "name": "Succube Ailée",
+    "name": "Succube",
     "game": "dm",
     "banner": "monsters",
     "rarity": "rare",
@@ -3139,7 +3139,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000261",
     "slug": "dm-mon-013",
-    "name": "Chevalière Sanglante",
+    "name": "Chevalière Noire",
     "game": "dm",
     "banner": "monsters",
     "rarity": "rare",
@@ -3151,7 +3151,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000262",
     "slug": "dm-mon-014",
-    "name": "Harpie Phénix",
+    "name": "Phénix Fille",
     "game": "dm",
     "banner": "monsters",
     "rarity": "rare",
@@ -3163,7 +3163,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000263",
     "slug": "dm-mon-015",
-    "name": "Médusa Serpent",
+    "name": "Méduse Fille",
     "game": "dm",
     "banner": "monsters",
     "rarity": "rare",
@@ -3175,7 +3175,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000264",
     "slug": "dm-mon-016",
-    "name": "Salamandre Ardente",
+    "name": "Ifrit Fille",
     "game": "dm",
     "banner": "monsters",
     "rarity": "common",
@@ -3187,7 +3187,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000265",
     "slug": "dm-mon-017",
-    "name": "Lamia Émeraude",
+    "name": "Naga Fille",
     "game": "dm",
     "banner": "monsters",
     "rarity": "rare",
@@ -3199,7 +3199,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000266",
     "slug": "dm-mon-018",
-    "name": "Spectre Faucheur",
+    "name": "Faucheuse Fille",
     "game": "dm",
     "banner": "monsters",
     "rarity": "rare",
@@ -3211,7 +3211,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000267",
     "slug": "dm-mon-019",
-    "name": "Fantôme des Brumes",
+    "name": "Goule Fille",
     "game": "dm",
     "banner": "monsters",
     "rarity": "common",
@@ -3223,7 +3223,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000268",
     "slug": "dm-mon-020",
-    "name": "Démonette Ailée",
+    "name": "Gargouille Fille",
     "game": "dm",
     "banner": "monsters",
     "rarity": "rare",
@@ -3235,7 +3235,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000269",
     "slug": "dm-mon-021",
-    "name": "Gargouille Ailée",
+    "name": "Gargouille Fille (DM)",
     "game": "dm",
     "banner": "monsters",
     "rarity": "rare",
@@ -3247,7 +3247,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000270",
     "slug": "dm-mon-022",
-    "name": "Nécromancienne Sombre",
+    "name": "Liche Fille",
     "game": "dm",
     "banner": "monsters",
     "rarity": "rare",
@@ -3259,7 +3259,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000271",
     "slug": "dm-mon-023",
-    "name": "Comtesse Vampire",
+    "name": "Vampire Fille",
     "game": "dm",
     "banner": "monsters",
     "rarity": "epic",
@@ -3271,7 +3271,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000272",
     "slug": "dm-mon-024",
-    "name": "Ondine des Marées",
+    "name": "Thétis",
     "game": "dm",
     "banner": "monsters",
     "rarity": "epic",
@@ -3283,7 +3283,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000273",
     "slug": "dm-mon-026",
-    "name": "Impératrice Lamia",
+    "name": "Cléopâtre",
     "game": "dm",
     "banner": "monsters",
     "rarity": "epic",
@@ -3295,7 +3295,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000274",
     "slug": "dm-mon-027",
-    "name": "Valkyrie Phénix",
+    "name": "Suparna",
     "game": "dm",
     "banner": "monsters",
     "rarity": "epic",
@@ -3307,7 +3307,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000275",
     "slug": "dm-mon-028",
-    "name": "Fée Écarlate",
+    "name": "Fée",
     "game": "dm",
     "banner": "monsters",
     "rarity": "rare",
@@ -3319,7 +3319,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000276",
     "slug": "dm-mon-029",
-    "name": "Louve Blanche",
+    "name": "Croc-Blanc",
     "game": "dm",
     "banner": "monsters",
     "rarity": "epic",
@@ -3331,7 +3331,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000277",
     "slug": "dm-mon-031",
-    "name": "Reine Dryade",
+    "name": "Séphiroth",
     "game": "dm",
     "banner": "monsters",
     "rarity": "epic",
@@ -3343,7 +3343,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000278",
     "slug": "dm-mon-032",
-    "name": "Faucheuse Pourpre",
+    "name": "Baphomet",
     "game": "dm",
     "banner": "monsters",
     "rarity": "epic",
@@ -3355,7 +3355,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000279",
     "slug": "dm-mon-033",
-    "name": "Chevalière d'Obsidienne",
+    "name": "Chevalier de la Mort",
     "game": "dm",
     "banner": "monsters",
     "rarity": "rare",
@@ -3367,7 +3367,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000280",
     "slug": "dm-mon-034",
-    "name": "Dragonne Écarlate",
+    "name": "Vouivre Rouge",
     "game": "dm",
     "banner": "monsters",
     "rarity": "epic",
@@ -3379,7 +3379,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000281",
     "slug": "dm-mon-035",
-    "name": "Archère Sylvestre DM",
+    "name": "Dryanide",
     "game": "dm",
     "banner": "monsters",
     "rarity": "rare",
@@ -3391,7 +3391,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000282",
     "slug": "dm-mon-036",
-    "name": "Faucheuse Ailée",
+    "name": "Dragon d'Os",
     "game": "dm",
     "banner": "monsters",
     "rarity": "epic",
@@ -3403,7 +3403,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000283",
     "slug": "dm-mon-037",
-    "name": "Seigneur de Braise",
+    "name": "Ignis",
     "game": "dm",
     "banner": "monsters",
     "rarity": "epic",
@@ -3415,7 +3415,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000284",
     "slug": "dm-mon-038",
-    "name": "Ange Déchu d'Ombre",
+    "name": "Corbeau Sombre",
     "game": "dm",
     "banner": "monsters",
     "rarity": "epic",
@@ -3427,7 +3427,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000285",
     "slug": "dm-mon-039",
-    "name": "Sirène des Profondeurs",
+    "name": "Miko Dragon",
     "game": "dm",
     "banner": "monsters",
     "rarity": "epic",
@@ -3439,7 +3439,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000286",
     "slug": "dm-mon-040",
-    "name": "Fumeuse d'Ombre",
+    "name": "Moissonneuse d'Âmes",
     "game": "dm",
     "banner": "monsters",
     "rarity": "rare",
@@ -3451,7 +3451,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000287",
     "slug": "dm-mon-041",
-    "name": "Valkyrie de Foudre",
+    "name": "Messagère des Cieux",
     "game": "dm",
     "banner": "monsters",
     "rarity": "epic",
@@ -3463,7 +3463,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000288",
     "slug": "dm-mon-042",
-    "name": "Gardienne des Bois",
+    "name": "Druide Ancien",
     "game": "dm",
     "banner": "monsters",
     "rarity": "epic",
@@ -3475,7 +3475,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000289",
     "slug": "dm-mon-043",
-    "name": "Cyber-Valkyrie",
+    "name": "Fille Dimensionnelle",
     "game": "dm",
     "banner": "monsters",
     "rarity": "epic",
@@ -3487,7 +3487,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000290",
     "slug": "dm-mon-044",
-    "name": "Oracle des Nuages",
+    "name": "Thétis Éveillée",
     "game": "dm",
     "banner": "monsters",
     "rarity": "epic",
@@ -3499,7 +3499,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000291",
     "slug": "dm-mon-045",
-    "name": "Impératrice des Abysses",
+    "name": "Arachné Éveillée",
     "game": "dm",
     "banner": "monsters",
     "rarity": "legendary",
@@ -3511,7 +3511,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000292",
     "slug": "dm-mon-046",
-    "name": "Cléopâtre Solaire",
+    "name": "Cléopâtre Éveillée",
     "game": "dm",
     "banner": "monsters",
     "rarity": "epic",
@@ -3523,7 +3523,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000293",
     "slug": "dm-mon-048",
-    "name": "Fée Papillon",
+    "name": "Fée Éveillée",
     "game": "dm",
     "banner": "monsters",
     "rarity": "rare",
@@ -3535,7 +3535,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000294",
     "slug": "dm-mon-049",
-    "name": "Berserker de Givre",
+    "name": "Croc-Blanc Éveillée",
     "game": "dm",
     "banner": "monsters",
     "rarity": "epic",
@@ -3547,7 +3547,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000295",
     "slug": "dm-mon-050",
-    "name": "Avatar du Blizzard",
+    "name": "Shiva Éveillée",
     "game": "dm",
     "banner": "monsters",
     "rarity": "legendary",
@@ -3559,7 +3559,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000296",
     "slug": "dm-mon-051",
-    "name": "Séraphin Sylvestre",
+    "name": "Séphiroth Éveillée",
     "game": "dm",
     "banner": "monsters",
     "rarity": "legendary",
@@ -3571,7 +3571,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000297",
     "slug": "dm-mon-052",
-    "name": "Grande Faucheuse",
+    "name": "Baphomet Éveillée",
     "game": "dm",
     "banner": "monsters",
     "rarity": "legendary",
@@ -3583,7 +3583,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000298",
     "slug": "dm-mon-053",
-    "name": "Chevalier Squelette Lourd",
+    "name": "Chevalier de la Mort Éveillée",
     "game": "dm",
     "banner": "monsters",
     "rarity": "epic",
@@ -3595,7 +3595,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000299",
     "slug": "dm-mon-054",
-    "name": "Dragonne de Lave",
+    "name": "Vouivre Rouge Éveillée",
     "game": "dm",
     "banner": "monsters",
     "rarity": "legendary",
@@ -3607,7 +3607,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000300",
     "slug": "dm-mon-055",
-    "name": "Barde Angélique",
+    "name": "Dryanide Éveillée",
     "game": "dm",
     "banner": "monsters",
     "rarity": "epic",
@@ -3619,7 +3619,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000301",
     "slug": "dm-mon-056",
-    "name": "Faucheuse Blanche",
+    "name": "Dragon d'Os Éveillée",
     "game": "dm",
     "banner": "monsters",
     "rarity": "epic",
@@ -3631,7 +3631,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000302",
     "slug": "dm-mon-057",
-    "name": "Démoniaque Infernale",
+    "name": "Ignis Éveillée",
     "game": "dm",
     "banner": "monsters",
     "rarity": "legendary",
@@ -3643,7 +3643,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000303",
     "slug": "dm-mon-058",
-    "name": "Médecin de Peste",
+    "name": "Corbeau Sombre Éveillée",
     "game": "dm",
     "banner": "monsters",
     "rarity": "epic",
@@ -3655,7 +3655,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000304",
     "slug": "dm-mon-059",
-    "name": "Archère Spectrale",
+    "name": "Miko Dragon Éveillée",
     "game": "dm",
     "banner": "monsters",
     "rarity": "epic",
@@ -3667,7 +3667,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000305",
     "slug": "dm-mon-060",
-    "name": "Sorcière du Chaos",
+    "name": "Moissonneuse d'Âmes Éveillée",
     "game": "dm",
     "banner": "monsters",
     "rarity": "epic",
@@ -3679,7 +3679,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000306",
     "slug": "dm-mon-061",
-    "name": "Déesse de Foudre",
+    "name": "Messagère des Cieux Éveillée",
     "game": "dm",
     "banner": "monsters",
     "rarity": "legendary",
@@ -3691,7 +3691,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000307",
     "slug": "dm-mon-062",
-    "name": "Reine des Ronces",
+    "name": "Druide Ancien Éveillée",
     "game": "dm",
     "banner": "monsters",
     "rarity": "epic",
@@ -3703,7 +3703,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000308",
     "slug": "dm-mon-063",
-    "name": "Mekha-Dragon",
+    "name": "Fille Dimensionnelle Éveillée",
     "game": "dm",
     "banner": "monsters",
     "rarity": "legendary",
@@ -3715,7 +3715,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000309",
     "slug": "dm-mon-064",
-    "name": "Esprit Solaire Doré",
+    "name": "Esprit Follet",
     "game": "dm",
     "banner": "monsters",
     "rarity": "legendary",
@@ -3727,7 +3727,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000310",
     "slug": "dm-mon-065",
-    "name": "Dragon Impérial d'Or",
+    "name": "Kirin Céleste",
     "game": "dm",
     "banner": "monsters",
     "rarity": "legendary",
@@ -3859,7 +3859,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000321",
     "slug": "dm-mon-102",
-    "name": "Slime Violet 8-Bit",
+    "name": "Slime Sombre",
     "game": "dm",
     "banner": "monsters",
     "rarity": "common",
@@ -3871,7 +3871,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000322",
     "slug": "dm-mon-106",
-    "name": "Squelette Combattant",
+    "name": "Squelette",
     "game": "dm",
     "banner": "monsters",
     "rarity": "common",
@@ -3883,7 +3883,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000323",
     "slug": "dm-mon-108",
-    "name": "Zombie 8-Bit",
+    "name": "Zombie",
     "game": "dm",
     "banner": "monsters",
     "rarity": "common",
@@ -3895,7 +3895,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000324",
     "slug": "dm-mon-109",
-    "name": "Momie Ancienne",
+    "name": "Momie",
     "game": "dm",
     "banner": "monsters",
     "rarity": "common",
@@ -3907,7 +3907,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000325",
     "slug": "dm-mon-110",
-    "name": "Homme-Lézard Rouge",
+    "name": "Salamandre",
     "game": "dm",
     "banner": "monsters",
     "rarity": "common",
@@ -4027,7 +4027,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000335",
     "slug": "dm-mon-111",
-    "name": "Homme-Lézard Vert",
+    "name": "Homme-Lézard",
     "game": "dm",
     "banner": "monsters",
     "rarity": "common",
@@ -4039,7 +4039,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000336",
     "slug": "dm-mon-112",
-    "name": "Harpie Écarlate",
+    "name": "Harpie",
     "game": "dm",
     "banner": "monsters",
     "rarity": "common",
@@ -4051,7 +4051,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000337",
     "slug": "dm-mon-113",
-    "name": "Orc Maraudeur",
+    "name": "Orc",
     "game": "dm",
     "banner": "monsters",
     "rarity": "common",
@@ -4063,7 +4063,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000338",
     "slug": "dm-mon-114",
-    "name": "Chef de Guerre Orc",
+    "name": "Haut-Orc",
     "game": "dm",
     "banner": "monsters",
     "rarity": "rare",
@@ -4075,7 +4075,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000339",
     "slug": "dm-mon-116",
-    "name": "Molosse d'Ombre",
+    "name": "Cerbère",
     "game": "dm",
     "banner": "monsters",
     "rarity": "common",
@@ -4087,7 +4087,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000340",
     "slug": "dm-mon-117",
-    "name": "Gargouille de Pierre",
+    "name": "Gargouille",
     "game": "dm",
     "banner": "monsters",
     "rarity": "rare",
@@ -4099,7 +4099,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000341",
     "slug": "dm-mon-118",
-    "name": "Loup des Glaces",
+    "name": "Loup Sanguinaire",
     "game": "dm",
     "banner": "monsters",
     "rarity": "rare",
@@ -4195,7 +4195,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000349",
     "slug": "dm-mon-123",
-    "name": "Requin-Guerrier",
+    "name": "Sahuagin",
     "game": "dm",
     "banner": "monsters",
     "rarity": "rare",
@@ -4207,7 +4207,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000350",
     "slug": "dm-mon-124",
-    "name": "Destrier Infernal",
+    "name": "Cauchemar",
     "game": "dm",
     "banner": "monsters",
     "rarity": "rare",
@@ -4219,7 +4219,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000351",
     "slug": "dm-mon-126",
-    "name": "Minotaure Démoniaque",
+    "name": "Roi Minotaure",
     "game": "dm",
     "banner": "monsters",
     "rarity": "epic",
@@ -4231,7 +4231,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000352",
     "slug": "dm-mon-127",
-    "name": "Troll des Glaces",
+    "name": "Ogre",
     "game": "dm",
     "banner": "monsters",
     "rarity": "rare",
@@ -4243,7 +4243,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000353",
     "slug": "dm-mon-128",
-    "name": "Yéti des Neiges",
+    "name": "Cyclope",
     "game": "dm",
     "banner": "monsters",
     "rarity": "rare",
@@ -4255,7 +4255,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000354",
     "slug": "dm-mon-129",
-    "name": "Mage Squelette",
+    "name": "Liche",
     "game": "dm",
     "banner": "monsters",
     "rarity": "rare",
@@ -4327,7 +4327,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000360",
     "slug": "dm-mon-131",
-    "name": "Tréant Ancien",
+    "name": "Tréant",
     "game": "dm",
     "banner": "monsters",
     "rarity": "rare",
@@ -4339,7 +4339,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000361",
     "slug": "dm-mon-136",
-    "name": "Diable Cornu",
+    "name": "Diablotin Infernal",
     "game": "dm",
     "banner": "monsters",
     "rarity": "epic",
@@ -4351,7 +4351,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000362",
     "slug": "dm-mon-137",
-    "name": "Renard de Feu",
+    "name": "Loup de Feu",
     "game": "dm",
     "banner": "monsters",
     "rarity": "rare",
@@ -4375,7 +4375,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000364",
     "slug": "dm-mon-140",
-    "name": "Licorne Fantôme",
+    "name": "Destrier d'Ombre",
     "game": "dm",
     "banner": "monsters",
     "rarity": "epic",
@@ -4495,7 +4495,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000374",
     "slug": "dm-mon-141",
-    "name": "Momie Royale",
+    "name": "Momie Ancienne",
     "game": "dm",
     "banner": "monsters",
     "rarity": "epic",
@@ -4519,7 +4519,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000376",
     "slug": "dm-mon-142",
-    "name": "Gobelin Chaman",
+    "name": "Zélote Gobelin",
     "game": "dm",
     "banner": "monsters",
     "rarity": "common",
@@ -4531,7 +4531,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000377",
     "slug": "dm-mon-143",
-    "name": "Druide Corrompu",
+    "name": "Druide",
     "game": "dm",
     "banner": "monsters",
     "rarity": "rare",
@@ -4543,7 +4543,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000378",
     "slug": "dm-mon-144",
-    "name": "Guêpe Guerrière",
+    "name": "Abeille Guerrière",
     "game": "dm",
     "banner": "monsters",
     "rarity": "common",
@@ -4555,7 +4555,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000379",
     "slug": "dm-mon-145",
-    "name": "Sirène Mélodique",
+    "name": "Sirène",
     "game": "dm",
     "banner": "monsters",
     "rarity": "rare",
@@ -4567,7 +4567,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000380",
     "slug": "dm-mon-146",
-    "name": "Élémentaire d'Eau",
+    "name": "Golem d'Eau",
     "game": "dm",
     "banner": "monsters",
     "rarity": "rare",
@@ -4579,7 +4579,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000381",
     "slug": "dm-mon-147",
-    "name": "Serpent de Mer",
+    "name": "Dragon des Mers",
     "game": "dm",
     "banner": "monsters",
     "rarity": "epic",
@@ -4591,7 +4591,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000382",
     "slug": "dm-mon-148",
-    "name": "Feu Follet du Néant",
+    "name": "Graine des Ténèbres",
     "game": "dm",
     "banner": "monsters",
     "rarity": "common",
@@ -4603,7 +4603,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000383",
     "slug": "dm-mon-149",
-    "name": "Feu Follet Sylvestre",
+    "name": "Graine de Nature",
     "game": "dm",
     "banner": "monsters",
     "rarity": "common",
@@ -4615,7 +4615,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000384",
     "slug": "dm-mon-151",
-    "name": "Feu Follet de Braise",
+    "name": "Graine de Feu",
     "game": "dm",
     "banner": "monsters",
     "rarity": "common",
@@ -4627,7 +4627,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000385",
     "slug": "dm-mon-152",
-    "name": "Feu Follet Solaire",
+    "name": "Graine de Lumière",
     "game": "dm",
     "banner": "monsters",
     "rarity": "common",
@@ -4639,7 +4639,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000386",
     "slug": "dm-mon-153",
-    "name": "Esprit Pixel d'Ombre",
+    "name": "Élémentaire d'Ombre Corrompu",
     "game": "dm",
     "banner": "monsters",
     "rarity": "common",
@@ -4651,7 +4651,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000387",
     "slug": "dm-mon-154",
-    "name": "Esprit Pixel Sylvestre",
+    "name": "Élémentaire de Nature Corrompu",
     "game": "dm",
     "banner": "monsters",
     "rarity": "common",
@@ -4663,7 +4663,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000388",
     "slug": "dm-mon-155",
-    "name": "Esprit Pixel de Givre",
+    "name": "Élémentaire d'Eau Corrompu",
     "game": "dm",
     "banner": "monsters",
     "rarity": "common",
@@ -4675,7 +4675,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000389",
     "slug": "dm-mon-156",
-    "name": "Esprit Pixel de Feu",
+    "name": "Élémentaire de Feu Corrompu",
     "game": "dm",
     "banner": "monsters",
     "rarity": "common",
@@ -4687,7 +4687,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000390",
     "slug": "dm-mon-157",
-    "name": "Esprit Pixel de Terre",
+    "name": "Élémentaire de Lumière Corrompu",
     "game": "dm",
     "banner": "monsters",
     "rarity": "common",
@@ -4699,7 +4699,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000391",
     "slug": "dm-mon-158",
-    "name": "Matriarche Arachné",
+    "name": "Grand Élémentaire d'Ombre",
     "game": "dm",
     "banner": "monsters",
     "rarity": "epic",
@@ -4711,7 +4711,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000392",
     "slug": "dm-mon-159",
-    "name": "Cerf Sylvestre Corrompu",
+    "name": "Grand Élémentaire de Nature",
     "game": "dm",
     "banner": "monsters",
     "rarity": "epic",
@@ -4723,7 +4723,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000393",
     "slug": "dm-mon-160",
-    "name": "Léviathan des Abysses",
+    "name": "Grand Élémentaire d'Eau",
     "game": "dm",
     "banner": "monsters",
     "rarity": "epic",
@@ -4735,7 +4735,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000394",
     "slug": "dm-mon-161",
-    "name": "Phénix Solaire Suprême",
+    "name": "Grand Élémentaire de Feu",
     "game": "dm",
     "banner": "monsters",
     "rarity": "legendary",
@@ -4747,7 +4747,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000395",
     "slug": "dm-mon-162",
-    "name": "Djinn Doré",
+    "name": "Grand Élémentaire de Lumière",
     "game": "dm",
     "banner": "monsters",
     "rarity": "epic",
@@ -4759,7 +4759,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000396",
     "slug": "dm-mon-163",
-    "name": "Faucheuse du Néant",
+    "name": "Seigneur de l'Ombre Corrompu",
     "game": "dm",
     "banner": "monsters",
     "rarity": "legendary",
@@ -4771,7 +4771,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000397",
     "slug": "dm-mon-164",
-    "name": "Seigneur Tréant",
+    "name": "Seigneur de la Nature Corrompu",
     "game": "dm",
     "banner": "monsters",
     "rarity": "epic",
@@ -4783,7 +4783,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000398",
     "slug": "dm-mon-165",
-    "name": "Kraken des Glaces",
+    "name": "Seigneur des Eaux Corrompu",
     "game": "dm",
     "banner": "monsters",
     "rarity": "epic",
@@ -4795,7 +4795,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000399",
     "slug": "dm-mon-166",
-    "name": "Seigneur du Magma",
+    "name": "Seigneur du Feu Corrompu",
     "game": "dm",
     "banner": "monsters",
     "rarity": "legendary",
@@ -4807,7 +4807,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000400",
     "slug": "dm-mon-167",
-    "name": "Archonte d'Or Corrompu",
+    "name": "Seigneur de la Lumière Corrompu",
     "game": "dm",
     "banner": "monsters",
     "rarity": "legendary",
@@ -4819,7 +4819,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000401",
     "slug": "dm-mon-169",
-    "name": "Kirin Céleste",
+    "name": "Loup de Foudre",
     "game": "dm",
     "banner": "monsters",
     "rarity": "legendary",
@@ -5683,7 +5683,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000473",
     "slug": "ds-corrupt-0001",
-    "name": "Épéiste Croisée Corrompue",
+    "name": "Épéiste Corrompue (DS)",
     "game": "ds",
     "banner": "corrupt",
     "rarity": "rare",
@@ -5695,7 +5695,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000474",
     "slug": "ds-corrupt-0002",
-    "name": "Sorcière Pourpre Corrompue",
+    "name": "Magicienne Corrompue (DS)",
     "game": "ds",
     "banner": "corrupt",
     "rarity": "rare",
@@ -5707,7 +5707,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000475",
     "slug": "ds-corrupt-0003",
-    "name": "Héroïne #0003 Corrompue",
+    "name": "Archère Corrompue (DS)",
     "game": "ds",
     "banner": "corrupt",
     "rarity": "rare",
@@ -5719,7 +5719,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000476",
     "slug": "ds-corrupt-0004",
-    "name": "Nonne Guérisseuse Corrompue",
+    "name": "Prêtresse Corrompue (DS)",
     "game": "ds",
     "banner": "corrupt",
     "rarity": "rare",
@@ -5731,7 +5731,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000477",
     "slug": "ds-corrupt-0005",
-    "name": "Maid Guerrière Corrompue",
+    "name": "Maid Villageoise Corrompue (DS)",
     "game": "ds",
     "banner": "corrupt",
     "rarity": "rare",
@@ -5743,7 +5743,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000478",
     "slug": "ds-corrupt-0006",
-    "name": "Rôdeuse Épéiste Corrompue",
+    "name": "Aventurière Corrompue (DS)",
     "game": "ds",
     "banner": "corrupt",
     "rarity": "rare",
@@ -5755,7 +5755,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000479",
     "slug": "ds-corrupt-0102",
-    "name": "Prêtresse d'Or Corrompue",
+    "name": "Luna (Prêtresse) Corrompue",
     "game": "ds",
     "banner": "corrupt",
     "rarity": "rare",
@@ -5767,7 +5767,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000480",
     "slug": "ds-corrupt-0301",
-    "name": "Championne Faux Dorée Corrompue",
+    "name": "Acolyte d'Abondance Corrompue",
     "game": "ds",
     "banner": "corrupt",
     "rarity": "legendary",
@@ -5779,7 +5779,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000481",
     "slug": "ds-corrupt-1001",
-    "name": "Sabreuse Solaire Corrompue",
+    "name": "Chevalière Solaire Corrompue",
     "game": "ds",
     "banner": "corrupt",
     "rarity": "rare",
@@ -5791,7 +5791,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000482",
     "slug": "ds-corrupt-1002",
-    "name": "Danseuse d'Or Corrompue",
+    "name": "Danseuse Corrompue (DS)",
     "game": "ds",
     "banner": "corrupt",
     "rarity": "rare",
@@ -5803,7 +5803,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000483",
     "slug": "ds-corrupt-1003",
-    "name": "Prêtresse Ankh Corrompue",
+    "name": "Prêtresse Solaire Corrompue",
     "game": "ds",
     "banner": "corrupt",
     "rarity": "rare",
@@ -5815,7 +5815,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000484",
     "slug": "ds-corrupt-1004",
-    "name": "Lancière des Sables Corrompue",
+    "name": "Vagabonde du Désert Corrompue",
     "game": "ds",
     "banner": "corrupt",
     "rarity": "rare",
@@ -5827,7 +5827,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000485",
     "slug": "ds-corrupt-1005",
-    "name": "Héroïne #1005 Corrompue",
+    "name": "Assassine des Sables Corrompue",
     "game": "ds",
     "banner": "corrupt",
     "rarity": "rare",
@@ -5839,7 +5839,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000486",
     "slug": "ds-corrupt-1006",
-    "name": "Moine Bandée Corrompue",
+    "name": "Momie Corrompue",
     "game": "ds",
     "banner": "corrupt",
     "rarity": "rare",
@@ -5851,7 +5851,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000487",
     "slug": "ds-corrupt-1101",
-    "name": "Anubis Sceptre Corrompue",
+    "name": "Anubis Corrompue",
     "game": "ds",
     "banner": "corrupt",
     "rarity": "rare",
@@ -5863,7 +5863,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000488",
     "slug": "ds-corrupt-1102",
-    "name": "Gardienne Horus Corrompue",
+    "name": "Horus Corrompue",
     "game": "ds",
     "banner": "corrupt",
     "rarity": "rare",
@@ -5875,7 +5875,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000489",
     "slug": "ds-corrupt-1103",
-    "name": "Prêtresse Bastet Corrompue",
+    "name": "Sphinx Corrompue",
     "game": "ds",
     "banner": "corrupt",
     "rarity": "rare",
@@ -5887,7 +5887,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000490",
     "slug": "ds-corrupt-1301",
-    "name": "Reine Cobra d'Ombre Corrompue",
+    "name": "Acolyte de la Joie Corrompue",
     "game": "ds",
     "banner": "corrupt",
     "rarity": "legendary",
@@ -5899,7 +5899,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000491",
     "slug": "ds-corrupt-2001",
-    "name": "Mage des Glaces Corrompue",
+    "name": "Mage de Givre Corrompue",
     "game": "ds",
     "banner": "corrupt",
     "rarity": "rare",
@@ -5911,7 +5911,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000492",
     "slug": "ds-corrupt-2002",
-    "name": "Pyromancienne Nordique Corrompue",
+    "name": "Prêtresse Infernale Corrompue",
     "game": "ds",
     "banner": "corrupt",
     "rarity": "rare",
@@ -5923,7 +5923,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000493",
     "slug": "ds-corrupt-2003",
-    "name": "Viking Doubles-Haches Corrompue",
+    "name": "Viking Corrompue",
     "game": "ds",
     "banner": "corrupt",
     "rarity": "rare",
@@ -5935,7 +5935,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000494",
     "slug": "ds-corrupt-2004",
-    "name": "Chevalière Hallebarde Corrompue",
+    "name": "Seigneur de Guerre Corrompue",
     "game": "ds",
     "banner": "corrupt",
     "rarity": "rare",
@@ -5947,7 +5947,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000495",
     "slug": "ds-corrupt-2005",
-    "name": "Berserker Boréale Corrompue",
+    "name": "Vierge de Guerre Corrompue",
     "game": "ds",
     "banner": "corrupt",
     "rarity": "rare",
@@ -5959,7 +5959,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000496",
     "slug": "ds-corrupt-2006",
-    "name": "Tueuse d'Épée Géante Corrompue",
+    "name": "Berserker Corrompue (DS)",
     "game": "ds",
     "banner": "corrupt",
     "rarity": "rare",
@@ -5971,7 +5971,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000497",
     "slug": "ds-corrupt-2101",
-    "name": "Héroïne #2101 Corrompue",
+    "name": "Thor Corrompue",
     "game": "ds",
     "banner": "corrupt",
     "rarity": "rare",
@@ -5983,7 +5983,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000498",
     "slug": "ds-corrupt-2102",
-    "name": "Runomancienne d'Or Corrompue",
+    "name": "Loki Corrompue",
     "game": "ds",
     "banner": "corrupt",
     "rarity": "epic",
@@ -5995,7 +5995,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000499",
     "slug": "ds-corrupt-3001",
-    "name": "Héroïne #3001 Corrompue",
+    "name": "Haute Magicienne Corrompue",
     "game": "ds",
     "banner": "corrupt",
     "rarity": "rare",
@@ -6007,7 +6007,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000500",
     "slug": "ds-corrupt-3002",
-    "name": "Papesse Solaire Corrompue",
+    "name": "Haute Prêtresse Corrompue",
     "game": "ds",
     "banner": "corrupt",
     "rarity": "epic",
@@ -6019,7 +6019,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000501",
     "slug": "ds-corrupt-3003",
-    "name": "Assassin Impériale Corrompue",
+    "name": "Assassine Corrompue (DS)",
     "game": "ds",
     "banner": "corrupt",
     "rarity": "epic",
@@ -6031,7 +6031,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000502",
     "slug": "ds-corrupt-3004",
-    "name": "Paladin Croisé Royal Corrompue",
+    "name": "Capitaine Chevalière Corrompue (DS)",
     "game": "ds",
     "banner": "corrupt",
     "rarity": "epic",
@@ -6043,7 +6043,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000503",
     "slug": "ds-corrupt-3005",
-    "name": "Archère Cerf Sacré Corrompue",
+    "name": "Capitaine Éclaireuse Corrompue",
     "game": "ds",
     "banner": "corrupt",
     "rarity": "epic",
@@ -6055,7 +6055,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000504",
     "slug": "ds-corrupt-3101",
-    "name": "Héroïne #3101 Corrompue",
+    "name": "Enki (Lame d'Azur) Corrompue",
     "game": "ds",
     "banner": "corrupt",
     "rarity": "rare",
@@ -6067,7 +6067,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000505",
     "slug": "ds-corrupt-3102",
-    "name": "Héroïne #3102 Corrompue",
+    "name": "Enlil (Déesse Solaire) Corrompue",
     "game": "ds",
     "banner": "corrupt",
     "rarity": "rare",
@@ -6079,7 +6079,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000506",
     "slug": "ds-corrupt-3301",
-    "name": "Championne d'Or Suprême Corrompue",
+    "name": "Apôtre Vaillante Corrompue",
     "game": "ds",
     "banner": "corrupt",
     "rarity": "legendary",
@@ -6091,7 +6091,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000507",
     "slug": "ds-hero-0001",
-    "name": "Épéiste Croisée",
+    "name": "Épéiste (DS)",
     "game": "ds",
     "banner": "heroes",
     "rarity": "common",
@@ -6103,7 +6103,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000508",
     "slug": "ds-hero-0002",
-    "name": "Sorcière Pourpre",
+    "name": "Magicienne (DS)",
     "game": "ds",
     "banner": "heroes",
     "rarity": "common",
@@ -6115,7 +6115,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000509",
     "slug": "ds-hero-0004",
-    "name": "Nonne Guérisseuse",
+    "name": "Prêtresse (DS)",
     "game": "ds",
     "banner": "heroes",
     "rarity": "common",
@@ -6127,7 +6127,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000510",
     "slug": "ds-hero-0005",
-    "name": "Maid Guerrière",
+    "name": "Maid Villageoise (DS)",
     "game": "ds",
     "banner": "heroes",
     "rarity": "common",
@@ -6139,7 +6139,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000511",
     "slug": "ds-hero-0006",
-    "name": "Rôdeuse Épéiste",
+    "name": "Aventurière (DS)",
     "game": "ds",
     "banner": "heroes",
     "rarity": "common",
@@ -6151,7 +6151,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000512",
     "slug": "ds-hero-0102",
-    "name": "Prêtresse d'Or",
+    "name": "Luna (Prêtresse)",
     "game": "ds",
     "banner": "heroes",
     "rarity": "rare",
@@ -6163,7 +6163,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000513",
     "slug": "ds-hero-0201",
-    "name": "Inquisitrice Lumineuse",
+    "name": "Guide Sacrée",
     "game": "ds",
     "banner": "heroes",
     "rarity": "rare",
@@ -6175,7 +6175,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000514",
     "slug": "ds-hero-0202",
-    "name": "Druidesse Lunaire",
+    "name": "Prêtresse d'Abondance",
     "game": "ds",
     "banner": "heroes",
     "rarity": "rare",
@@ -6187,7 +6187,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000515",
     "slug": "ds-hero-0301",
-    "name": "Championne Faux Dorée",
+    "name": "Acolyte d'Abondance",
     "game": "ds",
     "banner": "heroes",
     "rarity": "epic",
@@ -6211,7 +6211,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000517",
     "slug": "ds-hero-1001",
-    "name": "Sabreuse Solaire",
+    "name": "Chevalière Solaire",
     "game": "ds",
     "banner": "heroes",
     "rarity": "common",
@@ -6223,7 +6223,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000518",
     "slug": "ds-hero-1002",
-    "name": "Danseuse d'Or",
+    "name": "Danseuse (DS)",
     "game": "ds",
     "banner": "heroes",
     "rarity": "common",
@@ -6235,7 +6235,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000519",
     "slug": "ds-hero-1003",
-    "name": "Prêtresse Ankh",
+    "name": "Prêtresse Solaire",
     "game": "ds",
     "banner": "heroes",
     "rarity": "common",
@@ -6247,7 +6247,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000520",
     "slug": "ds-hero-1004",
-    "name": "Lancière des Sables",
+    "name": "Vagabonde du Désert",
     "game": "ds",
     "banner": "heroes",
     "rarity": "common",
@@ -6259,7 +6259,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000521",
     "slug": "ds-hero-1006",
-    "name": "Moine Bandée",
+    "name": "Momie (DS)",
     "game": "ds",
     "banner": "heroes",
     "rarity": "common",
@@ -6271,7 +6271,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000522",
     "slug": "ds-hero-1101",
-    "name": "Anubis Sceptre",
+    "name": "Anubis",
     "game": "ds",
     "banner": "heroes",
     "rarity": "rare",
@@ -6283,7 +6283,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000523",
     "slug": "ds-hero-1102",
-    "name": "Gardienne Horus",
+    "name": "Horus",
     "game": "ds",
     "banner": "heroes",
     "rarity": "rare",
@@ -6295,7 +6295,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000524",
     "slug": "ds-hero-1103",
-    "name": "Prêtresse Bastet",
+    "name": "Sphinx",
     "game": "ds",
     "banner": "heroes",
     "rarity": "rare",
@@ -6307,7 +6307,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000525",
     "slug": "ds-hero-1301",
-    "name": "Reine Cobra d'Ombre",
+    "name": "Acolyte de la Joie",
     "game": "ds",
     "banner": "heroes",
     "rarity": "epic",
@@ -6331,7 +6331,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000527",
     "slug": "ds-hero-2001",
-    "name": "Mage des Glaces",
+    "name": "Mage de Givre",
     "game": "ds",
     "banner": "heroes",
     "rarity": "rare",
@@ -6343,7 +6343,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000528",
     "slug": "ds-hero-2002",
-    "name": "Pyromancienne Nordique",
+    "name": "Prêtresse Infernale",
     "game": "ds",
     "banner": "heroes",
     "rarity": "rare",
@@ -6355,7 +6355,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000529",
     "slug": "ds-hero-2003",
-    "name": "Viking Doubles-Haches",
+    "name": "Viking",
     "game": "ds",
     "banner": "heroes",
     "rarity": "rare",
@@ -6367,7 +6367,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000530",
     "slug": "ds-hero-2004",
-    "name": "Chevalière Hallebarde",
+    "name": "Seigneur de Guerre",
     "game": "ds",
     "banner": "heroes",
     "rarity": "rare",
@@ -6379,7 +6379,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000531",
     "slug": "ds-hero-2005",
-    "name": "Berserker Boréale",
+    "name": "Vierge de Guerre",
     "game": "ds",
     "banner": "heroes",
     "rarity": "rare",
@@ -6391,7 +6391,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000532",
     "slug": "ds-hero-2006",
-    "name": "Tueuse d'Épée Géante",
+    "name": "Berserker (DS)",
     "game": "ds",
     "banner": "heroes",
     "rarity": "rare",
@@ -6403,7 +6403,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000533",
     "slug": "ds-hero-2102",
-    "name": "Runomancienne d'Or",
+    "name": "Loki",
     "game": "ds",
     "banner": "heroes",
     "rarity": "epic",
@@ -6415,7 +6415,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000534",
     "slug": "ds-hero-2301",
-    "name": "Séraphin aux Lames d'Or",
+    "name": "Acolyte de la Paix",
     "game": "ds",
     "banner": "heroes",
     "rarity": "legendary",
@@ -6427,7 +6427,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000535",
     "slug": "ds-hero-3002",
-    "name": "Papesse Solaire",
+    "name": "Haute Prêtresse",
     "game": "ds",
     "banner": "heroes",
     "rarity": "epic",
@@ -6439,7 +6439,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000536",
     "slug": "ds-hero-3003",
-    "name": "Assassin Impériale",
+    "name": "Assassine (DS)",
     "game": "ds",
     "banner": "heroes",
     "rarity": "epic",
@@ -6451,7 +6451,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000537",
     "slug": "ds-hero-3004",
-    "name": "Paladin Croisé Royal",
+    "name": "Capitaine Chevalière (DS)",
     "game": "ds",
     "banner": "heroes",
     "rarity": "epic",
@@ -6463,7 +6463,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000538",
     "slug": "ds-hero-3005",
-    "name": "Archère Cerf Sacré",
+    "name": "Capitaine Éclaireuse",
     "game": "ds",
     "banner": "heroes",
     "rarity": "epic",
@@ -6475,7 +6475,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000539",
     "slug": "ds-hero-3301",
-    "name": "Championne d'Or Suprême",
+    "name": "Apôtre Vaillante",
     "game": "ds",
     "banner": "heroes",
     "rarity": "legendary",
@@ -6571,7 +6571,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000547",
     "slug": "ds-mon-004",
-    "name": "Jormungand (Squad)",
+    "name": "Jörmungand (Squad)",
     "game": "ds",
     "banner": "monsters",
     "rarity": "epic",
@@ -6583,7 +6583,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000548",
     "slug": "ds-mon-005",
-    "name": "Chimère (Squad)",
+    "name": "Méduse (Squad)",
     "game": "ds",
     "banner": "monsters",
     "rarity": "epic",
@@ -6595,7 +6595,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000549",
     "slug": "ds-mon-006",
-    "name": "Stheno (Squad)",
+    "name": "Sthéno (Squad)",
     "game": "ds",
     "banner": "monsters",
     "rarity": "epic",
@@ -6607,7 +6607,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000550",
     "slug": "ds-mon-007",
-    "name": "Baphomet (Squad)",
+    "name": "Chimère (Squad)",
     "game": "ds",
     "banner": "monsters",
     "rarity": "legendary",
@@ -6619,7 +6619,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000551",
     "slug": "ds-mon-009",
-    "name": "Pégase (Squad)",
+    "name": "Pégase Sombre (Squad)",
     "game": "ds",
     "banner": "monsters",
     "rarity": "epic",
@@ -6631,7 +6631,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000552",
     "slug": "ds-mon-010",
-    "name": "Chien des Enfers DS (Squad)",
+    "name": "Chien des Enfers (Squad)",
     "game": "ds",
     "banner": "monsters",
     "rarity": "epic",
@@ -6643,7 +6643,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000553",
     "slug": "ds-mon-013",
-    "name": "Méduse (Squad)",
+    "name": "Spectateur (Beholder) (Squad)",
     "game": "ds",
     "banner": "monsters",
     "rarity": "legendary",
@@ -6799,7 +6799,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000566",
     "slug": "dw-bst001",
-    "name": "Souveraine Chimère Dorée",
+    "name": "Rhéa (Souveraine Bête)",
     "game": "dw",
     "banner": "monsters",
     "rarity": "legendary",
@@ -6811,7 +6811,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000567",
     "slug": "dw-bst102",
-    "name": "Sirène Blanche",
+    "name": "Selkie",
     "game": "dw",
     "banner": "monsters",
     "rarity": "common",
@@ -6823,7 +6823,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000568",
     "slug": "dw-bst201",
-    "name": "Harpie Rosée",
+    "name": "Harpie (DW)",
     "game": "dw",
     "banner": "monsters",
     "rarity": "rare",
@@ -6835,7 +6835,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000569",
     "slug": "dw-bst202",
-    "name": "Tigresse Bagarreuse",
+    "name": "Tigresse",
     "game": "dw",
     "banner": "monsters",
     "rarity": "rare",
@@ -6847,7 +6847,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000570",
     "slug": "dw-bst301",
-    "name": "Louve Polaire",
+    "name": "Wendigo",
     "game": "dw",
     "banner": "monsters",
     "rarity": "rare",
@@ -6859,7 +6859,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000571",
     "slug": "dw-bst302",
-    "name": "Lamia Dorée",
+    "name": "Lamia",
     "game": "dw",
     "banner": "monsters",
     "rarity": "rare",
@@ -6871,7 +6871,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000572",
     "slug": "dw-bst402",
-    "name": "Valkyrie Griffon",
+    "name": "Griffon",
     "game": "dw",
     "banner": "monsters",
     "rarity": "epic",
@@ -6883,7 +6883,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000573",
     "slug": "dw-bst403",
-    "name": "Manticore Ailée",
+    "name": "Manticore",
     "game": "dw",
     "banner": "monsters",
     "rarity": "epic",
@@ -6895,7 +6895,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000574",
     "slug": "dw-bst501",
-    "name": "Oracle du Désert",
+    "name": "Sphinx (DW)",
     "game": "dw",
     "banner": "monsters",
     "rarity": "epic",
@@ -6907,7 +6907,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000575",
     "slug": "dw-bst502",
-    "name": "Rakshasa Spectrale",
+    "name": "Basilic",
     "game": "dw",
     "banner": "monsters",
     "rarity": "epic",
@@ -6919,7 +6919,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000576",
     "slug": "dw-bst503",
-    "name": "Prêtresse Corbeau",
+    "name": "Cocatrix",
     "game": "dw",
     "banner": "monsters",
     "rarity": "epic",
@@ -6931,7 +6931,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000577",
     "slug": "dw-bst601",
-    "name": "Impératrice Pégase",
+    "name": "Pégase",
     "game": "dw",
     "banner": "monsters",
     "rarity": "legendary",
@@ -6943,7 +6943,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000578",
     "slug": "dw-bst602",
-    "name": "Pharaonne Solaire",
+    "name": "Gorgone",
     "game": "dw",
     "banner": "monsters",
     "rarity": "legendary",
@@ -6955,7 +6955,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000579",
     "slug": "dw-bst603",
-    "name": "Impératrice Sphinx",
+    "name": "Ugallu",
     "game": "dw",
     "banner": "monsters",
     "rarity": "legendary",
@@ -6967,7 +6967,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000580",
     "slug": "dw-elm001",
-    "name": "Déesse Dryade Florale",
+    "name": "Aura (Déesse Élémentaire)",
     "game": "dw",
     "banner": "monsters",
     "rarity": "legendary",
@@ -6979,7 +6979,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000581",
     "slug": "dw-elm101",
-    "name": "Esprit des Eaux",
+    "name": "Esprit d'Eau",
     "game": "dw",
     "banner": "monsters",
     "rarity": "common",
@@ -6991,7 +6991,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000582",
     "slug": "dw-elm104",
-    "name": "Esprit Slime Vert",
+    "name": "Slime",
     "game": "dw",
     "banner": "monsters",
     "rarity": "common",
@@ -7003,7 +7003,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000583",
     "slug": "dw-elm201",
-    "name": "Esprit du Crépuscule",
+    "name": "Élémentaire des Rêves",
     "game": "dw",
     "banner": "monsters",
     "rarity": "rare",
@@ -7015,19 +7015,19 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000584",
     "slug": "dw-elm202",
-    "name": "Fée Épéiste",
+    "name": "Fée Violoniste",
     "game": "dw",
     "banner": "monsters",
     "rarity": "rare",
     "tier": 2,
     "cr": 2,
-    "role": "Gardien Sylvestre",
+    "role": "Fée Musicienne",
     "size": 1
   },
   {
     "id": "sovapixMob000585",
     "slug": "dw-elm203",
-    "name": "Esprit Lancier d'Or",
+    "name": "Soldat Bourgeon",
     "game": "dw",
     "banner": "monsters",
     "rarity": "rare",
@@ -7039,7 +7039,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000586",
     "slug": "dw-elm301",
-    "name": "Ondine Lancière",
+    "name": "Kelpie",
     "game": "dw",
     "banner": "monsters",
     "rarity": "rare",
@@ -7051,7 +7051,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000587",
     "slug": "dw-elm303",
-    "name": "Fantôme d'Émeraude",
+    "name": "Sylphide",
     "game": "dw",
     "banner": "monsters",
     "rarity": "rare",
@@ -7063,7 +7063,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000588",
     "slug": "dw-elm401",
-    "name": "Chevalière Rose Bleue",
+    "name": "Élémentaire du Chagrin",
     "game": "dw",
     "banner": "monsters",
     "rarity": "epic",
@@ -7075,7 +7075,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000589",
     "slug": "dw-elm402",
-    "name": "Archimage Améthyste",
+    "name": "Cauchemar (DW)",
     "game": "dw",
     "banner": "monsters",
     "rarity": "epic",
@@ -7087,7 +7087,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000590",
     "slug": "dw-elm403",
-    "name": "Souveraine des Nuages",
+    "name": "Chevalier Bourgeon",
     "game": "dw",
     "banner": "monsters",
     "rarity": "epic",
@@ -7099,7 +7099,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000591",
     "slug": "dw-elm501",
-    "name": "Impératrice des Marées",
+    "name": "Élémentaire d'Eau Majeur",
     "game": "dw",
     "banner": "monsters",
     "rarity": "epic",
@@ -7111,7 +7111,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000592",
     "slug": "dw-elm502",
-    "name": "Valkyrie des Tempêtes",
+    "name": "Élémentaire de Vent Majeur",
     "game": "dw",
     "banner": "monsters",
     "rarity": "epic",
@@ -7123,7 +7123,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000593",
     "slug": "dw-elm602",
-    "name": "Impératrice Araignée Glaciale",
+    "name": "Arachné",
     "game": "dw",
     "banner": "monsters",
     "rarity": "legendary",
@@ -7135,7 +7135,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000594",
     "slug": "dw-elm603",
-    "name": "Impératrice Phénix",
+    "name": "Phénix",
     "game": "dw",
     "banner": "monsters",
     "rarity": "legendary",
@@ -7147,7 +7147,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000595",
     "slug": "dw-hero001",
-    "name": "Louve Berserker",
+    "name": "Apprentie Épéiste",
     "game": "dw",
     "banner": "heroes",
     "rarity": "common",
@@ -7159,7 +7159,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000596",
     "slug": "dw-hero003",
-    "name": "Archère Chasseresse",
+    "name": "Apprentie Archère",
     "game": "dw",
     "banner": "heroes",
     "rarity": "common",
@@ -7171,7 +7171,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000597",
     "slug": "dw-hero005",
-    "name": "Fermière à la Fourche",
+    "name": "Fermière (DW)",
     "game": "dw",
     "banner": "heroes",
     "rarity": "common",
@@ -7183,7 +7183,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000598",
     "slug": "dw-hero101",
-    "name": "Gladiatrice du Désert",
+    "name": "Épéiste Solaire",
     "game": "dw",
     "banner": "heroes",
     "rarity": "rare",
@@ -7195,7 +7195,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000599",
     "slug": "dw-hero102",
-    "name": "Danseuse Chakram",
+    "name": "Danseuse (DW)",
     "game": "dw",
     "banner": "heroes",
     "rarity": "rare",
@@ -7207,7 +7207,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000600",
     "slug": "dw-hero103",
-    "name": "Lancière Nomade",
+    "name": "Traqueuse",
     "game": "dw",
     "banner": "heroes",
     "rarity": "rare",
@@ -7219,7 +7219,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000601",
     "slug": "dw-hero104",
-    "name": "Prêtresse Pharaonne",
+    "name": "Prêtresse Solaire (DW)",
     "game": "dw",
     "banner": "heroes",
     "rarity": "rare",
@@ -7231,7 +7231,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000602",
     "slug": "dw-hero201",
-    "name": "Valkyrie Arcanique",
+    "name": "Sorcière des Ténèbres",
     "game": "dw",
     "banner": "heroes",
     "rarity": "epic",
@@ -7243,7 +7243,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000603",
     "slug": "dw-hero202",
-    "name": "Druidesse Polaire",
+    "name": "Sorcière de Givre",
     "game": "dw",
     "banner": "heroes",
     "rarity": "epic",
@@ -7255,7 +7255,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000604",
     "slug": "dw-hero204",
-    "name": "Corsaire à l'Ancre",
+    "name": "Chasseuse de Monstres",
     "game": "dw",
     "banner": "heroes",
     "rarity": "epic",
@@ -7267,7 +7267,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000605",
     "slug": "dw-hero205",
-    "name": "Barbare Os-de-Dragon",
+    "name": "Berserker (DW)",
     "game": "dw",
     "banner": "heroes",
     "rarity": "epic",
@@ -7279,7 +7279,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000606",
     "slug": "dw-udd101",
-    "name": "Goule 8-Bit",
+    "name": "Zombie (DW)",
     "game": "dw",
     "banner": "monsters",
     "rarity": "common",
@@ -7291,7 +7291,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000607",
     "slug": "dw-udd103",
-    "name": "Acolyte Squelette",
+    "name": "Mage Squelette",
     "game": "dw",
     "banner": "monsters",
     "rarity": "common",
@@ -7303,7 +7303,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000608",
     "slug": "dw-udd201",
-    "name": "Chasseresse Zombie",
+    "name": "Goule",
     "game": "dw",
     "banner": "monsters",
     "rarity": "rare",
@@ -7315,7 +7315,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000609",
     "slug": "dw-udd204",
-    "name": "Majordome Vampire",
+    "name": "Rejeton Vampire",
     "game": "dw",
     "banner": "monsters",
     "rarity": "rare",
@@ -7327,7 +7327,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000610",
     "slug": "dw-udd301",
-    "name": "Goule Griffue",
+    "name": "Blême",
     "game": "dw",
     "banner": "monsters",
     "rarity": "rare",
@@ -7339,7 +7339,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000611",
     "slug": "dw-udd302",
-    "name": "Poupée Spectrale",
+    "name": "Marionnette Spectrale",
     "game": "dw",
     "banner": "monsters",
     "rarity": "rare",
@@ -7351,7 +7351,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000612",
     "slug": "dw-udd401",
-    "name": "Berserker Enchaîné",
+    "name": "Nosferatu",
     "game": "dw",
     "banner": "monsters",
     "rarity": "epic",
@@ -7363,7 +7363,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000613",
     "slug": "dw-udd403",
-    "name": "Faucheuse Cyan",
+    "name": "Rôdeuse de la Mort",
     "game": "dw",
     "banner": "monsters",
     "rarity": "epic",
@@ -7375,7 +7375,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000614",
     "slug": "dw-udd503",
-    "name": "Impératrice Liche",
+    "name": "Liche (DW)",
     "game": "dw",
     "banner": "monsters",
     "rarity": "legendary",
@@ -7387,7 +7387,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000615",
     "slug": "dw-udd601",
-    "name": "Dame Arachné de Sang",
+    "name": "Seigneur Vampire",
     "game": "dw",
     "banner": "monsters",
     "rarity": "legendary",
@@ -7399,7 +7399,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000616",
     "slug": "dw-udd602",
-    "name": "Léviathan d'Os & Ombre",
+    "name": "Rampant Nocturne",
     "game": "dw",
     "banner": "monsters",
     "rarity": "legendary",
@@ -7411,7 +7411,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000617",
     "slug": "dw-udd603",
-    "name": "Faucheuse Suprême Cyan",
+    "name": "Chevalier de la Mort (DW)",
     "game": "dw",
     "banner": "monsters",
     "rarity": "legendary",

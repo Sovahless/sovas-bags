@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000511",
-  "name": "Rôdeuse Épéiste",
+  "name": "Aventurière (DS)",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/ds-hero-0006.webp",
   "folder": "sovaFolderPix002",
@@ -337,7 +337,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Rôdeuse Épéiste",
+    "name": "Aventurière (DS)",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

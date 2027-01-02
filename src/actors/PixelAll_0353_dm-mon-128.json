@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000353",
-  "name": "Yéti des Neiges",
+  "name": "Cyclope",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-mon-128.webp",
   "folder": "sovaFolderPix001",
@@ -340,7 +340,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Yéti des Neiges",
+    "name": "Cyclope",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

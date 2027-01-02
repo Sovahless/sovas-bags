@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000506",
-  "name": "Championne d'Or Suprême Corrompue",
+  "name": "Apôtre Vaillante Corrompue",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/ds-corrupt-3301.webp",
   "folder": "sovaFolderPix003",
@@ -340,7 +340,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Championne d'Or Suprême Corrompue",
+    "name": "Apôtre Vaillante Corrompue",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

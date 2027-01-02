@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000341",
-  "name": "Loup des Glaces",
+  "name": "Loup Sanguinaire",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-mon-118.webp",
   "folder": "sovaFolderPix001",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Loup des Glaces",
+    "name": "Loup Sanguinaire",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

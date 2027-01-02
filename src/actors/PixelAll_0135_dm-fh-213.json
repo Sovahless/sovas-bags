@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000135",
-  "name": "Moine Martiale (Hérétique Suprême)",
+  "name": "Danseuse Corrompue",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-fh-213.webp",
   "folder": "sovaFolderPix003",
@@ -337,7 +337,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Moine Martiale (Hérétique Suprême)",
+    "name": "Danseuse Corrompue",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

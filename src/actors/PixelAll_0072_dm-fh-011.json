@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000072",
-  "name": "Maid Aventurière (Corrompue)",
+  "name": "Maid Villageoise Corrompue",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-fh-011.webp",
   "folder": "sovaFolderPix003",
@@ -337,7 +337,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Maid Aventurière (Corrompue)",
+    "name": "Maid Villageoise Corrompue",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

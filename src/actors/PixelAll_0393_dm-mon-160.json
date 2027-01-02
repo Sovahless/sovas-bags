@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000393",
-  "name": "Léviathan des Abysses",
+  "name": "Grand Élémentaire d'Eau",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-mon-160.webp",
   "folder": "sovaFolderPix001",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Léviathan des Abysses",
+    "name": "Grand Élémentaire d'Eau",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

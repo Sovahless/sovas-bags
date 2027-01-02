@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000217",
-  "name": "Fermière Vaillante (Championne)",
+  "name": "Forgeronne",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-hero-209.webp",
   "folder": "sovaFolderPix002",
@@ -337,7 +337,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Fermière Vaillante (Championne)",
+    "name": "Forgeronne",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

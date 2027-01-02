@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000092",
-  "name": "Invocatrice Draconique (Corrompue)",
+  "name": "Invocatrice de Givre Corrompue",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-fh-031.webp",
   "folder": "sovaFolderPix003",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Invocatrice Draconique (Corrompue)",
+    "name": "Invocatrice de Givre Corrompue",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

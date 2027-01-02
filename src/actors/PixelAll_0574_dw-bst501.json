@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000574",
-  "name": "Oracle du Désert",
+  "name": "Sphinx (DW)",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dw-bst501.webp",
   "folder": "sovaFolderPix001",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Oracle du Désert",
+    "name": "Sphinx (DW)",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

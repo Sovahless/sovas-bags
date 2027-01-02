@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000081",
-  "name": "Artilleuse Gatling (Corrompue)",
+  "name": "Artilleuse Corrompue",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-fh-020.webp",
   "folder": "sovaFolderPix003",
@@ -337,7 +337,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Artilleuse Gatling (Corrompue)",
+    "name": "Artilleuse Corrompue",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

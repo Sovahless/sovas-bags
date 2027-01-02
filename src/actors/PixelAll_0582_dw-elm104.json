@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000582",
-  "name": "Esprit Slime Vert",
+  "name": "Slime",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dw-elm104.webp",
   "folder": "sovaFolderPix001",
@@ -340,7 +340,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Esprit Slime Vert",
+    "name": "Slime",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

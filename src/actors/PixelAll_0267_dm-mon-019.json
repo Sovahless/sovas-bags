@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000267",
-  "name": "Fantôme des Brumes",
+  "name": "Goule Fille",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-mon-019.webp",
   "folder": "sovaFolderPix001",
@@ -340,7 +340,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Fantôme des Brumes",
+    "name": "Goule Fille",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

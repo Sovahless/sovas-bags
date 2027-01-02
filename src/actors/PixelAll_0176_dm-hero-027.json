@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000176",
-  "name": "Championne Royale",
+  "name": "Sorcier Vaudou",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-hero-027.webp",
   "folder": "sovaFolderPix002",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Championne Royale",
+    "name": "Sorcier Vaudou",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

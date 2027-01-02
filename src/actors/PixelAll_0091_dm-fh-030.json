@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000091",
-  "name": "Déesse des Éclairs (Corrompue)",
+  "name": "Invocatrice de Foudre Corrompue",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-fh-030.webp",
   "folder": "sovaFolderPix003",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Déesse des Éclairs (Corrompue)",
+    "name": "Invocatrice de Foudre Corrompue",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

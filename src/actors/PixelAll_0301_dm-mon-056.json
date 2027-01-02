@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000301",
-  "name": "Faucheuse Blanche",
+  "name": "Dragon d'Os Éveillée",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-mon-056.webp",
   "folder": "sovaFolderPix001",
@@ -337,7 +337,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Faucheuse Blanche",
+    "name": "Dragon d'Os Éveillée",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

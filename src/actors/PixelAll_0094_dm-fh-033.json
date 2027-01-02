@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000094",
-  "name": "Chasseresse d'Ombre (Corrompue)",
+  "name": "Athlète d'Ombre Corrompue",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-fh-033.webp",
   "folder": "sovaFolderPix003",
@@ -340,7 +340,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Chasseresse d'Ombre (Corrompue)",
+    "name": "Athlète d'Ombre Corrompue",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

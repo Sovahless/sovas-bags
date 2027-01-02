@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000095",
-  "name": "Héros #34 (Corrompue)",
+  "name": "Samouraï Écarlate Corrompue",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-fh-034.webp",
   "folder": "sovaFolderPix003",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Héros #34 (Corrompue)",
+    "name": "Samouraï Écarlate Corrompue",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

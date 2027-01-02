@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000278",
-  "name": "Faucheuse Pourpre",
+  "name": "Baphomet",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-mon-032.webp",
   "folder": "sovaFolderPix001",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Faucheuse Pourpre",
+    "name": "Baphomet",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

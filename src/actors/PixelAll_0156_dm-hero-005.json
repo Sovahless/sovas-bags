@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000156",
-  "name": "Hallebardière",
+  "name": "Garde Hallebardière",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-hero-005.webp",
   "folder": "sovaFolderPix002",
@@ -337,7 +337,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Hallebardière",
+    "name": "Garde Hallebardière",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

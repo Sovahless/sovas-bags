@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000490",
-  "name": "Reine Cobra d'Ombre Corrompue",
+  "name": "Acolyte de la Joie Corrompue",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/ds-corrupt-1301.webp",
   "folder": "sovaFolderPix003",
@@ -340,7 +340,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Reine Cobra d'Ombre Corrompue",
+    "name": "Acolyte de la Joie Corrompue",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000603",
-  "name": "Druidesse Polaire",
+  "name": "Sorcière de Givre",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dw-hero202.webp",
   "folder": "sovaFolderPix002",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Druidesse Polaire",
+    "name": "Sorcière de Givre",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

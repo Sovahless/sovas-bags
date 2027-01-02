@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000606",
-  "name": "Goule 8-Bit",
+  "name": "Zombie (DW)",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dw-udd101.webp",
   "folder": "sovaFolderPix001",
@@ -337,7 +337,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Goule 8-Bit",
+    "name": "Zombie (DW)",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

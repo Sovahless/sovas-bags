@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000281",
-  "name": "Archère Sylvestre DM",
+  "name": "Dryanide",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-mon-035.webp",
   "folder": "sovaFolderPix001",
@@ -337,7 +337,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Archère Sylvestre DM",
+    "name": "Dryanide",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

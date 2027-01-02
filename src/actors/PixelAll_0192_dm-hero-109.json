@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000192",
-  "name": "Fermière Vaillante (Vétéran)",
+  "name": "Fermière Élite",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-hero-109.webp",
   "folder": "sovaFolderPix002",
@@ -337,7 +337,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Fermière Vaillante (Vétéran)",
+    "name": "Fermière Élite",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

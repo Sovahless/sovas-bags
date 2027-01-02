@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000607",
-  "name": "Acolyte Squelette",
+  "name": "Mage Squelette",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dw-udd103.webp",
   "folder": "sovaFolderPix001",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Acolyte Squelette",
+    "name": "Mage Squelette",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

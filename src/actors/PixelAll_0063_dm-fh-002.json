@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000063",
-  "name": "Sœur Clerc (Corrompue)",
+  "name": "Prêtresse Corrompue",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-fh-002.webp",
   "folder": "sovaFolderPix003",
@@ -340,7 +340,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Sœur Clerc (Corrompue)",
+    "name": "Prêtresse Corrompue",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

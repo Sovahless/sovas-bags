@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000517",
-  "name": "Sabreuse Solaire",
+  "name": "Chevalière Solaire",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/ds-hero-1001.webp",
   "folder": "sovaFolderPix002",
@@ -337,7 +337,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Sabreuse Solaire",
+    "name": "Chevalière Solaire",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

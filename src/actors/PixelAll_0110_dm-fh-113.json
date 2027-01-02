@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000110",
-  "name": "Moine Martiale (Déchue Élite)",
+  "name": "Moine Martiale Élite Corrompue",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-fh-113.webp",
   "folder": "sovaFolderPix003",
@@ -337,7 +337,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Moine Martiale (Déchue Élite)",
+    "name": "Moine Martiale Élite Corrompue",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

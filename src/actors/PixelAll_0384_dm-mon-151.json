@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000384",
-  "name": "Feu Follet de Braise",
+  "name": "Graine de Feu",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-mon-151.webp",
   "folder": "sovaFolderPix001",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Feu Follet de Braise",
+    "name": "Graine de Feu",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

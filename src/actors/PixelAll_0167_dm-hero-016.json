@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000167",
-  "name": "Valkyrie d'Or",
+  "name": "Paladin",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-hero-016.webp",
   "folder": "sovaFolderPix002",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Valkyrie d'Or",
+    "name": "Paladin",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

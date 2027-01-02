@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000350",
-  "name": "Destrier Infernal",
+  "name": "Cauchemar",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-mon-124.webp",
   "folder": "sovaFolderPix001",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Destrier Infernal",
+    "name": "Cauchemar",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

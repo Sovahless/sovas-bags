@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000225",
-  "name": "Golfeuse Arcanique (Championne)",
+  "name": "Coo-King",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-hero-218.webp",
   "folder": "sovaFolderPix002",
@@ -337,7 +337,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Golfeuse Arcanique (Championne)",
+    "name": "Coo-King",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

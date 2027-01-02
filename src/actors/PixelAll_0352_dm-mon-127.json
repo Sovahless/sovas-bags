@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000352",
-  "name": "Troll des Glaces",
+  "name": "Ogre",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-mon-127.webp",
   "folder": "sovaFolderPix001",
@@ -340,7 +340,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Troll des Glaces",
+    "name": "Ogre",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

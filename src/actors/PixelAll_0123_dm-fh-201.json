@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000123",
-  "name": "Sorcière Novice (Hérétique Suprême)",
+  "name": "Savant du Mana Corrompue",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-fh-201.webp",
   "folder": "sovaFolderPix003",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Sorcière Novice (Hérétique Suprême)",
+    "name": "Savant du Mana Corrompue",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

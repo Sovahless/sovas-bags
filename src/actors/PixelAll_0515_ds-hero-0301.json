@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000515",
-  "name": "Championne Faux Dorée",
+  "name": "Acolyte d'Abondance",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/ds-hero-0301.webp",
   "folder": "sovaFolderPix002",
@@ -337,7 +337,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Championne Faux Dorée",
+    "name": "Acolyte d'Abondance",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

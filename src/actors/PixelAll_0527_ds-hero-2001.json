@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000527",
-  "name": "Mage des Glaces",
+  "name": "Mage de Givre",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/ds-hero-2001.webp",
   "folder": "sovaFolderPix002",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Mage des Glaces",
+    "name": "Mage de Givre",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

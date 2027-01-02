@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000117",
-  "name": "Artilleuse Gatling (Déchue Élite)",
+  "name": "Artilleuse Lourde Corrompue",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-fh-120.webp",
   "folder": "sovaFolderPix003",
@@ -337,7 +337,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Artilleuse Gatling (Déchue Élite)",
+    "name": "Artilleuse Lourde Corrompue",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

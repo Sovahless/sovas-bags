@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000093",
-  "name": "Maître des Poings Verts (Corrompue)",
+  "name": "Combattante Pinky Corrompue",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-fh-032.webp",
   "folder": "sovaFolderPix003",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Maître des Poings Verts (Corrompue)",
+    "name": "Combattante Pinky Corrompue",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

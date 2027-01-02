@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000300",
-  "name": "Barde Angélique",
+  "name": "Dryanide Éveillée",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-mon-055.webp",
   "folder": "sovaFolderPix001",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Barde Angélique",
+    "name": "Dryanide Éveillée",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000098",
-  "name": "Sorcière Novice (Déchue Élite)",
+  "name": "Magicienne Élite Corrompue",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-fh-101.webp",
   "folder": "sovaFolderPix003",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Sorcière Novice (Déchue Élite)",
+    "name": "Magicienne Élite Corrompue",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

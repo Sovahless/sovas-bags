@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000260",
-  "name": "Succube Ailée",
+  "name": "Succube",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-mon-012.webp",
   "folder": "sovaFolderPix001",
@@ -340,7 +340,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Succube Ailée",
+    "name": "Succube",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

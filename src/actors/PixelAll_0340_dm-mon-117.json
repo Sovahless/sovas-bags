@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000340",
-  "name": "Gargouille de Pierre",
+  "name": "Gargouille",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-mon-117.webp",
   "folder": "sovaFolderPix001",
@@ -340,7 +340,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Gargouille de Pierre",
+    "name": "Gargouille",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

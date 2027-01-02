@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000325",
-  "name": "Homme-Lézard Rouge",
+  "name": "Salamandre",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-mon-110.webp",
   "folder": "sovaFolderPix001",
@@ -337,7 +337,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Homme-Lézard Rouge",
+    "name": "Salamandre",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

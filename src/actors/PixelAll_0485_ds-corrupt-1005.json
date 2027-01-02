@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000485",
-  "name": "Héroïne #1005 Corrompue",
+  "name": "Assassine des Sables Corrompue",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/ds-corrupt-1005.webp",
   "folder": "sovaFolderPix003",
@@ -340,7 +340,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Héroïne #1005 Corrompue",
+    "name": "Assassine des Sables Corrompue",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

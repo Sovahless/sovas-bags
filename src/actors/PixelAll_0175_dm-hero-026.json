@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000175",
-  "name": "Inquisitrice Bleue",
+  "name": "Exécutrice",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-hero-026.webp",
   "folder": "sovaFolderPix002",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Inquisitrice Bleue",
+    "name": "Exécutrice",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

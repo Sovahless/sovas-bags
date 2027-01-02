@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000090",
-  "name": "Berserker de Lave (Corrompue)",
+  "name": "Artilleuse Explosive Corrompue",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-fh-029.webp",
   "folder": "sovaFolderPix003",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Berserker de Lave (Corrompue)",
+    "name": "Artilleuse Explosive Corrompue",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

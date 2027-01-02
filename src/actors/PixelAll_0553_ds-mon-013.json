@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000553",
-  "name": "Méduse (Squad)",
+  "name": "Spectateur (Beholder) (Squad)",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/ds-mon-013.webp",
   "folder": "sovaFolderPix001",
@@ -340,7 +340,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Méduse (Squad)",
+    "name": "Spectateur (Beholder) (Squad)",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

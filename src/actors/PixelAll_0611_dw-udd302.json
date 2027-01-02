@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000611",
-  "name": "Poupée Spectrale",
+  "name": "Marionnette Spectrale",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dw-udd302.webp",
   "folder": "sovaFolderPix001",
@@ -340,7 +340,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Poupée Spectrale",
+    "name": "Marionnette Spectrale",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

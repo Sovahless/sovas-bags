@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000221",
-  "name": "Moine Martiale (Championne)",
+  "name": "Danseuse",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-hero-213.webp",
   "folder": "sovaFolderPix002",
@@ -337,7 +337,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Moine Martiale (Championne)",
+    "name": "Danseuse",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000252",
-  "name": "Dryade Liane",
+  "name": "Fille Tréant",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-mon-004.webp",
   "folder": "sovaFolderPix001",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Dryade Liane",
+    "name": "Fille Tréant",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

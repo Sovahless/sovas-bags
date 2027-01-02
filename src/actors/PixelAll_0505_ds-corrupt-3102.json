@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000505",
-  "name": "Héroïne #3102 Corrompue",
+  "name": "Enlil (Déesse Solaire) Corrompue",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/ds-corrupt-3102.webp",
   "folder": "sovaFolderPix003",
@@ -340,7 +340,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Héroïne #3102 Corrompue",
+    "name": "Enlil (Déesse Solaire) Corrompue",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

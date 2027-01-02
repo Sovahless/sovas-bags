@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000133",
-  "name": "Maid Aventurière (Hérétique Suprême)",
+  "name": "Maid Corrompue",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-fh-211.webp",
   "folder": "sovaFolderPix003",
@@ -337,7 +337,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Maid Aventurière (Hérétique Suprême)",
+    "name": "Maid Corrompue",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

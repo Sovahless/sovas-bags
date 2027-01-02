@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000255",
-  "name": "Chasseresse Renarde",
+  "name": "Chienne des Enfers",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-mon-007.webp",
   "folder": "sovaFolderPix001",
@@ -337,7 +337,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Chasseresse Renarde",
+    "name": "Chienne des Enfers",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

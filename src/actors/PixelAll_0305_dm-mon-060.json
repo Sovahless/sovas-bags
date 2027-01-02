@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000305",
-  "name": "Sorcière du Chaos",
+  "name": "Moissonneuse d'Âmes Éveillée",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-mon-060.webp",
   "folder": "sovaFolderPix001",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Sorcière du Chaos",
+    "name": "Moissonneuse d'Âmes Éveillée",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

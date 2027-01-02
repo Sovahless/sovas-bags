@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000169",
-  "name": "Golfeuse Arcanique",
+  "name": "Cuisinière",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-hero-018.webp",
   "folder": "sovaFolderPix002",
@@ -337,7 +337,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Golfeuse Arcanique",
+    "name": "Cuisinière",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

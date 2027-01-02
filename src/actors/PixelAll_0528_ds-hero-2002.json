@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000528",
-  "name": "Pyromancienne Nordique",
+  "name": "Prêtresse Infernale",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/ds-hero-2002.webp",
   "folder": "sovaFolderPix002",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Pyromancienne Nordique",
+    "name": "Prêtresse Infernale",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

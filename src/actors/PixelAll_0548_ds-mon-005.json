@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000548",
-  "name": "Chimère (Squad)",
+  "name": "Méduse (Squad)",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/ds-mon-005.webp",
   "folder": "sovaFolderPix001",
@@ -340,7 +340,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Chimère (Squad)",
+    "name": "Méduse (Squad)",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

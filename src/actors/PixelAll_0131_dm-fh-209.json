@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000131",
-  "name": "Fermière Vaillante (Hérétique Suprême)",
+  "name": "Forgeronne Corrompue",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-fh-209.webp",
   "folder": "sovaFolderPix003",
@@ -337,7 +337,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Fermière Vaillante (Hérétique Suprême)",
+    "name": "Forgeronne Corrompue",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

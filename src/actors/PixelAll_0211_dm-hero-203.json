@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000211",
-  "name": "Archère des Bois (Championne)",
+  "name": "Pirate",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-hero-203.webp",
   "folder": "sovaFolderPix002",
@@ -337,7 +337,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Archère des Bois (Championne)",
+    "name": "Pirate",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

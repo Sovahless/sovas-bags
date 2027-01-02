@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000224",
-  "name": "Chérubin Ailé (Championne)",
+  "name": "Archangel",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-hero-217.webp",
   "folder": "sovaFolderPix002",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Chérubin Ailé (Championne)",
+    "name": "Archangel",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

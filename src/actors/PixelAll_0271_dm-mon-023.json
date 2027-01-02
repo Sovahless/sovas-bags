@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000271",
-  "name": "Comtesse Vampire",
+  "name": "Vampire Fille",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-mon-023.webp",
   "folder": "sovaFolderPix001",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Comtesse Vampire",
+    "name": "Vampire Fille",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

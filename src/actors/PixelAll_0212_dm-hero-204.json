@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000212",
-  "name": "Épéiste Novice (Championne)",
+  "name": "Capitaine Chevalière",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-hero-204.webp",
   "folder": "sovaFolderPix002",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Épéiste Novice (Championne)",
+    "name": "Capitaine Chevalière",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

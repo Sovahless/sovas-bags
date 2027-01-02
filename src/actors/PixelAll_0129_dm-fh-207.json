@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000129",
-  "name": "Voleuse Furtive (Hérétique Suprême)",
+  "name": "Régicide Corrompue",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-fh-207.webp",
   "folder": "sovaFolderPix003",
@@ -337,7 +337,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Voleuse Furtive (Hérétique Suprême)",
+    "name": "Régicide Corrompue",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

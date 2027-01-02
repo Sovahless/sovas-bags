@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000295",
-  "name": "Avatar du Blizzard",
+  "name": "Shiva Éveillée",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-mon-050.webp",
   "folder": "sovaFolderPix001",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Avatar du Blizzard",
+    "name": "Shiva Éveillée",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

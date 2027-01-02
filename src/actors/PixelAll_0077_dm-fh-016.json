@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000077",
-  "name": "Valkyrie d'Or (Corrompue)",
+  "name": "Paladin Corrompue",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-fh-016.webp",
   "folder": "sovaFolderPix003",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Valkyrie d'Or (Corrompue)",
+    "name": "Paladin Corrompue",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

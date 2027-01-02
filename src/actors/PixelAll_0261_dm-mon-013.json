@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000261",
-  "name": "Chevalière Sanglante",
+  "name": "Chevalière Noire",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-mon-013.webp",
   "folder": "sovaFolderPix001",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Chevalière Sanglante",
+    "name": "Chevalière Noire",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

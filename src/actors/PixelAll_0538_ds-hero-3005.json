@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000538",
-  "name": "Archère Cerf Sacré",
+  "name": "Capitaine Éclaireuse",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/ds-hero-3005.webp",
   "folder": "sovaFolderPix002",
@@ -337,7 +337,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Archère Cerf Sacré",
+    "name": "Capitaine Éclaireuse",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

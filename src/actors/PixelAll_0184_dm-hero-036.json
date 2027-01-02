@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000184",
-  "name": "Tailleur Fantôme",
+  "name": "Fantôme aux Ciseaux",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-hero-036.webp",
   "folder": "sovaFolderPix002",
@@ -337,7 +337,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Tailleur Fantôme",
+    "name": "Fantôme aux Ciseaux",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

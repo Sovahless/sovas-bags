@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000379",
-  "name": "Sirène Mélodique",
+  "name": "Sirène",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-mon-145.webp",
   "folder": "sovaFolderPix001",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Sirène Mélodique",
+    "name": "Sirène",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

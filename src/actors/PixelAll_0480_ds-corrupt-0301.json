@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000480",
-  "name": "Championne Faux Dorée Corrompue",
+  "name": "Acolyte d'Abondance Corrompue",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/ds-corrupt-0301.webp",
   "folder": "sovaFolderPix003",
@@ -337,7 +337,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Championne Faux Dorée Corrompue",
+    "name": "Acolyte d'Abondance Corrompue",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

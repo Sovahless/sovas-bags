@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000361",
-  "name": "Diable Cornu",
+  "name": "Diablotin Infernal",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-mon-136.webp",
   "folder": "sovaFolderPix001",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Diable Cornu",
+    "name": "Diablotin Infernal",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

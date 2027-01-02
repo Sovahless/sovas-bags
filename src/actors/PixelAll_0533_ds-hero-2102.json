@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000533",
-  "name": "Runomancienne d'Or",
+  "name": "Loki",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/ds-hero-2102.webp",
   "folder": "sovaFolderPix002",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Runomancienne d'Or",
+    "name": "Loki",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

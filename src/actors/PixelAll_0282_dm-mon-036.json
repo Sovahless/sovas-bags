@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000282",
-  "name": "Faucheuse Ailée",
+  "name": "Dragon d'Os",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-mon-036.webp",
   "folder": "sovaFolderPix001",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Faucheuse Ailée",
+    "name": "Dragon d'Os",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000550",
-  "name": "Baphomet (Squad)",
+  "name": "Chimère (Squad)",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/ds-mon-007.webp",
   "folder": "sovaFolderPix001",
@@ -337,7 +337,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Baphomet (Squad)",
+    "name": "Chimère (Squad)",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

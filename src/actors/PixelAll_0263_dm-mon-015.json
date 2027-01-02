@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000263",
-  "name": "Médusa Serpent",
+  "name": "Méduse Fille",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-mon-015.webp",
   "folder": "sovaFolderPix001",
@@ -340,7 +340,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Médusa Serpent",
+    "name": "Méduse Fille",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

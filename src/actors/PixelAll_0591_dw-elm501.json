@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000591",
-  "name": "Impératrice des Marées",
+  "name": "Élémentaire d'Eau Majeur",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dw-elm501.webp",
   "folder": "sovaFolderPix001",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Impératrice des Marées",
+    "name": "Élémentaire d'Eau Majeur",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

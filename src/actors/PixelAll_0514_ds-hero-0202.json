@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000514",
-  "name": "Druidesse Lunaire",
+  "name": "Prêtresse d'Abondance",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/ds-hero-0202.webp",
   "folder": "sovaFolderPix002",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Druidesse Lunaire",
+    "name": "Prêtresse d'Abondance",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

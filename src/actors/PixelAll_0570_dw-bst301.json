@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000570",
-  "name": "Louve Polaire",
+  "name": "Wendigo",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dw-bst301.webp",
   "folder": "sovaFolderPix001",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Louve Polaire",
+    "name": "Wendigo",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

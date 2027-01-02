@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000519",
-  "name": "Prêtresse Ankh",
+  "name": "Prêtresse Solaire",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/ds-hero-1003.webp",
   "folder": "sovaFolderPix002",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Prêtresse Ankh",
+    "name": "Prêtresse Solaire",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

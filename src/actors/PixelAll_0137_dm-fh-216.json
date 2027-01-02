@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000137",
-  "name": "Valkyrie d'Or (Hérétique Suprême)",
+  "name": "Higher Paladin Corrompue",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-fh-216.webp",
   "folder": "sovaFolderPix003",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Valkyrie d'Or (Hérétique Suprême)",
+    "name": "Higher Paladin Corrompue",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

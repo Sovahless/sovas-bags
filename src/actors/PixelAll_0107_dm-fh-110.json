@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000107",
-  "name": "Éclaireuse (Déchue Élite)",
+  "name": "Aventurière Élite Corrompue",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-fh-110.webp",
   "folder": "sovaFolderPix003",
@@ -337,7 +337,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Éclaireuse (Déchue Élite)",
+    "name": "Aventurière Élite Corrompue",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,
