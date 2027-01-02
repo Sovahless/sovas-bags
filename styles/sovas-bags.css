@@ -1650,23 +1650,26 @@
     gap: 5px;
   }
 
-  /* Pixel-Dex Gallery */
-  .sova-pix-dex-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 6px;
-  }
-
-  .sova-pix-dex-card {
+  /* Pixel-Dex Reworked Vivid Gallery, Size Switcher, Animated Zoom & Tchao Triage */
+  .sova-pix-dex-shell {
     position: relative;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    text-align: center;
-    padding: 6px;
-    border-radius: 6px;
-    background: rgba(0, 0, 0, 0.28);
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    gap: 8px;
+  }
+
+  .sova-pix-dex-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .sova-pix-dex-scroll {
+    max-height: 58vh;
+    overflow-y: auto;
+    padding-right: 4px;
   }
 
   .sova-pix-dex-searchbar {
@@ -1682,6 +1685,73 @@
     font-size: 12px;
   }
 
+  .sova-pix-sz-group {
+    display: inline-flex;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .sova-pix-sz-btn {
+    padding: 4px 8px;
+    font-size: 11px;
+    font-weight: 800;
+    border: none;
+    background: rgba(255, 255, 255, 0.06);
+    cursor: pointer;
+  }
+
+  .sova-pix-sz-btn.is-active {
+    background: rgba(34, 211, 238, 0.35);
+    color: #cffafe;
+  }
+
+  .sova-pix-rar-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .sova-pix-rar-btn {
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.05);
+    cursor: pointer;
+  }
+
+  .sova-pix-rar-btn.is-active { border-color: #ffffff; background: rgba(255, 255, 255, 0.2); }
+  .sova-pix-rar-btn.is-common.is-active { border-color: #4ade80; background: rgba(74, 222, 128, 0.24); color: #bbf7d0; }
+  .sova-pix-rar-btn.is-rare.is-active { border-color: #38bdf8; background: rgba(56, 189, 248, 0.24); color: #bae6fd; }
+  .sova-pix-rar-btn.is-epic.is-active { border-color: #c084fc; background: rgba(192, 132, 252, 0.26); color: #f3e8ff; }
+  .sova-pix-rar-btn.is-legendary.is-active { border-color: #facc15; background: rgba(250, 204, 21, 0.26); color: #fef08a; }
+
+  .sova-pix-dex-count {
+    margin-left: auto;
+    font-size: 11px;
+    opacity: 0.78;
+  }
+
+  .sova-pix-tchao-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 5px 10px;
+    border-radius: 6px;
+    background: rgba(239, 68, 68, 0.18);
+    border: 1px solid rgba(239, 68, 68, 0.6);
+    font-size: 12px;
+  }
+
+  .sova-pix-tchao-actions {
+    display: flex;
+    gap: 6px;
+  }
+
   .sova-pix-dex-toggle {
     display: inline-flex;
     align-items: center;
@@ -1691,45 +1761,220 @@
     cursor: pointer;
   }
 
-  .sova-pix-gm-spawn {
+  .sova-pix-dex-grid {
+    display: grid;
+    gap: 8px;
+    grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
+  }
+
+  .sova-pix-dex-grid.is-size-s { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
+  .sova-pix-dex-grid.is-size-m { grid-template-columns: repeat(auto-fill, minmax(162px, 1fr)); }
+  .sova-pix-dex-grid.is-size-l { grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); }
+  .sova-pix-dex-grid.is-size-xl { grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); }
+
+  .sova-pix-dex-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 8px 6px 7px;
+    border-radius: 8px;
+    background: rgba(15, 23, 42, 0.62);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    cursor: pointer;
+    transition: transform 0.12s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+  }
+
+  .sova-pix-dex-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(34, 211, 238, 0.22);
+    border-color: rgba(255, 255, 255, 0.65);
+  }
+
+  .sova-pix-dex-card.is-common { border-color: rgba(74, 222, 128, 0.45); }
+  .sova-pix-dex-card.is-rare { border-color: rgba(56, 189, 248, 0.5); }
+  .sova-pix-dex-card.is-epic { border-color: rgba(192, 132, 252, 0.55); }
+  .sova-pix-dex-card.is-legendary { border-color: rgba(250, 204, 21, 0.72); }
+
+  .sova-pix-dex-card.is-tchao {
+    border-color: #ef4444 !important;
+    background: rgba(127, 29, 29, 0.48);
+    box-shadow: 0 0 12px rgba(239, 68, 68, 0.45);
+  }
+
+  .sova-pix-sprite-stage {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    padding: 4px;
+    background: radial-gradient(circle at 50% 55%, rgba(255, 255, 255, 0.15) 0%, rgba(30, 41, 59, 0.55) 75%);
+  }
+
+  .sova-pix-dex-grid.is-size-s .sova-pix-dex-card img { width: 92px; height: 92px; }
+  .sova-pix-dex-grid.is-size-m .sova-pix-dex-card img { width: 132px; height: 132px; }
+  .sova-pix-dex-grid.is-size-l .sova-pix-dex-card img { width: 184px; height: 184px; }
+  .sova-pix-dex-grid.is-size-xl .sova-pix-dex-card img { width: 240px; height: 240px; }
+
+  .sova-pix-game-badge {
     position: absolute;
-    top: 3px;
-    right: 3px;
-    width: 22px;
-    height: 22px;
+    top: 4px;
+    left: 5px;
+    font-size: 9px;
+    font-weight: 800;
+    padding: 1px 4px;
+    border-radius: 3px;
+    background: rgba(0, 0, 0, 0.65);
+    color: rgba(226, 232, 240, 0.9);
+    pointer-events: none;
+  }
+
+  .sova-pix-card-tools {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    display: flex;
+    gap: 3px;
+    z-index: 2;
+  }
+
+  .sova-pix-tool-btn {
+    width: 24px;
+    height: 24px;
     padding: 0;
     border-radius: 4px;
-    border: 1px solid rgba(250, 204, 21, 0.65);
-    background: rgba(15, 23, 42, 0.85);
-    color: #facc15;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(15, 23, 42, 0.88);
     font-size: 11px;
     cursor: pointer;
     line-height: 1;
   }
 
-  .sova-pix-gm-spawn:hover {
-    background: rgba(250, 204, 21, 0.28);
+  .sova-pix-tool-btn.is-spawn { border-color: rgba(250, 204, 21, 0.7); color: #facc15; }
+  .sova-pix-tool-btn.is-spawn:hover { background: rgba(250, 204, 21, 0.3); }
+  .sova-pix-tool-btn.is-tchao { border-color: rgba(248, 113, 113, 0.55); }
+  .sova-pix-tool-btn.is-tchao.is-marked { background: #dc2626; border-color: #fecaca; }
+
+  .sova-pix-dex-name {
+    font-size: 12px;
+    font-weight: 800;
+    margin-top: 5px;
+    line-height: 1.2;
   }
 
-  .sova-pix-dex-card.is-common { border-color: rgba(74, 222, 128, 0.4); }
-  .sova-pix-dex-card.is-rare { border-color: rgba(56, 189, 248, 0.45); }
-  .sova-pix-dex-card.is-epic { border-color: rgba(192, 132, 252, 0.5); }
-  .sova-pix-dex-card.is-legendary { border-color: rgba(250, 204, 21, 0.65); }
+  /* Full-Size Animated Lightbox Modal */
+  .sova-pix-zoom-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 99990;
+    background: rgba(2, 6, 23, 0.78);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
 
-  .sova-pix-dex-card.is-unseen img {
-    filter: brightness(0.45) saturate(0.35);
+  .sova-pix-zoom-modal {
+    position: relative;
+    width: 480px;
+    max-width: 92vw;
+    padding: 16px;
+    border-radius: 12px;
+    background: #0f172a;
+    border: 2px solid rgba(34, 211, 238, 0.75);
+    box-shadow: 0 12px 48px rgba(0, 0, 0, 0.85);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .sova-pix-zoom-modal.is-common { border-color: #4ade80; }
+  .sova-pix-zoom-modal.is-rare { border-color: #38bdf8; }
+  .sova-pix-zoom-modal.is-epic { border-color: #c084fc; }
+  .sova-pix-zoom-modal.is-legendary { border-color: #facc15; box-shadow: 0 0 36px rgba(250, 204, 21, 0.35); }
+
+  .sova-pix-zoom-close {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .sova-pix-zoom-stage {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px;
+    border-radius: 10px;
+    background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.18) 0%, rgba(15, 23, 42, 0.85) 75%);
+  }
+
+  .sova-pix-zoom-video {
+    width: 320px;
+    height: 320px;
+    object-fit: contain;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+  }
+
+  .sova-pix-zoom-nav {
+    width: 38px;
+    height: 54px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    font-size: 16px;
+    cursor: pointer;
+  }
+
+  .sova-pix-zoom-nav:hover {
+    background: rgba(34, 211, 238, 0.28);
+  }
+
+  .sova-pix-zoom-info {
+    width: 100%;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .sova-pix-zoom-title {
+    font-size: 19px;
+    font-weight: 900;
+  }
+
+  .sova-pix-zoom-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 5px;
+  }
+
+  .sova-pix-zoom-slug {
+    font-size: 11px;
     opacity: 0.72;
   }
 
-  .sova-pix-dex-card img {
-    width: 64px;
-    height: 64px;
-  }
-
-  .sova-pix-dex-name {
-    font-size: 11.5px;
-    font-weight: 700;
-    margin-top: 3px;
+  .sova-pix-zoom-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 4px;
   }
 
   .sova-pix-dex-role {

@@ -1322,8 +1322,13 @@ export class SovaPixelTerminalApp extends BaseApp {
     this.actor = actor;
     this.activeTab = options.tab || "gacha";
     this.dexFilter = "all";
+    this.dexRarity = "all";
     this.dexSearch = "";
     this.dexSeenOnly = false;
+    this.dexSize = "m"; // "s" | "m" | "l" | "xl"
+    this.dexZoomSlug = null;
+    this.tchaoSet = new Set();
+    this._dexScrollTop = 0;
   }
 
   static DEFAULT_OPTIONS = {
@@ -1336,7 +1341,7 @@ export class SovaPixelTerminalApp extends BaseApp {
       resizable: true
     },
     position: {
-      width: 680,
+      width: 860,
       height: "auto"
     }
   };
@@ -1632,55 +1637,151 @@ export class SovaPixelTerminalApp extends BaseApp {
       `;
     }
 
-    // === TAB 4: PIXEL-DEX ===
+    // === TAB 4: PIXEL-DEX (Reworked Vivid Gallery + Size Switcher + Animated Zoom Lightbox + Tchao Triage) ===
     if (this.activeTab === "dex") {
       const q = (this.dexSearch || "").trim().toLowerCase();
       const dexPool = PIXEL_MONSTER_CATALOG.filter((m) => {
         if (!matchesBanner(m, this.dexFilter)) return false;
+        if (this.dexRarity !== "all" && m.rarity !== this.dexRarity) return false;
         if (this.dexSeenOnly && !state.dex.includes(m.slug)) return false;
         if (q && !m.name.toLowerCase().includes(q) && !m.role.toLowerCase().includes(q) && !m.slug.toLowerCase().includes(q)) return false;
         return true;
       });
+      this._lastDexPool = dexPool;
+
+      const isGM = Boolean(game.user?.isGM);
+      const sizeBtns = [
+        { k: "s", lbl: "S" },
+        { k: "m", lbl: "M" },
+        { k: "l", lbl: "L" },
+        { k: "xl", lbl: "XL" }
+      ].map((sz) => `<button type="button" class="sova-pix-sz-btn ${this.dexSize === sz.k ? "is-active" : ""}" data-pixel-dexsize="${sz.k}" title="Taille des sprites : ${sz.lbl}">${sz.lbl}</button>`).join("");
+
+      const rarBtns = [
+        { k: "all", lbl: "Toutes" },
+        { k: "common", lbl: "Commun" },
+        { k: "rare", lbl: "Rare" },
+        { k: "epic", lbl: "Épique" },
+        { k: "legendary", lbl: "Légendaire" }
+      ].map((rb) => `<button type="button" class="sova-pix-rar-btn is-${rb.k} ${this.dexRarity === rb.k ? "is-active" : ""}" data-pixel-dexrar="${rb.k}">${rb.lbl}</button>`).join("");
+
+      const tchaoBar = (isGM && this.tchaoSet.size > 0)
+        ? `
+          <div class="sova-pix-tchao-bar">
+            <span>🚫 <strong>${this.tchaoSet.size}</strong> unité(s) marquée(s) Tchao</span>
+            <div class="sova-pix-tchao-actions">
+              <button type="button" class="sova-card-btn" data-pixel-tchao="copy"><i class="fa-solid fa-copy"></i> Copier la liste Tchao</button>
+              <button type="button" class="sova-card-btn is-danger" data-pixel-tchao="clear"><i class="fa-solid fa-xmark"></i> Vider</button>
+            </div>
+          </div>
+        `
+        : "";
+
       const filterBar = `
-        <div class="sova-pix-dex-searchbar">
-          <input type="search" class="sova-pix-dex-search" data-pixel-dexsearch placeholder="🔍 Rechercher parmi ${PIXEL_MONSTER_CATALOG.length} personnages (nom, rôle…)" value="${esc(this.dexSearch || "")}" />
-          <label class="sova-pix-dex-toggle">
-            <input type="checkbox" data-pixel-dexseen ${this.dexSeenOnly ? "checked" : ""} /> Découverts (${state.dex.length})
-          </label>
-        </div>
-        <div class="sova-pix-dex-filters">
-          ${VALID_BANNERS.map((bk) => {
-            const bm = BANNER_META[bk];
-            const cnt = PIXEL_MONSTER_CATALOG.filter((m) => matchesBanner(m, bk)).length;
-            return `<button type="button" class="sova-pix-tab ${this.dexFilter === bk ? "is-active" : ""}" data-pixel-dexfilter="${bk}">${bm.icon} ${esc(bm.label.split(" ")[0])} (${cnt})</button>`;
-          }).join("")}
+        <div class="sova-pix-dex-controls">
+          <div class="sova-pix-dex-searchbar">
+            <input type="search" class="sova-pix-dex-search" data-pixel-dexsearch placeholder="🔍 Rechercher parmi ${PIXEL_MONSTER_CATALOG.length} personnages (nom, rôle…)" value="${esc(this.dexSearch || "")}" />
+            <div class="sova-pix-sz-group" title="Taille d'affichage des sprites">${sizeBtns}</div>
+            <label class="sova-pix-dex-toggle">
+              <input type="checkbox" data-pixel-dexseen ${this.dexSeenOnly ? "checked" : ""} /> Obtenus (${state.dex.length})
+            </label>
+          </div>
+          <div class="sova-pix-dex-filters">
+            ${VALID_BANNERS.map((bk) => {
+              const bm = BANNER_META[bk];
+              const cnt = PIXEL_MONSTER_CATALOG.filter((m) => matchesBanner(m, bk)).length;
+              return `<button type="button" class="sova-pix-tab ${this.dexFilter === bk ? "is-active" : ""}" data-pixel-dexfilter="${bk}">${bm.icon} ${esc(bm.label.split(" ")[0])} (${cnt})</button>`;
+            }).join("")}
+          </div>
+          <div class="sova-pix-rar-filters">
+            ${rarBtns}
+            <span class="sova-pix-dex-count">${dexPool.length} affiché(s) · <em>Clic sur un sprite = Zoom Animé</em></span>
+          </div>
+          ${tchaoBar}
         </div>
       `;
-      const isGM = Boolean(game.user?.isGM);
+
       const groups = ["common", "rare", "epic", "legendary"].map((rar) => {
         const rm = RARITY_META[rar];
         const list = dexPool.filter((m) => m.rarity === rar);
         if (!list.length) return "";
         const cards = list.map((m) => {
           const seen = state.dex.includes(m.slug);
-          const gmBtn = isGM
-            ? `<button type="button" class="sova-pix-gm-spawn" data-pixel-ui="gmSpawn" data-slug="${esc(m.slug)}" title="MJ : Invoquer directement sur la scène">⚡</button>`
+          const isTchao = this.tchaoSet.has(m.slug);
+          const gameTag = { dm: "DM", ds: "DS", dw: "DW" }[m.game] || "";
+          const gmBtns = isGM
+            ? `
+              <div class="sova-pix-card-tools">
+                <button type="button" class="sova-pix-tool-btn is-tchao ${isTchao ? "is-marked" : ""}" data-pixel-tchao-toggle="${esc(m.slug)}" title="Marquer Tchao (à supprimer)">🚫</button>
+                <button type="button" class="sova-pix-tool-btn is-spawn" data-pixel-ui="gmSpawn" data-slug="${esc(m.slug)}" title="MJ : Invoquer sur la scène">⚡</button>
+              </div>
+            `
             : "";
           return `
-            <div class="sova-pix-dex-card is-${rar} ${seen ? "is-seen" : "is-unseen"}">
-              ${gmBtn}
-              <img src="${esc(m.portrait)}" alt="" loading="lazy" />
+            <div class="sova-pix-dex-card is-${rar} ${seen ? "is-seen" : ""} ${isTchao ? "is-tchao" : ""}" data-pixel-zoom="${esc(m.slug)}">
+              ${gmBtns}
+              <span class="sova-pix-game-badge">${gameTag}</span>
+              <div class="sova-pix-sprite-stage">
+                <img src="${esc(m.portrait)}" alt="${esc(m.name)}" loading="lazy" />
+              </div>
               <div class="sova-pix-dex-name">${esc(m.name)}</div>
               <div class="sova-pix-dex-role">${esc(m.role)} · FP ${m.cr}</div>
             </div>
           `;
         }).join("");
         return `
-          <div class="sova-pix-section-title" style="color:${rm.color};">${rm.label} (${list.filter((m) => state.dex.includes(m.slug)).length}/${list.length})</div>
-          <div class="sova-pix-dex-grid">${cards}</div>
+          <div class="sova-pix-section-title" style="color:${rm.color};">${rm.label} (${list.length})</div>
+          <div class="sova-pix-dex-grid is-size-${this.dexSize}">${cards}</div>
         `;
       }).join("");
-      bodyHtml = `<div class="sova-pix-panel sova-pix-dex-wrap">${filterBar}${groups || `<p class="sova-pix-empty">Aucun personnage ne correspond à cette recherche.</p>`}</div>`;
+
+      // Optional Full-Size Animated Lightbox Modal when a sprite is clicked
+      let zoomModalHtml = "";
+      if (this.dexZoomSlug) {
+        const zm = CATALOG_BY_SLUG.get(this.dexZoomSlug);
+        if (zm) {
+          const zrm = RARITY_META[zm.rarity];
+          const zIdx = dexPool.findIndex((x) => x.slug === zm.slug);
+          const zTchao = this.tchaoSet.has(zm.slug);
+          const gameFull = { dm: "Dungeon Maker", ds: "Dungeon Squad", dw: "Dungeon Within" }[zm.game] || "Pixel";
+          zoomModalHtml = `
+            <div class="sova-pix-zoom-backdrop" data-pixel-zoom-close>
+              <div class="sova-pix-zoom-modal is-${zm.rarity}">
+                <button type="button" class="sova-pix-zoom-close" data-pixel-zoom-close title="Fermer (Échap)">✕</button>
+                <div class="sova-pix-zoom-stage">
+                  <button type="button" class="sova-pix-zoom-nav is-prev" data-pixel-zoom-step="-1" title="Précédent">◀</button>
+                  <video class="sova-pix-zoom-video" src="${esc(zm.tokenAnim)}" poster="${esc(zm.portrait)}" autoplay loop muted playsinline></video>
+                  <button type="button" class="sova-pix-zoom-nav is-next" data-pixel-zoom-step="1" title="Suivant">▶</button>
+                </div>
+                <div class="sova-pix-zoom-info">
+                  <div class="sova-pix-zoom-title" style="color:${zrm.color};">${esc(zm.name)}</div>
+                  <div class="sova-pix-zoom-meta">
+                    <span class="sova-pix-pill">${esc(zrm.label)}</span>
+                    <span class="sova-pix-pill">${esc(zm.role)}</span>
+                    <span class="sova-pix-pill">FP ${zm.cr}</span>
+                    <span class="sova-pix-pill">${esc(gameFull)}</span>
+                    ${zIdx >= 0 ? `<span class="sova-pix-pill">${zIdx + 1} / ${dexPool.length}</span>` : ""}
+                  </div>
+                  <div class="sova-pix-zoom-slug">slug : <code>${esc(zm.slug)}</code></div>
+                  <div class="sova-pix-zoom-actions">
+                    <button type="button" class="sova-card-btn" data-pixel-open-sheet="${esc(zm.uuid)}"><i class="fa-solid fa-file-lines"></i> Ouvrir Fiche</button>
+                    ${isGM ? `<button type="button" class="sova-card-btn" data-pixel-ui="gmSpawn" data-slug="${esc(zm.slug)}"><i class="fa-solid fa-bolt"></i> Invoquer (MJ)</button>` : ""}
+                    ${isGM ? `<button type="button" class="sova-card-btn ${zTchao ? "is-danger" : ""}" data-pixel-tchao-toggle="${esc(zm.slug)}"><i class="fa-solid fa-ban"></i> ${zTchao ? "✓ Marqué Tchao (annuler)" : "Marquer Tchao"}</button>` : ""}
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      bodyHtml = `
+        <div class="sova-pix-dex-shell">
+          ${filterBar}
+          <div class="sova-pix-panel sova-pix-dex-scroll">${groups || `<p class="sova-pix-empty">Aucun personnage ne correspond à cette recherche.</p>`}</div>
+          ${zoomModalHtml}
+        </div>
+      `;
     }
 
     root.innerHTML = `${headerHtml}${bodyHtml}`;
@@ -1709,7 +1810,111 @@ export class SovaPixelTerminalApp extends BaseApp {
     root.querySelectorAll("[data-pixel-dexfilter]").forEach((btn) => {
       btn.addEventListener("click", () => {
         this.dexFilter = btn.dataset.pixelDexfilter;
+        this._dexScrollTop = 0;
         this.render({ force: true });
+      });
+    });
+
+    root.querySelectorAll("[data-pixel-dexrar]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        this.dexRarity = btn.dataset.pixelDexrar;
+        this._dexScrollTop = 0;
+        this.render({ force: true });
+      });
+    });
+
+    root.querySelectorAll("[data-pixel-dexsize]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        this.dexSize = btn.dataset.pixelDexsize;
+        this.render({ force: true });
+      });
+    });
+
+    const scrollBox = root.querySelector(".sova-pix-dex-scroll");
+    if (scrollBox) {
+      if (this._dexScrollTop > 0) {
+        requestAnimationFrame(() => { scrollBox.scrollTop = this._dexScrollTop; });
+      }
+      scrollBox.addEventListener("scroll", () => {
+        this._dexScrollTop = scrollBox.scrollTop;
+      });
+    }
+
+    // Click card -> open full-size animated lightbox
+    root.querySelectorAll("[data-pixel-zoom]").forEach((card) => {
+      card.addEventListener("click", (ev) => {
+        if (ev.target.closest("button")) return;
+        this.dexZoomSlug = card.dataset.pixelZoom;
+        this.render({ force: true });
+      });
+    });
+
+    // Close zoom modal on backdrop / close button
+    root.querySelectorAll("[data-pixel-zoom-close]").forEach((el) => {
+      el.addEventListener("click", (ev) => {
+        if (ev.currentTarget.classList.contains("sova-pix-zoom-backdrop") && ev.target !== ev.currentTarget) return;
+        ev.stopPropagation();
+        this.dexZoomSlug = null;
+        this.render({ force: true });
+      });
+    });
+
+    // Prev/Next navigation inside zoom modal
+    root.querySelectorAll("[data-pixel-zoom-step]").forEach((btn) => {
+      btn.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        const pool = this._lastDexPool || PIXEL_MONSTER_CATALOG;
+        if (!pool.length) return;
+        const cur = pool.findIndex((m) => m.slug === this.dexZoomSlug);
+        const step = Number(btn.dataset.pixelZoomStep) || 1;
+        const nextIdx = (cur + step + pool.length) % pool.length;
+        this.dexZoomSlug = pool[nextIdx].slug;
+        this.render({ force: true });
+      });
+    });
+
+    // Open Actor Compendium Sheet directly from zoom modal
+    root.querySelectorAll("[data-pixel-open-sheet]").forEach((btn) => {
+      btn.addEventListener("click", async (ev) => {
+        ev.stopPropagation();
+        const doc = await fromUuid(btn.dataset.pixelOpenSheet).catch(() => null);
+        doc?.sheet?.render(true);
+      });
+    });
+
+    // GM Tchao Triage toggles & copy/clear
+    root.querySelectorAll("[data-pixel-tchao-toggle]").forEach((btn) => {
+      btn.addEventListener("click", (ev) => {
+        ev.preventDefault();
+        ev.stopPropagation();
+        const slug = btn.dataset.pixelTchaoToggle;
+        if (this.tchaoSet.has(slug)) this.tchaoSet.delete(slug);
+        else this.tchaoSet.add(slug);
+        this.render({ force: true });
+      });
+    });
+
+    root.querySelectorAll("[data-pixel-tchao]").forEach((btn) => {
+      btn.addEventListener("click", async (ev) => {
+        ev.preventDefault();
+        const act = btn.dataset.pixelTchao;
+        if (act === "clear") {
+          this.tchaoSet.clear();
+          this.render({ force: true });
+        } else if (act === "copy") {
+          const lines = Array.from(this.tchaoSet).map((s) => {
+            const m = CATALOG_BY_SLUG.get(s);
+            return m ? `${s} (${m.name})` : s;
+          });
+          const text = lines.join("\n");
+          try {
+            await navigator.clipboard.writeText(text);
+            ui.notifications?.info(`Liste Tchao (${lines.length} unités) copiée dans le presse-papiers !`);
+          } catch {
+            console.log("Sova's Bags | Liste Tchao:\n" + text);
+            ui.notifications?.info("Liste Tchao affichée dans la console (F12).");
+          }
+        }
       });
     });
 

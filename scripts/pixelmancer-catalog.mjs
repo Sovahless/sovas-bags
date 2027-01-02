@@ -17,78 +17,6 @@ export const BANNER_META = {
 
 export const PIXEL_MONSTER_CATALOG = [
   {
-    "id": "sovapixMob000001",
-    "slug": "slime-vert",
-    "name": "Slime Vert 8-Bit",
-    "game": "dm",
-    "banner": "monsters",
-    "rarity": "common",
-    "tier": 1,
-    "cr": 0.5,
-    "role": "Tank Gluant",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000002",
-    "slug": "gobelin-pixel",
-    "name": "Gobelin Pixélisé",
-    "game": "dm",
-    "banner": "monsters",
-    "rarity": "common",
-    "tier": 1,
-    "cr": 0.5,
-    "role": "Escarmoucheur",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000003",
-    "slug": "guerrier-squelette",
-    "name": "Guerrier Squelette",
-    "game": "dm",
-    "banner": "monsters",
-    "rarity": "common",
-    "tier": 1,
-    "cr": 0.5,
-    "role": "Soldat Bouclier",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000004",
-    "slug": "diablotin-glitch",
-    "name": "Diablotin Glitch",
-    "game": "dm",
-    "banner": "monsters",
-    "rarity": "common",
-    "tier": 1,
-    "cr": 0.5,
-    "role": "Artilleur Volant",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000005",
-    "slug": "feu-follet-arcanique",
-    "name": "Feu Follet Arcanique",
-    "game": "dm",
-    "banner": "monsters",
-    "rarity": "common",
-    "tier": 1,
-    "cr": 0.5,
-    "role": "Soutien & Soin",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000006",
-    "slug": "chien-des-enfers",
-    "name": "Chien des Enfers",
-    "game": "dm",
-    "banner": "monsters",
-    "rarity": "common",
-    "tier": 1,
-    "cr": 0.5,
-    "role": "Chasseur Rapide",
-    "size": 1
-  },
-  {
     "id": "sovapixMob000025",
     "slug": "esprit-des-flammes",
     "name": "Esprit des Flammes",
@@ -110,18 +38,6 @@ export const PIXEL_MONSTER_CATALOG = [
     "tier": 1,
     "cr": 0.5,
     "role": "Soutien Véloce",
-    "size": 1
-  },
-  {
-    "id": "sovapixMob000027",
-    "slug": "squelette-epeiste",
-    "name": "Squelette Épéiste",
-    "game": "dw",
-    "banner": "monsters",
-    "rarity": "common",
-    "tier": 1,
-    "cr": 0.5,
-    "role": "Duelliste Osseux",
     "size": 1
   },
   {
