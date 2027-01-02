@@ -15,7 +15,7 @@
     },
     "abilities": {
       "str": {
-        "value": 14,
+        "value": 13,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -38,7 +38,7 @@
         }
       },
       "dex": {
-        "value": 14,
+        "value": 13,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -61,7 +61,7 @@
         }
       },
       "con": {
-        "value": 16,
+        "value": 18,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -84,7 +84,7 @@
         }
       },
       "int": {
-        "value": 14,
+        "value": 13,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -107,7 +107,7 @@
         }
       },
       "wis": {
-        "value": 19,
+        "value": 22,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -130,7 +130,7 @@
         }
       },
       "cha": {
-        "value": 14,
+        "value": 13,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -222,18 +222,18 @@
         "limit": 1
       },
       "ac": {
-        "flat": 16,
+        "flat": 18,
         "calc": "natural"
       },
       "hd": {
         "spent": 0
       },
       "hp": {
-        "value": 78,
-        "max": 78,
+        "value": 148,
+        "max": 148,
         "temp": null,
         "tempmax": null,
-        "formula": "10d8 + 37"
+        "formula": "16d10 + 60"
       },
       "death": {
         "roll": {
@@ -260,7 +260,7 @@
     },
     "details": {
       "biography": {
-        "value": "<p><strong>Dungeon Maker (Fusion) — Épique (Tier 3 · Soutien & Soin)</strong></p><p>Invocation pixelisée extraite de la Matrice <em>Dungeon Maker (Fusion)</em>.</p>",
+        "value": "<p><strong>Dungeon Maker (Fusion) — Légendaire (Tier 4 · Soutien & Soin)</strong></p><p>Invocation pixelisée extraite de la Matrice <em>Dungeon Maker (Fusion)</em>.</p>",
         "public": ""
       },
       "alignment": "Unaligned",
@@ -272,7 +272,7 @@
         "value": "celestial",
         "custom": "Dungeon Maker (Fusion)"
       },
-      "cr": 5,
+      "cr": 9,
       "habitat": {
         "value": [],
         "custom": "Matrice Pixelisée"
@@ -303,7 +303,7 @@
       "license": "CC-BY-4.0"
     },
     "traits": {
-      "size": "med",
+      "size": "lg",
       "di": {
         "bypasses": [],
         "value": [],
@@ -335,7 +335,7 @@
         ],
         "custom": "Comprend les commandes de son Pixélomancien"
       },
-      "important": false
+      "important": true
     }
   },
   "prototypeToken": {
@@ -344,8 +344,8 @@
     "actorLink": false,
     "appendNumber": false,
     "prependAdjective": false,
-    "width": 1,
-    "height": 1,
+    "width": 2,
+    "height": 2,
     "texture": {
       "src": "modules/sovas-bags/assets/pixelmancer/dm-mon-044.webm",
       "anchorX": 0.5,
@@ -376,7 +376,7 @@
       "img": "icons/commodities/currency/coin-embossed-star-gold.webp",
       "system": {
         "description": {
-          "value": "<p>Effectue <strong>2 attaques</strong> de <em>Rayon Sacré</em> par Action.</p>",
+          "value": "<p>Effectue <strong>3 attaques</strong> de <em>Rayon Sacré</em> par Action.</p>",
           "chat": ""
         },
         "type": {
@@ -395,7 +395,7 @@
       "img": "icons/commodities/currency/coin-embossed-star-gold.webp",
       "system": {
         "description": {
-          "value": "<p><em>Attaque (à distance 60 ft) :</em> <code>2d8</code> dégâts (radiant).</p>",
+          "value": "<p><em>Attaque (à distance 60 ft) :</em> <code>3d8</code> dégâts (radiant).</p>",
           "chat": ""
         },
         "equipped": true,
@@ -412,7 +412,7 @@
         },
         "damage": {
           "base": {
-            "number": 2,
+            "number": 3,
             "denomination": 8,
             "bonus": "",
             "types": [
@@ -474,7 +474,7 @@
       "img": "icons/commodities/currency/coin-embossed-star-gold.webp",
       "system": {
         "description": {
-          "value": "<p>Restaure <code>3d8 + 3</code> PV à un allié à 40 ft (2/Repos Court).</p>",
+          "value": "<p>Restaure <code>5d8 + 6</code> PV à un allié à 40 ft (2/Repos Court).</p>",
           "chat": ""
         },
         "type": {
@@ -523,9 +523,9 @@
               "override": false
             },
             "healing": {
-              "number": 3,
+              "number": 5,
               "denomination": 8,
-              "bonus": "3",
+              "bonus": "6",
               "types": [
                 "healing"
               ],
@@ -553,8 +553,8 @@
         "slug": "dm-mon-044",
         "game": "dm",
         "banner": "monsters",
-        "rarity": "epic",
-        "tier": 3,
+        "rarity": "legendary",
+        "tier": 4,
         "role": "Soutien & Soin",
         "portrait": "modules/sovas-bags/assets/pixelmancer/dm-mon-044.webp",
         "tokenAnim": "modules/sovas-bags/assets/pixelmancer/dm-mon-044.webm"

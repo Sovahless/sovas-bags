@@ -15,7 +15,7 @@
     },
     "abilities": {
       "str": {
-        "value": 16,
+        "value": 13,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -38,7 +38,7 @@
         }
       },
       "dex": {
-        "value": 16,
+        "value": 13,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -61,7 +61,7 @@
         }
       },
       "con": {
-        "value": 16,
+        "value": 18,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -84,7 +84,7 @@
         }
       },
       "int": {
-        "value": 14,
+        "value": 13,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -107,7 +107,7 @@
         }
       },
       "wis": {
-        "value": 18,
+        "value": 13,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -130,7 +130,7 @@
         }
       },
       "cha": {
-        "value": 18,
+        "value": 22,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -207,7 +207,7 @@
         "units": "ft",
         "special": ""
       },
-      "spellcasting": "int",
+      "spellcasting": "cha",
       "exhaustion": 0,
       "concentration": {
         "ability": "",
@@ -222,18 +222,18 @@
         "limit": 1
       },
       "ac": {
-        "flat": 17,
+        "flat": 18,
         "calc": "natural"
       },
       "hd": {
         "spent": 0
       },
       "hp": {
-        "value": 80,
-        "max": 80,
+        "value": 148,
+        "max": 148,
         "temp": null,
         "tempmax": null,
-        "formula": "10d8 + 35"
+        "formula": "16d10 + 60"
       },
       "death": {
         "roll": {
@@ -260,7 +260,7 @@
     },
     "details": {
       "biography": {
-        "value": "<p><strong>Monstre Pixelisé — Épique (Tier 3 · Céleste Offensif & Soin)</strong></p><p>Un séraphin pixelisé à six ailes flamboyantes qui purifie les ennemis par des rayons solaires tout en soignant le groupe.</p>",
+        "value": "<p><strong>Monstre Pixelisé — Légendaire (Tier 4 · Céleste Offensif & Soin)</strong></p><p>Un séraphin pixelisé à six ailes flamboyantes qui purifie les ennemis par des rayons solaires tout en soignant le groupe.</p>",
         "public": ""
       },
       "alignment": "Unaligned",
@@ -272,7 +272,7 @@
         "value": "celestial",
         "custom": "Monstre Pixelisé"
       },
-      "cr": 5,
+      "cr": 9,
       "habitat": {
         "value": [],
         "custom": "Matrice Pixelisée"
@@ -303,7 +303,7 @@
       "license": "CC-BY-4.0"
     },
     "traits": {
-      "size": "med",
+      "size": "lg",
       "di": {
         "bypasses": [],
         "value": [
@@ -337,7 +337,7 @@
         ],
         "custom": "Comprend les commandes de son Pixélomancien"
       },
-      "important": false
+      "important": true
     }
   },
   "prototypeToken": {
@@ -346,8 +346,8 @@
     "actorLink": false,
     "appendNumber": false,
     "prependAdjective": false,
-    "width": 1,
-    "height": 1,
+    "width": 2,
+    "height": 2,
     "texture": {
       "src": "modules/sovas-bags/assets/pixelmancer/seraphin-solaire.webm",
       "anchorX": 0.5,
@@ -372,13 +372,32 @@
   },
   "items": [
     {
+      "_id": "spxM000017010000",
+      "name": "Attaques Multiples",
+      "type": "feat",
+      "img": "icons/magic/light/beam-explosion-orange.webp",
+      "system": {
+        "description": {
+          "value": "<p>Effectue <strong>3 attaques</strong> de <em>Rayon Séraphique</em> par Action.</p>",
+          "chat": ""
+        },
+        "type": {
+          "value": "monster",
+          "subtype": ""
+        },
+        "activities": {}
+      },
+      "effects": [],
+      "flags": {}
+    },
+    {
       "_id": "sovapixM17Itm001",
       "name": "Rayon Séraphique",
       "type": "weapon",
       "img": "icons/magic/light/beam-explosion-orange.webp",
       "system": {
         "description": {
-          "value": "<p><em>Attaque de sort à distance :</em> portée 60 ft. <em>Touché :</em> <code>2d10 + 4</code> dégâts radiants + <code>1d6</code> feu.</p>",
+          "value": "<p><em>Attaque de sort à distance :</em> portée 60 ft. <em>Touché :</em> <code>3d8 + 6</code> (radiant) + <code>2d6</code> (fire) dégâts radiants + <code>1d6</code> feu.</p>",
           "chat": ""
         },
         "equipped": true,
@@ -395,8 +414,8 @@
         },
         "damage": {
           "base": {
-            "number": 2,
-            "denomination": 10,
+            "number": 3,
+            "denomination": 8,
             "bonus": "",
             "types": [
               "radiant"
@@ -444,7 +463,7 @@
               "includeBase": true,
               "parts": [
                 {
-                  "number": 1,
+                  "number": 2,
                   "denomination": 6,
                   "bonus": "",
                   "types": [
@@ -475,7 +494,7 @@
       "img": "icons/commodities/treasure/brooch-crown-gold.webp",
       "system": {
         "description": {
-          "value": "<p>Restaure <code>3d8 + 4</code> PV à un allié à 40 ft et supprime un effet de Peur ou de Charme (2/Repos Court).</p>",
+          "value": "<p>Restaure <code>5d8 + 6</code> PV à un allié à 40 ft et supprime un effet de Peur ou de Charme (2/Repos Court).</p>",
           "chat": ""
         },
         "type": {
@@ -524,9 +543,9 @@
               "override": false
             },
             "healing": {
-              "number": 3,
+              "number": 5,
               "denomination": 8,
-              "bonus": "4",
+              "bonus": "6",
               "types": [
                 "healing"
               ],
@@ -552,8 +571,8 @@
     "sovas-bags": {
       "pixelmancer": {
         "slug": "seraphin-solaire",
-        "rarity": "epic",
-        "tier": 3,
+        "rarity": "legendary",
+        "tier": 4,
         "role": "Céleste Offensif & Soin",
         "portrait": "modules/sovas-bags/assets/pixelmancer/seraphin-solaire.webp",
         "tokenAnim": "modules/sovas-bags/assets/pixelmancer/seraphin-solaire.webm"

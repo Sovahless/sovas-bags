@@ -15,7 +15,7 @@
     },
     "abilities": {
       "str": {
-        "value": 20,
+        "value": 19,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -38,7 +38,7 @@
         }
       },
       "dex": {
-        "value": 12,
+        "value": 13,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -61,7 +61,7 @@
         }
       },
       "con": {
-        "value": 18,
+        "value": 17,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -84,7 +84,7 @@
         }
       },
       "int": {
-        "value": 8,
+        "value": 13,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -107,7 +107,7 @@
         }
       },
       "wis": {
-        "value": 12,
+        "value": 13,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -130,7 +130,7 @@
         }
       },
       "cha": {
-        "value": 12,
+        "value": 13,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -229,11 +229,11 @@
         "spent": 0
       },
       "hp": {
-        "value": 92,
-        "max": 92,
+        "value": 84,
+        "max": 84,
         "temp": null,
         "tempmax": null,
-        "formula": "10d10 + 37"
+        "formula": "11d8 + 34"
       },
       "death": {
         "roll": {
@@ -303,7 +303,7 @@
       "license": "CC-BY-4.0"
     },
     "traits": {
-      "size": "lg",
+      "size": "med",
       "di": {
         "bypasses": [],
         "value": [],
@@ -345,8 +345,8 @@
     "actorLink": false,
     "appendNumber": false,
     "prependAdjective": false,
-    "width": 2,
-    "height": 2,
+    "width": 1,
+    "height": 1,
     "texture": {
       "src": "modules/sovas-bags/assets/pixelmancer/minotaure-abyssal.webm",
       "anchorX": 0.5,
@@ -396,7 +396,7 @@
       "img": "icons/creatures/magical/spirit-mischief-fire-ice-blue.webp",
       "system": {
         "description": {
-          "value": "<p><em>Attaque d'arme au corps à corps :</em> portée 10 ft. <em>Touché :</em> <code>2d8 + 5</code> tranchants + <code>1d8</code> froid.</p>",
+          "value": "<p><em>Attaque d'arme au corps à corps :</em> portée 10 ft. <em>Touché :</em> <code>2d8 + 4</code> (slashing) + <code>1d8</code> (cold) tranchants + <code>1d8</code> froid.</p>",
           "chat": ""
         },
         "equipped": true,
@@ -493,7 +493,7 @@
       "img": "icons/magic/water/barrier-ice-water-cube.webp",
       "system": {
         "description": {
-          "value": "<p>Rayon de <strong>15 ft</strong> : JdS FOR ou <code>4d8</code> dégâts de froid/contondants et <strong>À terre</strong>.</p>",
+          "value": "<p>Rayon de <strong>20 ft</strong> : JdS FOR ou <code>5d8</code> dégâts de froid/contondants et <strong>À terre</strong>.</p>",
           "chat": ""
         },
         "type": {
@@ -537,7 +537,7 @@
             "target": {
               "template": {
                 "type": "radius",
-                "size": "15",
+                "size": "20",
                 "units": "ft",
                 "contiguous": false
               },
@@ -560,7 +560,7 @@
               "onSave": "half",
               "parts": [
                 {
-                  "number": 4,
+                  "number": 5,
                   "denomination": 8,
                   "bonus": "",
                   "types": [

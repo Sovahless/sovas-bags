@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000137",
-  "name": "Haut Paladin Corrompue",
+  "name": "Haut Paladin Corrompu",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-fh-216.webp",
   "folder": "sovaFolderPix003",
@@ -15,7 +15,7 @@
     },
     "abilities": {
       "str": {
-        "value": 21,
+        "value": 19,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -38,7 +38,7 @@
         }
       },
       "dex": {
-        "value": 16,
+        "value": 13,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -61,7 +61,7 @@
         }
       },
       "con": {
-        "value": 18,
+        "value": 17,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -84,7 +84,7 @@
         }
       },
       "int": {
-        "value": 16,
+        "value": 13,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -107,7 +107,7 @@
         }
       },
       "wis": {
-        "value": 16,
+        "value": 13,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -130,7 +130,7 @@
         }
       },
       "cha": {
-        "value": 16,
+        "value": 13,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -222,18 +222,18 @@
         "limit": 1
       },
       "ac": {
-        "flat": 19,
+        "flat": 17,
         "calc": "natural"
       },
       "hd": {
         "spent": 0
       },
       "hp": {
-        "value": 149,
-        "max": 149,
+        "value": 84,
+        "max": 84,
         "temp": null,
         "tempmax": null,
-        "formula": "16d8 + 70"
+        "formula": "11d8 + 34"
       },
       "death": {
         "roll": {
@@ -260,7 +260,7 @@
     },
     "details": {
       "biography": {
-        "value": "<p><strong>Dungeon Maker (Héros Corrompu) — Légendaire (Tier 4 · Paladin / Gardien)</strong></p><p>Invocation pixelisée extraite de la Matrice <em>Dungeon Maker (Héros Corrompu)</em>.</p>",
+        "value": "<p><strong>Dungeon Maker (Héros Corrompu) — Épique (Tier 3 · Paladin / Gardien)</strong></p><p>Invocation pixelisée extraite de la Matrice <em>Dungeon Maker (Héros Corrompu)</em>.</p>",
         "public": ""
       },
       "alignment": "Unaligned",
@@ -272,7 +272,7 @@
         "value": "fiend",
         "custom": "Dungeon Maker (Héros Corrompu)"
       },
-      "cr": 9,
+      "cr": 5,
       "habitat": {
         "value": [],
         "custom": "Matrice Pixelisée"
@@ -335,11 +335,11 @@
         ],
         "custom": "Comprend les commandes de son Pixélomancien"
       },
-      "important": true
+      "important": false
     }
   },
   "prototypeToken": {
-    "name": "Haut Paladin Corrompue",
+    "name": "Haut Paladin Corrompu",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,
@@ -376,7 +376,7 @@
       "img": "icons/magic/light/beams-explosion-blue.webp",
       "system": {
         "description": {
-          "value": "<p>Effectue <strong>3 attaques</strong> de <em>Lame Radiante</em> par Action.</p>",
+          "value": "<p>Effectue <strong>2 attaques</strong> de <em>Lame Radiante</em> par Action.</p>",
           "chat": ""
         },
         "type": {
@@ -395,7 +395,7 @@
       "img": "icons/magic/light/beams-explosion-blue.webp",
       "system": {
         "description": {
-          "value": "<p><em>Attaque (corps à corps 5 ft) :</em> <code>3d8</code> dégâts (radiant).</p>",
+          "value": "<p><em>Attaque (corps à corps 5 ft) :</em> <code>2d8</code> dégâts (radiant).</p>",
           "chat": ""
         },
         "equipped": true,
@@ -412,7 +412,7 @@
         },
         "damage": {
           "base": {
-            "number": 3,
+            "number": 2,
             "denomination": 8,
             "bonus": "",
             "types": [
@@ -474,7 +474,7 @@
       "img": "icons/magic/light/beams-explosion-blue.webp",
       "system": {
         "description": {
-          "value": "<p>Zone de <strong>25 ft</strong> de rayon : JdS CON ou <code>8d8</code> dégâts (radiant), moitié en cas de réussite.</p>",
+          "value": "<p>Zone de <strong>20 ft</strong> de rayon : JdS CON ou <code>5d8</code> dégâts (radiant), moitié en cas de réussite.</p>",
           "chat": ""
         },
         "type": {
@@ -518,7 +518,7 @@
             "target": {
               "template": {
                 "type": "radius",
-                "size": "25",
+                "size": "20",
                 "units": "ft",
                 "contiguous": false
               },
@@ -541,7 +541,7 @@
               "onSave": "half",
               "parts": [
                 {
-                  "number": 8,
+                  "number": 5,
                   "denomination": 8,
                   "bonus": "",
                   "types": [
@@ -573,8 +573,8 @@
         "slug": "dm-fh-216",
         "game": "dm",
         "banner": "corrupt",
-        "rarity": "legendary",
-        "tier": 4,
+        "rarity": "epic",
+        "tier": 3,
         "role": "Paladin / Gardien",
         "portrait": "modules/sovas-bags/assets/pixelmancer/dm-fh-216.webp",
         "tokenAnim": "modules/sovas-bags/assets/pixelmancer/dm-fh-216.webm"

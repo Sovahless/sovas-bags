@@ -15,7 +15,7 @@
     },
     "abilities": {
       "str": {
-        "value": 14,
+        "value": 13,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -38,7 +38,7 @@
         }
       },
       "dex": {
-        "value": 19,
+        "value": 22,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -61,7 +61,7 @@
         }
       },
       "con": {
-        "value": 16,
+        "value": 18,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -84,7 +84,7 @@
         }
       },
       "int": {
-        "value": 14,
+        "value": 13,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -107,7 +107,7 @@
         }
       },
       "wis": {
-        "value": 14,
+        "value": 13,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -130,7 +130,7 @@
         }
       },
       "cha": {
-        "value": 14,
+        "value": 13,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -222,18 +222,18 @@
         "limit": 1
       },
       "ac": {
-        "flat": 16,
+        "flat": 18,
         "calc": "natural"
       },
       "hd": {
         "spent": 0
       },
       "hp": {
-        "value": 78,
-        "max": 78,
+        "value": 148,
+        "max": 148,
         "temp": null,
         "tempmax": null,
-        "formula": "10d8 + 37"
+        "formula": "16d10 + 60"
       },
       "death": {
         "roll": {
@@ -260,7 +260,7 @@
     },
     "details": {
       "biography": {
-        "value": "<p><strong>Dungeon Maker (Fusion) — Épique (Tier 3 · Maître du Venin)</strong></p><p>Invocation pixelisée extraite de la Matrice <em>Dungeon Maker (Fusion)</em>.</p>",
+        "value": "<p><strong>Dungeon Maker (Fusion) — Légendaire (Tier 4 · Maître du Venin)</strong></p><p>Invocation pixelisée extraite de la Matrice <em>Dungeon Maker (Fusion)</em>.</p>",
         "public": ""
       },
       "alignment": "Unaligned",
@@ -272,7 +272,7 @@
         "value": "undead",
         "custom": "Dungeon Maker (Fusion)"
       },
-      "cr": 5,
+      "cr": 9,
       "habitat": {
         "value": [],
         "custom": "Matrice Pixelisée"
@@ -303,7 +303,7 @@
       "license": "CC-BY-4.0"
     },
     "traits": {
-      "size": "med",
+      "size": "lg",
       "di": {
         "bypasses": [],
         "value": [],
@@ -336,7 +336,7 @@
         ],
         "custom": "Comprend les commandes de son Pixélomancien"
       },
-      "important": false
+      "important": true
     }
   },
   "prototypeToken": {
@@ -345,8 +345,8 @@
     "actorLink": false,
     "appendNumber": false,
     "prependAdjective": false,
-    "width": 1,
-    "height": 1,
+    "width": 2,
+    "height": 2,
     "texture": {
       "src": "modules/sovas-bags/assets/pixelmancer/dm-mon-058.webm",
       "anchorX": 0.5,
@@ -377,7 +377,7 @@
       "img": "icons/commodities/biological/eye-tentacle-green-orange.webp",
       "system": {
         "description": {
-          "value": "<p>Effectue <strong>2 attaques</strong> de <em>Dard Venimeux</em> par Action.</p>",
+          "value": "<p>Effectue <strong>3 attaques</strong> de <em>Dard Venimeux</em> par Action.</p>",
           "chat": ""
         },
         "type": {
@@ -396,7 +396,7 @@
       "img": "icons/commodities/biological/eye-tentacle-green-orange.webp",
       "system": {
         "description": {
-          "value": "<p><em>Attaque (à distance 40 ft) :</em> <code>2d8</code> dégâts (poison).</p>",
+          "value": "<p><em>Attaque (à distance 40 ft) :</em> <code>3d8</code> dégâts (poison).</p>",
           "chat": ""
         },
         "equipped": true,
@@ -413,7 +413,7 @@
         },
         "damage": {
           "base": {
-            "number": 2,
+            "number": 3,
             "denomination": 8,
             "bonus": "",
             "types": [
@@ -475,7 +475,7 @@
       "img": "icons/commodities/biological/eye-tentacle-green-orange.webp",
       "system": {
         "description": {
-          "value": "<p>Zone de <strong>20 ft</strong> de rayon : JdS CON ou <code>5d8</code> dégâts (poison), moitié en cas de réussite.</p>",
+          "value": "<p>Zone de <strong>25 ft</strong> de rayon : JdS CON ou <code>8d8</code> dégâts (poison), moitié en cas de réussite.</p>",
           "chat": ""
         },
         "type": {
@@ -519,7 +519,7 @@
             "target": {
               "template": {
                 "type": "radius",
-                "size": "20",
+                "size": "25",
                 "units": "ft",
                 "contiguous": false
               },
@@ -542,7 +542,7 @@
               "onSave": "half",
               "parts": [
                 {
-                  "number": 5,
+                  "number": 8,
                   "denomination": 8,
                   "bonus": "",
                   "types": [
@@ -574,8 +574,8 @@
         "slug": "dm-mon-058",
         "game": "dm",
         "banner": "monsters",
-        "rarity": "epic",
-        "tier": 3,
+        "rarity": "legendary",
+        "tier": 4,
         "role": "Maître du Venin",
         "portrait": "modules/sovas-bags/assets/pixelmancer/dm-mon-058.webp",
         "tokenAnim": "modules/sovas-bags/assets/pixelmancer/dm-mon-058.webm"

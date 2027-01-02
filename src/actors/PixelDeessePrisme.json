@@ -15,7 +15,7 @@
     },
     "abilities": {
       "str": {
-        "value": 14,
+        "value": 13,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -38,7 +38,7 @@
         }
       },
       "dex": {
-        "value": 20,
+        "value": 13,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -61,7 +61,7 @@
         }
       },
       "con": {
-        "value": 17,
+        "value": 18,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -84,7 +84,7 @@
         }
       },
       "int": {
-        "value": 22,
+        "value": 13,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -107,7 +107,7 @@
         }
       },
       "wis": {
-        "value": 20,
+        "value": 13,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -229,11 +229,11 @@
         "spent": 0
       },
       "hp": {
-        "value": 134,
-        "max": 134,
+        "value": 148,
+        "max": 148,
         "temp": null,
         "tempmax": null,
-        "formula": "16d8 + 62"
+        "formula": "16d10 + 60"
       },
       "death": {
         "roll": {
@@ -303,7 +303,7 @@
       "license": "CC-BY-4.0"
     },
     "traits": {
-      "size": "med",
+      "size": "lg",
       "di": {
         "bypasses": [],
         "value": [
@@ -351,8 +351,8 @@
     "actorLink": false,
     "appendNumber": false,
     "prependAdjective": false,
-    "width": 1,
-    "height": 1,
+    "width": 2,
+    "height": 2,
     "texture": {
       "src": "modules/sovas-bags/assets/pixelmancer/deesse-prisme.webm",
       "anchorX": 0.5,
@@ -383,7 +383,7 @@
       "img": "icons/magic/light/beam-explosion-pink-purple.webp",
       "system": {
         "description": {
-          "value": "<p>Lance <strong>2 Rayons Prismatiques</strong> par Action.</p>",
+          "value": "<p>Effectue <strong>3 attaques</strong> de <em>Rayon Prismatique</em> par Action.</p>",
           "chat": ""
         },
         "type": {
@@ -402,7 +402,7 @@
       "img": "icons/magic/light/beam-explosion-pink-purple.webp",
       "system": {
         "description": {
-          "value": "<p><em>Attaque de sort à distance :</em> portée 120 ft. <em>Touché :</em> <code>3d8 + 6</code> dégâts radiants ou de force.</p>",
+          "value": "<p><em>Attaque de sort à distance :</em> portée 120 ft. <em>Touché :</em> <code>3d8</code> dégâts radiants ou de force.</p>",
           "chat": ""
         },
         "equipped": true,

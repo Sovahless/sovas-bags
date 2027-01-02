@@ -15,7 +15,7 @@
     },
     "abilities": {
       "str": {
-        "value": 16,
+        "value": 13,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -84,7 +84,7 @@
         }
       },
       "int": {
-        "value": 16,
+        "value": 13,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -107,7 +107,7 @@
         }
       },
       "wis": {
-        "value": 16,
+        "value": 13,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -130,7 +130,7 @@
         }
       },
       "cha": {
-        "value": 20,
+        "value": 13,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -229,11 +229,11 @@
         "spent": 0
       },
       "hp": {
-        "value": 134,
-        "max": 134,
+        "value": 148,
+        "max": 148,
         "temp": null,
         "tempmax": null,
-        "formula": "16d8 + 62"
+        "formula": "16d10 + 60"
       },
       "death": {
         "roll": {
@@ -303,7 +303,7 @@
       "license": "CC-BY-4.0"
     },
     "traits": {
-      "size": "med",
+      "size": "lg",
       "di": {
         "bypasses": [],
         "value": [
@@ -348,8 +348,8 @@
     "actorLink": false,
     "appendNumber": false,
     "prependAdjective": false,
-    "width": 1,
-    "height": 1,
+    "width": 2,
+    "height": 2,
     "texture": {
       "src": "modules/sovas-bags/assets/pixelmancer/faucheuse-stellaire.webm",
       "anchorX": 0.5,
@@ -373,6 +373,25 @@
     }
   },
   "items": [
+    {
+      "_id": "spxM000024010000",
+      "name": "Attaques Multiples",
+      "type": "feat",
+      "img": "icons/magic/death/skull-energy-light-purple.webp",
+      "system": {
+        "description": {
+          "value": "<p>Effectue <strong>3 attaques</strong> de <em>Faux Dimensionnelle</em> par Action.</p>",
+          "chat": ""
+        },
+        "type": {
+          "value": "monster",
+          "subtype": ""
+        },
+        "activities": {}
+      },
+      "effects": [],
+      "flags": {}
+    },
     {
       "_id": "sovapixM24Itm001",
       "name": "Attaques Multiples & Tranchant du Destin",
@@ -399,7 +418,7 @@
       "img": "icons/magic/death/skull-energy-light-purple.webp",
       "system": {
         "description": {
-          "value": "<p><em>Attaque d'arme au corps à corps :</em> portée 10 ft. <em>Touché :</em> <code>2d8 + 6</code> dégâts nécrotiques et de force.</p>",
+          "value": "<p><em>Attaque d'arme au corps à corps :</em> portée 10 ft. <em>Touché :</em> <code>3d8 + 6</code> (necrotic) + <code>2d6</code> (force) dégâts nécrotiques et de force.</p>",
           "chat": ""
         },
         "equipped": true,
@@ -416,7 +435,7 @@
         },
         "damage": {
           "base": {
-            "number": 2,
+            "number": 3,
             "denomination": 8,
             "bonus": "",
             "types": [
@@ -465,7 +484,7 @@
               "includeBase": true,
               "parts": [
                 {
-                  "number": 1,
+                  "number": 2,
                   "denomination": 6,
                   "bonus": "",
                   "types": [
@@ -496,7 +515,7 @@
       "img": "icons/magic/light/beam-explosion-pink-purple.webp",
       "system": {
         "description": {
-          "value": "<p>Ligne/Rayon de <strong>20 ft</strong> : JdS CON ou <code>8d8</code> dégâts nécrotiques (moitié en cas de réussite).</p>",
+          "value": "<p>Ligne/Rayon de <strong>25 ft</strong> : JdS CON ou <code>8d8</code> dégâts nécrotiques (moitié en cas de réussite).</p>",
           "chat": ""
         },
         "type": {
@@ -540,7 +559,7 @@
             "target": {
               "template": {
                 "type": "radius",
-                "size": "20",
+                "size": "25",
                 "units": "ft",
                 "contiguous": false
               },
@@ -555,7 +574,7 @@
                 "con"
               ],
               "dc": {
-                "calculation": "cha",
+                "calculation": "dex",
                 "formula": ""
               }
             },

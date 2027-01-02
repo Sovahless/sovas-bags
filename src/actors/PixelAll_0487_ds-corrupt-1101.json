@@ -61,7 +61,7 @@
         }
       },
       "con": {
-        "value": 15,
+        "value": 17,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -84,7 +84,7 @@
         }
       },
       "int": {
-        "value": 17,
+        "value": 19,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -222,18 +222,18 @@
         "limit": 1
       },
       "ac": {
-        "flat": 15,
+        "flat": 17,
         "calc": "natural"
       },
       "hd": {
         "spent": 0
       },
       "hp": {
-        "value": 48,
-        "max": 48,
+        "value": 84,
+        "max": 84,
         "temp": null,
         "tempmax": null,
-        "formula": "7d8 + 18"
+        "formula": "11d8 + 34"
       },
       "death": {
         "roll": {
@@ -260,7 +260,7 @@
     },
     "details": {
       "biography": {
-        "value": "<p><strong>Dungeon Squad (Corrompu) — Rare (Tier 2 · Nécromancien)</strong></p><p>Invocation pixelisée extraite de la Matrice <em>Dungeon Squad (Corrompu)</em>.</p>",
+        "value": "<p><strong>Dungeon Squad (Corrompu) — Épique (Tier 3 · Nécromancien)</strong></p><p>Invocation pixelisée extraite de la Matrice <em>Dungeon Squad (Corrompu)</em>.</p>",
         "public": ""
       },
       "alignment": "Unaligned",
@@ -272,7 +272,7 @@
         "value": "fiend",
         "custom": "Dungeon Squad (Corrompu)"
       },
-      "cr": 2,
+      "cr": 5,
       "habitat": {
         "value": [],
         "custom": "Matrice Pixelisée"
@@ -395,7 +395,7 @@
       "img": "icons/magic/death/skull-energy-light-purple.webp",
       "system": {
         "description": {
-          "value": "<p><em>Attaque (à distance 60 ft) :</em> <code>2d6</code> dégâts (necrotic).</p>",
+          "value": "<p><em>Attaque (à distance 60 ft) :</em> <code>2d8</code> dégâts (necrotic).</p>",
           "chat": ""
         },
         "equipped": true,
@@ -413,7 +413,7 @@
         "damage": {
           "base": {
             "number": 2,
-            "denomination": 6,
+            "denomination": 8,
             "bonus": "",
             "types": [
               "necrotic"
@@ -474,7 +474,7 @@
       "img": "icons/magic/death/skull-energy-light-purple.webp",
       "system": {
         "description": {
-          "value": "<p>Zone de <strong>15 ft</strong> de rayon : JdS CON ou <code>3d6</code> dégâts (necrotic), moitié en cas de réussite.</p>",
+          "value": "<p>Zone de <strong>20 ft</strong> de rayon : JdS CON ou <code>5d8</code> dégâts (necrotic), moitié en cas de réussite.</p>",
           "chat": ""
         },
         "type": {
@@ -518,7 +518,7 @@
             "target": {
               "template": {
                 "type": "radius",
-                "size": "15",
+                "size": "20",
                 "units": "ft",
                 "contiguous": false
               },
@@ -541,8 +541,8 @@
               "onSave": "half",
               "parts": [
                 {
-                  "number": 3,
-                  "denomination": 6,
+                  "number": 5,
+                  "denomination": 8,
                   "bonus": "",
                   "types": [
                     "necrotic"
@@ -573,8 +573,8 @@
         "slug": "ds-corrupt-1101",
         "game": "ds",
         "banner": "corrupt",
-        "rarity": "rare",
-        "tier": 2,
+        "rarity": "epic",
+        "tier": 3,
         "role": "Nécromancien",
         "portrait": "modules/sovas-bags/assets/pixelmancer/ds-corrupt-1101.webp",
         "tokenAnim": "modules/sovas-bags/assets/pixelmancer/ds-corrupt-1101.webm"

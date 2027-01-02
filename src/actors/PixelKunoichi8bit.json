@@ -15,7 +15,7 @@
     },
     "abilities": {
       "str": {
-        "value": 10,
+        "value": 13,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -61,7 +61,7 @@
         }
       },
       "con": {
-        "value": 11,
+        "value": 15,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -84,7 +84,7 @@
         }
       },
       "int": {
-        "value": 12,
+        "value": 13,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -107,7 +107,7 @@
         }
       },
       "wis": {
-        "value": 12,
+        "value": 13,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -130,7 +130,7 @@
         }
       },
       "cha": {
-        "value": 11,
+        "value": 13,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -222,18 +222,18 @@
         "limit": 1
       },
       "ac": {
-        "flat": 14,
+        "flat": 16,
         "calc": "natural"
       },
       "hd": {
         "spent": 0
       },
       "hp": {
-        "value": 19,
-        "max": 19,
+        "value": 50,
+        "max": 50,
         "temp": null,
         "tempmax": null,
-        "formula": "4d8 + 1"
+        "formula": "7d8 + 18"
       },
       "death": {
         "roll": {
@@ -260,7 +260,7 @@
     },
     "details": {
       "biography": {
-        "value": "<p><strong>Bannière Héroïque — Commun (Tier 1 · Ninja Agile)</strong></p><p>Une ninja fulgurante issue de <em>Dungeon Maker</em> qui décoche des kunais avant de disparaître dans un nuage de fumée pixelisée.</p>",
+        "value": "<p><strong>Bannière Héroïque — Rare (Tier 2 · Ninja Agile)</strong></p><p>Une ninja fulgurante issue de <em>Dungeon Maker</em> qui décoche des kunais avant de disparaître dans un nuage de fumée pixelisée.</p>",
         "public": ""
       },
       "alignment": "Unaligned",
@@ -272,7 +272,7 @@
         "value": "humanoid",
         "custom": "Héros Pixelisé"
       },
-      "cr": 0.5,
+      "cr": 2,
       "habitat": {
         "value": [],
         "custom": "Bannière Héroïque Pixelisée"
@@ -369,13 +369,32 @@
   },
   "items": [
     {
+      "_id": "spxM000041010000",
+      "name": "Attaques Multiples",
+      "type": "feat",
+      "img": "icons/commodities/claws/claw-blue-grey.webp",
+      "system": {
+        "description": {
+          "value": "<p>Effectue <strong>2 attaques</strong> de <em>Kunai & Lame d'Ombre</em> par Action.</p>",
+          "chat": ""
+        },
+        "type": {
+          "value": "monster",
+          "subtype": ""
+        },
+        "activities": {}
+      },
+      "effects": [],
+      "flags": {}
+    },
+    {
       "_id": "sovapixM41Itm001",
       "name": "Kunai & Lame d'Ombre",
       "type": "weapon",
       "img": "icons/commodities/claws/claw-blue-grey.webp",
       "system": {
         "description": {
-          "value": "<p><em>Attaque d'arme (mêlée 5 ft ou jet 40 ft) :</em> <em>Touché :</em> <code>1d6 + 3</code> perforants.</p>",
+          "value": "<p><em>Attaque d'arme (mêlée 5 ft ou jet 40 ft) :</em> <em>Touché :</em> <code>2d6</code> perforants.</p>",
           "chat": ""
         },
         "equipped": true,
@@ -392,7 +411,7 @@
         },
         "damage": {
           "base": {
-            "number": 1,
+            "number": 2,
             "denomination": 6,
             "bonus": "",
             "types": [
@@ -465,6 +484,104 @@
       },
       "effects": [],
       "flags": {}
+    },
+    {
+      "_id": "spxS000041010000",
+      "name": "Déferlante Pixelisée (Recharge 5–6)",
+      "type": "feat",
+      "img": "icons/commodities/claws/claw-blue-grey.webp",
+      "system": {
+        "description": {
+          "value": "<p>Zone de <strong>15 ft</strong> de rayon : JdS DEX ou <code>3d6</code> dégâts (piercing), moitié en cas de réussite.</p>",
+          "chat": ""
+        },
+        "type": {
+          "value": "monster",
+          "subtype": ""
+        },
+        "uses": {
+          "spent": 0,
+          "max": "1",
+          "recovery": [
+            {
+              "period": "recharge",
+              "formula": "5",
+              "type": "recoverAll"
+            }
+          ]
+        },
+        "activities": {
+          "spxA000041010000": {
+            "_id": "spxA000041010000",
+            "type": "save",
+            "name": "Déferlante Pixelisée",
+            "activation": {
+              "type": "action",
+              "value": 1,
+              "condition": ""
+            },
+            "consumption": {
+              "targets": [
+                {
+                  "type": "itemUses",
+                  "value": "1",
+                  "target": ""
+                }
+              ]
+            },
+            "range": {
+              "units": "self",
+              "override": false
+            },
+            "target": {
+              "template": {
+                "type": "radius",
+                "size": "15",
+                "units": "ft",
+                "contiguous": false
+              },
+              "affects": {
+                "type": "creature",
+                "count": ""
+              },
+              "override": false
+            },
+            "save": {
+              "ability": [
+                "dex"
+              ],
+              "dc": {
+                "calculation": "dex",
+                "formula": ""
+              }
+            },
+            "damage": {
+              "onSave": "half",
+              "parts": [
+                {
+                  "number": 3,
+                  "denomination": 6,
+                  "bonus": "",
+                  "types": [
+                    "piercing"
+                  ],
+                  "custom": {
+                    "enabled": false,
+                    "formula": ""
+                  },
+                  "scaling": {
+                    "mode": "",
+                    "number": 1,
+                    "formula": ""
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      "effects": [],
+      "flags": {}
     }
   ],
   "effects": [],
@@ -473,8 +590,8 @@
       "pixelmancer": {
         "slug": "kunoichi-8bit",
         "banner": "heroes",
-        "rarity": "common",
-        "tier": 1,
+        "rarity": "rare",
+        "tier": 2,
         "role": "Ninja Agile",
         "portrait": "modules/sovas-bags/assets/pixelmancer/kunoichi-8bit.webp",
         "tokenAnim": "modules/sovas-bags/assets/pixelmancer/kunoichi-8bit.webm"

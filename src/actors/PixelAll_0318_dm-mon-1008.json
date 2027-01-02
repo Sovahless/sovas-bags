@@ -15,7 +15,7 @@
     },
     "abilities": {
       "str": {
-        "value": 14,
+        "value": 13,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -38,7 +38,7 @@
         }
       },
       "dex": {
-        "value": 14,
+        "value": 13,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -61,7 +61,7 @@
         }
       },
       "con": {
-        "value": 16,
+        "value": 18,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -84,7 +84,7 @@
         }
       },
       "int": {
-        "value": 19,
+        "value": 22,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -107,7 +107,7 @@
         }
       },
       "wis": {
-        "value": 14,
+        "value": 13,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -130,7 +130,7 @@
         }
       },
       "cha": {
-        "value": 14,
+        "value": 13,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -222,18 +222,18 @@
         "limit": 1
       },
       "ac": {
-        "flat": 16,
+        "flat": 18,
         "calc": "natural"
       },
       "hd": {
         "spent": 0
       },
       "hp": {
-        "value": 75,
-        "max": 75,
+        "value": 148,
+        "max": 148,
         "temp": null,
         "tempmax": null,
-        "formula": "10d8 + 37"
+        "formula": "16d10 + 60"
       },
       "death": {
         "roll": {
@@ -260,7 +260,7 @@
     },
     "details": {
       "biography": {
-        "value": "<p><strong>Dungeon Maker (Skin Dark Lord) — Épique (Tier 3 · Mage Arcanique)</strong></p><p>Invocation pixelisée extraite de la Matrice <em>Dungeon Maker (Skin Dark Lord)</em>.</p>",
+        "value": "<p><strong>Dungeon Maker (Skin Dark Lord) — Légendaire (Tier 4 · Mage Arcanique)</strong></p><p>Invocation pixelisée extraite de la Matrice <em>Dungeon Maker (Skin Dark Lord)</em>.</p>",
         "public": ""
       },
       "alignment": "Unaligned",
@@ -272,7 +272,7 @@
         "value": "celestial",
         "custom": "Dungeon Maker (Skin Dark Lord)"
       },
-      "cr": 5,
+      "cr": 9,
       "habitat": {
         "value": [],
         "custom": "Matrice Pixelisée"
@@ -303,7 +303,7 @@
       "license": "CC-BY-4.0"
     },
     "traits": {
-      "size": "med",
+      "size": "lg",
       "di": {
         "bypasses": [],
         "value": [],
@@ -335,7 +335,7 @@
         ],
         "custom": "Comprend les commandes de son Pixélomancien"
       },
-      "important": false
+      "important": true
     }
   },
   "prototypeToken": {
@@ -344,8 +344,8 @@
     "actorLink": false,
     "appendNumber": false,
     "prependAdjective": false,
-    "width": 1,
-    "height": 1,
+    "width": 2,
+    "height": 2,
     "texture": {
       "src": "modules/sovas-bags/assets/pixelmancer/dm-mon-1008.webm",
       "anchorX": 0.5,
@@ -376,7 +376,7 @@
       "img": "icons/magic/fire/explosion-flame-lightning-strike.webp",
       "system": {
         "description": {
-          "value": "<p>Effectue <strong>2 attaques</strong> de <em>Éclair d'Énergie</em> par Action.</p>",
+          "value": "<p>Effectue <strong>3 attaques</strong> de <em>Éclair d'Énergie</em> par Action.</p>",
           "chat": ""
         },
         "type": {
@@ -395,7 +395,7 @@
       "img": "icons/magic/fire/explosion-flame-lightning-strike.webp",
       "system": {
         "description": {
-          "value": "<p><em>Attaque (à distance 90 ft) :</em> <code>2d8</code> dégâts (lightning).</p>",
+          "value": "<p><em>Attaque (à distance 90 ft) :</em> <code>3d8</code> dégâts (lightning).</p>",
           "chat": ""
         },
         "equipped": true,
@@ -412,7 +412,7 @@
         },
         "damage": {
           "base": {
-            "number": 2,
+            "number": 3,
             "denomination": 8,
             "bonus": "",
             "types": [
@@ -474,7 +474,7 @@
       "img": "icons/magic/fire/explosion-flame-lightning-strike.webp",
       "system": {
         "description": {
-          "value": "<p>Zone de <strong>20 ft</strong> de rayon : JdS DEX ou <code>5d8</code> dégâts (lightning), moitié en cas de réussite.</p>",
+          "value": "<p>Zone de <strong>25 ft</strong> de rayon : JdS DEX ou <code>8d8</code> dégâts (lightning), moitié en cas de réussite.</p>",
           "chat": ""
         },
         "type": {
@@ -518,7 +518,7 @@
             "target": {
               "template": {
                 "type": "radius",
-                "size": "20",
+                "size": "25",
                 "units": "ft",
                 "contiguous": false
               },
@@ -541,7 +541,7 @@
               "onSave": "half",
               "parts": [
                 {
-                  "number": 5,
+                  "number": 8,
                   "denomination": 8,
                   "bonus": "",
                   "types": [
@@ -573,8 +573,8 @@
         "slug": "dm-mon-1008",
         "game": "dm",
         "banner": "skins",
-        "rarity": "epic",
-        "tier": 3,
+        "rarity": "legendary",
+        "tier": 4,
         "role": "Mage Arcanique",
         "portrait": "modules/sovas-bags/assets/pixelmancer/dm-mon-1008.webp",
         "tokenAnim": "modules/sovas-bags/assets/pixelmancer/dm-mon-1008.webm"

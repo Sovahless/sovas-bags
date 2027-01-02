@@ -61,7 +61,7 @@
         }
       },
       "con": {
-        "value": 15,
+        "value": 18,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -130,7 +130,7 @@
         }
       },
       "cha": {
-        "value": 17,
+        "value": 22,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -222,18 +222,18 @@
         "limit": 1
       },
       "ac": {
-        "flat": 15,
+        "flat": 18,
         "calc": "natural"
       },
       "hd": {
         "spent": 0
       },
       "hp": {
-        "value": 48,
-        "max": 48,
+        "value": 148,
+        "max": 148,
         "temp": null,
         "tempmax": null,
-        "formula": "7d8 + 18"
+        "formula": "16d10 + 60"
       },
       "death": {
         "roll": {
@@ -260,7 +260,7 @@
     },
     "details": {
       "biography": {
-        "value": "<p><strong>Dungeon Squad (Corrompu) — Rare (Tier 2 · Maître des Ombres)</strong></p><p>Invocation pixelisée extraite de la Matrice <em>Dungeon Squad (Corrompu)</em>.</p>",
+        "value": "<p><strong>Dungeon Squad (Corrompu) — Légendaire (Tier 4 · Maître des Ombres)</strong></p><p>Invocation pixelisée extraite de la Matrice <em>Dungeon Squad (Corrompu)</em>.</p>",
         "public": ""
       },
       "alignment": "Unaligned",
@@ -272,7 +272,7 @@
         "value": "fiend",
         "custom": "Dungeon Squad (Corrompu)"
       },
-      "cr": 2,
+      "cr": 9,
       "habitat": {
         "value": [],
         "custom": "Matrice Pixelisée"
@@ -303,7 +303,7 @@
       "license": "CC-BY-4.0"
     },
     "traits": {
-      "size": "med",
+      "size": "lg",
       "di": {
         "bypasses": [],
         "value": [],
@@ -336,7 +336,7 @@
         ],
         "custom": "Comprend les commandes de son Pixélomancien"
       },
-      "important": false
+      "important": true
     }
   },
   "prototypeToken": {
@@ -345,8 +345,8 @@
     "actorLink": false,
     "appendNumber": false,
     "prependAdjective": false,
-    "width": 1,
-    "height": 1,
+    "width": 2,
+    "height": 2,
     "texture": {
       "src": "modules/sovas-bags/assets/pixelmancer/ds-corrupt-3102.webm",
       "anchorX": 0.5,
@@ -377,7 +377,7 @@
       "img": "icons/magic/light/beam-explosion-pink-purple.webp",
       "system": {
         "description": {
-          "value": "<p>Effectue <strong>2 attaques</strong> de <em>Griffe du Néant</em> par Action.</p>",
+          "value": "<p>Effectue <strong>3 attaques</strong> de <em>Griffe du Néant</em> par Action.</p>",
           "chat": ""
         },
         "type": {
@@ -396,7 +396,7 @@
       "img": "icons/magic/light/beam-explosion-pink-purple.webp",
       "system": {
         "description": {
-          "value": "<p><em>Attaque (à distance 60 ft) :</em> <code>2d6</code> dégâts (psychic).</p>",
+          "value": "<p><em>Attaque (à distance 60 ft) :</em> <code>3d8</code> dégâts (psychic).</p>",
           "chat": ""
         },
         "equipped": true,
@@ -413,8 +413,8 @@
         },
         "damage": {
           "base": {
-            "number": 2,
-            "denomination": 6,
+            "number": 3,
+            "denomination": 8,
             "bonus": "",
             "types": [
               "psychic"
@@ -475,7 +475,7 @@
       "img": "icons/magic/light/beam-explosion-pink-purple.webp",
       "system": {
         "description": {
-          "value": "<p>Zone de <strong>15 ft</strong> de rayon : JdS WIS ou <code>3d6</code> dégâts (psychic), moitié en cas de réussite.</p>",
+          "value": "<p>Zone de <strong>25 ft</strong> de rayon : JdS WIS ou <code>8d8</code> dégâts (psychic), moitié en cas de réussite.</p>",
           "chat": ""
         },
         "type": {
@@ -519,7 +519,7 @@
             "target": {
               "template": {
                 "type": "radius",
-                "size": "15",
+                "size": "25",
                 "units": "ft",
                 "contiguous": false
               },
@@ -542,8 +542,8 @@
               "onSave": "half",
               "parts": [
                 {
-                  "number": 3,
-                  "denomination": 6,
+                  "number": 8,
+                  "denomination": 8,
                   "bonus": "",
                   "types": [
                     "psychic"
@@ -574,8 +574,8 @@
         "slug": "ds-corrupt-3102",
         "game": "ds",
         "banner": "corrupt",
-        "rarity": "rare",
-        "tier": 2,
+        "rarity": "legendary",
+        "tier": 4,
         "role": "Maître des Ombres",
         "portrait": "modules/sovas-bags/assets/pixelmancer/ds-corrupt-3102.webp",
         "tokenAnim": "modules/sovas-bags/assets/pixelmancer/ds-corrupt-3102.webm"

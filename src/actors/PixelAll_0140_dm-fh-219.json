@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000140",
-  "name": "Joaillière Arcanique Corrompue",
+  "name": "Joaillière Corrompue",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-fh-219.webp",
   "folder": "sovaFolderPix003",
@@ -15,7 +15,7 @@
     },
     "abilities": {
       "str": {
-        "value": 16,
+        "value": 13,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -38,7 +38,7 @@
         }
       },
       "dex": {
-        "value": 21,
+        "value": 19,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -61,7 +61,7 @@
         }
       },
       "con": {
-        "value": 18,
+        "value": 17,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -84,7 +84,7 @@
         }
       },
       "int": {
-        "value": 16,
+        "value": 13,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -107,7 +107,7 @@
         }
       },
       "wis": {
-        "value": 16,
+        "value": 13,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -130,7 +130,7 @@
         }
       },
       "cha": {
-        "value": 16,
+        "value": 13,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -229,11 +229,11 @@
         "spent": 0
       },
       "hp": {
-        "value": 135,
-        "max": 135,
+        "value": 84,
+        "max": 84,
         "temp": null,
         "tempmax": null,
-        "formula": "16d8 + 70"
+        "formula": "11d8 + 34"
       },
       "death": {
         "roll": {
@@ -260,7 +260,7 @@
     },
     "details": {
       "biography": {
-        "value": "<p><strong>Dungeon Maker (Héros Corrompu) — Légendaire (Tier 4 · Maître du Venin)</strong></p><p>Invocation pixelisée extraite de la Matrice <em>Dungeon Maker (Héros Corrompu)</em>.</p>",
+        "value": "<p><strong>Dungeon Maker (Héros Corrompu) — Épique (Tier 3 · Maître du Venin)</strong></p><p>Invocation pixelisée extraite de la Matrice <em>Dungeon Maker (Héros Corrompu)</em>.</p>",
         "public": ""
       },
       "alignment": "Unaligned",
@@ -272,7 +272,7 @@
         "value": "fiend",
         "custom": "Dungeon Maker (Héros Corrompu)"
       },
-      "cr": 9,
+      "cr": 5,
       "habitat": {
         "value": [],
         "custom": "Matrice Pixelisée"
@@ -336,11 +336,11 @@
         ],
         "custom": "Comprend les commandes de son Pixélomancien"
       },
-      "important": true
+      "important": false
     }
   },
   "prototypeToken": {
-    "name": "Joaillière Arcanique Corrompue",
+    "name": "Joaillière Corrompue",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,
@@ -377,7 +377,7 @@
       "img": "icons/commodities/biological/eye-tentacle-green-orange.webp",
       "system": {
         "description": {
-          "value": "<p>Effectue <strong>3 attaques</strong> de <em>Dard Venimeux</em> par Action.</p>",
+          "value": "<p>Effectue <strong>2 attaques</strong> de <em>Dard Venimeux</em> par Action.</p>",
           "chat": ""
         },
         "type": {
@@ -396,7 +396,7 @@
       "img": "icons/commodities/biological/eye-tentacle-green-orange.webp",
       "system": {
         "description": {
-          "value": "<p><em>Attaque (à distance 40 ft) :</em> <code>3d8</code> dégâts (poison).</p>",
+          "value": "<p><em>Attaque (à distance 40 ft) :</em> <code>2d8</code> dégâts (poison).</p>",
           "chat": ""
         },
         "equipped": true,
@@ -413,7 +413,7 @@
         },
         "damage": {
           "base": {
-            "number": 3,
+            "number": 2,
             "denomination": 8,
             "bonus": "",
             "types": [
@@ -475,7 +475,7 @@
       "img": "icons/commodities/biological/eye-tentacle-green-orange.webp",
       "system": {
         "description": {
-          "value": "<p>Zone de <strong>25 ft</strong> de rayon : JdS CON ou <code>8d8</code> dégâts (poison), moitié en cas de réussite.</p>",
+          "value": "<p>Zone de <strong>20 ft</strong> de rayon : JdS CON ou <code>5d8</code> dégâts (poison), moitié en cas de réussite.</p>",
           "chat": ""
         },
         "type": {
@@ -519,7 +519,7 @@
             "target": {
               "template": {
                 "type": "radius",
-                "size": "25",
+                "size": "20",
                 "units": "ft",
                 "contiguous": false
               },
@@ -542,7 +542,7 @@
               "onSave": "half",
               "parts": [
                 {
-                  "number": 8,
+                  "number": 5,
                   "denomination": 8,
                   "bonus": "",
                   "types": [
@@ -574,8 +574,8 @@
         "slug": "dm-fh-219",
         "game": "dm",
         "banner": "corrupt",
-        "rarity": "legendary",
-        "tier": 4,
+        "rarity": "epic",
+        "tier": 3,
         "role": "Maître du Venin",
         "portrait": "modules/sovas-bags/assets/pixelmancer/dm-fh-219.webp",
         "tokenAnim": "modules/sovas-bags/assets/pixelmancer/dm-fh-219.webm"

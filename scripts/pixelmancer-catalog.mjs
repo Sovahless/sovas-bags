@@ -1,6 +1,6 @@
 /**
- * Sova's Bags — Pixélomancien Complete 617-Unit Animated Roster
- * Aggregates every unique HD animated character from Dungeon Maker (434), Dungeon Squad (111), and Dungeon Within (72).
+ * Sova's Bags — Pixélomancien Complete 566-Unit Animated Roster
+ * Aggregates every unique HD animated character from Dungeon Maker (386), Dungeon Squad (111), and Dungeon Within (69).
  */
 
 const MODULE_ID = "sovas-bags";
@@ -8,11 +8,11 @@ const ACTOR_PACK_ID = `${MODULE_ID}.sovas-bags-actors`;
 
 export const BANNER_META = {
   monsters: { key: "monsters", label: "Monstres & Fusions", icon: "🐉", desc: "Tous les Monstres & Fusions (Dungeon Maker, Squad & Within)" },
-  within:   { key: "within",   label: "Dungeon Within",     icon: "🌌", desc: "Les 72 unités complètes de Dungeon Within (Bêtes, Élémentaires, Morts-Vivants, Héros)" },
+  within:   { key: "within",   label: "Dungeon Within",     icon: "🌌", desc: "Les 69 unités complètes de Dungeon Within (Bêtes, Élémentaires, Morts-Vivants, Héros)" },
   heroes:   { key: "heroes",   label: "Héros & Déesses",    icon: "👑", desc: "Tous les Héros, Déesses, Paladins, Ninjas & Archanges" },
   corrupt:  { key: "corrupt",  label: "Corrompus & Lords",  icon: "💀", desc: "Dark Lords, Héros Corrompus (FH / Corrupt) & Secrets" },
   skins:    { key: "skins",    label: "Méka, Neo & Skins",  icon: "🤖", desc: "Variantes Méka, Neo, Medic, Mariées & Formes Dark Lords" },
-  all:      { key: "all",      label: "Universelle (TOUT)", icon: "🌀", desc: "Les 617 personnages animés des 3 jeux réunis !" }
+  all:      { key: "all",      label: "Universelle (TOUT)", icon: "🌀", desc: "Les 566 personnages animés des 3 jeux réunis !" }
 };
 
 export const PIXEL_MONSTER_CATALOG = [
@@ -106,11 +106,11 @@ export const PIXEL_MONSTER_CATALOG = [
     "name": "Séraphin Solaire",
     "game": "dm",
     "banner": "monsters",
-    "rarity": "epic",
-    "tier": 3,
-    "cr": 5,
+    "rarity": "legendary",
+    "tier": 4,
+    "cr": 9,
     "role": "Céleste Offensif & Soin",
-    "size": 1
+    "size": 2
   },
   {
     "id": "sovapixMob000018",
@@ -134,7 +134,7 @@ export const PIXEL_MONSTER_CATALOG = [
     "tier": 3,
     "cr": 5,
     "role": "Colosse Givrant",
-    "size": 2
+    "size": 1
   },
   {
     "id": "sovapixMob000034",
@@ -170,7 +170,7 @@ export const PIXEL_MONSTER_CATALOG = [
     "tier": 3,
     "cr": 5,
     "role": "Colosse Incandescent",
-    "size": 2
+    "size": 1
   },
   {
     "id": "sovapixMob000020",
@@ -206,7 +206,7 @@ export const PIXEL_MONSTER_CATALOG = [
     "tier": 4,
     "cr": 9,
     "role": "Archimage & Support",
-    "size": 1
+    "size": 2
   },
   {
     "id": "sovapixMob000023",
@@ -230,7 +230,7 @@ export const PIXEL_MONSTER_CATALOG = [
     "tier": 4,
     "cr": 9,
     "role": "Avatar de la Fin",
-    "size": 1
+    "size": 2
   },
   {
     "id": "sovapixMob000037",
@@ -238,11 +238,11 @@ export const PIXEL_MONSTER_CATALOG = [
     "name": "Seigneur Squelette",
     "game": "dw",
     "banner": "monsters",
-    "rarity": "legendary",
-    "tier": 4,
-    "cr": 9,
+    "rarity": "epic",
+    "tier": 3,
+    "cr": 5,
     "role": "Roi des Os Colossal",
-    "size": 2
+    "size": 1
   },
   {
     "id": "sovapixMob000038",
@@ -250,9 +250,9 @@ export const PIXEL_MONSTER_CATALOG = [
     "name": "Reine de Sang Vampire",
     "game": "dw",
     "banner": "monsters",
-    "rarity": "legendary",
-    "tier": 4,
-    "cr": 9,
+    "rarity": "epic",
+    "tier": 3,
+    "cr": 5,
     "role": "Souveraine Écarlate",
     "size": 1
   },
@@ -266,7 +266,7 @@ export const PIXEL_MONSTER_CATALOG = [
     "tier": 4,
     "cr": 9,
     "role": "Chronomancienne Cosmique",
-    "size": 1
+    "size": 2
   },
   {
     "id": "sovapixMob000040",
@@ -286,9 +286,9 @@ export const PIXEL_MONSTER_CATALOG = [
     "name": "Kunoichi 8-Bit",
     "game": "dm",
     "banner": "heroes",
-    "rarity": "common",
-    "tier": 1,
-    "cr": 0.5,
+    "rarity": "rare",
+    "tier": 2,
+    "cr": 2,
     "role": "Ninja Agile",
     "size": 1
   },
@@ -298,9 +298,9 @@ export const PIXEL_MONSTER_CATALOG = [
     "name": "Neko Ninja",
     "game": "dw",
     "banner": "heroes",
-    "rarity": "common",
-    "tier": 1,
-    "cr": 0.5,
+    "rarity": "rare",
+    "tier": 2,
+    "cr": 2,
     "role": "Assassin Félin",
     "size": 1
   },
@@ -370,9 +370,9 @@ export const PIXEL_MONSTER_CATALOG = [
     "name": "Paladin d'Argent",
     "game": "ds",
     "banner": "heroes",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
+    "rarity": "epic",
+    "tier": 3,
+    "cr": 5,
     "role": "Gardienne Sacrée",
     "size": 1
   },
@@ -394,9 +394,9 @@ export const PIXEL_MONSTER_CATALOG = [
     "name": "Hallebardière Sombre",
     "game": "dw",
     "banner": "heroes",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
+    "rarity": "epic",
+    "tier": 3,
+    "cr": 5,
     "role": "Paladin Déchue",
     "size": 1
   },
@@ -506,7 +506,7 @@ export const PIXEL_MONSTER_CATALOG = [
     "tier": 4,
     "cr": 9,
     "role": "Avatar Astral",
-    "size": 1
+    "size": 2
   },
   {
     "id": "sovapixMob000060",
@@ -530,7 +530,7 @@ export const PIXEL_MONSTER_CATALOG = [
     "tier": 4,
     "cr": 9,
     "role": "Maître des Ombres",
-    "size": 1
+    "size": 2
   },
   {
     "id": "sovapixMob000062",
@@ -682,9 +682,9 @@ export const PIXEL_MONSTER_CATALOG = [
     "name": "Moine Martiale Corrompue",
     "game": "dm",
     "banner": "corrupt",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
+    "rarity": "common",
+    "tier": 1,
+    "cr": 0.5,
     "role": "Assassin / Ninja",
     "size": 1
   },
@@ -694,9 +694,9 @@ export const PIXEL_MONSTER_CATALOG = [
     "name": "Chevalière Corrompue",
     "game": "dm",
     "banner": "corrupt",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
+    "rarity": "common",
+    "tier": 1,
+    "cr": 0.5,
     "role": "Paladin / Gardien",
     "size": 1
   },
@@ -706,9 +706,9 @@ export const PIXEL_MONSTER_CATALOG = [
     "name": "Garde Royale Corrompue",
     "game": "dm",
     "banner": "corrupt",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
+    "rarity": "common",
+    "tier": 1,
+    "cr": 0.5,
     "role": "Paladin / Gardien",
     "size": 1
   },
@@ -742,9 +742,9 @@ export const PIXEL_MONSTER_CATALOG = [
     "name": "Cuisinière Corrompue",
     "game": "dm",
     "banner": "corrupt",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
+    "rarity": "common",
+    "tier": 1,
+    "cr": 0.5,
     "role": "Tireur d'Élite",
     "size": 1
   },
@@ -754,9 +754,9 @@ export const PIXEL_MONSTER_CATALOG = [
     "name": "Alchimiste Corrompue",
     "game": "dm",
     "banner": "corrupt",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
+    "rarity": "common",
+    "tier": 1,
+    "cr": 0.5,
     "role": "Maître du Venin",
     "size": 1
   },
@@ -790,9 +790,9 @@ export const PIXEL_MONSTER_CATALOG = [
     "name": "Valkyrie Corrompue",
     "game": "dm",
     "banner": "corrupt",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
+    "rarity": "epic",
+    "tier": 3,
+    "cr": 5,
     "role": "Paladin / Gardien",
     "size": 1
   },
@@ -862,9 +862,9 @@ export const PIXEL_MONSTER_CATALOG = [
     "name": "Jardinière Arcanique Corrompue",
     "game": "dm",
     "banner": "corrupt",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
+    "rarity": "common",
+    "tier": 1,
+    "cr": 0.5,
     "role": "Mage Arcanique",
     "size": 1
   },
@@ -910,9 +910,9 @@ export const PIXEL_MONSTER_CATALOG = [
     "name": "Combattante Pinky Corrompue",
     "game": "dm",
     "banner": "corrupt",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
+    "rarity": "common",
+    "tier": 1,
+    "cr": 0.5,
     "role": "Gardien Sylvestre",
     "size": 1
   },
@@ -922,9 +922,9 @@ export const PIXEL_MONSTER_CATALOG = [
     "name": "Athlète d'Ombre Corrompue",
     "game": "dm",
     "banner": "corrupt",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
+    "rarity": "common",
+    "tier": 1,
+    "cr": 0.5,
     "role": "Maître des Ombres",
     "size": 1
   },
@@ -1174,9 +1174,9 @@ export const PIXEL_MONSTER_CATALOG = [
     "name": "Grand Chef Corrompue",
     "game": "dm",
     "banner": "corrupt",
-    "rarity": "epic",
-    "tier": 3,
-    "cr": 5,
+    "rarity": "rare",
+    "tier": 2,
+    "cr": 2,
     "role": "Tireur d'Élite",
     "size": 1
   },
@@ -1207,7 +1207,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000118",
     "slug": "dm-fh-121",
-    "name": "Nécromancien Corrompue",
+    "name": "Nécromancienne Corrompue",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "epic",
@@ -1354,9 +1354,9 @@ export const PIXEL_MONSTER_CATALOG = [
     "name": "Vagabonde Corrompue",
     "game": "dm",
     "banner": "corrupt",
-    "rarity": "epic",
-    "tier": 3,
-    "cr": 5,
+    "rarity": "rare",
+    "tier": 2,
+    "cr": 2,
     "role": "Ninja Voleuse",
     "size": 1
   },
@@ -1366,9 +1366,9 @@ export const PIXEL_MONSTER_CATALOG = [
     "name": "Forgeronne Corrompue",
     "game": "dm",
     "banner": "corrupt",
-    "rarity": "epic",
-    "tier": 3,
-    "cr": 5,
+    "rarity": "rare",
+    "tier": 2,
+    "cr": 2,
     "role": "Combattant Brutal",
     "size": 1
   },
@@ -1387,19 +1387,19 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000133",
     "slug": "dm-fh-211",
-    "name": "Maid Corrompue",
+    "name": "Servante de Combat Corrompue",
     "game": "dm",
     "banner": "corrupt",
-    "rarity": "epic",
-    "tier": 3,
-    "cr": 5,
+    "rarity": "rare",
+    "tier": 2,
+    "cr": 2,
     "role": "Combattant Brutal",
     "size": 1
   },
   {
     "id": "sovapixMob000134",
     "slug": "dm-fh-212",
-    "name": "Snake Tamer Corrompue",
+    "name": "Dompteuse de Serpents Corrompue",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "epic",
@@ -1423,7 +1423,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000136",
     "slug": "dm-fh-214",
-    "name": "Magic Swordsman Corrompue",
+    "name": "Épéiste Magique Corrompue",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "epic",
@@ -1435,122 +1435,122 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000137",
     "slug": "dm-fh-216",
-    "name": "Higher Paladin Corrompue",
+    "name": "Haut Paladin Corrompu",
     "game": "dm",
     "banner": "corrupt",
-    "rarity": "legendary",
-    "tier": 4,
-    "cr": 9,
+    "rarity": "epic",
+    "tier": 3,
+    "cr": 5,
     "role": "Paladin / Gardien",
     "size": 1
   },
   {
     "id": "sovapixMob000138",
     "slug": "dm-fh-217",
-    "name": "Archangel Corrompue",
+    "name": "Archange Corrompue (DM)",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "legendary",
     "tier": 4,
     "cr": 9,
     "role": "Maître des Ombres",
-    "size": 1
+    "size": 2
   },
   {
     "id": "sovapixMob000139",
     "slug": "dm-fh-218",
-    "name": "Coo-King Corrompue",
+    "name": "Roi Cuisinier Corrompu",
     "game": "dm",
     "banner": "corrupt",
-    "rarity": "legendary",
-    "tier": 4,
-    "cr": 9,
+    "rarity": "rare",
+    "tier": 2,
+    "cr": 2,
     "role": "Tireur d'Élite",
     "size": 1
   },
   {
     "id": "sovapixMob000140",
     "slug": "dm-fh-219",
-    "name": "Jeweler Corrompue",
+    "name": "Joaillière Corrompue",
     "game": "dm",
     "banner": "corrupt",
-    "rarity": "legendary",
-    "tier": 4,
-    "cr": 9,
+    "rarity": "epic",
+    "tier": 3,
+    "cr": 5,
     "role": "Maître du Venin",
     "size": 1
   },
   {
     "id": "sovapixMob000141",
     "slug": "dm-fh-220",
-    "name": "Tactical Weapon Corrompue",
+    "name": "Arme Tactique Corrompue",
     "game": "dm",
     "banner": "corrupt",
-    "rarity": "legendary",
-    "tier": 4,
-    "cr": 9,
+    "rarity": "epic",
+    "tier": 3,
+    "cr": 5,
     "role": "Tireur d'Élite",
     "size": 1
   },
   {
     "id": "sovapixMob000142",
     "slug": "dm-fh-221",
-    "name": "Witch of Death Corrompue",
+    "name": "Sorcière de la Mort Corrompue",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "legendary",
     "tier": 4,
     "cr": 9,
     "role": "Nécromancien",
-    "size": 1
+    "size": 2
   },
   {
     "id": "sovapixMob000143",
     "slug": "dm-fh-222",
-    "name": "Athena Corrompue",
+    "name": "Athéna Corrompue",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "legendary",
     "tier": 4,
     "cr": 9,
     "role": "Paladin / Gardien",
-    "size": 1
+    "size": 2
   },
   {
     "id": "sovapixMob000144",
     "slug": "dm-fh-223",
-    "name": "Little Dragon Corrompue",
+    "name": "Petit Dragon Corrompu",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "legendary",
     "tier": 4,
     "cr": 9,
     "role": "Combattant Brutal",
-    "size": 1
+    "size": 2
   },
   {
     "id": "sovapixMob000145",
     "slug": "dm-fh-224",
-    "name": "Empress Corrompue",
+    "name": "Impératrice Corrompue",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "legendary",
     "tier": 4,
     "cr": 9,
     "role": "Assassin / Ninja",
-    "size": 1
+    "size": 2
   },
   {
     "id": "sovapixMob000146",
     "slug": "dm-fh-225",
-    "name": "Godspeaker Corrompue",
+    "name": "Oratrice Divine Corrompue",
     "game": "dm",
     "banner": "corrupt",
     "rarity": "legendary",
     "tier": 4,
     "cr": 9,
     "role": "Paladin / Gardien",
-    "size": 1
+    "size": 2
   },
   {
     "id": "sovapixMob000147",
@@ -1798,9 +1798,9 @@ export const PIXEL_MONSTER_CATALOG = [
     "name": "Paladin",
     "game": "dm",
     "banner": "heroes",
-    "rarity": "common",
-    "tier": 1,
-    "cr": 0.5,
+    "rarity": "rare",
+    "tier": 2,
+    "cr": 2,
     "role": "Paladin / Gardien",
     "size": 1
   },
@@ -1822,9 +1822,9 @@ export const PIXEL_MONSTER_CATALOG = [
     "name": "Cuisinière",
     "game": "dm",
     "banner": "heroes",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
+    "rarity": "common",
+    "tier": 1,
+    "cr": 0.5,
     "role": "Tireur d'Élite",
     "size": 1
   },
@@ -1834,9 +1834,9 @@ export const PIXEL_MONSTER_CATALOG = [
     "name": "Alchimiste",
     "game": "dm",
     "banner": "heroes",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
+    "rarity": "common",
+    "tier": 1,
+    "cr": 0.5,
     "role": "Maître du Venin",
     "size": 1
   },
@@ -1918,9 +1918,9 @@ export const PIXEL_MONSTER_CATALOG = [
     "name": "Jardinière Arcanique",
     "game": "dm",
     "banner": "heroes",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
+    "rarity": "common",
+    "tier": 1,
+    "cr": 0.5,
     "role": "Mage Arcanique",
     "size": 1
   },
@@ -1942,9 +1942,9 @@ export const PIXEL_MONSTER_CATALOG = [
     "name": "Invocatrice de Foudre",
     "game": "dm",
     "banner": "heroes",
-    "rarity": "legendary",
-    "tier": 4,
-    "cr": 9,
+    "rarity": "rare",
+    "tier": 2,
+    "cr": 2,
     "role": "Mage Arcanique",
     "size": 1
   },
@@ -1966,9 +1966,9 @@ export const PIXEL_MONSTER_CATALOG = [
     "name": "Combattante Pinky",
     "game": "dm",
     "banner": "heroes",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
+    "rarity": "common",
+    "tier": 1,
+    "cr": 0.5,
     "role": "Gardien Sylvestre",
     "size": 1
   },
@@ -1978,9 +1978,9 @@ export const PIXEL_MONSTER_CATALOG = [
     "name": "Athlète d'Ombre",
     "game": "dm",
     "banner": "heroes",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
+    "rarity": "common",
+    "tier": 1,
+    "cr": 0.5,
     "role": "Maître des Ombres",
     "size": 1
   },
@@ -2182,9 +2182,9 @@ export const PIXEL_MONSTER_CATALOG = [
     "name": "Paladin Élite",
     "game": "dm",
     "banner": "heroes",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
+    "rarity": "epic",
+    "tier": 3,
+    "cr": 5,
     "role": "Paladin / Gardien",
     "size": 1
   },
@@ -2194,9 +2194,9 @@ export const PIXEL_MONSTER_CATALOG = [
     "name": "Ange Élite",
     "game": "dm",
     "banner": "heroes",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
+    "rarity": "epic",
+    "tier": 3,
+    "cr": 5,
     "role": "Soutien & Soin",
     "size": 1
   },
@@ -2386,9 +2386,9 @@ export const PIXEL_MONSTER_CATALOG = [
     "name": "Vagabonde",
     "game": "dm",
     "banner": "heroes",
-    "rarity": "epic",
-    "tier": 3,
-    "cr": 5,
+    "rarity": "rare",
+    "tier": 2,
+    "cr": 2,
     "role": "Ninja Voleuse",
     "size": 1
   },
@@ -2398,9 +2398,9 @@ export const PIXEL_MONSTER_CATALOG = [
     "name": "Forgeronne",
     "game": "dm",
     "banner": "heroes",
-    "rarity": "epic",
-    "tier": 3,
-    "cr": 5,
+    "rarity": "rare",
+    "tier": 2,
+    "cr": 2,
     "role": "Combattant Brutal",
     "size": 1
   },
@@ -2419,19 +2419,19 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000219",
     "slug": "dm-hero-211",
-    "name": "Maid",
+    "name": "Servante de Combat",
     "game": "dm",
     "banner": "heroes",
-    "rarity": "epic",
-    "tier": 3,
-    "cr": 5,
+    "rarity": "rare",
+    "tier": 2,
+    "cr": 2,
     "role": "Combattant Brutal",
     "size": 1
   },
   {
     "id": "sovapixMob000220",
     "slug": "dm-hero-212",
-    "name": "Snake Tamer",
+    "name": "Dompteuse de Serpents",
     "game": "dm",
     "banner": "heroes",
     "rarity": "epic",
@@ -2455,7 +2455,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000222",
     "slug": "dm-hero-214",
-    "name": "Magic Swordsman",
+    "name": "Épéiste Magique",
     "game": "dm",
     "banner": "heroes",
     "rarity": "epic",
@@ -2467,7 +2467,7 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000223",
     "slug": "dm-hero-216",
-    "name": "Higher Paladin",
+    "name": "Haut Paladin",
     "game": "dm",
     "banner": "heroes",
     "rarity": "epic",
@@ -2479,110 +2479,110 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000224",
     "slug": "dm-hero-217",
-    "name": "Archangel",
+    "name": "Archange",
     "game": "dm",
     "banner": "heroes",
-    "rarity": "epic",
-    "tier": 3,
-    "cr": 5,
+    "rarity": "legendary",
+    "tier": 4,
+    "cr": 9,
     "role": "Soutien & Soin",
-    "size": 1
+    "size": 2
   },
   {
     "id": "sovapixMob000225",
     "slug": "dm-hero-218",
-    "name": "Coo-King",
+    "name": "Roi Cuisinier",
     "game": "dm",
     "banner": "heroes",
-    "rarity": "epic",
-    "tier": 3,
-    "cr": 5,
+    "rarity": "rare",
+    "tier": 2,
+    "cr": 2,
     "role": "Tireur d'Élite",
     "size": 1
   },
   {
     "id": "sovapixMob000226",
     "slug": "dm-hero-219",
-    "name": "Jeweler",
+    "name": "Joaillière",
     "game": "dm",
     "banner": "heroes",
-    "rarity": "legendary",
-    "tier": 4,
-    "cr": 9,
+    "rarity": "epic",
+    "tier": 3,
+    "cr": 5,
     "role": "Maître du Venin",
     "size": 1
   },
   {
     "id": "sovapixMob000227",
     "slug": "dm-hero-220",
-    "name": "Tactical Weapon",
+    "name": "Arme Tactique",
     "game": "dm",
     "banner": "heroes",
-    "rarity": "legendary",
-    "tier": 4,
-    "cr": 9,
+    "rarity": "epic",
+    "tier": 3,
+    "cr": 5,
     "role": "Tireur d'Élite",
     "size": 1
   },
   {
     "id": "sovapixMob000228",
     "slug": "dm-hero-221",
-    "name": "Witch of Death",
+    "name": "Sorcière de la Mort",
     "game": "dm",
     "banner": "heroes",
     "rarity": "legendary",
     "tier": 4,
     "cr": 9,
     "role": "Nécromancien",
-    "size": 1
+    "size": 2
   },
   {
     "id": "sovapixMob000229",
     "slug": "dm-hero-222",
-    "name": "Athena",
+    "name": "Athéna",
     "game": "dm",
     "banner": "heroes",
     "rarity": "legendary",
     "tier": 4,
     "cr": 9,
     "role": "Paladin / Gardien",
-    "size": 1
+    "size": 2
   },
   {
     "id": "sovapixMob000230",
     "slug": "dm-hero-223",
-    "name": "Little Dragon",
+    "name": "Petit Dragon",
     "game": "dm",
     "banner": "heroes",
     "rarity": "legendary",
     "tier": 4,
     "cr": 9,
     "role": "Combattant Brutal",
-    "size": 1
+    "size": 2
   },
   {
     "id": "sovapixMob000231",
     "slug": "dm-hero-224",
-    "name": "Empress",
+    "name": "Impératrice",
     "game": "dm",
     "banner": "heroes",
     "rarity": "legendary",
     "tier": 4,
     "cr": 9,
     "role": "Assassin / Ninja",
-    "size": 1
+    "size": 2
   },
   {
     "id": "sovapixMob000232",
     "slug": "dm-hero-225",
-    "name": "Godspeaker",
+    "name": "Oratrice Divine",
     "game": "dm",
     "banner": "heroes",
     "rarity": "legendary",
     "tier": 4,
     "cr": 9,
     "role": "Paladin / Gardien",
-    "size": 1
+    "size": 2
   },
   {
     "id": "sovapixMob000233",
@@ -2890,9 +2890,9 @@ export const PIXEL_MONSTER_CATALOG = [
     "name": "Femme-Lézard",
     "game": "dm",
     "banner": "monsters",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
+    "rarity": "common",
+    "tier": 1,
+    "cr": 0.5,
     "role": "Cryomancien",
     "size": 1
   },
@@ -2950,9 +2950,9 @@ export const PIXEL_MONSTER_CATALOG = [
     "name": "Ifrit Fille",
     "game": "dm",
     "banner": "monsters",
-    "rarity": "common",
-    "tier": 1,
-    "cr": 0.5,
+    "rarity": "rare",
+    "tier": 2,
+    "cr": 2,
     "role": "Pyromancien",
     "size": 1
   },
@@ -3022,9 +3022,9 @@ export const PIXEL_MONSTER_CATALOG = [
     "name": "Vampire Fille",
     "game": "dm",
     "banner": "monsters",
-    "rarity": "epic",
-    "tier": 3,
-    "cr": 5,
+    "rarity": "rare",
+    "tier": 2,
+    "cr": 2,
     "role": "Seigneur de Sang",
     "size": 1
   },
@@ -3070,9 +3070,9 @@ export const PIXEL_MONSTER_CATALOG = [
     "name": "Fée",
     "game": "dm",
     "banner": "monsters",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
+    "rarity": "epic",
+    "tier": 3,
+    "cr": 5,
     "role": "Soutien & Soin",
     "size": 1
   },
@@ -3118,9 +3118,9 @@ export const PIXEL_MONSTER_CATALOG = [
     "name": "Chevalier de la Mort",
     "game": "dm",
     "banner": "monsters",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
+    "rarity": "epic",
+    "tier": 3,
+    "cr": 5,
     "role": "Paladin / Gardien",
     "size": 1
   },
@@ -3142,9 +3142,9 @@ export const PIXEL_MONSTER_CATALOG = [
     "name": "Dryanide",
     "game": "dm",
     "banner": "monsters",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
+    "rarity": "epic",
+    "tier": 3,
+    "cr": 5,
     "role": "Tireur d'Élite",
     "size": 1
   },
@@ -3202,9 +3202,9 @@ export const PIXEL_MONSTER_CATALOG = [
     "name": "Moissonneuse d'Âmes",
     "game": "dm",
     "banner": "monsters",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
+    "rarity": "epic",
+    "tier": 3,
+    "cr": 5,
     "role": "Maître des Ombres",
     "size": 1
   },
@@ -3250,11 +3250,11 @@ export const PIXEL_MONSTER_CATALOG = [
     "name": "Thétis Éveillée",
     "game": "dm",
     "banner": "monsters",
-    "rarity": "epic",
-    "tier": 3,
-    "cr": 5,
+    "rarity": "legendary",
+    "tier": 4,
+    "cr": 9,
     "role": "Soutien & Soin",
-    "size": 1
+    "size": 2
   },
   {
     "id": "sovapixMob000291",
@@ -3274,11 +3274,11 @@ export const PIXEL_MONSTER_CATALOG = [
     "name": "Cléopâtre Éveillée",
     "game": "dm",
     "banner": "monsters",
-    "rarity": "epic",
-    "tier": 3,
-    "cr": 5,
+    "rarity": "legendary",
+    "tier": 4,
+    "cr": 9,
     "role": "Mage Arcanique",
-    "size": 1
+    "size": 2
   },
   {
     "id": "sovapixMob000293",
@@ -3286,11 +3286,11 @@ export const PIXEL_MONSTER_CATALOG = [
     "name": "Fée Éveillée",
     "game": "dm",
     "banner": "monsters",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
+    "rarity": "legendary",
+    "tier": 4,
+    "cr": 9,
     "role": "Soutien & Soin",
-    "size": 1
+    "size": 2
   },
   {
     "id": "sovapixMob000294",
@@ -3298,11 +3298,11 @@ export const PIXEL_MONSTER_CATALOG = [
     "name": "Croc-Blanc Éveillée",
     "game": "dm",
     "banner": "monsters",
-    "rarity": "epic",
-    "tier": 3,
-    "cr": 5,
+    "rarity": "legendary",
+    "tier": 4,
+    "cr": 9,
     "role": "Combattant Brutal",
-    "size": 1
+    "size": 2
   },
   {
     "id": "sovapixMob000295",
@@ -3343,14 +3343,14 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000298",
     "slug": "dm-mon-053",
-    "name": "Chevalier de la Mort Éveillée",
+    "name": "Chevalier de la Mort Éveillé",
     "game": "dm",
     "banner": "monsters",
-    "rarity": "epic",
-    "tier": 3,
-    "cr": 5,
+    "rarity": "legendary",
+    "tier": 4,
+    "cr": 9,
     "role": "Tank Cuirassé",
-    "size": 1
+    "size": 2
   },
   {
     "id": "sovapixMob000299",
@@ -3370,23 +3370,23 @@ export const PIXEL_MONSTER_CATALOG = [
     "name": "Dryanide Éveillée",
     "game": "dm",
     "banner": "monsters",
-    "rarity": "epic",
-    "tier": 3,
-    "cr": 5,
+    "rarity": "legendary",
+    "tier": 4,
+    "cr": 9,
     "role": "Soutien & Soin",
-    "size": 1
+    "size": 2
   },
   {
     "id": "sovapixMob000301",
     "slug": "dm-mon-056",
-    "name": "Dragon d'Os Éveillée",
+    "name": "Dragon d'Os Éveillé",
     "game": "dm",
     "banner": "monsters",
-    "rarity": "epic",
-    "tier": 3,
-    "cr": 5,
+    "rarity": "legendary",
+    "tier": 4,
+    "cr": 9,
     "role": "Assassin / Ninja",
-    "size": 1
+    "size": 2
   },
   {
     "id": "sovapixMob000302",
@@ -3406,11 +3406,11 @@ export const PIXEL_MONSTER_CATALOG = [
     "name": "Corbeau Sombre Éveillée",
     "game": "dm",
     "banner": "monsters",
-    "rarity": "epic",
-    "tier": 3,
-    "cr": 5,
+    "rarity": "legendary",
+    "tier": 4,
+    "cr": 9,
     "role": "Maître du Venin",
-    "size": 1
+    "size": 2
   },
   {
     "id": "sovapixMob000304",
@@ -3418,11 +3418,11 @@ export const PIXEL_MONSTER_CATALOG = [
     "name": "Miko Dragon Éveillée",
     "game": "dm",
     "banner": "monsters",
-    "rarity": "epic",
-    "tier": 3,
-    "cr": 5,
+    "rarity": "legendary",
+    "tier": 4,
+    "cr": 9,
     "role": "Tireur d'Élite",
-    "size": 1
+    "size": 2
   },
   {
     "id": "sovapixMob000305",
@@ -3430,11 +3430,11 @@ export const PIXEL_MONSTER_CATALOG = [
     "name": "Moissonneuse d'Âmes Éveillée",
     "game": "dm",
     "banner": "monsters",
-    "rarity": "epic",
-    "tier": 3,
-    "cr": 5,
+    "rarity": "legendary",
+    "tier": 4,
+    "cr": 9,
     "role": "Mage Arcanique",
-    "size": 1
+    "size": 2
   },
   {
     "id": "sovapixMob000306",
@@ -3451,14 +3451,14 @@ export const PIXEL_MONSTER_CATALOG = [
   {
     "id": "sovapixMob000307",
     "slug": "dm-mon-062",
-    "name": "Druide Ancien Éveillée",
+    "name": "Druide Ancien Éveillé",
     "game": "dm",
     "banner": "monsters",
-    "rarity": "epic",
-    "tier": 3,
-    "cr": 5,
+    "rarity": "legendary",
+    "tier": 4,
+    "cr": 9,
     "role": "Gardien Sylvestre",
-    "size": 1
+    "size": 2
   },
   {
     "id": "sovapixMob000308",
@@ -3502,11 +3502,11 @@ export const PIXEL_MONSTER_CATALOG = [
     "name": "Lilith (Éveillée)",
     "game": "dm",
     "banner": "skins",
-    "rarity": "epic",
-    "tier": 3,
-    "cr": 5,
+    "rarity": "legendary",
+    "tier": 4,
+    "cr": 9,
     "role": "Souveraine Charmeuse",
-    "size": 1
+    "size": 2
   },
   {
     "id": "sovapixMob000312",
@@ -3514,11 +3514,11 @@ export const PIXEL_MONSTER_CATALOG = [
     "name": "Elizabeth (Éveillée)",
     "game": "dm",
     "banner": "skins",
-    "rarity": "epic",
-    "tier": 3,
-    "cr": 5,
+    "rarity": "legendary",
+    "tier": 4,
+    "cr": 9,
     "role": "Seigneur de Sang",
-    "size": 1
+    "size": 2
   },
   {
     "id": "sovapixMob000313",
@@ -3526,11 +3526,11 @@ export const PIXEL_MONSTER_CATALOG = [
     "name": "Rebecca (Éveillée)",
     "game": "dm",
     "banner": "skins",
-    "rarity": "epic",
-    "tier": 3,
-    "cr": 5,
+    "rarity": "legendary",
+    "tier": 4,
+    "cr": 9,
     "role": "Nécromancien",
-    "size": 1
+    "size": 2
   },
   {
     "id": "sovapixMob000314",
@@ -3538,11 +3538,11 @@ export const PIXEL_MONSTER_CATALOG = [
     "name": "Emma (Éveillée)",
     "game": "dm",
     "banner": "skins",
-    "rarity": "epic",
-    "tier": 3,
-    "cr": 5,
+    "rarity": "legendary",
+    "tier": 4,
+    "cr": 9,
     "role": "Combattant Brutal",
-    "size": 1
+    "size": 2
   },
   {
     "id": "sovapixMob000315",
@@ -3550,11 +3550,11 @@ export const PIXEL_MONSTER_CATALOG = [
     "name": "Tania (Éveillée)",
     "game": "dm",
     "banner": "skins",
-    "rarity": "epic",
-    "tier": 3,
-    "cr": 5,
+    "rarity": "legendary",
+    "tier": 4,
+    "cr": 9,
     "role": "Pyromancien",
-    "size": 1
+    "size": 2
   },
   {
     "id": "sovapixMob000316",
@@ -3562,11 +3562,11 @@ export const PIXEL_MONSTER_CATALOG = [
     "name": "Floria (Éveillée)",
     "game": "dm",
     "banner": "skins",
-    "rarity": "epic",
-    "tier": 3,
-    "cr": 5,
+    "rarity": "legendary",
+    "tier": 4,
+    "cr": 9,
     "role": "Gardien Sylvestre",
-    "size": 1
+    "size": 2
   },
   {
     "id": "sovapixMob000317",
@@ -3574,11 +3574,11 @@ export const PIXEL_MONSTER_CATALOG = [
     "name": "Marielle (Éveillée)",
     "game": "dm",
     "banner": "skins",
-    "rarity": "epic",
-    "tier": 3,
-    "cr": 5,
+    "rarity": "legendary",
+    "tier": 4,
+    "cr": 9,
     "role": "Cryomancien",
-    "size": 1
+    "size": 2
   },
   {
     "id": "sovapixMob000318",
@@ -3586,11 +3586,11 @@ export const PIXEL_MONSTER_CATALOG = [
     "name": "Irea (Éveillée)",
     "game": "dm",
     "banner": "skins",
-    "rarity": "epic",
-    "tier": 3,
-    "cr": 5,
+    "rarity": "legendary",
+    "tier": 4,
+    "cr": 9,
     "role": "Mage Arcanique",
-    "size": 1
+    "size": 2
   },
   {
     "id": "sovapixMob000319",
@@ -3598,11 +3598,11 @@ export const PIXEL_MONSTER_CATALOG = [
     "name": "Viper (Éveillée)",
     "game": "dm",
     "banner": "skins",
-    "rarity": "epic",
-    "tier": 3,
-    "cr": 5,
+    "rarity": "legendary",
+    "tier": 4,
+    "cr": 9,
     "role": "Maître du Venin",
-    "size": 1
+    "size": 2
   },
   {
     "id": "sovapixMob000320",
@@ -3610,11 +3610,11 @@ export const PIXEL_MONSTER_CATALOG = [
     "name": "Metronome (Éveillée)",
     "game": "dm",
     "banner": "skins",
-    "rarity": "epic",
-    "tier": 3,
-    "cr": 5,
+    "rarity": "legendary",
+    "tier": 4,
+    "cr": 9,
     "role": "Maître des Ombres",
-    "size": 1
+    "size": 2
   },
   {
     "id": "sovapixMob000326",
@@ -3746,7 +3746,7 @@ export const PIXEL_MONSTER_CATALOG = [
     "tier": 4,
     "cr": 9,
     "role": "Souveraine Charmeuse",
-    "size": 1
+    "size": 2
   },
   {
     "id": "sovapixMob000344",
@@ -3758,7 +3758,7 @@ export const PIXEL_MONSTER_CATALOG = [
     "tier": 4,
     "cr": 9,
     "role": "Nécromancien",
-    "size": 1
+    "size": 2
   },
   {
     "id": "sovapixMob000345",
@@ -3770,7 +3770,7 @@ export const PIXEL_MONSTER_CATALOG = [
     "tier": 4,
     "cr": 9,
     "role": "Pyromancien",
-    "size": 1
+    "size": 2
   },
   {
     "id": "sovapixMob000346",
@@ -3782,7 +3782,7 @@ export const PIXEL_MONSTER_CATALOG = [
     "tier": 4,
     "cr": 9,
     "role": "Cryomancien",
-    "size": 1
+    "size": 2
   },
   {
     "id": "sovapixMob000347",
@@ -3794,7 +3794,7 @@ export const PIXEL_MONSTER_CATALOG = [
     "tier": 4,
     "cr": 9,
     "role": "Maître du Venin",
-    "size": 1
+    "size": 2
   },
   {
     "id": "sovapixMob000355",
@@ -3806,7 +3806,7 @@ export const PIXEL_MONSTER_CATALOG = [
     "tier": 4,
     "cr": 9,
     "role": "Seigneur de Sang",
-    "size": 1
+    "size": 2
   },
   {
     "id": "sovapixMob000356",
@@ -3818,7 +3818,7 @@ export const PIXEL_MONSTER_CATALOG = [
     "tier": 4,
     "cr": 9,
     "role": "Combattant Brutal",
-    "size": 1
+    "size": 2
   },
   {
     "id": "sovapixMob000357",
@@ -3830,7 +3830,7 @@ export const PIXEL_MONSTER_CATALOG = [
     "tier": 4,
     "cr": 9,
     "role": "Gardien Sylvestre",
-    "size": 1
+    "size": 2
   },
   {
     "id": "sovapixMob000358",
@@ -3842,7 +3842,7 @@ export const PIXEL_MONSTER_CATALOG = [
     "tier": 4,
     "cr": 9,
     "role": "Mage Arcanique",
-    "size": 1
+    "size": 2
   },
   {
     "id": "sovapixMob000359",
@@ -3854,7 +3854,7 @@ export const PIXEL_MONSTER_CATALOG = [
     "tier": 4,
     "cr": 9,
     "role": "Maître du Venin",
-    "size": 1
+    "size": 2
   },
   {
     "id": "sovapixMob000365",
@@ -4042,9 +4042,9 @@ export const PIXEL_MONSTER_CATALOG = [
     "name": "Élémentaire d'Ombre Corrompu",
     "game": "dm",
     "banner": "monsters",
-    "rarity": "common",
-    "tier": 1,
-    "cr": 0.5,
+    "rarity": "rare",
+    "tier": 2,
+    "cr": 2,
     "role": "Maître des Ombres",
     "size": 1
   },
@@ -4054,9 +4054,9 @@ export const PIXEL_MONSTER_CATALOG = [
     "name": "Élémentaire de Nature Corrompu",
     "game": "dm",
     "banner": "monsters",
-    "rarity": "common",
-    "tier": 1,
-    "cr": 0.5,
+    "rarity": "rare",
+    "tier": 2,
+    "cr": 2,
     "role": "Gardien Sylvestre",
     "size": 1
   },
@@ -4066,9 +4066,9 @@ export const PIXEL_MONSTER_CATALOG = [
     "name": "Élémentaire d'Eau Corrompu",
     "game": "dm",
     "banner": "monsters",
-    "rarity": "common",
-    "tier": 1,
-    "cr": 0.5,
+    "rarity": "rare",
+    "tier": 2,
+    "cr": 2,
     "role": "Cryomancien",
     "size": 1
   },
@@ -4078,9 +4078,9 @@ export const PIXEL_MONSTER_CATALOG = [
     "name": "Élémentaire de Feu Corrompu",
     "game": "dm",
     "banner": "monsters",
-    "rarity": "common",
-    "tier": 1,
-    "cr": 0.5,
+    "rarity": "rare",
+    "tier": 2,
+    "cr": 2,
     "role": "Pyromancien",
     "size": 1
   },
@@ -4090,9 +4090,9 @@ export const PIXEL_MONSTER_CATALOG = [
     "name": "Élémentaire de Lumière Corrompu",
     "game": "dm",
     "banner": "monsters",
-    "rarity": "common",
-    "tier": 1,
-    "cr": 0.5,
+    "rarity": "rare",
+    "tier": 2,
+    "cr": 2,
     "role": "Tank Cuirassé",
     "size": 1
   },
@@ -4138,11 +4138,11 @@ export const PIXEL_MONSTER_CATALOG = [
     "name": "Grand Élémentaire de Feu",
     "game": "dm",
     "banner": "monsters",
-    "rarity": "legendary",
-    "tier": 4,
-    "cr": 9,
+    "rarity": "epic",
+    "tier": 3,
+    "cr": 5,
     "role": "Pyromancien",
-    "size": 2
+    "size": 1
   },
   {
     "id": "sovapixMob000395",
@@ -4174,11 +4174,11 @@ export const PIXEL_MONSTER_CATALOG = [
     "name": "Seigneur de la Nature Corrompu",
     "game": "dm",
     "banner": "monsters",
-    "rarity": "epic",
-    "tier": 3,
-    "cr": 5,
+    "rarity": "legendary",
+    "tier": 4,
+    "cr": 9,
     "role": "Gardien Sylvestre",
-    "size": 1
+    "size": 2
   },
   {
     "id": "sovapixMob000398",
@@ -4186,11 +4186,11 @@ export const PIXEL_MONSTER_CATALOG = [
     "name": "Seigneur des Eaux Corrompu",
     "game": "dm",
     "banner": "monsters",
-    "rarity": "epic",
-    "tier": 3,
-    "cr": 5,
+    "rarity": "legendary",
+    "tier": 4,
+    "cr": 9,
     "role": "Cryomancien",
-    "size": 1
+    "size": 2
   },
   {
     "id": "sovapixMob000399",
@@ -4238,7 +4238,7 @@ export const PIXEL_MONSTER_CATALOG = [
     "tier": 4,
     "cr": 9,
     "role": "Souveraine Charmeuse",
-    "size": 1
+    "size": 2
   },
   {
     "id": "sovapixMob000403",
@@ -4250,7 +4250,7 @@ export const PIXEL_MONSTER_CATALOG = [
     "tier": 4,
     "cr": 9,
     "role": "Seigneur de Sang",
-    "size": 1
+    "size": 2
   },
   {
     "id": "sovapixMob000404",
@@ -4262,7 +4262,7 @@ export const PIXEL_MONSTER_CATALOG = [
     "tier": 4,
     "cr": 9,
     "role": "Nécromancien",
-    "size": 1
+    "size": 2
   },
   {
     "id": "sovapixMob000405",
@@ -4274,7 +4274,7 @@ export const PIXEL_MONSTER_CATALOG = [
     "tier": 4,
     "cr": 9,
     "role": "Combattant Brutal",
-    "size": 1
+    "size": 2
   },
   {
     "id": "sovapixMob000406",
@@ -4286,7 +4286,7 @@ export const PIXEL_MONSTER_CATALOG = [
     "tier": 4,
     "cr": 9,
     "role": "Pyromancien",
-    "size": 1
+    "size": 2
   },
   {
     "id": "sovapixMob000407",
@@ -4298,7 +4298,7 @@ export const PIXEL_MONSTER_CATALOG = [
     "tier": 4,
     "cr": 9,
     "role": "Gardien Sylvestre",
-    "size": 1
+    "size": 2
   },
   {
     "id": "sovapixMob000408",
@@ -4310,7 +4310,7 @@ export const PIXEL_MONSTER_CATALOG = [
     "tier": 4,
     "cr": 9,
     "role": "Cryomancien",
-    "size": 1
+    "size": 2
   },
   {
     "id": "sovapixMob000409",
@@ -4322,7 +4322,7 @@ export const PIXEL_MONSTER_CATALOG = [
     "tier": 4,
     "cr": 9,
     "role": "Mage Arcanique",
-    "size": 1
+    "size": 2
   },
   {
     "id": "sovapixMob000410",
@@ -4334,7 +4334,7 @@ export const PIXEL_MONSTER_CATALOG = [
     "tier": 4,
     "cr": 9,
     "role": "Maître du Venin",
-    "size": 1
+    "size": 2
   },
   {
     "id": "sovapixMob000411",
@@ -4346,7 +4346,7 @@ export const PIXEL_MONSTER_CATALOG = [
     "tier": 4,
     "cr": 9,
     "role": "Maître des Ombres",
-    "size": 1
+    "size": 2
   },
   {
     "id": "sovapixMob000412",
@@ -5054,7 +5054,7 @@ export const PIXEL_MONSTER_CATALOG = [
     "tier": 4,
     "cr": 9,
     "role": "Assassin / Ninja",
-    "size": 1
+    "size": 2
   },
   {
     "id": "sovapixMob000471",
@@ -5086,9 +5086,9 @@ export const PIXEL_MONSTER_CATALOG = [
     "name": "Épéiste Corrompue (DS)",
     "game": "ds",
     "banner": "corrupt",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
+    "rarity": "common",
+    "tier": 1,
+    "cr": 0.5,
     "role": "Paladin / Gardien",
     "size": 1
   },
@@ -5098,9 +5098,9 @@ export const PIXEL_MONSTER_CATALOG = [
     "name": "Magicienne Corrompue (DS)",
     "game": "ds",
     "banner": "corrupt",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
+    "rarity": "common",
+    "tier": 1,
+    "cr": 0.5,
     "role": "Mage Arcanique",
     "size": 1
   },
@@ -5110,9 +5110,9 @@ export const PIXEL_MONSTER_CATALOG = [
     "name": "Archère Corrompue (DS)",
     "game": "ds",
     "banner": "corrupt",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
+    "rarity": "common",
+    "tier": 1,
+    "cr": 0.5,
     "role": "Maître des Ombres",
     "size": 1
   },
@@ -5122,9 +5122,9 @@ export const PIXEL_MONSTER_CATALOG = [
     "name": "Prêtresse Corrompue (DS)",
     "game": "ds",
     "banner": "corrupt",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
+    "rarity": "common",
+    "tier": 1,
+    "cr": 0.5,
     "role": "Maître des Ombres",
     "size": 1
   },
@@ -5134,9 +5134,9 @@ export const PIXEL_MONSTER_CATALOG = [
     "name": "Maid Villageoise Corrompue (DS)",
     "game": "ds",
     "banner": "corrupt",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
+    "rarity": "common",
+    "tier": 1,
+    "cr": 0.5,
     "role": "Combattant Brutal",
     "size": 1
   },
@@ -5146,9 +5146,9 @@ export const PIXEL_MONSTER_CATALOG = [
     "name": "Aventurière Corrompue (DS)",
     "game": "ds",
     "banner": "corrupt",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
+    "rarity": "common",
+    "tier": 1,
+    "cr": 0.5,
     "role": "Assassin / Ninja",
     "size": 1
   },
@@ -5158,9 +5158,9 @@ export const PIXEL_MONSTER_CATALOG = [
     "name": "Luna (Prêtresse) Corrompue",
     "game": "ds",
     "banner": "corrupt",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
+    "rarity": "epic",
+    "tier": 3,
+    "cr": 5,
     "role": "Maître des Ombres",
     "size": 1
   },
@@ -5194,9 +5194,9 @@ export const PIXEL_MONSTER_CATALOG = [
     "name": "Danseuse Corrompue (DS)",
     "game": "ds",
     "banner": "corrupt",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
+    "rarity": "common",
+    "tier": 1,
+    "cr": 0.5,
     "role": "Assassin / Ninja",
     "size": 1
   },
@@ -5218,9 +5218,9 @@ export const PIXEL_MONSTER_CATALOG = [
     "name": "Vagabonde du Désert Corrompue",
     "game": "ds",
     "banner": "corrupt",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
+    "rarity": "common",
+    "tier": 1,
+    "cr": 0.5,
     "role": "Paladin / Gardien",
     "size": 1
   },
@@ -5242,9 +5242,9 @@ export const PIXEL_MONSTER_CATALOG = [
     "name": "Momie Corrompue",
     "game": "ds",
     "banner": "corrupt",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
+    "rarity": "common",
+    "tier": 1,
+    "cr": 0.5,
     "role": "Combattant Brutal",
     "size": 1
   },
@@ -5254,9 +5254,9 @@ export const PIXEL_MONSTER_CATALOG = [
     "name": "Anubis Corrompue",
     "game": "ds",
     "banner": "corrupt",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
+    "rarity": "epic",
+    "tier": 3,
+    "cr": 5,
     "role": "Nécromancien",
     "size": 1
   },
@@ -5266,9 +5266,9 @@ export const PIXEL_MONSTER_CATALOG = [
     "name": "Horus Corrompue",
     "game": "ds",
     "banner": "corrupt",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
+    "rarity": "epic",
+    "tier": 3,
+    "cr": 5,
     "role": "Paladin / Gardien",
     "size": 1
   },
@@ -5278,9 +5278,9 @@ export const PIXEL_MONSTER_CATALOG = [
     "name": "Sphinx Corrompue",
     "game": "ds",
     "banner": "corrupt",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
+    "rarity": "epic",
+    "tier": 3,
+    "cr": 5,
     "role": "Assassin / Ninja",
     "size": 1
   },
@@ -5374,9 +5374,9 @@ export const PIXEL_MONSTER_CATALOG = [
     "name": "Thor Corrompue",
     "game": "ds",
     "banner": "corrupt",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
+    "rarity": "epic",
+    "tier": 3,
+    "cr": 5,
     "role": "Maître des Ombres",
     "size": 1
   },
@@ -5398,9 +5398,9 @@ export const PIXEL_MONSTER_CATALOG = [
     "name": "Haute Magicienne Corrompue",
     "game": "ds",
     "banner": "corrupt",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
+    "rarity": "epic",
+    "tier": 3,
+    "cr": 5,
     "role": "Maître des Ombres",
     "size": 1
   },
@@ -5458,9 +5458,9 @@ export const PIXEL_MONSTER_CATALOG = [
     "name": "Enki (Lame d'Azur) Corrompue",
     "game": "ds",
     "banner": "corrupt",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
+    "rarity": "epic",
+    "tier": 3,
+    "cr": 5,
     "role": "Maître des Ombres",
     "size": 1
   },
@@ -5470,11 +5470,11 @@ export const PIXEL_MONSTER_CATALOG = [
     "name": "Enlil (Déesse Solaire) Corrompue",
     "game": "ds",
     "banner": "corrupt",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
+    "rarity": "legendary",
+    "tier": 4,
+    "cr": 9,
     "role": "Maître des Ombres",
-    "size": 1
+    "size": 2
   },
   {
     "id": "sovapixMob000506",
@@ -5554,9 +5554,9 @@ export const PIXEL_MONSTER_CATALOG = [
     "name": "Luna (Prêtresse)",
     "game": "ds",
     "banner": "heroes",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
+    "rarity": "epic",
+    "tier": 3,
+    "cr": 5,
     "role": "Soutien & Soin",
     "size": 1
   },
@@ -5590,11 +5590,11 @@ export const PIXEL_MONSTER_CATALOG = [
     "name": "Acolyte d'Abondance",
     "game": "ds",
     "banner": "heroes",
-    "rarity": "epic",
-    "tier": 3,
-    "cr": 5,
+    "rarity": "legendary",
+    "tier": 4,
+    "cr": 9,
     "role": "Assassin / Ninja",
-    "size": 1
+    "size": 2
   },
   {
     "id": "sovapixMob000516",
@@ -5614,9 +5614,9 @@ export const PIXEL_MONSTER_CATALOG = [
     "name": "Chevalière Solaire",
     "game": "ds",
     "banner": "heroes",
-    "rarity": "common",
-    "tier": 1,
-    "cr": 0.5,
+    "rarity": "rare",
+    "tier": 2,
+    "cr": 2,
     "role": "Combattant Brutal",
     "size": 1
   },
@@ -5638,9 +5638,9 @@ export const PIXEL_MONSTER_CATALOG = [
     "name": "Prêtresse Solaire",
     "game": "ds",
     "banner": "heroes",
-    "rarity": "common",
-    "tier": 1,
-    "cr": 0.5,
+    "rarity": "rare",
+    "tier": 2,
+    "cr": 2,
     "role": "Soutien & Soin",
     "size": 1
   },
@@ -5674,9 +5674,9 @@ export const PIXEL_MONSTER_CATALOG = [
     "name": "Anubis",
     "game": "ds",
     "banner": "heroes",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
+    "rarity": "epic",
+    "tier": 3,
+    "cr": 5,
     "role": "Nécromancien",
     "size": 1
   },
@@ -5686,9 +5686,9 @@ export const PIXEL_MONSTER_CATALOG = [
     "name": "Horus",
     "game": "ds",
     "banner": "heroes",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
+    "rarity": "epic",
+    "tier": 3,
+    "cr": 5,
     "role": "Paladin / Gardien",
     "size": 1
   },
@@ -5698,9 +5698,9 @@ export const PIXEL_MONSTER_CATALOG = [
     "name": "Sphinx",
     "game": "ds",
     "banner": "heroes",
-    "rarity": "rare",
-    "tier": 2,
-    "cr": 2,
+    "rarity": "epic",
+    "tier": 3,
+    "cr": 5,
     "role": "Assassin / Ninja",
     "size": 1
   },
@@ -5710,11 +5710,11 @@ export const PIXEL_MONSTER_CATALOG = [
     "name": "Acolyte de la Joie",
     "game": "ds",
     "banner": "heroes",
-    "rarity": "epic",
-    "tier": 3,
-    "cr": 5,
+    "rarity": "legendary",
+    "tier": 4,
+    "cr": 9,
     "role": "Maître du Venin",
-    "size": 1
+    "size": 2
   },
   {
     "id": "sovapixMob000526",
@@ -5974,11 +5974,11 @@ export const PIXEL_MONSTER_CATALOG = [
     "name": "Jörmungand (Squad)",
     "game": "ds",
     "banner": "monsters",
-    "rarity": "epic",
-    "tier": 3,
-    "cr": 5,
+    "rarity": "legendary",
+    "tier": 4,
+    "cr": 9,
     "role": "Maître du Venin",
-    "size": 1
+    "size": 2
   },
   {
     "id": "sovapixMob000548",
@@ -6278,7 +6278,7 @@ export const PIXEL_MONSTER_CATALOG = [
     "tier": 3,
     "cr": 5,
     "role": "Paladin / Gardien",
-    "size": 2
+    "size": 1
   },
   {
     "id": "sovapixMob000573",
@@ -6506,7 +6506,7 @@ export const PIXEL_MONSTER_CATALOG = [
     "tier": 3,
     "cr": 5,
     "role": "Cryomancien",
-    "size": 2
+    "size": 1
   },
   {
     "id": "sovapixMob000592",
@@ -6766,11 +6766,11 @@ export const PIXEL_MONSTER_CATALOG = [
     "name": "Liche (DW)",
     "game": "dw",
     "banner": "monsters",
-    "rarity": "legendary",
-    "tier": 4,
-    "cr": 9,
+    "rarity": "epic",
+    "tier": 3,
+    "cr": 5,
     "role": "Nécromancien",
-    "size": 2
+    "size": 1
   },
   {
     "id": "sovapixMob000615",

@@ -15,7 +15,7 @@
     },
     "abilities": {
       "str": {
-        "value": 18,
+        "value": 19,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -38,7 +38,7 @@
         }
       },
       "dex": {
-        "value": 12,
+        "value": 13,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -61,7 +61,7 @@
         }
       },
       "con": {
-        "value": 16,
+        "value": 17,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -84,7 +84,7 @@
         }
       },
       "int": {
-        "value": 10,
+        "value": 13,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -107,7 +107,7 @@
         }
       },
       "wis": {
-        "value": 12,
+        "value": 13,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -130,7 +130,7 @@
         }
       },
       "cha": {
-        "value": 14,
+        "value": 13,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -222,18 +222,18 @@
         "limit": 1
       },
       "ac": {
-        "flat": 16,
+        "flat": 17,
         "calc": "natural"
       },
       "hd": {
         "spent": 0
       },
       "hp": {
-        "value": 54,
-        "max": 54,
+        "value": 84,
+        "max": 84,
         "temp": null,
         "tempmax": null,
-        "formula": "7d8 + 22"
+        "formula": "11d8 + 34"
       },
       "death": {
         "roll": {
@@ -260,7 +260,7 @@
     },
     "details": {
       "biography": {
-        "value": "<p><strong>Bannière Héroïque — Rare (Tier 2 · Paladin Déchue)</strong></p><p>Une guerrière en armure noire de <em>Dungeon Within</em> maniant une lourde hallebarde à longue allonge capable de balayer la ligne adverse.</p>",
+        "value": "<p><strong>Bannière Héroïque — Épique (Tier 3 · Paladin Déchue)</strong></p><p>Une guerrière en armure noire de <em>Dungeon Within</em> maniant une lourde hallebarde à longue allonge capable de balayer la ligne adverse.</p>",
         "public": ""
       },
       "alignment": "Unaligned",
@@ -272,7 +272,7 @@
         "value": "humanoid",
         "custom": "Héros Pixelisé"
       },
-      "cr": 2,
+      "cr": 5,
       "habitat": {
         "value": [],
         "custom": "Bannière Héroïque Pixelisée"
@@ -371,13 +371,32 @@
   },
   "items": [
     {
+      "_id": "spxM000050010000",
+      "name": "Attaques Multiples",
+      "type": "feat",
+      "img": "icons/commodities/claws/claw-bear-brown-grey.webp",
+      "system": {
+        "description": {
+          "value": "<p>Effectue <strong>2 attaques</strong> de <em>Hallebarde de Fer Noir</em> par Action.</p>",
+          "chat": ""
+        },
+        "type": {
+          "value": "monster",
+          "subtype": ""
+        },
+        "activities": {}
+      },
+      "effects": [],
+      "flags": {}
+    },
+    {
       "_id": "sovapixM50Itm001",
       "name": "Hallebarde de Fer Noir",
       "type": "weapon",
       "img": "icons/commodities/claws/claw-bear-brown-grey.webp",
       "system": {
         "description": {
-          "value": "<p><em>Attaque d'arme au corps à corps :</em> portée 10 ft. <em>Touché :</em> <code>2d6 + 4</code> tranchants + <code>1d4</code> nécrotiques.</p>",
+          "value": "<p><em>Attaque d'arme au corps à corps :</em> portée 10 ft. <em>Touché :</em> <code>2d8 + 4</code> (slashing) + <code>1d8</code> (necrotic) tranchants + <code>1d4</code> nécrotiques.</p>",
           "chat": ""
         },
         "equipped": true,
@@ -395,7 +414,7 @@
         "damage": {
           "base": {
             "number": 2,
-            "denomination": 6,
+            "denomination": 8,
             "bonus": "",
             "types": [
               "slashing"
@@ -444,7 +463,7 @@
               "parts": [
                 {
                   "number": 1,
-                  "denomination": 4,
+                  "denomination": 8,
                   "bonus": "",
                   "types": [
                     "necrotic"
@@ -485,6 +504,104 @@
       },
       "effects": [],
       "flags": {}
+    },
+    {
+      "_id": "spxS000050010000",
+      "name": "Déferlante Pixelisée (Recharge 5–6)",
+      "type": "feat",
+      "img": "icons/commodities/claws/claw-bear-brown-grey.webp",
+      "system": {
+        "description": {
+          "value": "<p>Zone de <strong>20 ft</strong> de rayon : JdS DEX ou <code>5d8</code> dégâts (slashing), moitié en cas de réussite.</p>",
+          "chat": ""
+        },
+        "type": {
+          "value": "monster",
+          "subtype": ""
+        },
+        "uses": {
+          "spent": 0,
+          "max": "1",
+          "recovery": [
+            {
+              "period": "recharge",
+              "formula": "5",
+              "type": "recoverAll"
+            }
+          ]
+        },
+        "activities": {
+          "spxA000050010000": {
+            "_id": "spxA000050010000",
+            "type": "save",
+            "name": "Déferlante Pixelisée",
+            "activation": {
+              "type": "action",
+              "value": 1,
+              "condition": ""
+            },
+            "consumption": {
+              "targets": [
+                {
+                  "type": "itemUses",
+                  "value": "1",
+                  "target": ""
+                }
+              ]
+            },
+            "range": {
+              "units": "self",
+              "override": false
+            },
+            "target": {
+              "template": {
+                "type": "radius",
+                "size": "20",
+                "units": "ft",
+                "contiguous": false
+              },
+              "affects": {
+                "type": "creature",
+                "count": ""
+              },
+              "override": false
+            },
+            "save": {
+              "ability": [
+                "dex"
+              ],
+              "dc": {
+                "calculation": "str",
+                "formula": ""
+              }
+            },
+            "damage": {
+              "onSave": "half",
+              "parts": [
+                {
+                  "number": 5,
+                  "denomination": 8,
+                  "bonus": "",
+                  "types": [
+                    "slashing"
+                  ],
+                  "custom": {
+                    "enabled": false,
+                    "formula": ""
+                  },
+                  "scaling": {
+                    "mode": "",
+                    "number": 1,
+                    "formula": ""
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      "effects": [],
+      "flags": {}
     }
   ],
   "effects": [],
@@ -493,8 +610,8 @@
       "pixelmancer": {
         "slug": "hallebardiere-sombre",
         "banner": "heroes",
-        "rarity": "rare",
-        "tier": 2,
+        "rarity": "epic",
+        "tier": 3,
         "role": "Paladin Déchue",
         "portrait": "modules/sovas-bags/assets/pixelmancer/hallebardiere-sombre.webp",
         "tokenAnim": "modules/sovas-bags/assets/pixelmancer/hallebardiere-sombre.webm"

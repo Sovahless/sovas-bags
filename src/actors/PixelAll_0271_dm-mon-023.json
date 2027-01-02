@@ -15,7 +15,7 @@
     },
     "abilities": {
       "str": {
-        "value": 14,
+        "value": 13,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -38,7 +38,7 @@
         }
       },
       "dex": {
-        "value": 14,
+        "value": 13,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -61,7 +61,7 @@
         }
       },
       "con": {
-        "value": 16,
+        "value": 15,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -84,7 +84,7 @@
         }
       },
       "int": {
-        "value": 14,
+        "value": 13,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -107,7 +107,7 @@
         }
       },
       "wis": {
-        "value": 14,
+        "value": 13,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -130,7 +130,7 @@
         }
       },
       "cha": {
-        "value": 19,
+        "value": 17,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -222,18 +222,18 @@
         "limit": 1
       },
       "ac": {
-        "flat": 17,
+        "flat": 15,
         "calc": "natural"
       },
       "hd": {
         "spent": 0
       },
       "hp": {
-        "value": 86,
-        "max": 86,
+        "value": 50,
+        "max": 50,
         "temp": null,
         "tempmax": null,
-        "formula": "10d8 + 37"
+        "formula": "7d8 + 18"
       },
       "death": {
         "roll": {
@@ -260,7 +260,7 @@
     },
     "details": {
       "biography": {
-        "value": "<p><strong>Dungeon Maker (Fusion) — Épique (Tier 3 · Seigneur de Sang)</strong></p><p>Invocation pixelisée extraite de la Matrice <em>Dungeon Maker (Fusion)</em>.</p>",
+        "value": "<p><strong>Dungeon Maker (Fusion) — Rare (Tier 2 · Seigneur de Sang)</strong></p><p>Invocation pixelisée extraite de la Matrice <em>Dungeon Maker (Fusion)</em>.</p>",
         "public": ""
       },
       "alignment": "Unaligned",
@@ -272,7 +272,7 @@
         "value": "undead",
         "custom": "Dungeon Maker (Fusion)"
       },
-      "cr": 5,
+      "cr": 2,
       "habitat": {
         "value": [],
         "custom": "Matrice Pixelisée"
@@ -395,7 +395,7 @@
       "img": "icons/commodities/claws/claw-bird-pink.webp",
       "system": {
         "description": {
-          "value": "<p><em>Attaque (corps à corps 10 ft) :</em> <code>2d8</code> dégâts (necrotic).</p>",
+          "value": "<p><em>Attaque (corps à corps 10 ft) :</em> <code>2d6</code> dégâts (necrotic).</p>",
           "chat": ""
         },
         "equipped": true,
@@ -413,7 +413,7 @@
         "damage": {
           "base": {
             "number": 2,
-            "denomination": 8,
+            "denomination": 6,
             "bonus": "",
             "types": [
               "necrotic"
@@ -474,7 +474,7 @@
       "img": "icons/commodities/claws/claw-bird-pink.webp",
       "system": {
         "description": {
-          "value": "<p>Zone de <strong>20 ft</strong> de rayon : JdS CON ou <code>5d8</code> dégâts (necrotic), moitié en cas de réussite.</p>",
+          "value": "<p>Zone de <strong>15 ft</strong> de rayon : JdS CON ou <code>3d6</code> dégâts (necrotic), moitié en cas de réussite.</p>",
           "chat": ""
         },
         "type": {
@@ -518,7 +518,7 @@
             "target": {
               "template": {
                 "type": "radius",
-                "size": "20",
+                "size": "15",
                 "units": "ft",
                 "contiguous": false
               },
@@ -541,8 +541,8 @@
               "onSave": "half",
               "parts": [
                 {
-                  "number": 5,
-                  "denomination": 8,
+                  "number": 3,
+                  "denomination": 6,
                   "bonus": "",
                   "types": [
                     "necrotic"
@@ -573,8 +573,8 @@
         "slug": "dm-mon-023",
         "game": "dm",
         "banner": "monsters",
-        "rarity": "epic",
-        "tier": 3,
+        "rarity": "rare",
+        "tier": 2,
         "role": "Seigneur de Sang",
         "portrait": "modules/sovas-bags/assets/pixelmancer/dm-mon-023.webp",
         "tokenAnim": "modules/sovas-bags/assets/pixelmancer/dm-mon-023.webm"

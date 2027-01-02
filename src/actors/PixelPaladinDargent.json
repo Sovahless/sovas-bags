@@ -15,7 +15,7 @@
     },
     "abilities": {
       "str": {
-        "value": 17,
+        "value": 19,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -38,7 +38,7 @@
         }
       },
       "dex": {
-        "value": 12,
+        "value": 13,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -61,7 +61,7 @@
         }
       },
       "con": {
-        "value": 16,
+        "value": 17,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -84,7 +84,7 @@
         }
       },
       "int": {
-        "value": 11,
+        "value": 13,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -107,7 +107,7 @@
         }
       },
       "wis": {
-        "value": 14,
+        "value": 13,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -130,7 +130,7 @@
         }
       },
       "cha": {
-        "value": 16,
+        "value": 13,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -229,11 +229,11 @@
         "spent": 0
       },
       "hp": {
-        "value": 54,
-        "max": 54,
+        "value": 84,
+        "max": 84,
         "temp": null,
         "tempmax": null,
-        "formula": "7d8 + 22"
+        "formula": "11d8 + 34"
       },
       "death": {
         "roll": {
@@ -260,7 +260,7 @@
     },
     "details": {
       "biography": {
-        "value": "<p><strong>Bannière Héroïque — Rare (Tier 2 · Gardienne Sacrée)</strong></p><p>Une chevalière paladin en armure d'argent de <em>Dungeon Squad</em> qui tient la ligne de front et châtie les ennemis d'une lumière vive.</p>",
+        "value": "<p><strong>Bannière Héroïque — Épique (Tier 3 · Gardienne Sacrée)</strong></p><p>Une chevalière paladin en armure d'argent de <em>Dungeon Squad</em> qui tient la ligne de front et châtie les ennemis d'une lumière vive.</p>",
         "public": ""
       },
       "alignment": "Unaligned",
@@ -272,7 +272,7 @@
         "value": "humanoid",
         "custom": "Héros Pixelisé"
       },
-      "cr": 2,
+      "cr": 5,
       "habitat": {
         "value": [],
         "custom": "Bannière Héroïque Pixelisée"
@@ -371,13 +371,32 @@
   },
   "items": [
     {
+      "_id": "spxM000048010000",
+      "name": "Attaques Multiples",
+      "type": "feat",
+      "img": "icons/magic/light/beams-explosion-blue.webp",
+      "system": {
+        "description": {
+          "value": "<p>Effectue <strong>2 attaques</strong> de <em>Épée du Serment</em> par Action.</p>",
+          "chat": ""
+        },
+        "type": {
+          "value": "monster",
+          "subtype": ""
+        },
+        "activities": {}
+      },
+      "effects": [],
+      "flags": {}
+    },
+    {
       "_id": "sovapixM48Itm001",
       "name": "Épée du Serment",
       "type": "weapon",
       "img": "icons/magic/light/beams-explosion-blue.webp",
       "system": {
         "description": {
-          "value": "<p><em>Attaque d'arme au corps à corps :</em> portée 5 ft. <em>Touché :</em> <code>1d10 + 3</code> tranchants + <code>1d8</code> radiants.</p>",
+          "value": "<p><em>Attaque d'arme au corps à corps :</em> portée 5 ft. <em>Touché :</em> <code>2d8 + 4</code> (slashing) + <code>1d8</code> (radiant) tranchants + <code>1d8</code> radiants.</p>",
           "chat": ""
         },
         "equipped": true,
@@ -394,8 +413,8 @@
         },
         "damage": {
           "base": {
-            "number": 1,
-            "denomination": 10,
+            "number": 2,
+            "denomination": 8,
             "bonus": "",
             "types": [
               "slashing"
@@ -474,7 +493,7 @@
       "img": "icons/commodities/currency/coin-embossed-star-gold.webp",
       "system": {
         "description": {
-          "value": "<p>Restaure <code>2d8 + 3</code> PV au toucher (2/Repos Court).</p>",
+          "value": "<p>Restaure <code>3d8 + 4</code> PV au toucher (2/Repos Court).</p>",
           "chat": ""
         },
         "type": {
@@ -523,9 +542,9 @@
               "override": false
             },
             "healing": {
-              "number": 2,
+              "number": 3,
               "denomination": 8,
-              "bonus": "3",
+              "bonus": "4",
               "types": [
                 "healing"
               ],
@@ -552,8 +571,8 @@
       "pixelmancer": {
         "slug": "paladin-dargent",
         "banner": "heroes",
-        "rarity": "rare",
-        "tier": 2,
+        "rarity": "epic",
+        "tier": 3,
         "role": "Gardienne Sacrée",
         "portrait": "modules/sovas-bags/assets/pixelmancer/paladin-dargent.webp",
         "tokenAnim": "modules/sovas-bags/assets/pixelmancer/paladin-dargent.webm"

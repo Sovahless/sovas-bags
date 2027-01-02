@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000144",
-  "name": "Petite Dragonne Corrompue",
+  "name": "Petit Dragon Corrompu",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-fh-223.webp",
   "folder": "sovaFolderPix003",
@@ -15,7 +15,7 @@
     },
     "abilities": {
       "str": {
-        "value": 21,
+        "value": 22,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -38,7 +38,7 @@
         }
       },
       "dex": {
-        "value": 16,
+        "value": 13,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -84,7 +84,7 @@
         }
       },
       "int": {
-        "value": 16,
+        "value": 13,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -107,7 +107,7 @@
         }
       },
       "wis": {
-        "value": 16,
+        "value": 13,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -130,7 +130,7 @@
         }
       },
       "cha": {
-        "value": 16,
+        "value": 13,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -222,18 +222,18 @@
         "limit": 1
       },
       "ac": {
-        "flat": 17,
+        "flat": 18,
         "calc": "natural"
       },
       "hd": {
         "spent": 0
       },
       "hp": {
-        "value": 156,
-        "max": 156,
+        "value": 148,
+        "max": 148,
         "temp": null,
         "tempmax": null,
-        "formula": "16d8 + 70"
+        "formula": "16d10 + 60"
       },
       "death": {
         "roll": {
@@ -303,7 +303,7 @@
       "license": "CC-BY-4.0"
     },
     "traits": {
-      "size": "med",
+      "size": "lg",
       "di": {
         "bypasses": [],
         "value": [],
@@ -337,13 +337,13 @@
     }
   },
   "prototypeToken": {
-    "name": "Petite Dragonne Corrompue",
+    "name": "Petit Dragon Corrompu",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,
     "prependAdjective": false,
-    "width": 1,
-    "height": 1,
+    "width": 2,
+    "height": 2,
     "texture": {
       "src": "modules/sovas-bags/assets/pixelmancer/dm-fh-223.webm",
       "anchorX": 0.5,

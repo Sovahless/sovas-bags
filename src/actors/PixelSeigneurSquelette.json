@@ -15,7 +15,7 @@
     },
     "abilities": {
       "str": {
-        "value": 22,
+        "value": 19,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -38,7 +38,7 @@
         }
       },
       "dex": {
-        "value": 12,
+        "value": 13,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -61,7 +61,7 @@
         }
       },
       "con": {
-        "value": 20,
+        "value": 17,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -84,7 +84,7 @@
         }
       },
       "int": {
-        "value": 14,
+        "value": 13,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -107,7 +107,7 @@
         }
       },
       "wis": {
-        "value": 15,
+        "value": 13,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -130,7 +130,7 @@
         }
       },
       "cha": {
-        "value": 18,
+        "value": 13,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -222,18 +222,18 @@
         "limit": 1
       },
       "ac": {
-        "flat": 19,
+        "flat": 17,
         "calc": "natural"
       },
       "hd": {
         "spent": 0
       },
       "hp": {
-        "value": 152,
-        "max": 152,
+        "value": 84,
+        "max": 84,
         "temp": null,
         "tempmax": null,
-        "formula": "16d10 + 64"
+        "formula": "11d8 + 34"
       },
       "death": {
         "roll": {
@@ -260,7 +260,7 @@
     },
     "details": {
       "biography": {
-        "value": "<p><strong>Monstre Pixelisé — Légendaire (Tier 4 · Roi des Os Colossal)</strong></p><p>Un roi squelette colossal en armure d'os doré maniant un espadon titanesque capable de fendre toute une escouade en un seul revers.</p>",
+        "value": "<p><strong>Monstre Pixelisé — Épique (Tier 3 · Roi des Os Colossal)</strong></p><p>Un roi squelette colossal en armure d'os doré maniant un espadon titanesque capable de fendre toute une escouade en un seul revers.</p>",
         "public": ""
       },
       "alignment": "Unaligned",
@@ -272,7 +272,7 @@
         "value": "undead",
         "custom": "Monstre Pixelisé"
       },
-      "cr": 9,
+      "cr": 5,
       "habitat": {
         "value": [],
         "custom": "Matrice Pixelisée (Dungeon Within)"
@@ -303,7 +303,7 @@
       "license": "CC-BY-4.0"
     },
     "traits": {
-      "size": "lg",
+      "size": "med",
       "di": {
         "bypasses": [],
         "value": [
@@ -340,7 +340,7 @@
         ],
         "custom": "Comprend les commandes de son Pixélomancien"
       },
-      "important": true
+      "important": false
     }
   },
   "prototypeToken": {
@@ -349,8 +349,8 @@
     "actorLink": false,
     "appendNumber": false,
     "prependAdjective": false,
-    "width": 2,
-    "height": 2,
+    "width": 1,
+    "height": 1,
     "texture": {
       "src": "modules/sovas-bags/assets/pixelmancer/seigneur-squelette.webm",
       "anchorX": 0.5,
@@ -381,7 +381,7 @@
       "img": "icons/magic/death/skull-energy-light-white.webp",
       "system": {
         "description": {
-          "value": "<p>Le Seigneur Squelette effectue <strong>3 attaques</strong> d'<em>Espadon des Rois Morts</em> par Action.</p>",
+          "value": "<p>Effectue <strong>2 attaques</strong> de <em>Espadon des Rois Morts</em> par Action.</p>",
           "chat": ""
         },
         "type": {
@@ -400,7 +400,7 @@
       "img": "icons/magic/death/skull-energy-light-purple.webp",
       "system": {
         "description": {
-          "value": "<p><em>Attaque d'arme au corps à corps :</em> portée 10 ft. <em>Touché :</em> <code>2d10 + 6</code> tranchants + <code>1d8</code> nécrotiques.</p>",
+          "value": "<p><em>Attaque d'arme au corps à corps :</em> portée 10 ft. <em>Touché :</em> <code>2d8 + 4</code> (slashing) + <code>1d8</code> (necrotic) tranchants + <code>1d8</code> nécrotiques.</p>",
           "chat": ""
         },
         "equipped": true,
@@ -418,7 +418,7 @@
         "damage": {
           "base": {
             "number": 2,
-            "denomination": 10,
+            "denomination": 8,
             "bonus": "",
             "types": [
               "slashing"
@@ -497,7 +497,7 @@
       "img": "icons/magic/death/skull-energy-light-white.webp",
       "system": {
         "description": {
-          "value": "<p>Cône de <strong>25 ft</strong> : JdS FOR ou <code>8d8</code> dégâts tranchants/nécrotiques et <strong>À terre</strong> (moitié si réussi).</p>",
+          "value": "<p>Cône de <strong>20 ft</strong> : JdS FOR ou <code>5d8</code> dégâts tranchants/nécrotiques et <strong>À terre</strong> (moitié si réussi).</p>",
           "chat": ""
         },
         "type": {
@@ -541,7 +541,7 @@
             "target": {
               "template": {
                 "type": "cone",
-                "size": "25",
+                "size": "20",
                 "units": "ft",
                 "contiguous": false
               },
@@ -564,7 +564,7 @@
               "onSave": "half",
               "parts": [
                 {
-                  "number": 8,
+                  "number": 5,
                   "denomination": 8,
                   "bonus": "",
                   "types": [
@@ -594,8 +594,8 @@
     "sovas-bags": {
       "pixelmancer": {
         "slug": "seigneur-squelette",
-        "rarity": "legendary",
-        "tier": 4,
+        "rarity": "epic",
+        "tier": 3,
         "role": "Roi des Os Colossal",
         "portrait": "modules/sovas-bags/assets/pixelmancer/seigneur-squelette.webp",
         "tokenAnim": "modules/sovas-bags/assets/pixelmancer/seigneur-squelette.webm",
