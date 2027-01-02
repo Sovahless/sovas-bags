@@ -795,7 +795,7 @@ export async function executeHotForge(actor, item) {
   const itemName = item.name;
   const esc = foundry.utils.escapeHTML;
   const allyNote = isOtherActor
-    ? `<p style="color:#fca5a5;"><strong>💀 Équipement de ${esc(ownerActor.name)}</strong> (+45% risque d'explosion)</p>`
+    ? `<p style="color:#fca5a5;"><strong>💀 Équipement de ${esc(ownerActor.name)}</strong> (+45% risque d'explosion — détruit l'objet)</p>`
     : "";
 
   // DISASTER: Nat 1 (or <= Escalier de Risque threshold) -> EXPLOSION + DESTRUCTION!
@@ -1471,7 +1471,7 @@ export class SovaChaosForgeApp extends BaseApp {
     }).join("");
 
     const allyWarningHtml = isOtherActor
-      ? `<div class="sova-cf-ally-warning">💀 <strong>Équipement de ${esc(targetActor.name)}</strong> — Risque extrême : <strong>+45% explosion</strong> • <strong>+45% Brick</strong> <em>(détruit l'objet)</em></div>`
+      ? `<div class="sova-cf-ally-warning">💀 <strong>Équipement de ${esc(targetActor.name)}</strong> — Risque extrême : <strong>+45% explosion</strong> / <strong>+45% Brick</strong> <em>(détruit l'objet)</em></div>`
       : "";
 
     const detailHtml = selectedItem
