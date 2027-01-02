@@ -343,23 +343,31 @@ export function getItemChaosData(item) {
 }
 
 /**
- * Compute live risk thresholds for an item based on its Instability and the Escalier de Risque setting.
- * Punitive curve with no low cap: +1 explosion threshold every 2 Instability on d20 (up to 19),
- * and +5% Brick chance per Instability on d100 (up to 95%).
+ * Compute live risk thresholds for an item based on its Instability, Escalier de Risque,
+ * and whether the item belongs to ANOTHER actor (ultra-risky!).
+ * - Base punitive curve: +1 explosion threshold every 2 Instability on d20 (up to 19),
+ *   +5% Brick per Instability on d100 (up to 95%), +1 per 2 Instability on d6 (up to 5).
+ * - Forging someone else's gear (isOtherActor): +4 on d20 (+20% explosion), +25% Brick on d100, +2 Brick on d6!
  */
-export function computeChaosRisk(instability, actor = null) {
+export function computeChaosRisk(instability, actor = null, { isOtherActor = false } = {}) {
   const inst = Math.max(0, Math.floor(Number(instability) || 0));
   const escalating = isEscalatingRiskEnabled();
-  const hotForgeExplodeMax = escalating ? Math.min(19, 1 + Math.floor(inst / 2)) : 1;
-  const vaalBrickPct = Math.min(95, 20 + (escalating ? inst * 5 : 0));
+  const baseHotMax = escalating ? 1 + Math.floor(inst / 2) : 1;
+  const hotForgeExplodeMax = Math.min(19, baseHotMax + (isOtherActor ? 4 : 0));
+  const baseBrickPct = 20 + (escalating ? inst * 5 : 0);
+  const vaalBrickPct = Math.min(95, baseBrickPct + (isOtherActor ? 25 : 0));
+  const baseD6Max = escalating ? 1 + Math.floor(inst / 2) : 1;
+  const vaalBrickD6Max = Math.min(5, baseD6Max + (isOtherActor ? 2 : 0));
   const isGambler = hasSubclass(actor, "vaal-gambler");
   const vaalJackpotMin = isGambler ? 81 : 86;
   return {
     instability: inst,
     escalating,
+    isOtherActor: Boolean(isOtherActor),
     hotForgeExplodeMax,
     hotForgeExplodePct: hotForgeExplodeMax * 5,
     vaalBrickPct,
+    vaalBrickD6Max,
     vaalJackpotMin
   };
 }
@@ -775,14 +783,20 @@ export async function executeHotForge(actor, item) {
     return null;
   }
 
+  const ownerActor = item.parent || actor;
+  const isOtherActor = Boolean(ownerActor && actor && ownerActor.id !== actor.id);
+  const vfxActor = ownerActor?.getActiveTokens?.(true, true)?.[0] ? ownerActor : actor;
   const data = getItemChaosData(item);
-  const risk = computeChaosRisk(data.instability, actor);
+  const risk = computeChaosRisk(data.instability, actor, { isOtherActor });
   await adjustAsh(actor, -1);
 
   const d20 = await new Roll("1d20").evaluate();
   const total = d20.total;
   const itemName = item.name;
   const esc = foundry.utils.escapeHTML;
+  const allyNote = isOtherActor
+    ? `<p style="color:#fca5a5;"><strong>⚠️ Forge risquée sur l'équipement de ${esc(ownerActor.name)}</strong> (+4 seuil d'explosion).</p>`
+    : "";
 
   // DISASTER: Nat 1 (or <= Escalier de Risque threshold) -> EXPLOSION + DESTRUCTION!
   if (total <= risk.hotForgeExplodeMax) {
@@ -836,11 +850,13 @@ export async function executeHotForge(actor, item) {
     );
     const dc = 8 + pb + mod;
 
-    playChaosForgeVfx(actor, "hotforge-explode", {
+    playChaosForgeVfx(vfxActor, "hotforge-explode", {
       title: "💥 EXPLOSION DE FORGE !",
-      subtitle: `${itemName} se désintègre (${dmgRoll.total} dégâts feu)`
+      subtitle: isOtherActor
+        ? `${itemName} (${ownerActor.name}) se désintègre (${dmgRoll.total} dégâts feu)`
+        : `${itemName} se désintègre (${dmgRoll.total} dégâts feu)`
     });
-    await actor.deleteEmbeddedDocuments("Item", [item.id]);
+    await ownerActor.deleteEmbeddedDocuments("Item", [item.id]);
     await adjustAsh(actor, +1); // +1 consolation Cendre de Vaal
 
     const resonanceNote = resonanceFlat > 0
@@ -857,7 +873,8 @@ export async function executeHotForge(actor, item) {
             <span class="sovahp-badge">d20 : ${total} (≤ ${risk.hotForgeExplodeMax})</span>
           </div>
           <div class="sovahp-effect-box">
-            <p><strong>${esc(itemName)}</strong> (Instabilité ${data.instability}) <strong>EXPLOSE et se désintègre en cendres</strong> — la pièce est rayée de la fiche de <strong>${esc(actor.name)}</strong> !</p>
+            ${allyNote}
+            <p><strong>${esc(itemName)}</strong> (Instabilité ${data.instability}) <strong>EXPLOSE et se désintègre en cendres</strong> — la pièce est rayée de la fiche de <strong>${esc(ownerActor.name)}</strong> !</p>
             <p><strong>Explosion (10 ft) :</strong> <strong>${dmgRoll.total} dégâts de feu</strong> (<code>${dmgFormula}</code>, JdS DEX DD <strong>${dc}</strong> pour moitié).</p>
             ${resonanceNote}
             <p><em>+1 Cendre de Vaal récupérée dans les décombres.</em></p>
@@ -874,9 +891,9 @@ export async function executeHotForge(actor, item) {
     let a2 = randomPick(HOT_FORGE_AFFIXES);
     if (a2.name === a1.name) a2 = randomPick(HOT_FORGE_AFFIXES);
     const next = await applyAffixesToItem(item, [a1, a2], 0, { temporary: true });
-    playChaosForgeVfx(actor, "hotforge-crit", {
+    playChaosForgeVfx(vfxActor, "hotforge-crit", {
       title: "🌟 20 NATUREL — FORGE CRITIQUE !",
-      subtitle: item.name
+      subtitle: isOtherActor ? `${item.name} (${ownerActor.name})` : item.name
     });
 
     await ChatMessage.create({
@@ -889,6 +906,7 @@ export async function executeHotForge(actor, item) {
             <span class="sovahp-badge">20 NATUREL</span>
           </div>
           <div class="sovahp-effect-box">
+            ${allyNote}
             <p><strong>${esc(item.name)}</strong> reçoit <strong>2 affixes sans augmenter son Instabilité</strong> (Instabilité : <strong>${next.instability}</strong>, Total : ${next.affixes.length} affixes) :</p>
             <ul>
               <li>🔥 <strong>${esc(a1.name)}</strong> : ${esc(a1.bonusText)}</li>
@@ -904,9 +922,9 @@ export async function executeHotForge(actor, item) {
   // NORMAL SUCCESS (2–19) -> +1 Temporary Affix + 1 Instability
   const aff = randomPick(HOT_FORGE_AFFIXES);
   const next = await applyAffixesToItem(item, [aff], 1, { temporary: true });
-  playChaosForgeVfx(actor, "hotforge-success", {
+  playChaosForgeVfx(vfxActor, "hotforge-success", {
     title: "🔥 FORGE À CHAUD",
-    subtitle: item.name
+    subtitle: isOtherActor ? `${item.name} (${ownerActor.name})` : item.name
   });
 
   await ChatMessage.create({
@@ -919,6 +937,7 @@ export async function executeHotForge(actor, item) {
           <span class="sovahp-badge">d20 : ${total} • Instab. ${next.instability}</span>
         </div>
         <div class="sovahp-effect-box">
+          ${allyNote}
           <p><strong>${esc(item.name)}</strong> empile un nouvel affixe (${next.affixes.length} au total) :</p>
           <p>🔥 <strong>${esc(aff.name)}</strong> — ${esc(aff.bonusText)}</p>
         </div>
@@ -1056,7 +1075,7 @@ async function promptAshAlchemyTransfer(actor, destroyedItem, destroyedAffixes) 
 
 function evaluateVaalTier(total, mode, data, risk, actor) {
   if (mode === "d6") {
-    const brickMax = risk.escalating ? Math.min(5, 1 + Math.floor(data.instability / 2)) : 1;
+    const brickMax = risk.vaalBrickD6Max;
     const jackpotMin = (hasSubclass(actor, "vaal-gambler") && data.instability >= 3) ? 5 : 6;
     if (total <= brickMax) return "brick";
     if (total >= jackpotMin) return "jackpot";
@@ -1087,8 +1106,11 @@ export async function executeVaalCorruption(actor, item, mode = "d100") {
     return null;
   }
 
+  const ownerActor = item.parent || actor;
+  const isOtherActor = Boolean(ownerActor && actor && ownerActor.id !== actor.id);
+  const vfxActor = ownerActor?.getActiveTokens?.(true, true)?.[0] ? ownerActor : actor;
   const data = getItemChaosData(item);
-  const risk = computeChaosRisk(data.instability, actor);
+  const risk = computeChaosRisk(data.instability, actor, { isOtherActor });
   await adjustAsh(actor, -2);
 
   const formula = mode === "d6" ? "1d6" : "1d100";
@@ -1119,6 +1141,9 @@ export async function executeVaalCorruption(actor, item, mode = "d100") {
   const total = roll.total;
   const itemName = item.name;
   const esc = foundry.utils.escapeHTML;
+  const allyNote = isOtherActor
+    ? `<p style="color:#fca5a5;"><strong>⚠️ Corruption risquée sur l'équipement de ${esc(ownerActor.name)}</strong> (+25% Brick d100 / +2 Brick d6).</p>`
+    : "";
 
   // BRICK / CENDRE -> ITEM DELETED
   if (tier === "brick") {
@@ -1136,11 +1161,13 @@ export async function executeVaalCorruption(actor, item, mode = "d100") {
       `;
     }
 
-    playChaosForgeVfx(actor, doubleBrickCataclysm ? "hotforge-explode" : "vaal-brick", {
+    playChaosForgeVfx(vfxActor, doubleBrickCataclysm ? "hotforge-explode" : "vaal-brick", {
       title: doubleBrickCataclysm ? "☄️ DOUBLE BRICK — CATACLYSME !" : "💀 BRICK — RÉDUIT EN CENDRES",
-      subtitle: doubleBrickCataclysm ? `${itemName} explose (${cataclysmRoll.total} dégâts)` : `${itemName} est détruit !`
+      subtitle: doubleBrickCataclysm
+        ? `${itemName} (${ownerActor.name}) explose (${cataclysmRoll.total} dégâts)`
+        : `${itemName} (${ownerActor.name}) est détruit !`
     });
-    await actor.deleteEmbeddedDocuments("Item", [item.id]);
+    await ownerActor.deleteEmbeddedDocuments("Item", [item.id]);
     await adjustAsh(actor, +1);
 
     await ChatMessage.create({
@@ -1153,7 +1180,8 @@ export async function executeVaalCorruption(actor, item, mode = "d100") {
             <span class="sovahp-badge">${rollBadge}</span>
           </div>
           <div class="sovahp-effect-box">
-            <p>💀 <strong>${esc(itemName)}</strong> s'effrite en cendres noires ! La pièce est <strong>rayée de la fiche de ${esc(actor.name)}</strong> jusqu'à craft ou récupération !</p>
+            ${allyNote}
+            <p>💀 <strong>${esc(itemName)}</strong> s'effrite en cendres noires ! La pièce est <strong>rayée de la fiche de ${esc(ownerActor.name)}</strong> jusqu'à craft ou récupération !</p>
             ${cataclysmHtml}
             <p><em>+1 Cendre de Vaal récupérée. Utilise <strong>Bricolage de Survie</strong> si tu as besoin de débris en urgence.</em></p>
           </div>
@@ -1173,9 +1201,9 @@ export async function executeVaalCorruption(actor, item, mode = "d100") {
   const next = await applyAffixesToItem(item, [chosen], instDelta);
   const vaalPreset = tier === "jackpot" ? "vaal-jackpot" : tier === "major" ? "vaal-major" : "vaal-implicit";
   const vaalTitle = tier === "jackpot" ? "🏆 JACKPOT DE VAAL !" : tier === "major" ? "🩸 CORRUPTION MAJEURE" : "💎 IMPLICITE DE VAAL";
-  playChaosForgeVfx(actor, vaalPreset, {
+  playChaosForgeVfx(vfxActor, vaalPreset, {
     title: vaalTitle,
-    subtitle: item.name
+    subtitle: isOtherActor ? `${item.name} (${ownerActor.name})` : item.name
   });
 
   const cat = tier === "jackpot" ? "cat-overdrive" : tier === "major" ? "cat-chaos" : "cat-positive";
@@ -1194,6 +1222,7 @@ export async function executeVaalCorruption(actor, item, mode = "d100") {
           <span class="sovahp-badge">${rollBadge} • Instab. ${next.instability}</span>
         </div>
         <div class="sovahp-effect-box">
+          ${allyNote}
           <p><strong>${esc(item.name)}</strong> survit à la Corruption (${next.affixes.length} affixes empilés) :</p>
           <p><strong>${esc(chosen.name)}</strong> — ${esc(chosen.bonusText)}</p>
           ${malusLine}
@@ -1331,6 +1360,7 @@ export class SovaChaosForgeApp extends BaseApp {
     super(options);
     this.actor = actor;
     this.forgeState = {
+      targetActorId: actor?.id || null,
       selectedItemId: null
     };
   }
@@ -1365,6 +1395,24 @@ export class SovaChaosForgeApp extends BaseApp {
     content.replaceChildren(result);
   }
 
+  _getCandidateActors() {
+    const map = new Map();
+    if (this.actor) map.set(this.actor.id, this.actor);
+    for (const a of game.actors ?? []) {
+      if (a.type === "character" && a.items?.some(isForgeableItem)) {
+        map.set(a.id, a);
+      }
+    }
+    for (const tok of canvas?.tokens?.placeables ?? []) {
+      const a = tok.actor;
+      if (!a || map.has(a.id)) continue;
+      if ((tok.document?.disposition ?? 0) >= 0 && a.items?.some(isForgeableItem)) {
+        map.set(a.id, a);
+      }
+    }
+    return Array.from(map.values());
+  }
+
   _populate(wrapper) {
     const esc = foundry.utils.escapeHTML;
     const ash = getAshRemaining(this.actor);
@@ -1373,7 +1421,15 @@ export class SovaChaosForgeApp extends BaseApp {
     const hasApoth = hasChaosFeature(this.actor, "apotheose-de-vaal", /apoth[eé]ose de vaal/i, 20);
     const apothUses = findChaosFeatWithUses(this.actor, "apotheose-de-vaal", /apoth[eé]ose de vaal/i);
     const canDoubleCorrupt = hasApoth && (!apothUses.feat || apothUses.remaining > 0);
-    const items = Array.from(this.actor?.items ?? []).filter(isForgeableItem);
+
+    const candidates = this._getCandidateActors();
+    if (!candidates.some((a) => a.id === this.forgeState.targetActorId)) {
+      this.forgeState.targetActorId = this.actor?.id || candidates[0]?.id || null;
+    }
+    const targetActor = candidates.find((a) => a.id === this.forgeState.targetActorId) || this.actor;
+    const isOtherActor = Boolean(targetActor && this.actor && targetActor.id !== this.actor.id);
+
+    const items = Array.from(targetActor?.items ?? []).filter(isForgeableItem);
 
     if (!items.some((i) => i.id === this.forgeState.selectedItemId)) {
       this.forgeState.selectedItemId = items.find((i) => i.system?.equipped)?.id || items[0]?.id || null;
@@ -1381,12 +1437,12 @@ export class SovaChaosForgeApp extends BaseApp {
 
     const selectedItem = items.find((i) => i.id === this.forgeState.selectedItemId) || null;
     const selectedData = selectedItem ? getItemChaosData(selectedItem) : null;
-    const selectedRisk = selectedData ? computeChaosRisk(selectedData.instability, this.actor) : null;
+    const selectedRisk = selectedData ? computeChaosRisk(selectedData.instability, this.actor, { isOtherActor }) : null;
 
     const itemRows = items.length
       ? items.map((it) => {
           const d = getItemChaosData(it);
-          const r = computeChaosRisk(d.instability, this.actor);
+          const r = computeChaosRisk(d.instability, this.actor, { isOtherActor });
           const active = it.id === this.forgeState.selectedItemId ? "is-selected" : "";
           const eqTag = it.system?.equipped ? `<span class="sova-sp-tag is-conc">Équipé</span>` : "";
           return `
@@ -1406,12 +1462,24 @@ export class SovaChaosForgeApp extends BaseApp {
         }).join("")
       : `<p class="sova-sp-empty">Aucune arme, armure ou bouclier dans l'inventaire. Utilise <strong>Bricolage de Survie</strong> pour forger une pièce de fortune.</p>`;
 
+    const ownerOptions = candidates.map((a) => {
+      const label = a.id === this.actor?.id
+        ? `${a.name} (Moi — Risque normal)`
+        : `⚠️ ${a.name} (Allié — ULTRA RISQUÉ)`;
+      const sel = a.id === targetActor?.id ? "selected" : "";
+      return `<option value="${esc(a.id)}" ${sel}>${esc(label)}</option>`;
+    }).join("");
+
+    const allyWarningHtml = isOtherActor
+      ? `<div class="sova-cf-ally-warning">⚠️ <strong>FORGE SUR L'ÉQUIPEMENT DE ${esc(targetActor.name)} (ULTRA RISQUÉ) :</strong> +4 au seuil d'explosion Forge à Chaud (+20%) • +25% Brick sur Orbe de Vaal d100 (+2 sur d6) !</div>`
+      : "";
+
     const detailHtml = selectedItem
       ? `
-        <div class="sova-cf-detail">
+        <div class="sova-cf-detail ${isOtherActor ? "is-ally-risk" : ""}">
           <div class="sova-cf-detail-head">
             <strong>${esc(selectedItem.name)}</strong>
-            <span>⚡ Instabilité : <strong>${selectedData.instability}</strong> • Explosion Forge : ≤ ${selectedRisk.hotForgeExplodeMax} (${selectedRisk.hotForgeExplodePct}%) • Brick Vaal : ${selectedRisk.vaalBrickPct}%</span>
+            <span>⚡ Instabilité : <strong>${selectedData.instability}</strong> • Explosion Forge : ≤ ${selectedRisk.hotForgeExplodeMax} (${selectedRisk.hotForgeExplodePct}%) • Brick Vaal : ${selectedRisk.vaalBrickPct}% (d6 ≤ ${selectedRisk.vaalBrickD6Max})</span>
           </div>
           <div class="sova-cf-affix-list">
             ${selectedData.affixes.length
@@ -1444,9 +1512,20 @@ export class SovaChaosForgeApp extends BaseApp {
           <i class="fa-solid fa-wrench"></i> ${canScrap ? "Bricolage de Survie" : "🔒 Bricolage de Survie (Niv. 2)"}
         </button>
       </div>
+      <div class="sova-cf-owner-bar">
+        <label for="sova-cf-owner-select"><strong>Pièces de :</strong></label>
+        <select id="sova-cf-owner-select" class="sova-cf-owner-select">${ownerOptions}</select>
+      </div>
+      ${allyWarningHtml}
       <div class="sova-cf-items">${itemRows}</div>
       ${detailHtml}
     `;
+
+    wrapper.querySelector(".sova-cf-owner-select")?.addEventListener("change", (ev) => {
+      this.forgeState.targetActorId = ev.currentTarget.value;
+      this.forgeState.selectedItemId = null;
+      this._populate(wrapper);
+    });
 
     wrapper.querySelectorAll(".sova-cf-item-row").forEach((row) => {
       row.addEventListener("click", () => {
@@ -1464,10 +1543,25 @@ export class SovaChaosForgeApp extends BaseApp {
           if (act === "scrap") {
             await openScrapCraftDialog(this.actor);
           } else if (selectedItem) {
-            if (act === "hotForge") await executeHotForge(this.actor, selectedItem);
-            else if (act === "vaal100") await executeVaalCorruption(this.actor, selectedItem, "d100");
-            else if (act === "vaal6") await executeVaalCorruption(this.actor, selectedItem, "d6");
-            else if (act === "doubleCorrupt") await executeDoubleCorruption(this.actor, selectedItem);
+            if (isOtherActor && !targetActor?.isOwner && !game.user?.isGM) {
+              if (!game.users?.activeGM) {
+                ui.notifications?.warn("Sova's Bags | Un MJ connecté est requis pour forger l'équipement d'un autre joueur.");
+              } else {
+                game.socket.emit(`module.${MODULE_ID}`, {
+                  type: "chaosforge-ally-action",
+                  action: act,
+                  forgerUuid: this.actor.uuid,
+                  itemUuid: selectedItem.uuid
+                });
+                ui.notifications?.info(`Forge envoyée sur ${selectedItem.name} (${targetActor.name})...`);
+                setTimeout(() => this._populate(wrapper), 550);
+              }
+            } else {
+              if (act === "hotForge") await executeHotForge(this.actor, selectedItem);
+              else if (act === "vaal100") await executeVaalCorruption(this.actor, selectedItem, "d100");
+              else if (act === "vaal6") await executeVaalCorruption(this.actor, selectedItem, "d6");
+              else if (act === "doubleCorrupt") await executeDoubleCorruption(this.actor, selectedItem);
+            }
           }
           this._populate(wrapper);
         } finally {
@@ -1536,6 +1630,23 @@ function collectActiveTriggers(actor, weaponItem = null) {
 }
 
 export function registerChaosforgerAutomation() {
+  // GM socket relay so a player Chaosforger can forge an ally's equipment without needing Owner permission
+  game.socket?.on(`module.${MODULE_ID}`, async (payload) => {
+    if (payload?.type !== "chaosforge-ally-action") return;
+    if (!game.user?.isGM) return;
+    const activeGM = game.users?.activeGM;
+    if (activeGM && activeGM.id !== game.user.id) return;
+
+    const forger = await fromUuid(payload.forgerUuid).catch(() => null);
+    const item = await fromUuid(payload.itemUuid).catch(() => null);
+    if (!forger || !item) return;
+
+    if (payload.action === "hotForge") await executeHotForge(forger, item);
+    else if (payload.action === "vaal100") await executeVaalCorruption(forger, item, "d100");
+    else if (payload.action === "vaal6") await executeVaalCorruption(forger, item, "d6");
+    else if (payload.action === "doubleCorrupt") await executeDoubleCorruption(forger, item);
+  });
+
   Hooks.on("dnd5e.postUseActivity", (activity) => {
     const item = activity?.item;
     const actor = activity?.actor;
