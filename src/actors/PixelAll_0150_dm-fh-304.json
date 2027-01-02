@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000150",
-  "name": "Darkness Goddess Corrompue",
+  "name": "Déesse des Ténèbres Corrompue",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-fh-304.webp",
   "folder": "sovaFolderPix003",
@@ -61,7 +61,7 @@
         }
       },
       "con": {
-        "value": 15,
+        "value": 18,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -130,7 +130,7 @@
         }
       },
       "cha": {
-        "value": 13,
+        "value": 22,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -193,7 +193,7 @@
       "movement": {
         "burrow": null,
         "climb": null,
-        "fly": null,
+        "fly": 60,
         "swim": null,
         "walk": 30,
         "units": "ft",
@@ -222,18 +222,18 @@
         "limit": 1
       },
       "ac": {
-        "flat": 17,
+        "flat": 18,
         "calc": "natural"
       },
       "hd": {
         "spent": 0
       },
       "hp": {
-        "value": 52,
-        "max": 52,
+        "value": 148,
+        "max": 148,
         "temp": null,
         "tempmax": null,
-        "formula": "7d8 + 18"
+        "formula": "16d10 + 60"
       },
       "death": {
         "roll": {
@@ -260,7 +260,7 @@
     },
     "details": {
       "biography": {
-        "value": "<p><strong>Dungeon Maker (Héros Corrompu) — Rare (Tier 2 · Paladin / Gardien)</strong></p><p>Invocation pixelisée extraite de la Matrice <em>Dungeon Maker (Héros Corrompu)</em>.</p>",
+        "value": "<p><strong>Dungeon Maker — Légendaire (Tier 4 · Divinité)</strong></p><p>Une déesse majeure de <em>Dungeon Maker</em> invoquée dans toute sa puissance divine.</p>",
         "public": ""
       },
       "alignment": "Unaligned",
@@ -272,7 +272,7 @@
         "value": "fiend",
         "custom": "Dungeon Maker (Héros Corrompu)"
       },
-      "cr": 2,
+      "cr": 9,
       "habitat": {
         "value": [],
         "custom": "Matrice Pixelisée"
@@ -303,7 +303,7 @@
       "license": "CC-BY-4.0"
     },
     "traits": {
-      "size": "med",
+      "size": "lg",
       "di": {
         "bypasses": [],
         "value": [],
@@ -312,7 +312,8 @@
       "dr": {
         "bypasses": [],
         "value": [
-          "radiant"
+          "necrotic",
+          "necrotic"
         ],
         "custom": ""
       },
@@ -335,17 +336,17 @@
         ],
         "custom": "Comprend les commandes de son Pixélomancien"
       },
-      "important": false
+      "important": true
     }
   },
   "prototypeToken": {
-    "name": "Darkness Goddess Corrompue",
+    "name": "Déesse des Ténèbres Corrompue",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,
     "prependAdjective": false,
-    "width": 1,
-    "height": 1,
+    "width": 2,
+    "height": 2,
     "texture": {
       "src": "modules/sovas-bags/assets/pixelmancer/dm-fh-304.webm",
       "anchorX": 0.5,
@@ -376,7 +377,7 @@
       "img": "icons/magic/light/beams-explosion-blue.webp",
       "system": {
         "description": {
-          "value": "<p>Effectue <strong>2 attaques</strong> de <em>Lame Radiante</em> par Action.</p>",
+          "value": "<p>Effectue <strong>3 attaques</strong> de <em>Lame du Néant</em> par Action.</p>",
           "chat": ""
         },
         "type": {
@@ -390,12 +391,12 @@
     },
     {
       "_id": "spxI000150020000",
-      "name": "Lame Radiante",
+      "name": "Lame du Néant",
       "type": "weapon",
       "img": "icons/magic/light/beams-explosion-blue.webp",
       "system": {
         "description": {
-          "value": "<p><em>Attaque (corps à corps 5 ft) :</em> <code>2d6</code> dégâts (radiant).</p>",
+          "value": "<p><em>Attaque de sort à distance (90 ft) :</em> <code>3d8</code> dégâts (necrotic).</p>",
           "chat": ""
         },
         "equipped": true,
@@ -405,18 +406,18 @@
           "baseItem": ""
         },
         "range": {
-          "value": null,
+          "value": 90,
           "long": null,
-          "units": "",
-          "reach": 5
+          "units": "ft",
+          "reach": null
         },
         "damage": {
           "base": {
-            "number": 2,
-            "denomination": 6,
+            "number": 3,
+            "denomination": 8,
             "bonus": "",
             "types": [
-              "radiant"
+              "necrotic"
             ]
           }
         },
@@ -424,7 +425,7 @@
           "spxA000150020000": {
             "_id": "spxA000150020000",
             "type": "attack",
-            "name": "Lame Radiante",
+            "name": "Lame du Néant",
             "activation": {
               "type": "action",
               "value": 1,
@@ -432,7 +433,7 @@
             },
             "range": {
               "units": "ft",
-              "value": "5",
+              "value": "90",
               "override": false
             },
             "target": {
@@ -443,15 +444,15 @@
               "override": false
             },
             "attack": {
-              "ability": "str",
+              "ability": "cha",
               "bonus": "",
               "critical": {
                 "threshold": null
               },
               "flat": false,
               "type": {
-                "value": "melee",
-                "classification": "weapon"
+                "value": "ranged",
+                "classification": "spell"
               }
             },
             "damage": {
@@ -469,12 +470,12 @@
     },
     {
       "_id": "spxI000150030000",
-      "name": "Châtiment Sacré (Recharge 5–6)",
+      "name": "Éclipse Éternelle (Recharge 5–6)",
       "type": "feat",
       "img": "icons/magic/light/beams-explosion-blue.webp",
       "system": {
         "description": {
-          "value": "<p>Zone de <strong>15 ft</strong> de rayon : JdS CON ou <code>3d6</code> dégâts (radiant), moitié en cas de réussite.</p>",
+          "value": "<p>Zone de <strong>25 ft</strong> de rayon : JdS CON ou <code>8d8</code> dégâts (necrotic), moitié en cas de réussite.</p>",
           "chat": ""
         },
         "type": {
@@ -496,7 +497,7 @@
           "spxA000150030000": {
             "_id": "spxA000150030000",
             "type": "save",
-            "name": "Châtiment Sacré",
+            "name": "Éclipse Éternelle",
             "activation": {
               "type": "action",
               "value": 1,
@@ -518,7 +519,7 @@
             "target": {
               "template": {
                 "type": "radius",
-                "size": "15",
+                "size": "25",
                 "units": "ft",
                 "contiguous": false
               },
@@ -533,7 +534,7 @@
                 "con"
               ],
               "dc": {
-                "calculation": "str",
+                "calculation": "cha",
                 "formula": ""
               }
             },
@@ -541,11 +542,11 @@
               "onSave": "half",
               "parts": [
                 {
-                  "number": 3,
-                  "denomination": 6,
+                  "number": 8,
+                  "denomination": 8,
                   "bonus": "",
                   "types": [
-                    "radiant"
+                    "necrotic"
                   ],
                   "custom": {
                     "enabled": false,
@@ -573,9 +574,9 @@
         "slug": "dm-fh-304",
         "game": "dm",
         "banner": "corrupt",
-        "rarity": "rare",
-        "tier": 2,
-        "role": "Paladin / Gardien",
+        "rarity": "legendary",
+        "tier": 4,
+        "role": "Divinité Déchue",
         "portrait": "modules/sovas-bags/assets/pixelmancer/dm-fh-304.webp",
         "tokenAnim": "modules/sovas-bags/assets/pixelmancer/dm-fh-304.webm"
       }

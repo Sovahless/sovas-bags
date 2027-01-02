@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000222",
-  "name": "Magic Swordsman",
+  "name": "Épéiste Magique",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-hero-214.webp",
   "folder": "sovaFolderPix002",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Magic Swordsman",
+    "name": "Épéiste Magique",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

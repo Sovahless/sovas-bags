@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000233",
-  "name": "Water Goddess",
+  "name": "Déesse des Eaux",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-hero-301.webp",
   "folder": "sovaFolderPix002",
@@ -61,7 +61,7 @@
         }
       },
       "con": {
-        "value": 15,
+        "value": 18,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -84,7 +84,7 @@
         }
       },
       "int": {
-        "value": 17,
+        "value": 22,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -193,7 +193,7 @@
       "movement": {
         "burrow": null,
         "climb": null,
-        "fly": null,
+        "fly": 60,
         "swim": null,
         "walk": 30,
         "units": "ft",
@@ -222,18 +222,18 @@
         "limit": 1
       },
       "ac": {
-        "flat": 15,
+        "flat": 18,
         "calc": "natural"
       },
       "hd": {
         "spent": 0
       },
       "hp": {
-        "value": 46,
-        "max": 46,
+        "value": 148,
+        "max": 148,
         "temp": null,
         "tempmax": null,
-        "formula": "7d8 + 18"
+        "formula": "16d10 + 60"
       },
       "death": {
         "roll": {
@@ -260,7 +260,7 @@
     },
     "details": {
       "biography": {
-        "value": "<p><strong>Dungeon Maker (Héros) — Rare (Tier 2 · Mage Arcanique)</strong></p><p>Invocation pixelisée extraite de la Matrice <em>Dungeon Maker (Héros)</em>.</p>",
+        "value": "<p><strong>Dungeon Maker — Légendaire (Tier 4 · Divinité)</strong></p><p>Une déesse majeure de <em>Dungeon Maker</em> invoquée dans toute sa puissance divine.</p>",
         "public": ""
       },
       "alignment": "Unaligned",
@@ -269,10 +269,10 @@
       "flaw": "",
       "race": null,
       "type": {
-        "value": "humanoid",
+        "value": "celestial",
         "custom": "Dungeon Maker (Héros)"
       },
-      "cr": 2,
+      "cr": 9,
       "habitat": {
         "value": [],
         "custom": "Matrice Pixelisée"
@@ -303,7 +303,7 @@
       "license": "CC-BY-4.0"
     },
     "traits": {
-      "size": "med",
+      "size": "lg",
       "di": {
         "bypasses": [],
         "value": [],
@@ -312,7 +312,8 @@
       "dr": {
         "bypasses": [],
         "value": [
-          "lightning"
+          "cold",
+          "radiant"
         ],
         "custom": ""
       },
@@ -335,17 +336,17 @@
         ],
         "custom": "Comprend les commandes de son Pixélomancien"
       },
-      "important": false
+      "important": true
     }
   },
   "prototypeToken": {
-    "name": "Water Goddess",
+    "name": "Déesse des Eaux",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,
     "prependAdjective": false,
-    "width": 1,
-    "height": 1,
+    "width": 2,
+    "height": 2,
     "texture": {
       "src": "modules/sovas-bags/assets/pixelmancer/dm-hero-301.webm",
       "anchorX": 0.5,
@@ -376,7 +377,7 @@
       "img": "icons/magic/fire/explosion-flame-lightning-strike.webp",
       "system": {
         "description": {
-          "value": "<p>Effectue <strong>2 attaques</strong> de <em>Éclair d'Énergie</em> par Action.</p>",
+          "value": "<p>Effectue <strong>3 attaques</strong> de <em>Rayon des Marées</em> par Action.</p>",
           "chat": ""
         },
         "type": {
@@ -390,12 +391,12 @@
     },
     {
       "_id": "spxI000233020000",
-      "name": "Éclair d'Énergie",
+      "name": "Rayon des Marées",
       "type": "weapon",
       "img": "icons/magic/fire/explosion-flame-lightning-strike.webp",
       "system": {
         "description": {
-          "value": "<p><em>Attaque (à distance 90 ft) :</em> <code>2d6</code> dégâts (lightning).</p>",
+          "value": "<p><em>Attaque de sort à distance (90 ft) :</em> <code>3d8</code> dégâts (cold).</p>",
           "chat": ""
         },
         "equipped": true,
@@ -412,11 +413,11 @@
         },
         "damage": {
           "base": {
-            "number": 2,
-            "denomination": 6,
+            "number": 3,
+            "denomination": 8,
             "bonus": "",
             "types": [
-              "lightning"
+              "cold"
             ]
           }
         },
@@ -424,7 +425,7 @@
           "spxA000233020000": {
             "_id": "spxA000233020000",
             "type": "attack",
-            "name": "Éclair d'Énergie",
+            "name": "Rayon des Marées",
             "activation": {
               "type": "action",
               "value": 1,
@@ -469,12 +470,12 @@
     },
     {
       "_id": "spxI000233030000",
-      "name": "Foudre en Chaîne (Recharge 5–6)",
+      "name": "Tempête Abyssale (Recharge 5–6)",
       "type": "feat",
       "img": "icons/magic/fire/explosion-flame-lightning-strike.webp",
       "system": {
         "description": {
-          "value": "<p>Zone de <strong>15 ft</strong> de rayon : JdS DEX ou <code>3d6</code> dégâts (lightning), moitié en cas de réussite.</p>",
+          "value": "<p>Zone de <strong>25 ft</strong> de rayon : JdS CON ou <code>8d8</code> dégâts (cold), moitié en cas de réussite.</p>",
           "chat": ""
         },
         "type": {
@@ -496,7 +497,7 @@
           "spxA000233030000": {
             "_id": "spxA000233030000",
             "type": "save",
-            "name": "Foudre en Chaîne",
+            "name": "Tempête Abyssale",
             "activation": {
               "type": "action",
               "value": 1,
@@ -518,7 +519,7 @@
             "target": {
               "template": {
                 "type": "radius",
-                "size": "15",
+                "size": "25",
                 "units": "ft",
                 "contiguous": false
               },
@@ -530,7 +531,7 @@
             },
             "save": {
               "ability": [
-                "dex"
+                "con"
               ],
               "dc": {
                 "calculation": "int",
@@ -541,11 +542,11 @@
               "onSave": "half",
               "parts": [
                 {
-                  "number": 3,
-                  "denomination": 6,
+                  "number": 8,
+                  "denomination": 8,
                   "bonus": "",
                   "types": [
-                    "lightning"
+                    "cold"
                   ],
                   "custom": {
                     "enabled": false,
@@ -573,9 +574,9 @@
         "slug": "dm-hero-301",
         "game": "dm",
         "banner": "heroes",
-        "rarity": "rare",
-        "tier": 2,
-        "role": "Mage Arcanique",
+        "rarity": "legendary",
+        "tier": 4,
+        "role": "Divinité Majeure",
         "portrait": "modules/sovas-bags/assets/pixelmancer/dm-hero-301.webp",
         "tokenAnim": "modules/sovas-bags/assets/pixelmancer/dm-hero-301.webm"
       }

@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000151",
-  "name": "Light Goddess Corrompue",
+  "name": "Déesse de la Lumière Corrompue",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-fh-305.webp",
   "folder": "sovaFolderPix003",
@@ -61,7 +61,7 @@
         }
       },
       "con": {
-        "value": 15,
+        "value": 18,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -130,7 +130,7 @@
         }
       },
       "cha": {
-        "value": 13,
+        "value": 22,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -193,7 +193,7 @@
       "movement": {
         "burrow": null,
         "climb": null,
-        "fly": null,
+        "fly": 60,
         "swim": null,
         "walk": 30,
         "units": "ft",
@@ -222,18 +222,18 @@
         "limit": 1
       },
       "ac": {
-        "flat": 15,
+        "flat": 18,
         "calc": "natural"
       },
       "hd": {
         "spent": 0
       },
       "hp": {
-        "value": 55,
-        "max": 55,
+        "value": 148,
+        "max": 148,
         "temp": null,
         "tempmax": null,
-        "formula": "7d8 + 18"
+        "formula": "16d10 + 60"
       },
       "death": {
         "roll": {
@@ -260,7 +260,7 @@
     },
     "details": {
       "biography": {
-        "value": "<p><strong>Dungeon Maker (Héros Corrompu) — Rare (Tier 2 · Combattant Brutal)</strong></p><p>Invocation pixelisée extraite de la Matrice <em>Dungeon Maker (Héros Corrompu)</em>.</p>",
+        "value": "<p><strong>Dungeon Maker — Légendaire (Tier 4 · Divinité)</strong></p><p>Une déesse majeure de <em>Dungeon Maker</em> invoquée dans toute sa puissance divine.</p>",
         "public": ""
       },
       "alignment": "Unaligned",
@@ -272,7 +272,7 @@
         "value": "fiend",
         "custom": "Dungeon Maker (Héros Corrompu)"
       },
-      "cr": 2,
+      "cr": 9,
       "habitat": {
         "value": [],
         "custom": "Matrice Pixelisée"
@@ -303,7 +303,7 @@
       "license": "CC-BY-4.0"
     },
     "traits": {
-      "size": "med",
+      "size": "lg",
       "di": {
         "bypasses": [],
         "value": [],
@@ -311,7 +311,10 @@
       },
       "dr": {
         "bypasses": [],
-        "value": [],
+        "value": [
+          "radiant",
+          "necrotic"
+        ],
         "custom": ""
       },
       "dv": {
@@ -333,17 +336,17 @@
         ],
         "custom": "Comprend les commandes de son Pixélomancien"
       },
-      "important": false
+      "important": true
     }
   },
   "prototypeToken": {
-    "name": "Light Goddess Corrompue",
+    "name": "Déesse de la Lumière Corrompue",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,
     "prependAdjective": false,
-    "width": 1,
-    "height": 1,
+    "width": 2,
+    "height": 2,
     "texture": {
       "src": "modules/sovas-bags/assets/pixelmancer/dm-fh-305.webm",
       "anchorX": 0.5,
@@ -374,7 +377,7 @@
       "img": "icons/commodities/claws/claw-bear-brown-grey.webp",
       "system": {
         "description": {
-          "value": "<p>Effectue <strong>2 attaques</strong> de <em>Coup Dévastateur</em> par Action.</p>",
+          "value": "<p>Effectue <strong>3 attaques</strong> de <em>Rayon de Lumière</em> par Action.</p>",
           "chat": ""
         },
         "type": {
@@ -388,12 +391,12 @@
     },
     {
       "_id": "spxI000151020000",
-      "name": "Coup Dévastateur",
+      "name": "Rayon de Lumière",
       "type": "weapon",
       "img": "icons/commodities/claws/claw-bear-brown-grey.webp",
       "system": {
         "description": {
-          "value": "<p><em>Attaque (corps à corps 5 ft) :</em> <code>2d6</code> dégâts (slashing).</p>",
+          "value": "<p><em>Attaque de sort à distance (90 ft) :</em> <code>3d8</code> dégâts (radiant).</p>",
           "chat": ""
         },
         "equipped": true,
@@ -403,18 +406,18 @@
           "baseItem": ""
         },
         "range": {
-          "value": null,
+          "value": 90,
           "long": null,
-          "units": "",
-          "reach": 5
+          "units": "ft",
+          "reach": null
         },
         "damage": {
           "base": {
-            "number": 2,
-            "denomination": 6,
+            "number": 3,
+            "denomination": 8,
             "bonus": "",
             "types": [
-              "slashing"
+              "radiant"
             ]
           }
         },
@@ -422,7 +425,7 @@
           "spxA000151020000": {
             "_id": "spxA000151020000",
             "type": "attack",
-            "name": "Coup Dévastateur",
+            "name": "Rayon de Lumière",
             "activation": {
               "type": "action",
               "value": 1,
@@ -430,7 +433,7 @@
             },
             "range": {
               "units": "ft",
-              "value": "5",
+              "value": "90",
               "override": false
             },
             "target": {
@@ -441,15 +444,15 @@
               "override": false
             },
             "attack": {
-              "ability": "str",
+              "ability": "cha",
               "bonus": "",
               "critical": {
                 "threshold": null
               },
               "flat": false,
               "type": {
-                "value": "melee",
-                "classification": "weapon"
+                "value": "ranged",
+                "classification": "spell"
               }
             },
             "damage": {
@@ -467,12 +470,12 @@
     },
     {
       "_id": "spxI000151030000",
-      "name": "Tourbillon Brutal (Recharge 5–6)",
+      "name": "Jugement Céleste (Recharge 5–6)",
       "type": "feat",
       "img": "icons/commodities/claws/claw-bear-brown-grey.webp",
       "system": {
         "description": {
-          "value": "<p>Zone de <strong>15 ft</strong> de rayon : JdS DEX ou <code>3d6</code> dégâts (slashing), moitié en cas de réussite.</p>",
+          "value": "<p>Zone de <strong>25 ft</strong> de rayon : JdS DEX ou <code>8d8</code> dégâts (radiant), moitié en cas de réussite.</p>",
           "chat": ""
         },
         "type": {
@@ -494,7 +497,7 @@
           "spxA000151030000": {
             "_id": "spxA000151030000",
             "type": "save",
-            "name": "Tourbillon Brutal",
+            "name": "Jugement Céleste",
             "activation": {
               "type": "action",
               "value": 1,
@@ -516,7 +519,7 @@
             "target": {
               "template": {
                 "type": "radius",
-                "size": "15",
+                "size": "25",
                 "units": "ft",
                 "contiguous": false
               },
@@ -531,7 +534,7 @@
                 "dex"
               ],
               "dc": {
-                "calculation": "str",
+                "calculation": "cha",
                 "formula": ""
               }
             },
@@ -539,11 +542,11 @@
               "onSave": "half",
               "parts": [
                 {
-                  "number": 3,
-                  "denomination": 6,
+                  "number": 8,
+                  "denomination": 8,
                   "bonus": "",
                   "types": [
-                    "slashing"
+                    "radiant"
                   ],
                   "custom": {
                     "enabled": false,
@@ -571,9 +574,9 @@
         "slug": "dm-fh-305",
         "game": "dm",
         "banner": "corrupt",
-        "rarity": "rare",
-        "tier": 2,
-        "role": "Combattant Brutal",
+        "rarity": "legendary",
+        "tier": 4,
+        "role": "Divinité Déchue",
         "portrait": "modules/sovas-bags/assets/pixelmancer/dm-fh-305.webp",
         "tokenAnim": "modules/sovas-bags/assets/pixelmancer/dm-fh-305.webm"
       }

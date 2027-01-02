@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000140",
-  "name": "Jeweler Corrompue",
+  "name": "Joaillière Arcanique Corrompue",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-fh-219.webp",
   "folder": "sovaFolderPix003",
@@ -340,7 +340,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Jeweler Corrompue",
+    "name": "Joaillière Arcanique Corrompue",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

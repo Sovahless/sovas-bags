@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000228",
-  "name": "Witch of Death",
+  "name": "Sorcière de la Mort",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-hero-221.webp",
   "folder": "sovaFolderPix002",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Witch of Death",
+    "name": "Sorcière de la Mort",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000137",
-  "name": "Higher Paladin Corrompue",
+  "name": "Haut Paladin Corrompue",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-fh-216.webp",
   "folder": "sovaFolderPix003",
@@ -339,7 +339,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Higher Paladin Corrompue",
+    "name": "Haut Paladin Corrompue",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

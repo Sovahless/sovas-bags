@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000144",
-  "name": "Little Dragon Corrompue",
+  "name": "Petite Dragonne Corrompue",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-fh-223.webp",
   "folder": "sovaFolderPix003",
@@ -337,7 +337,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Little Dragon Corrompue",
+    "name": "Petite Dragonne Corrompue",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

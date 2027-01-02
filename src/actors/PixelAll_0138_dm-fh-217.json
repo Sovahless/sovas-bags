@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000138",
-  "name": "Archangel Corrompue",
+  "name": "Archange Corrompue",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-fh-217.webp",
   "folder": "sovaFolderPix003",
@@ -340,7 +340,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Archangel Corrompue",
+    "name": "Archange Corrompue",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

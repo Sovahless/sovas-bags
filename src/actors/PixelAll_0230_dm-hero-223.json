@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000230",
-  "name": "Little Dragon",
+  "name": "Petite Dragonne",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-hero-223.webp",
   "folder": "sovaFolderPix002",
@@ -337,7 +337,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Little Dragon",
+    "name": "Petite Dragonne",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,

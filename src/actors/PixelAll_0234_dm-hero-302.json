@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000234",
-  "name": "Fire Goddess",
+  "name": "Déesse du Feu",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-hero-302.webp",
   "folder": "sovaFolderPix002",
@@ -61,7 +61,7 @@
         }
       },
       "con": {
-        "value": 15,
+        "value": 18,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -130,7 +130,7 @@
         }
       },
       "cha": {
-        "value": 13,
+        "value": 22,
         "proficient": 0,
         "max": null,
         "bonuses": {
@@ -193,7 +193,7 @@
       "movement": {
         "burrow": null,
         "climb": null,
-        "fly": null,
+        "fly": 60,
         "swim": null,
         "walk": 30,
         "units": "ft",
@@ -222,18 +222,18 @@
         "limit": 1
       },
       "ac": {
-        "flat": 15,
+        "flat": 18,
         "calc": "natural"
       },
       "hd": {
         "spent": 0
       },
       "hp": {
-        "value": 48,
-        "max": 48,
+        "value": 148,
+        "max": 148,
         "temp": null,
         "tempmax": null,
-        "formula": "7d8 + 18"
+        "formula": "16d10 + 60"
       },
       "death": {
         "roll": {
@@ -260,7 +260,7 @@
     },
     "details": {
       "biography": {
-        "value": "<p><strong>Dungeon Maker (Héros) — Rare (Tier 2 · Soutien & Soin)</strong></p><p>Invocation pixelisée extraite de la Matrice <em>Dungeon Maker (Héros)</em>.</p>",
+        "value": "<p><strong>Dungeon Maker — Légendaire (Tier 4 · Divinité)</strong></p><p>Une déesse majeure de <em>Dungeon Maker</em> invoquée dans toute sa puissance divine.</p>",
         "public": ""
       },
       "alignment": "Unaligned",
@@ -269,10 +269,10 @@
       "flaw": "",
       "race": null,
       "type": {
-        "value": "humanoid",
+        "value": "celestial",
         "custom": "Dungeon Maker (Héros)"
       },
-      "cr": 2,
+      "cr": 9,
       "habitat": {
         "value": [],
         "custom": "Matrice Pixelisée"
@@ -303,7 +303,7 @@
       "license": "CC-BY-4.0"
     },
     "traits": {
-      "size": "med",
+      "size": "lg",
       "di": {
         "bypasses": [],
         "value": [],
@@ -312,6 +312,7 @@
       "dr": {
         "bypasses": [],
         "value": [
+          "fire",
           "radiant"
         ],
         "custom": ""
@@ -335,17 +336,17 @@
         ],
         "custom": "Comprend les commandes de son Pixélomancien"
       },
-      "important": false
+      "important": true
     }
   },
   "prototypeToken": {
-    "name": "Fire Goddess",
+    "name": "Déesse du Feu",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,
     "prependAdjective": false,
-    "width": 1,
-    "height": 1,
+    "width": 2,
+    "height": 2,
     "texture": {
       "src": "modules/sovas-bags/assets/pixelmancer/dm-hero-302.webm",
       "anchorX": 0.5,
@@ -376,7 +377,7 @@
       "img": "icons/commodities/currency/coin-embossed-star-gold.webp",
       "system": {
         "description": {
-          "value": "<p>Effectue <strong>2 attaques</strong> de <em>Rayon Sacré</em> par Action.</p>",
+          "value": "<p>Effectue <strong>3 attaques</strong> de <em>Flamme Divine</em> par Action.</p>",
           "chat": ""
         },
         "type": {
@@ -390,12 +391,12 @@
     },
     {
       "_id": "spxI000234020000",
-      "name": "Rayon Sacré",
+      "name": "Flamme Divine",
       "type": "weapon",
       "img": "icons/commodities/currency/coin-embossed-star-gold.webp",
       "system": {
         "description": {
-          "value": "<p><em>Attaque (à distance 60 ft) :</em> <code>2d6</code> dégâts (radiant).</p>",
+          "value": "<p><em>Attaque de sort à distance (90 ft) :</em> <code>3d8</code> dégâts (fire).</p>",
           "chat": ""
         },
         "equipped": true,
@@ -405,18 +406,18 @@
           "baseItem": ""
         },
         "range": {
-          "value": 60,
+          "value": 90,
           "long": null,
           "units": "ft",
           "reach": null
         },
         "damage": {
           "base": {
-            "number": 2,
-            "denomination": 6,
+            "number": 3,
+            "denomination": 8,
             "bonus": "",
             "types": [
-              "radiant"
+              "fire"
             ]
           }
         },
@@ -424,7 +425,7 @@
           "spxA000234020000": {
             "_id": "spxA000234020000",
             "type": "attack",
-            "name": "Rayon Sacré",
+            "name": "Flamme Divine",
             "activation": {
               "type": "action",
               "value": 1,
@@ -432,7 +433,7 @@
             },
             "range": {
               "units": "ft",
-              "value": "60",
+              "value": "90",
               "override": false
             },
             "target": {
@@ -443,7 +444,7 @@
               "override": false
             },
             "attack": {
-              "ability": "wis",
+              "ability": "cha",
               "bonus": "",
               "critical": {
                 "threshold": null
@@ -469,12 +470,12 @@
     },
     {
       "_id": "spxI000234030000",
-      "name": "Prière de Soin",
+      "name": "Cataclysme Solaire (Recharge 5–6)",
       "type": "feat",
       "img": "icons/commodities/currency/coin-embossed-star-gold.webp",
       "system": {
         "description": {
-          "value": "<p>Restaure <code>2d8 + 3</code> PV à un allié à 40 ft (2/Repos Court).</p>",
+          "value": "<p>Zone de <strong>25 ft</strong> de rayon : JdS DEX ou <code>8d8</code> dégâts (fire), moitié en cas de réussite.</p>",
           "chat": ""
         },
         "type": {
@@ -483,10 +484,11 @@
         },
         "uses": {
           "spent": 0,
-          "max": "2",
+          "max": "1",
           "recovery": [
             {
-              "period": "sr",
+              "period": "recharge",
+              "formula": "5",
               "type": "recoverAll"
             }
           ]
@@ -494,8 +496,8 @@
         "activities": {
           "spxA000234030000": {
             "_id": "spxA000234030000",
-            "type": "heal",
-            "name": "Prière de Soin",
+            "type": "save",
+            "name": "Cataclysme Solaire",
             "activation": {
               "type": "action",
               "value": 1,
@@ -511,33 +513,52 @@
               ]
             },
             "range": {
-              "units": "ft",
-              "value": "40",
+              "units": "self",
               "override": false
             },
             "target": {
+              "template": {
+                "type": "radius",
+                "size": "25",
+                "units": "ft",
+                "contiguous": false
+              },
               "affects": {
                 "type": "creature",
-                "count": "1"
+                "count": ""
               },
               "override": false
             },
-            "healing": {
-              "number": 2,
-              "denomination": 8,
-              "bonus": "3",
-              "types": [
-                "healing"
+            "save": {
+              "ability": [
+                "dex"
               ],
-              "custom": {
-                "enabled": false,
-                "formula": ""
-              },
-              "scaling": {
-                "mode": "",
-                "number": 1,
+              "dc": {
+                "calculation": "cha",
                 "formula": ""
               }
+            },
+            "damage": {
+              "onSave": "half",
+              "parts": [
+                {
+                  "number": 8,
+                  "denomination": 8,
+                  "bonus": "",
+                  "types": [
+                    "fire"
+                  ],
+                  "custom": {
+                    "enabled": false,
+                    "formula": ""
+                  },
+                  "scaling": {
+                    "mode": "",
+                    "number": 1,
+                    "formula": ""
+                  }
+                }
+              ]
             }
           }
         }
@@ -553,9 +574,9 @@
         "slug": "dm-hero-302",
         "game": "dm",
         "banner": "heroes",
-        "rarity": "rare",
-        "tier": 2,
-        "role": "Soutien & Soin",
+        "rarity": "legendary",
+        "tier": 4,
+        "role": "Divinité Majeure",
         "portrait": "modules/sovas-bags/assets/pixelmancer/dm-hero-302.webp",
         "tokenAnim": "modules/sovas-bags/assets/pixelmancer/dm-hero-302.webm"
       }

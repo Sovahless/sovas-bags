@@ -1,6 +1,6 @@
 {
   "_id": "sovapixMob000227",
-  "name": "Tactical Weapon",
+  "name": "Arme Tactique",
   "type": "npc",
   "img": "modules/sovas-bags/assets/pixelmancer/dm-hero-220.webp",
   "folder": "sovaFolderPix002",
@@ -337,7 +337,7 @@
     }
   },
   "prototypeToken": {
-    "name": "Tactical Weapon",
+    "name": "Arme Tactique",
     "displayName": 20,
     "actorLink": false,
     "appendNumber": false,
