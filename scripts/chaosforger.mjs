@@ -347,17 +347,17 @@ export function getItemChaosData(item) {
  * and whether the item belongs to ANOTHER actor (ultra-risky!).
  * - Base punitive curve: +1 explosion threshold every 2 Instability on d20 (up to 19),
  *   +5% Brick per Instability on d100 (up to 95%), +1 per 2 Instability on d6 (up to 5).
- * - Forging someone else's gear (isOtherActor): +4 on d20 (+20% explosion), +25% Brick on d100, +2 Brick on d6!
+ * - Forging someone else's gear (isOtherActor): +9 on d20 (+45% explosion -> 50% at Instab 0!), +45% Brick on d100 (65% at Instab 0!), +3 Brick on d6 (1-4 = 67% at Instab 0!)
  */
 export function computeChaosRisk(instability, actor = null, { isOtherActor = false } = {}) {
   const inst = Math.max(0, Math.floor(Number(instability) || 0));
   const escalating = isEscalatingRiskEnabled();
   const baseHotMax = escalating ? 1 + Math.floor(inst / 2) : 1;
-  const hotForgeExplodeMax = Math.min(19, baseHotMax + (isOtherActor ? 4 : 0));
+  const hotForgeExplodeMax = Math.min(19, baseHotMax + (isOtherActor ? 9 : 0));
   const baseBrickPct = 20 + (escalating ? inst * 5 : 0);
-  const vaalBrickPct = Math.min(95, baseBrickPct + (isOtherActor ? 25 : 0));
+  const vaalBrickPct = Math.min(95, baseBrickPct + (isOtherActor ? 45 : 0));
   const baseD6Max = escalating ? 1 + Math.floor(inst / 2) : 1;
-  const vaalBrickD6Max = Math.min(5, baseD6Max + (isOtherActor ? 2 : 0));
+  const vaalBrickD6Max = Math.min(5, baseD6Max + (isOtherActor ? 3 : 0));
   const isGambler = hasSubclass(actor, "vaal-gambler");
   const vaalJackpotMin = isGambler ? 81 : 86;
   return {
@@ -795,7 +795,7 @@ export async function executeHotForge(actor, item) {
   const itemName = item.name;
   const esc = foundry.utils.escapeHTML;
   const allyNote = isOtherActor
-    ? `<p style="color:#fca5a5;"><strong>⚠️ Forge risquée sur l'équipement de ${esc(ownerActor.name)}</strong> (+4 seuil d'explosion).</p>`
+    ? `<p style="color:#fca5a5;"><strong>⚠️ Forge suicidaire sur l'équipement de ${esc(ownerActor.name)}</strong> (+9 seuil d'explosion).</p>`
     : "";
 
   // DISASTER: Nat 1 (or <= Escalier de Risque threshold) -> EXPLOSION + DESTRUCTION!
@@ -1142,7 +1142,7 @@ export async function executeVaalCorruption(actor, item, mode = "d100") {
   const itemName = item.name;
   const esc = foundry.utils.escapeHTML;
   const allyNote = isOtherActor
-    ? `<p style="color:#fca5a5;"><strong>⚠️ Corruption risquée sur l'équipement de ${esc(ownerActor.name)}</strong> (+25% Brick d100 / +2 Brick d6).</p>`
+    ? `<p style="color:#fca5a5;"><strong>⚠️ Corruption suicidaire sur l'équipement de ${esc(ownerActor.name)}</strong> (+45% Brick d100 / +3 Brick d6).</p>`
     : "";
 
   // BRICK / CENDRE -> ITEM DELETED
@@ -1471,7 +1471,7 @@ export class SovaChaosForgeApp extends BaseApp {
     }).join("");
 
     const allyWarningHtml = isOtherActor
-      ? `<div class="sova-cf-ally-warning">⚠️ <strong>FORGE SUR L'ÉQUIPEMENT DE ${esc(targetActor.name)} (ULTRA RISQUÉ) :</strong> +4 au seuil d'explosion Forge à Chaud (+20%) • +25% Brick sur Orbe de Vaal d100 (+2 sur d6) !</div>`
+      ? `<div class="sova-cf-ally-warning">💀 <strong>FORGE SUICIDAIRE SUR L'ÉQUIPEMENT DE ${esc(targetActor.name)} :</strong> +9 au seuil d'explosion Forge à Chaud (+45%, soit 50% dès Instab. 0) • +45% Brick sur Orbe de Vaal d100 (65% dès Instab. 0) • +3 Brick sur d6 !</div>`
       : "";
 
     const detailHtml = selectedItem
