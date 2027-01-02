@@ -1471,7 +1471,7 @@ export class SovaChaosForgeApp extends BaseApp {
     }).join("");
 
     const allyWarningHtml = isOtherActor
-      ? `<div class="sova-cf-ally-warning">💀 <strong>Équipement de ${esc(targetActor.name)}</strong> — Risque extrême : <strong>+45% explosion</strong> / <strong>+45% Brick</strong> <em>(détruit l'objet)</em></div>`
+      ? `<div class="sova-cf-ally-warning">💀 <strong>Équipement de ${esc(targetActor.name)}</strong> — Risque extrême : <strong>+45% Explosion</strong> <em>(détruit l'objet + AoE feu)</em> • <strong>+45% Brick</strong> <em>(détruit l'objet)</em></div>`
       : "";
 
     const detailHtml = selectedItem
